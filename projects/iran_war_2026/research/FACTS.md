@@ -71,7 +71,11 @@ Every Wikipedia article on this war is changing daily. Re-pull them just before 
 ### Week 1 — 2 to 6 Mar
 - 2 Mar: **Hezbollah opens the Lebanon front.** Projectiles fired at Haifa and the Upper Galilee, the first since the 2024
   ceasefire, aimed at a missile-defence site south of Haifa. The IDF called it "an official declaration of war by
-  Hezbollah". Lebanon's government banned Hezbollah military activity. `[W1]` `[W4 §First week]` `[W2 2 Mar]`
+  Hezbollah" (an IDF spokesperson's statement, `[W1]` `[W2 2 Mar]`: a fragment of the statement). Lebanon's government banned
+  Hezbollah military activity. Israel struck southern Lebanon, Beirut and the Beqaa Valley. `[W1 §First three days]`
+  `[W4 §First week]`
+  - Hezbollah's stated reason differs by source: in response to Khamenei's killing `[W2]`, a "defensive act" after Israeli
+    attacks `[W1]`, "unrelated to the Iran war" `[W4]`. **The film gives no reason.**
 - 2 Mar: Qatar's Ras Laffan and Mesaieed industrial areas hit by drones, and the "unprecedented shutdown" of Qatari gas.
   Qatar shot down two Iranian Su-24s. US embassy in Kuwait hit. US and Israel strike **Natanz**. Friendly fire: a Kuwaiti
   F/A-18 shot down three US F-15Es. A drone damaged a runway at RAF Akrotiri (Cyprus). `[W1]`
@@ -93,9 +97,12 @@ Every Wikipedia article on this war is changing daily. Re-pull them just before 
 - 12 Mar: UNICEF: 300 children killed. Safavid-era buildings in **Isfahan** damaged. `[W1]`
 
 ### Week 3 — 14 to 20 Mar
-- US strikes over 90 military sites on **Kharg Island** (90% of Iran's oil exports). Oil infrastructure was spared at that
-  point. `[W1]`
-- 16 Mar: **Israeli ground operations in southern Lebanon begin** `[W4 lead]`. W1 says 17 Mar. **Lock 2: settle the date.**
+- **13 Mar:** US strikes over 90 military sites on **Kharg Island** (90% of Iran's oil exports). Oil infrastructure was
+  spared at that point. `[W1 §Third week]` `[W2 13 Mar]`
+- 16 Mar: the IDF announces a "targeted ground operation against key targets" in southern Lebanon. 17 Mar: a second
+  division deployed. Israeli troops had already been operating inside the border since 3–4 Mar. `[W4 §Third week]` `[W1]`
+- Later in March and April: Israel destroys the Litani crossings (the Qasmiyeh bridge, the main one, after Katz's order),
+  and Bint Jbeil becomes a site of intense ground combat. `[W4 lead, §Third week]`
 - 17 Mar: **Ali Larijani** killed. Iran's retaliatory barrage kills 2 civilians in **Ramat Gan** (cluster warhead). `[W1]` `[W3]`
 - 18 Mar: Israel strikes **South Pars** and its refineries. Iran hits Qatar's LNG (Ras Laffan). Intelligence minister
   Khatib killed. `[W1]`
@@ -162,11 +169,38 @@ Every Wikipedia article on this war is changing daily. Re-pull them just before 
 - 8 Oct: Trump says no strikes before the 3 Nov midterms. `[W1]`
 - 29 Oct: limpet mines disable tanker Louise 1, 25 nmi NE of **Khasab**. `[W1]`
 - Nov: small US strikes on **Qeshm Island** (2, 6, 8–9, 17 Nov). IRGC drone attacks on the US radar at **Riffa** (Bahrain) on
-  15, 17 and 21 Nov. Kuwait: Ali Al Salem targeted (18 Nov), and 2 Italian technicians killed by interceptor debris (26 Nov,
-  Iran denies). 7 Nov: the IRGC drops its self-imposed 2,000 km missile range limit. `[W1]`
+  15, 17 and 21 Nov. Kuwait: Ali Al Salem targeted (18 Nov), and 2 Italian technicians killed by shrapnel from intercepted
+  drones at a Kuwaiti air-defence station (26 Nov; Kuwait and Italy blame Iran, which calls it a "false-flag" operation). 7 Nov: the IRGC drops its self-imposed 2,000 km missile range limit. `[W1]`
 - Mid-Nov: Hormuz shipping **about 65% below pre-war**, with 136 maritime incidents since the war began. `[W1]`
 - The Republican Party lost Congress in the Nov 2026 midterms, a defeat "widely attributed, in part" to the war. `[W1 lead]`
   (Political: keep it to one line if used at all.)
+
+### Lock 2 additions (lines the story uses that the first draft lacked)
+- Jun 2025 lead-in: the ceasefire came "under US pressure"; "Israeli and US airstrikes damaged the nuclear facilities at
+  Natanz, Isfahan, and Fordow". `[W5 lead]`
+- 28 Feb: explosions reported in Qom, Kermanshah, Isfahan and Karaj (Fars, CNN). `[W2 28 Feb]`
+- 28 Feb: Khamenei killed in "an Israeli air attack on his compound"; three gatherings of officials hit "within half a minute
+  of each other". `[W3]` `[W1 §Casualties]`
+- 1 Mar: the six US soldiers near Camp Arifjan were killed in an Iranian **drone** attack. `[W1 §Casualties]` `[W3]`
+- 1 Mar: the 150 stalled freight ships included oil tankers. `[W1]`
+- 1 Mar: in Beit Shemesh "an Iranian strike hit a synagogue and residential buildings". `[W3 §Israel]` `[W2 1 Mar]`
+- 2 Mar: Ras Laffan's shutdown and the two Su-24s shot down by Qatar. `[W1 §End of first week]`
+- 4 Mar: the missile was intercepted by NATO air defences as it entered Turkish airspace, and landed at Dörtyol. `[W1]`
+- 8 Mar: strikes on fuel depots near Tehran ("river of fire"). `[W1]` `[W2 8 Mar]`
+- 17 Mar: Larijani was "secretary of Iran's Supreme National Security Council", killed by Israel; the Ramat Gan dead were
+  "two residents in their 70s". `[W3]` `[W1]`
+- 18 Mar: Iran attacked "the world's largest LNG production facility in Qatar". `[W1 §Third week]`
+- 19 Mar: "The US began an aerial campaign against Iranian vessels and drones in the Strait of Hormuz". `[W1]`
+- 21 Mar: Iran struck the town of Dimona (≥78 injured) and said it targeted the Negev Nuclear Research Center; the map
+  marks the research centre's coordinates with the caption "Iran's stated target". `[W1]`
+- 2 Apr: "two US strikes on the B1 bridge"; families "gathered in the parks below the bridge to celebrate Sizdah Be-dar". `[W1]`
+- 7 Apr: Trump on Truth Social: "a whole civilization will die tonight, never to be brought back again". Iran: its restraint
+  in targeting oil infrastructure in the region "would no longer apply". `[W1 §Sixth week]`
+- 7–8 Apr: "The US, Israel, and Iran agreed to a two-week ceasefire". Israel and the US said it did not include Lebanon,
+  "contradicting the Pakistani mediators and Iran". `[W1 §Ceasefire]`
+- 16 Apr: Trump said the blockade would continue; Iran reimposed restrictions on the strait. `[W1]`
+- 7 Jun: Iran's retaliatory attack hit Haifa. `[W1]`
+- 8 Jul: Trump declared the agreement "over" after Iran attacked three commercial vessels. `[W1 §Collapse]`
 
 ## 3. Casualties — say who counts what
 
@@ -284,8 +318,8 @@ Every Wikipedia article on this war is changing daily. Re-pull them just before 
 
 ## 6. Not verified / open questions for Lock 2
 1. The exact hour of the first strike on 28 Feb (09:45 IRST vs. 06:35 UTC = 10:05 IRST).
-2. Mojtaba Khamenei's designation: 8 or 9 Mar.
-3. The Israeli ground operation in Lebanon: 16 or 17 Mar.
+2. Mojtaba Khamenei's designation: 8 or 9 Mar. The film says "within days" and the card "named 8–9 March".
+3. ~~The Israeli ground operation in Lebanon: 16 or 17 Mar.~~ Resolved: announced 16 Mar, second division 17 Mar `[W4]`.
 4. The memorandum: 14, 15 or 17 Jun (use 17 Jun for signing).
 5. Diego Garcia: unproven, so leave it out unless better sourcing appears.
 6. All Israeli and Lebanese casualty totals: confirm with the original ministries or agencies.

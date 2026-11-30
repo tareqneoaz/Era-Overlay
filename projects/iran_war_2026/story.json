@@ -101,14 +101,14 @@
       "Lamerd": "Lah-merd",
       "Muwaffaq Salti": "Moo-waf-fak Sal-tee"
     },
-    "loss_note": "Casualty figures are as reported by the sources named on screen. Iranian deaths: HRANA (a US-based human-rights NGO) documented 3,636 deaths in Iran by 7 April 2026; counts of Iranian military dead differ widely between sources (from about 1,200 to over 6,600), so the film shows no running counter. Israeli and US figures are those reported up to August and October 2026. Strike arrows show reported targets and the direction of fire from nominal points in Iran or Yemen, not launch sites or flight paths. Place coordinates come from OpenStreetMap. The satellite imagery (NASA) shows the modern landscape. The war is ongoing: the film covers events up to 26 November 2026, and figures will change.",
+    "loss_note": "Casualty figures are as reported by the sources named in the narration. Iranian deaths: HRANA (a US-based human-rights NGO) documented 3,636 deaths in Iran by 7 April 2026; counts of Iranian military dead differ widely between sources (from about 1,200 to over 6,600), so the film shows no running counter. Strike arrows show reported targets and the direction of fire from nominal points in Iran, Lebanon or Yemen, not launch sites or flight paths. Place coordinates come from Wikipedia; the F-15E caption sits on Yasuj, the provincial capital, because the crash site was not published. The satellite imagery (NASA GIBS, public domain) shows the modern landscape. The war is ongoing: the film covers events up to 26 November 2026, and figures will change.",
     "youtube": {
       "titles": [
         "Iran War 2026, Day by Day | Satellite Map (Day 1 to Day 272)",
         "Iran War 2026 Explained on a Satellite Map, Day by Day",
         "How the Strait of Hormuz Closed: The 2026 Iran War Mapped"
       ],
-      "description_top": "The 2026 Iran war, day by day on a real satellite map: from the US and Israeli strikes of 28 February 2026 that killed Supreme Leader Ali Khamenei, through Iran's missile and drone attacks across the Gulf, the new war in Lebanon, the April ceasefire and the dual blockade of the Strait of Hormuz, the Islamabad Memorandum, and its collapse in July, to where the war stands on 26 November 2026.",
+      "description_top": "The 2026 Iran war, day by day on a real satellite map: from the US and Israeli strikes of 28 February 2026, in which an Israeli air attack killed Supreme Leader Ali Khamenei, through Iran's missile and drone attacks across the Gulf, the new war in Lebanon, the April ceasefire and the dual blockade of the Strait of Hormuz, the Islamabad Memorandum, and its collapse in July, to where the war stands on 26 November 2026.",
       "chapter_intro": "Cold open and title",
       "chapters": [
         [
@@ -129,7 +129,7 @@
         ],
         [
           13,
-          "Kharg Island and the invasion of Lebanon"
+          "Kharg Island and the war in Lebanon"
         ],
         [
           16,
@@ -161,10 +161,10 @@
         ]
       ],
       "chapter_outro": "Your turn",
-      "description_body": "Every place on the map is at its real position. Casualty figures are shown only with the name of the source that reported them, because the counts differ widely; the film shows no running casualty counter. The war is ongoing, and this film covers events up to 26 November 2026.",
+      "description_body": "Places are shown at their Wikipedia coordinates; strike arrows start from nominal points and show direction, not flight paths. Iranian casualty counts differ widely between sources, so the film shows no running casualty counter and names HRANA for its Iranian total. The war is ongoing, and this film covers events up to 26 November 2026.",
       "sources": [
         "Wikipedia, \"2026 Iran war\", \"Timeline of the 2026 Iran war\", \"Casualties of the 2026 Iran war\", \"2026 Lebanon war\", \"Twelve-Day War\" (retrieved 30 November 2026)",
-        "Human Rights Activists in Iran (HRANA), casualty documentation to 7 April 2026",
+        "Human Rights Activists in Iran (HRANA) figures to 7 April 2026, as reported in Wikipedia, \"Casualties of the 2026 Iran war\"",
         "Satellite imagery: NASA GIBS (Blue Marble, Landsat WELD), public domain",
         "Map data: Natural Earth; OpenStreetMap contributors (ODbL)"
       ],
@@ -194,7 +194,7 @@
         "satellite map",
         "era overlay"
       ],
-      "pinned_comment": "Every strike on this map is placed at its real position, and every number on screen names its source. Which moment changed the course of the war most: the strike on Tehran, the dual blockade, or the collapse of the ceasefire in July?",
+      "pinned_comment": "Every strike on this map is marked where it was reported, with the date it happened. Which moment changed the course of the war most: the strike on Tehran, the dual blockade, or the collapse of the ceasefire in July?",
       "category": "Education",
       "playlist": "Wars mapped month by month"
     }
@@ -506,7 +506,7 @@
         63.0,
         40.0
       ],
-      "narration_text": "Nine months later, the United States had built up its largest force in the region since the invasion of Iraq in 2003. Talks on Iran's nuclear programme were still going on. On the twenty-seventh of February, aboard Air Force One, President Trump authorised Operation Epic Fury.",
+      "narration_text": "Eight months later, the United States had built up its largest force in the region since the invasion of Iraq in 2003. Talks on Iran's nuclear programme were still going on. On the twenty-seventh of February, aboard Air Force One, President Trump authorised Operation Epic Fury.",
       "bottom_card": {
         "type": "event",
         "header": "27 February 2026",
@@ -535,7 +535,7 @@
       "bottom_card": {
         "type": "event",
         "header": "Day 1: the Supreme Leader is killed",
-        "body": "Israeli strikes hit three gatherings of leaders at once"
+        "body": "Three gatherings of leaders hit within half a minute"
       },
       "sfx_cues": [
         "cannon_salvo"
@@ -638,7 +638,7 @@
         57.8,
         28.2
       ],
-      "narration_text": "In the south, a missile hit a girls' elementary school in Minab. A United Nations fact-finding mission later found that a US Tomahawk had killed more than one hundred and fifty people there, most of them children. The White House rejected the finding, and US Central Command said it was investigating. In Lamerd, at least eighteen civilians were killed in a sports hall.",
+      "narration_text": "In the south, a missile hit a girls' elementary school in Minab. A United Nations fact-finding mission later found that a US Tomahawk had killed more than one hundred and fifty people there, about one hundred and twenty of them children. The White House rejected the finding, and US Central Command said it was investigating. In Lamerd, witnesses and Iranian state media said at least eighteen civilians were killed in a sports hall; US Central Command denied responsibility.",
       "bottom_card": {
         "type": "event",
         "header": "Minab: more than 150 killed",
@@ -744,8 +744,8 @@
               28.9264
             ],
             [
-              47.9783,
-              29.3697
+              47.98,
+              29.2267
             ]
           ],
           "curve": -0.15
@@ -915,12 +915,12 @@
         36.4,
         34.2
       ],
-      "narration_text": "On the second of March, Hezbollah fired on northern Israel for the first time since the 2024 ceasefire, saying it was answering Khamenei's killing. Israel struck back across southern Lebanon, Beirut and the Bekaa Valley. Lebanon's own government banned Hezbollah's military activity.",
+      "narration_text": "On the second of March, Hezbollah fired on northern Israel for the first time since the 2024 ceasefire. Israel struck back across southern Lebanon, Beirut and the Bekaa Valley. Lebanon's own government banned Hezbollah's military activity.",
       "bottom_card": {
         "type": "quote",
-        "header": "IDF spokesperson · 2 Mar 2026",
-        "body": "An official declaration of war by Hezbollah.",
-        "citation": "As reported; see FACTS.md"
+        "header": "IDF spokesperson · statement · 2 Mar 2026",
+        "body": "…an official declaration of war by Hezbollah.",
+        "citation": "IDF spokesperson, statement of 2 March 2026, as reported by Wikipedia"
       },
       "sfx_cues": [],
       "mood": "battle",
@@ -1086,12 +1086,12 @@
       ],
       "callouts": [
         {
-          "text": "Missile intercepted",
+          "text": "Missile intercepted over Turkey",
           "coordinates": [
             36.2244,
             36.8428
           ],
-          "detail": "Turkey, 4 March"
+          "detail": "lands at Dörtyol, 4 March"
         }
       ],
       "beat_id": 12
@@ -1104,11 +1104,11 @@
         52.3,
         36.3
       ],
-      "narration_text": "Strikes on fuel depots near Tehran sent what was described as a river of fire through the streets. On the eighth of March, Khamenei's son Mojtaba was named Iran's new Supreme Leader.",
+      "narration_text": "Strikes on fuel depots near Tehran sent what was described as a river of fire through the streets. On the Within days, Khamenei's son Mojtaba was named Iran's new Supreme Leader.",
       "bottom_card": {
         "type": "event",
         "header": "A new Supreme Leader",
-        "body": "Mojtaba Khamenei"
+        "body": "Mojtaba Khamenei, named 8–9 March"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -1128,14 +1128,14 @@
       "beat_id": 13
     },
     {
-      "datetime": "2026-03-14",
+      "datetime": "2026-03-13",
       "camera_bbox": [
         49.5,
         28.4,
         51.4,
         29.8
       ],
-      "narration_text": "In the third week, the United States struck more than ninety military sites on Kharg Island, the terminal for about ninety percent of Iran's oil exports. For now, the oil itself was left alone.",
+      "narration_text": "On the thirteenth of March, the United States struck more than ninety military sites on Kharg Island, the terminal for about ninety percent of Iran's oil exports. For now, the oil itself was left alone.",
       "bottom_card": {
         "type": "event",
         "header": "Kharg Island",
@@ -1167,11 +1167,11 @@
         36.4,
         34.2
       ],
-      "narration_text": "In Lebanon, Israeli ground troops crossed the border. Israel blew up the main bridges over the Litani River to cut off the south, and heavy fighting broke out around Bint Jbeil. Israel said it would hold the land up to the Litani.",
+      "narration_text": "On the sixteenth of March, Israel announced a ground operation in southern Lebanon, and the next day sent in a second division. Over the following weeks it blew up the bridges over the Litani River, and Bint Jbeil became the main site of ground fighting.",
       "bottom_card": {
         "type": "event",
-        "header": "Israel invades southern Lebanon",
-        "body": "The Litani bridges are blown"
+        "header": "Israel's ground operation in Lebanon",
+        "body": "Announced 16 March; a second division 17 March"
       },
       "sfx_cues": [],
       "mood": "battle",
@@ -1410,11 +1410,12 @@
           ]
         },
         {
-          "text": "Dimona",
+          "text": "Negev Nuclear Research Center",
           "coordinates": [
             35.1445,
             31.0013
-          ]
+          ],
+          "detail": "Iran's stated target"
         }
       ],
       "beat_id": 19
@@ -1431,7 +1432,7 @@
       "bottom_card": {
         "type": "event",
         "header": "Prince Sultan Air Base",
-        "body": "US tankers and an E-3 damaged; 15 injured"
+        "body": "US tankers and an E-3 damaged; at least 15 injured"
       },
       "sfx_cues": [],
       "mood": "battle",
@@ -1560,7 +1561,7 @@
         53.2,
         31.8
       ],
-      "narration_text": "The next day, Iran shot down an American F-15E over the province of Kohgiluyeh and Boyer-Ahmad, the first such loss in more than twenty years. The pilot was rescued that day; the second crew member, two days later.",
+      "narration_text": "The next day, Iran shot down an American F-15E over the province of Kohgiluyeh and Boyer-Ahmad. The pilot was rescued that day; the second crew member, two days later.",
       "bottom_card": {
         "type": "event",
         "header": "F-15E shot down",
@@ -1683,10 +1684,10 @@
         36.4,
         34.2
       ],
-      "narration_text": "But Israel said Lebanon was not included. The same day, its strikes across Lebanon killed at least three hundred and fifty-seven people, ninety-two of them in Beirut. Iran stopped traffic in the strait again.",
+      "narration_text": "But Israel and the United States said Lebanon was not included; Pakistan's mediators and Iran said it was. The same day, its strikes across Lebanon killed at least three hundred and fifty-seven people, ninety-two of them in Beirut. Iran stopped traffic in the strait again.",
       "bottom_card": {
         "type": "event",
-        "header": "Lebanon: 357 killed in one day",
+        "header": "Lebanon: at least 357 killed",
         "body": "8 April; 92 in Beirut"
       },
       "sfx_cues": [],
@@ -1700,12 +1701,6 @@
           "coordinates": [
             35.5058,
             33.8981
-          ]
-        },
-        {
-          "coordinates": [
-            35.4836,
-            33.3772
           ]
         },
         {
@@ -1842,7 +1837,7 @@
         63.0,
         40.0
       ],
-      "narration_text": "On the seventeenth of June, Trump and Iran's president, Masoud Pezeshkian, signed the Islamabad Memorandum to end the war. The American blockade was lifted the next day, and a truce between Israel and Hezbollah began on the nineteenth.",
+      "narration_text": "After a deal agreed in mid-June, Trump and Iran's president, Masoud Pezeshkian, signed the Islamabad Memorandum on the seventeenth of June to end the war. The American blockade was lifted the next day, and a truce between Israel and Hezbollah began on the nineteenth.",
       "bottom_card": {
         "type": "event",
         "header": "The Islamabad Memorandum",
@@ -2017,8 +2012,8 @@
           "faction": "tertiary",
           "coordinates": [
             [
-              55.7725,
-              26.7675
+              50.8514,
+              28.9264
             ],
             [
               50.555,
@@ -2039,12 +2034,6 @@
           "coordinates": [
             50.555,
             26.13
-          ]
-        },
-        {
-          "coordinates": [
-            47.9783,
-            29.3697
           ]
         }
       ],

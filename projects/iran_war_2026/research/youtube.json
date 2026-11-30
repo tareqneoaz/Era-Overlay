@@ -4,38 +4,93 @@
     "Iran War 2026 Explained on a Satellite Map, Day by Day",
     "How the Strait of Hormuz Closed: The 2026 Iran War Mapped"
   ],
-  "description_top": "The 2026 Iran war, day by day on a real satellite map: from the US and Israeli strikes of 28 February 2026 that killed Supreme Leader Ali Khamenei, through Iran's missile and drone attacks across the Gulf, the new war in Lebanon, the April ceasefire and the dual blockade of the Strait of Hormuz, the Islamabad Memorandum, and its collapse in July, to where the war stands on 26 November 2026.",
+  "description_top": "The 2026 Iran war, day by day on a real satellite map: from the US and Israeli strikes of 28 February 2026, in which an Israeli air attack killed Supreme Leader Ali Khamenei, through Iran's missile and drone attacks across the Gulf, the new war in Lebanon, the April ceasefire and the dual blockade of the Strait of Hormuz, the Islamabad Memorandum, and its collapse in July, to where the war stands on 26 November 2026.",
   "chapter_intro": "Cold open and title",
   "chapters": [
-    [0, "June 2025: the Twelve-Day War"],
-    [2, "Day 1: the strike on Tehran"],
-    [5, "Iran strikes back"],
-    [9, "Hezbollah opens a front"],
-    [13, "Kharg Island and the invasion of Lebanon"],
-    [16, "The energy war"],
-    [25, "The April ceasefire"],
-    [27, "The dual blockade"],
-    [30, "The Islamabad Memorandum"],
-    [31, "The ceasefire collapses"],
-    [33, "The war at sea"],
-    [35, "Where it stands"]
+    [
+      0,
+      "June 2025: the Twelve-Day War"
+    ],
+    [
+      2,
+      "Day 1: the strike on Tehran"
+    ],
+    [
+      5,
+      "Iran strikes back"
+    ],
+    [
+      9,
+      "Hezbollah opens a front"
+    ],
+    [
+      13,
+      "Kharg Island and the war in Lebanon"
+    ],
+    [
+      16,
+      "The energy war"
+    ],
+    [
+      25,
+      "The April ceasefire"
+    ],
+    [
+      27,
+      "The dual blockade"
+    ],
+    [
+      30,
+      "The Islamabad Memorandum"
+    ],
+    [
+      31,
+      "The ceasefire collapses"
+    ],
+    [
+      33,
+      "The war at sea"
+    ],
+    [
+      35,
+      "Where it stands"
+    ]
   ],
   "chapter_outro": "Your turn",
-  "description_body": "Every place on the map is at its real position. Casualty figures are shown only with the name of the source that reported them, because the counts differ widely; the film shows no running casualty counter. The war is ongoing, and this film covers events up to 26 November 2026.",
+  "description_body": "Places are shown at their Wikipedia coordinates; strike arrows start from nominal points and show direction, not flight paths. Iranian casualty counts differ widely between sources, so the film shows no running casualty counter and names HRANA for its Iranian total. The war is ongoing, and this film covers events up to 26 November 2026.",
   "sources": [
     "Wikipedia, \"2026 Iran war\", \"Timeline of the 2026 Iran war\", \"Casualties of the 2026 Iran war\", \"2026 Lebanon war\", \"Twelve-Day War\" (retrieved 30 November 2026)",
-    "Human Rights Activists in Iran (HRANA), casualty documentation to 7 April 2026",
+    "Human Rights Activists in Iran (HRANA) figures to 7 April 2026, as reported in Wikipedia, \"Casualties of the 2026 Iran war\"",
     "Satellite imagery: NASA GIBS (Blue Marble, Landsat WELD), public domain",
     "Map data: Natural Earth; OpenStreetMap contributors (ODbL)"
   ],
-  "hashtags": ["#IranWar", "#StraitOfHormuz", "#History"],
-  "tags": [
-    "iran war", "iran war 2026", "iran war map", "iran war explained", "us iran war", "israel iran war",
-    "strait of hormuz", "hormuz blockade", "operation epic fury", "operation roaring lion",
-    "true promise 4", "khamenei", "hezbollah", "lebanon war 2026", "islamabad memorandum",
-    "middle east war map", "war day by day", "satellite map", "era overlay"
+  "hashtags": [
+    "#IranWar",
+    "#StraitOfHormuz",
+    "#History"
   ],
-  "pinned_comment": "Every strike on this map is placed at its real position, and every number on screen names its source. Which moment changed the course of the war most: the strike on Tehran, the dual blockade, or the collapse of the ceasefire in July?",
+  "tags": [
+    "iran war",
+    "iran war 2026",
+    "iran war map",
+    "iran war explained",
+    "us iran war",
+    "israel iran war",
+    "strait of hormuz",
+    "hormuz blockade",
+    "operation epic fury",
+    "operation roaring lion",
+    "true promise 4",
+    "khamenei",
+    "hezbollah",
+    "lebanon war 2026",
+    "islamabad memorandum",
+    "middle east war map",
+    "war day by day",
+    "satellite map",
+    "era overlay"
+  ],
+  "pinned_comment": "Every strike on this map is marked where it was reported, with the date it happened. Which moment changed the course of the war most: the strike on Tehran, the dual blockade, or the collapse of the ceasefire in July?",
   "category": "Education",
   "playlist": "Wars mapped month by month"
 }

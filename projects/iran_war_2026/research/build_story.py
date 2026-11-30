@@ -123,7 +123,7 @@ BEATS = [
          markers=mk("Natanz", "Fordow", "Isfahan"), mood="calm"),
     # ---- Eve of the war [W1 lead, First three days] ----
     beat("2026-02-27", REGION,
-         "Nine months later, the United States had built up its largest force in the region since the invasion of Iraq "
+         "Eight months later, the United States had built up its largest force in the region since the invasion of Iraq "
          "in 2003. Talks on Iran's nuclear programme were still going on. On the twenty-seventh of February, aboard Air "
          "Force One, President Trump authorised Operation Epic Fury.",
          ev("27 February 2026", "Trump authorises Operation Epic Fury"), mood="calm", tts_pause_before=0.4),
@@ -132,7 +132,7 @@ BEATS = [
          "The next morning, during the month of Ramadan, American and Israeli strikes hit Iran. In Tehran, an Israeli "
          "air attack on his compound killed the Supreme Leader, Ali Khamenei. Israeli strikes also killed the defence "
          "minister and the commander of the Revolutionary Guards.",
-         ev("Day 1: the Supreme Leader is killed", "Israeli strikes hit three gatherings of leaders at once"),
+         ev("Day 1: the Supreme Leader is killed", "Three gatherings of leaders hit within half a minute"),
          stamp=stamp("Tehran"), markers=mk("Tehran"), climax=True, sfx=["cannon_salvo"]),
     beat("2026-02-28", IRAN,
          "Israel called it Operation Roaring Lion. Its air force said it struck five hundred targets, in the largest "
@@ -143,9 +143,10 @@ BEATS = [
          callouts=[co("Qom", "Qom"), co("Kermanshah", "Kermanshah")], sfx=["cannon_salvo"]),
     beat("2026-02-28", HORMOZGAN,
          "In the south, a missile hit a girls' elementary school in Minab. A United Nations fact-finding mission later "
-         "found that a US Tomahawk had killed more than one hundred and fifty people there, most of them children. The "
-         "White House rejected the finding, and US Central Command said it was investigating. In Lamerd, at least "
-         "eighteen civilians were killed in a sports hall.",
+         "found that a US Tomahawk had killed more than one hundred and fifty people there, about one hundred and twenty "
+         "of them children. The White House rejected the finding, and US Central Command said it was investigating. In "
+         "Lamerd, witnesses and Iranian state media said at least eighteen civilians were killed in a sports hall; US "
+         "Central Command denied responsibility.",
          ev("Minab: more than 150 killed", "UN fact-finding mission; the US rejects its finding"),
          callouts=[co("Minab", "Minab", "girls' elementary school"), co("Lamerd", "Lamerd", "sports hall")],
          mood="calm", tts_pause_before=0.6),
@@ -155,7 +156,7 @@ BEATS = [
          "Iraq.",
          ev("Iran strikes back", "Operation True Promise IV"),
          vectors=[vec("Kermanshah", "Tel Aviv", curve=0.2), vec("Kermanshah", "Haifa", curve=0.25),
-                  vec("Kermanshah", "Erbil", curve=0.1), vec("Bushehr", "Kuwait City", curve=-0.15),
+                  vec("Kermanshah", "Erbil", curve=0.1), vec("Bushehr", "Kuwait International Airport", curve=-0.15),
                   vec("Bushehr", "Manama", curve=0.1), vec("Bushehr", "Riyadh", curve=0.15),
                   vec("Bandar Abbas", "Abu Dhabi", curve=0.15)],
          climax=True, sfx=["cannon_salvo"]),
@@ -176,11 +177,11 @@ BEATS = [
          callouts=[co("Beit Shemesh", "Beit Shemesh")]),
     # ---- Day 3: Lebanon opens ----
     beat("2026-03-02", LEBANON,
-         "On the second of March, Hezbollah fired on northern Israel for the first time since the 2024 ceasefire, "
-         "saying it was answering Khamenei's killing. Israel struck back across southern Lebanon, Beirut and the "
+         "On the second of March, Hezbollah fired on northern Israel for the first time since the 2024 ceasefire. "
+         "Israel struck back across southern Lebanon, Beirut and the "
          "Bekaa Valley. Lebanon's own government banned Hezbollah's military activity.",
-         quote("IDF spokesperson · 2 Mar 2026", "An official declaration of war by Hezbollah.",
-               "As reported; see FACTS.md"),
+         quote("IDF spokesperson · statement · 2 Mar 2026", "…an official declaration of war by Hezbollah.",
+               "IDF spokesperson, statement of 2 March 2026, as reported by Wikipedia"),
          vectors=[vec("Nabatieh", "Haifa", curve=0.1)], markers=mk("Beirut"),
          callouts=[co("Haifa", "Haifa"), co("Beirut", "Beirut")]),
     beat("2026-03-02", QATAR,
@@ -197,22 +198,22 @@ BEATS = [
          ev("Day 5: the war widens", "Al Udeid, Ras Tanura, Turkey; the frigate Dena sunk off Sri Lanka"),
          vectors=[vec("Bushehr", "Al Udeid Air Base", curve=0.1), vec("Bushehr", "Ras Tanura", curve=0.1)],
          markers=mk("Al Udeid Air Base", "Ras Tanura"),
-         callouts=[co("Missile intercepted", "Dortyol", "Turkey, 4 March")]),
+         callouts=[co("Missile intercepted over Turkey", "Dortyol", "lands at Dörtyol, 4 March")]),
     beat("2026-03-08", TEHRAN,
          "Strikes on fuel depots near Tehran sent what was described as a river of fire through the streets. On the "
-         "eighth of March, Khamenei's son Mojtaba was named Iran's new Supreme Leader.",
-         ev("A new Supreme Leader", "Mojtaba Khamenei"), markers=mk("Tehran"), mood="calm"),
+         "Within days, Khamenei's son Mojtaba was named Iran's new Supreme Leader.",
+         ev("A new Supreme Leader", "Mojtaba Khamenei, named 8–9 March"), markers=mk("Tehran"), mood="calm"),
     # ---- Weeks 2-3 ----
-    beat("2026-03-14", KHARG,
-         "In the third week, the United States struck more than ninety military sites on Kharg Island, the terminal "
+    beat("2026-03-13", KHARG,
+         "On the thirteenth of March, the United States struck more than ninety military sites on Kharg Island, the terminal "
          "for about ninety percent of Iran's oil exports. For now, the oil itself was left alone.",
          ev("Kharg Island", "90 military sites struck; oil spared, for now"),
          stamp=stamp("Kharg Island", detail="about 90% of Iran's oil exports")),
     beat("2026-03-16", LEBANON,
-         "In Lebanon, Israeli ground troops crossed the border. Israel blew up the main bridges over the Litani River "
-         "to cut off the south, and heavy fighting broke out around Bint Jbeil. Israel said it would hold the land up "
-         "to the Litani.",
-         ev("Israel invades southern Lebanon", "The Litani bridges are blown"),
+         "On the sixteenth of March, Israel announced a ground operation in southern Lebanon, and the next day sent in a "
+         "second division. Over the following weeks it blew up the bridges over the Litani River, and Bint Jbeil became "
+         "the main site of ground fighting.",
+         ev("Israel's ground operation in Lebanon", "Announced 16 March; a second division 17 March"),
          markers=mk("Bint Jbeil"), callouts=[co("Bint Jbeil", "Bint Jbeil"), co("Litani River", "Litani River")]),
     beat("2026-03-17", ISRAEL_JORDAN,
          "On the seventeenth, an Israeli strike killed Ali Larijani, secretary of Iran's Supreme National Security Council. "
@@ -236,11 +237,11 @@ BEATS = [
          "and at least seventy-eight people were injured.",
          ev("Natanz and Dimona", "21 March"),
          vectors=[vec("Kermanshah", "Dimona", curve=0.2)], markers=mk("Natanz", "Dimona"),
-         callouts=[co("Natanz", "Natanz"), co("Dimona", "Dimona")]),
+         callouts=[co("Natanz", "Natanz"), co("Negev Nuclear Research Center", "Dimona", "Iran's stated target")]),
     beat("2026-03-27", SAUDI_CENTRE,
          "On the twenty-seventh, Iranian missiles and drones hit Prince Sultan Air Base in Saudi Arabia, damaging "
          "American tanker planes and an airborne radar plane, and injuring at least fifteen soldiers.",
-         ev("Prince Sultan Air Base", "US tankers and an E-3 damaged; 15 injured"),
+         ev("Prince Sultan Air Base", "US tankers and an E-3 damaged; at least 15 injured"),
          vectors=[vec("Bushehr", "Prince Sultan Air Base", curve=0.1)], markers=mk("Prince Sultan Air Base")),
     beat("2026-03-28", RED_SEA,
          "A day later, the Houthis in Yemen joined the war, firing ballistic missiles at Israel and at Eilat.",
@@ -253,8 +254,8 @@ BEATS = [
          ev("The B1 bridge", "8 reported killed, 95 wounded"),
          markers=mk("B1 bridge"), callouts=[co("B1 bridge", "B1 bridge", "Tehran–Karaj")], mood="calm"),
     beat("2026-04-03", ZAGROS,
-         "The next day, Iran shot down an American F-15E over the province of Kohgiluyeh and Boyer-Ahmad, the first such loss in more than "
-         "twenty years. The pilot was rescued that day; the second crew member, two days later.",
+         "The next day, Iran shot down an American F-15E over the province of Kohgiluyeh and Boyer-Ahmad. "
+         "The pilot was rescued that day; the second crew member, two days later.",
          ev("F-15E shot down", "Kohgiluyeh and Boyer-Ahmad province"),
          callouts=[co("Yasuj", "Yasuj", "provincial capital")]),
     beat("2026-04-06", SOUTH_PARS,
@@ -275,10 +276,11 @@ BEATS = [
          ev("Ceasefire, 8 April", "HRANA: 3,636 deaths in Iran documented by 7 April"), mood="calm",
          tts_pause_before=0.8),
     beat("2026-04-08", LEBANON,
-         "But Israel said Lebanon was not included. The same day, its strikes across Lebanon killed at least three "
+         "But Israel and the United States said Lebanon was not included; Pakistan's mediators and Iran said it was. "
+         "The same day, its strikes across Lebanon killed at least three "
          "hundred and fifty-seven people, ninety-two of them in Beirut. Iran stopped traffic in the strait again.",
-         ev("Lebanon: 357 killed in one day", "8 April; 92 in Beirut"),
-         stamp=stamp("Beirut"), markers=mk("Beirut", "Nabatieh", "Tyre")),
+         ev("Lebanon: at least 357 killed", "8 April; 92 in Beirut"),
+         stamp=stamp("Beirut"), markers=mk("Beirut", "Tyre")),
     beat("2026-04-13", HORMUZ,
          "Talks in Islamabad, the highest-level meeting between the two countries since 1979, ran for twenty-one hours "
          "and ended without a deal. On the thirteenth of April, the US Navy began blockading ships bound to and from "
@@ -294,8 +296,8 @@ BEATS = [
          "then stopped at President Trump's request.",
          ev("A flare-up", "7-8 June"), vectors=[vec("Kermanshah", "Haifa", curve=0.2)], markers=mk("Haifa")),
     beat("2026-06-17", REGION,
-         "On the seventeenth of June, Trump and Iran's president, Masoud Pezeshkian, signed the Islamabad Memorandum "
-         "to end the war. The American blockade was lifted the next day, and a truce between Israel and Hezbollah "
+         "After a deal agreed in mid-June, Trump and Iran's president, Masoud Pezeshkian, signed the Islamabad "
+         "Memorandum on the seventeenth of June to end the war. The American blockade was lifted the next day, and a truce between Israel and Hezbollah "
          "began on the nineteenth.",
          ev("The Islamabad Memorandum", "Signed 17 June; blockade lifted 18 June"), mood="calm",
          tts_pause_before=0.5),
@@ -325,7 +327,7 @@ BEATS = [
          "Bahrain, again and again. On the twenty-sixth, debris from intercepted drones killed two Italian technicians "
          "in Kuwait. Kuwait and Italy blamed Iran, which denied it.",
          ev("November", "Strikes on Qeshm; drones on Riffa and Kuwait"),
-         vectors=[vec("Qeshm Island", "Riffa", curve=0.15)], markers=mk("Qeshm Island", "Riffa", "Kuwait City"),
+         vectors=[vec("Bushehr", "Riffa", curve=0.15)], markers=mk("Qeshm Island", "Riffa"),
          callouts=[co("Qeshm Island", "Qeshm Island"), co("Riffa", "Riffa", "US radar")]),
     beat("2026-11-26", HORMUZ,
          "By mid-November, shipping through the Strait of Hormuz was still about sixty-five percent below its pre-war "
@@ -395,14 +397,14 @@ def main():
                                "Natanz": "Nah-tahnz", "Fordow": "For-doh", "Minab": "Mee-nahb",
                                "Lamerd": "Lah-merd", "Muwaffaq Salti": "Moo-waf-fak Sal-tee"},
             "loss_note": (
-                "Casualty figures are as reported by the sources named on screen. Iranian deaths: HRANA (a US-based "
-                "human-rights NGO) documented 3,636 deaths in Iran by 7 April 2026; counts of Iranian military dead "
-                "differ widely between sources (from about 1,200 to over 6,600), so the film shows no running counter. "
-                "Israeli and US figures are those reported up to August and October 2026. Strike arrows show reported "
-                "targets and the direction of fire from nominal points in Iran or Yemen, not launch sites or flight "
-                "paths. Place coordinates come from OpenStreetMap. The satellite imagery (NASA) shows the modern "
-                "landscape. The war is ongoing: the film covers events up to 26 November 2026, and figures will "
-                "change."),
+                "Casualty figures are as reported by the sources named in the narration. Iranian deaths: HRANA (a "
+                "US-based human-rights NGO) documented 3,636 deaths in Iran by 7 April 2026; counts of Iranian military "
+                "dead differ widely between sources (from about 1,200 to over 6,600), so the film shows no running "
+                "counter. Strike arrows show reported targets and the direction of fire from nominal points in Iran, "
+                "Lebanon or Yemen, not launch sites or flight paths. Place coordinates come from Wikipedia; the F-15E "
+                "caption sits on Yasuj, the provincial capital, because the crash site was not published. The "
+                "satellite imagery (NASA GIBS, public domain) shows the modern landscape. The war is ongoing: the film "
+                "covers events up to 26 November 2026, and figures will change."),
             "youtube": youtube,
         },
         "settlements": [
