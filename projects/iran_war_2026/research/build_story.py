@@ -61,9 +61,10 @@ KHARG = [49.5, 28.4, 51.4, 29.8]
 KUWAIT = [47.0, 28.4, 48.9, 29.8]
 SAUDI_CENTRE = [45.0, 22.8, 50.5, 26.5]
 LEVANT = [33.6, 29.2, 37.6, 34.9]
-LEBANON = [34.8, 32.8, 36.4, 34.2]
+LEBANON = [34.6, 32.3, 36.6, 34.3]          # reaches Haifa, where the 2 Mar arrow lands
 ISRAEL_JORDAN = [33.9, 30.4, 37.6, 33.4]
 ZAGROS = [49.6, 29.6, 53.2, 31.8]
+LEAD_IN = [49.3, 31.2, 53.5, 36.3]          # Fordow to Isfahan, clear of the bottom card
 RED_SEA = [32.0, 12.5, 50.0, 32.0]
 UAE_EAST = [54.6, 24.6, 57.2, 26.4]
 
@@ -115,12 +116,13 @@ def stamp(name, place=None, detail=None):
 
 BEATS = [
     # ---- Lead-in: the Twelve-Day War, June 2025 [W5 lead] ----
-    beat("2025-06-13", CENTRAL_IRAN,
+    beat("2025-06-13", LEAD_IN,
          "In June 2025, Israel and Iran fought for twelve days. On the twenty-second, the United States bombed three of "
          "Iran's nuclear sites. Under American pressure, a ceasefire followed on the twenty-fourth.",
          ev("June 2025: the Twelve-Day War", "US and Israeli strikes damaged Natanz, Isfahan and Fordow"),
-         callouts=[co("Natanz", "Natanz"), co("Fordow", "Fordow"), co("Isfahan", "Isfahan")],
-         markers=mk("Natanz", "Fordow", "Isfahan"), mood="calm"),
+         # Callouts only: markers stay for the rest of the film, and 2025 markers would read as 2026 strikes
+         callouts=[co("Natanz", "Natanz", "June 2025"), co("Fordow", "Fordow", "June 2025"),
+                   co("Isfahan", "Isfahan", "June 2025")], mood="calm"),
     # ---- Eve of the war [W1 lead, First three days] ----
     beat("2026-02-27", REGION,
          "Eight months later, the United States had built up its largest force in the region since the invasion of Iraq "
@@ -286,7 +288,7 @@ BEATS = [
          "and ended without a deal. On the thirteenth of April, the US Navy began blockading ships bound to and from "
          "Iranian ports, while Iran kept the strait closed: a dual blockade.",
          ev("The dual blockade", "US blockade of Iranian ports from 13 April"),
-         markers=mk("Bandar Abbas"), callouts=[co("Bandar Abbas", "Bandar Abbas")]),
+         callouts=[co("Bandar Abbas", "Bandar Abbas"), co("Strait of Hormuz", "Strait of Hormuz")]),
     beat("2026-04-21", REGION,
          "Israel and Lebanon agreed to a ten-day truce, and on the twenty-first of April the United States declared the "
          "ceasefire with Iran indefinite. The blockades stayed.",
@@ -351,7 +353,7 @@ def main():
         "meta": {
             "title": "The 2026 Iran War, Day by Day (28 February - 26 November 2026)",
             "unit_scale": 1,
-            "unit_label": "Strikes and attacks",
+            "unit_label": "Red crosses: reported strikes",
             "fps": 60,
             "master_bbox": REGION,
             "map_style": "satellite",
@@ -365,7 +367,7 @@ def main():
                 {"bbox": [33.6, 29.2, 37.6, 34.9], "px": 5000},     # Israel, Lebanon, Jordan
             ],
             "region_label": "MIDDLE EAST · MODERN BORDERS",
-            "minimap_bbox": [20.0, 5.0, 75.0, 45.0],
+            "minimap_bbox": [26.0, 10.0, 68.0, 42.0],
             "clock": "days",
             "day_label": "Day {n} of the war",
             "day_one": "2026-02-28",

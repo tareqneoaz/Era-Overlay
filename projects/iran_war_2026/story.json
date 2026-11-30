@@ -2,7 +2,7 @@
   "meta": {
     "title": "The 2026 Iran War, Day by Day (28 February - 26 November 2026)",
     "unit_scale": 1,
-    "unit_label": "Strikes and attacks",
+    "unit_label": "Red crosses: reported strikes",
     "fps": 60,
     "master_bbox": [
       31.5,
@@ -54,10 +54,10 @@
     ],
     "region_label": "MIDDLE EAST · MODERN BORDERS",
     "minimap_bbox": [
-      20.0,
-      5.0,
-      75.0,
-      45.0
+      26.0,
+      10.0,
+      68.0,
+      42.0
     ],
     "clock": "days",
     "day_label": "Day {n} of the war",
@@ -437,10 +437,10 @@
     {
       "datetime": "2025-06-13",
       "camera_bbox": [
-        49.0,
-        32.0,
-        53.6,
-        36.4
+        49.3,
+        31.2,
+        53.5,
+        36.3
       ],
       "narration_text": "In June 2025, Israel and Iran fought for twelve days. On the twenty-second, the United States bombed three of Iran's nuclear sites. Under American pressure, a ceasefire followed on the twenty-fourth.",
       "bottom_card": {
@@ -454,47 +454,31 @@
       "factions": [],
       "corps": [],
       "vectors": [],
-      "markers": [
-        {
-          "coordinates": [
-            51.725,
-            33.725
-          ]
-        },
-        {
-          "coordinates": [
-            50.9981,
-            34.8845
-          ]
-        },
-        {
-          "coordinates": [
-            51.6703,
-            32.6653
-          ]
-        }
-      ],
+      "markers": [],
       "callouts": [
         {
           "text": "Natanz",
           "coordinates": [
             51.725,
             33.725
-          ]
+          ],
+          "detail": "June 2025"
         },
         {
           "text": "Fordow",
           "coordinates": [
             50.9981,
             34.8845
-          ]
+          ],
+          "detail": "June 2025"
         },
         {
           "text": "Isfahan",
           "coordinates": [
             51.6703,
             32.6653
-          ]
+          ],
+          "detail": "June 2025"
         }
       ],
       "beat_id": 1
@@ -911,10 +895,10 @@
     {
       "datetime": "2026-03-02",
       "camera_bbox": [
-        34.8,
-        32.8,
-        36.4,
-        34.2
+        34.6,
+        32.3,
+        36.6,
+        34.3
       ],
       "narration_text": "On the second of March, Hezbollah fired on northern Israel for the first time since the 2024 ceasefire. Israel struck back across southern Lebanon, Beirut and the Bekaa Valley. Lebanon's own government banned Hezbollah's military activity.",
       "bottom_card": {
@@ -1163,10 +1147,10 @@
     {
       "datetime": "2026-03-16",
       "camera_bbox": [
-        34.8,
-        32.8,
-        36.4,
-        34.2
+        34.6,
+        32.3,
+        36.6,
+        34.3
       ],
       "narration_text": "On the sixteenth of March, Israel announced a ground operation in southern Lebanon, and the next day sent in a second division. Over the following weeks it blew up the bridges over the Litani River, and Bint Jbeil became the main site of ground fighting.",
       "bottom_card": {
@@ -1680,10 +1664,10 @@
     {
       "datetime": "2026-04-08",
       "camera_bbox": [
-        34.8,
-        32.8,
-        36.4,
-        34.2
+        34.6,
+        32.3,
+        36.6,
+        34.3
       ],
       "narration_text": "But Israel and the United States said Lebanon was not included; Pakistan's mediators and Iran said it was. The same day, its strikes across Lebanon killed at least three hundred and fifty-seven people, ninety-two of them in Beirut. Iran stopped traffic in the strait again.",
       "bottom_card": {
@@ -1741,20 +1725,20 @@
       "factions": [],
       "corps": [],
       "vectors": [],
-      "markers": [
-        {
-          "coordinates": [
-            56.2878,
-            27.1961
-          ]
-        }
-      ],
+      "markers": [],
       "callouts": [
         {
           "text": "Bandar Abbas",
           "coordinates": [
             56.2878,
             27.1961
+          ]
+        },
+        {
+          "text": "Strait of Hormuz",
+          "coordinates": [
+            56.5,
+            26.6
           ]
         }
       ],
