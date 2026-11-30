@@ -8,7 +8,7 @@ set GEMINI_API_KEY in the environment.
   gemini_tts.py scene   --voice Charon --part 05            -> audio/import/05.wav (one scene, for re-records)
   gemini_tts.py full    --voice Charon                      -> audio/import/full.wav (the whole script, one take)
 
-Style comes from research/voice/style.txt and the words from research/voice/ (run voice_script.py first).
+Words and [tone] tags come from research/voice/scenes_tagged.json and full_script.txt (run voice_script.py first).
 Output: 24 kHz mono 16-bit WAV, what the model returns.
 """
 import argparse
@@ -28,10 +28,10 @@ URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateC
 
 
 def synth(text, voice, out_wav, model=MODEL):
-    # A short inline direction (the format the model is trained on); a long one gets read aloud
-    direction = open(os.path.join(VOICE, "direction.txt"), encoding="utf-8").read().strip()
+    # Direction rides in the text as leading [square-bracket] tone tags (voice_script.py): a "Say in ...:" prefix,
+    # a separate text part or a system instruction is read aloud or refused by the TTS model
     body = {
-        "contents": [{"parts": [{"text": f"{direction}\n{text}"}]}],
+        "contents": [{"parts": [{"text": text}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
@@ -73,7 +73,7 @@ def main():
     ap.add_argument("--part", default="01")
     ap.add_argument("--model", default=MODEL)
     a = ap.parse_args()
-    scenes = json.load(open(os.path.join(VOICE, "scenes.json"), encoding="utf-8"))
+    scenes = json.load(open(os.path.join(VOICE, "scenes_tagged.json"), encoding="utf-8"))
     if a.mode == "sample":
         text = scenes["hook"] + " <long pause> " + scenes["03"]
         for v in a.voices.split(","):

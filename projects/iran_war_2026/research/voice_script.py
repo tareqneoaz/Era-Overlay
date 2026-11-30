@@ -28,18 +28,40 @@ STYLE = (
 # Extra breathing room after scenes that carry deaths or a turning point (cue tags only, no words)
 HEAVY = {3, 5, 26, 27, 32, 36}
 
+# Tone of each scene, given to the voice model as a leading [square-bracket] tag. Tags in square brackets are
+# direction, never spoken (tested Nov 2026: a "Say in ...:" prefix or a separate text part gets read aloud).
+VOICE_TAG = "calm, warm documentary narrator"
+TONE = {
+    "hook": "grave, measured",
+    1: "calm, informative", 2: "calm, quietly foreboding", 3: "tense, then grave", 4: "tense, urgent",
+    5: "grave, quiet, sorrowful", 6: "urgent, tense", 7: "grave", 8: "tense", 9: "grave, quiet", 10: "tense",
+    11: "tense", 12: "urgent", 13: "sober", 14: "steady", 15: "tense", 16: "grave", 17: "tense, building",
+    18: "steady", 19: "tense", 20: "tense", 21: "steady", 22: "grave, quiet", 23: "tense", 24: "steady",
+    25: "grave, ominous", 26: "softer, relieved, then grave", 27: "grave", 28: "tense", 29: "calm",
+    30: "tense", 31: "softer, hopeful", 32: "flat, sober", 33: "grave", 34: "tense", 35: "sober",
+    36: "slow, reflective",
+}
+
+
+def tagged(key, text):
+    return f"[{VOICE_TAG}, {TONE[key]}] {text}"
+
 
 def main():
     with open(os.path.join(PROJ, "story.json"), encoding="utf-8") as f:
         story = json.load(f)
     os.makedirs(OUT, exist_ok=True)
     scenes = {"hook": story["meta"]["hook"]["narration"]}
-    parts = [scenes["hook"]]
+    tagged_scenes = {"hook": tagged("hook", scenes["hook"])}
+    parts = [tagged_scenes["hook"]]
     for b in story["beats"]:
         key = f"{b['beat_id']:02d}"
         scenes[key] = b["narration_text"]
-        parts.append(("<breath> " if b.get("tts_pause_before") else "") + b["narration_text"]
+        tagged_scenes[key] = tagged(b["beat_id"], b["narration_text"])
+        parts.append(("<breath> " if b.get("tts_pause_before") else "") + tagged_scenes[key]
                      + (" <short pause>" if b["beat_id"] in HEAVY else ""))
+    with open(os.path.join(OUT, "scenes_tagged.json"), "w", encoding="utf-8") as f:
+        json.dump(tagged_scenes, f, indent=2, ensure_ascii=False)
     with open(os.path.join(OUT, "style.txt"), "w", encoding="utf-8") as f:
         f.write(STYLE + "\n")
     with open(os.path.join(OUT, "full_script.txt"), "w", encoding="utf-8") as f:
