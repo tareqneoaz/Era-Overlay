@@ -12,6 +12,12 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 `brand/film_log/<slug>/`. Use the snippet at the end of this file.
 
 ## Standing decisions for every new film (owner's final choices, newest first)
+- **Narrator voice: Charon (30 Nov 2026).** The owner records in Google AI Studio with `gemini-3.8-flash-tts`,
+  voice **Charon**, so every film sounds like the same narrator. First used on `iran_war_2026`. Method that worked:
+  the Style field holds the overall direction (`research/voice/style.txt`), and each scene in the text box starts with a
+  short square-bracket tone tag (`[calm, warm documentary narrator, grave, quiet]`), which the model does not speak.
+  A "Say in ...:" prefix in the text box was read aloud in tests. The take is checked and cut with
+  `projects/iran_war_2026/research/split_voice.py` (offline faster-whisper).
 - **Thumbnails with characters (29 Nov 2026).** Real people are welcome as a supporting element: licensed real
   photographs (PD, GODL, CC0 or CC BY only; never AI or cartoons) cut out along a hand-traced outline. They must
   **never block the map**: put them on a solid side panel beside the map, or over ground outside the story area
