@@ -69,6 +69,7 @@
     },
     "intro_zoom": 1.15,
     "sound_style": "punchy",
+    "voice": "import",
     "hook": {
       "kicker": "28 February 2026 · Iran",
       "count_to": 3636,
@@ -1104,7 +1105,7 @@
         52.3,
         36.3
       ],
-      "narration_text": "Strikes on fuel depots near Tehran sent what was described as a river of fire through the streets. On the Within days, Khamenei's son Mojtaba was named Iran's new Supreme Leader.",
+      "narration_text": "Strikes on fuel depots near Tehran sent what was described as a river of fire through the streets. Within days, Khamenei's son Mojtaba was named Iran's new Supreme Leader.",
       "bottom_card": {
         "type": "event",
         "header": "A new Supreme Leader",

@@ -200,7 +200,7 @@ BEATS = [
          markers=mk("Al Udeid Air Base", "Ras Tanura"),
          callouts=[co("Missile intercepted over Turkey", "Dortyol", "lands at Dörtyol, 4 March")]),
     beat("2026-03-08", TEHRAN,
-         "Strikes on fuel depots near Tehran sent what was described as a river of fire through the streets. On the "
+         "Strikes on fuel depots near Tehran sent what was described as a river of fire through the streets. "
          "Within days, Khamenei's son Mojtaba was named Iran's new Supreme Leader.",
          ev("A new Supreme Leader", "Mojtaba Khamenei, named 8–9 March"), markers=mk("Tehran"), mood="calm"),
     # ---- Weeks 2-3 ----
@@ -373,6 +373,7 @@ def main():
             "palette": {"faction_primary_navy": "#4D8DFF", "faction_tertiary_slate": "#F0473E"},
             "intro_zoom": 1.15,
             "sound_style": "punchy",
+            "voice": "import",          # the owner's own AI Studio recording, cut into audio/import/ (split_voice.py)
             "hook": {
                 "kicker": "28 February 2026 · Iran",
                 "count_to": 3636,
