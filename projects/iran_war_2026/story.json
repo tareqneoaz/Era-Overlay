@@ -1,0 +1,2103 @@
+{
+  "meta": {
+    "title": "The 2026 Iran War, Day by Day (28 February - 26 November 2026)",
+    "unit_scale": 1,
+    "unit_label": "Strikes and attacks",
+    "fps": 60,
+    "master_bbox": [
+      31.5,
+      12.5,
+      63.0,
+      40.0
+    ],
+    "map_style": "satellite",
+    "satellite_source": "nasa",
+    "satellite_grade": "natural",
+    "base_mosaic": false,
+    "satellite_tiles": [
+      {
+        "bbox": [
+          49.0,
+          32.0,
+          53.6,
+          36.4
+        ],
+        "px": 5000
+      },
+      {
+        "bbox": [
+          47.0,
+          23.2,
+          57.8,
+          30.6
+        ],
+        "px": 6500
+      },
+      {
+        "bbox": [
+          54.2,
+          25.0,
+          58.0,
+          27.7
+        ],
+        "px": 5000
+      },
+      {
+        "bbox": [
+          33.6,
+          29.2,
+          37.6,
+          34.9
+        ],
+        "px": 5000
+      }
+    ],
+    "region_label": "MIDDLE EAST · MODERN BORDERS",
+    "minimap_bbox": [
+      20.0,
+      5.0,
+      75.0,
+      45.0
+    ],
+    "clock": "days",
+    "day_label": "Day {n} of the war",
+    "day_one": "2026-02-28",
+    "day_zero_label": "Before the war",
+    "palette": {
+      "faction_primary_navy": "#4D8DFF",
+      "faction_tertiary_slate": "#F0473E"
+    },
+    "intro_zoom": 1.15,
+    "sound_style": "punchy",
+    "hook": {
+      "kicker": "28 February 2026 · Iran",
+      "count_to": 3636,
+      "count_label": "deaths in Iran documented by HRANA, to 7 April 2026",
+      "line": "Then the ceasefire broke.",
+      "narration": "Three thousand, six hundred and thirty-six. That is how many deaths in Iran one human-rights group had documented by the seventh of April, 2026, five weeks into a war that is still not over. This is how it unfolded, day by day."
+    },
+    "opening": {
+      "kicker": "28 February – 26 November 2026",
+      "title": "IRAN",
+      "subtitle": "The war, day by day"
+    },
+    "closing": {
+      "stat": "About 65%",
+      "stat_detail": "less shipping through the Strait of Hormuz than before the war (mid-November 2026)",
+      "question": "Which front of this war should we map next?",
+      "prompt": "Tell us in the comments.",
+      "cta": "History mapped on its real clock, on the real ground.",
+      "tagline": "History mapped on its real clock, layer by layer."
+    },
+    "pronunciations": {
+      "Khamenei": "Hah-meh-nay",
+      "Mojtaba": "Moj-tah-bah",
+      "Larijani": "Lah-ree-jah-nee",
+      "Pezeshkian": "Peh-zesh-kee-ahn",
+      "Asaluyeh": "Ah-sah-loo-yeh",
+      "Natanz": "Nah-tahnz",
+      "Fordow": "For-doh",
+      "Minab": "Mee-nahb",
+      "Lamerd": "Lah-merd",
+      "Muwaffaq Salti": "Moo-waf-fak Sal-tee"
+    },
+    "loss_note": "Casualty figures are as reported by the sources named on screen. Iranian deaths: HRANA (a US-based human-rights NGO) documented 3,636 deaths in Iran by 7 April 2026; counts of Iranian military dead differ widely between sources (from about 1,200 to over 6,600), so the film shows no running counter. Israeli and US figures are those reported up to August and October 2026. Strike arrows show reported targets and the direction of fire from nominal points in Iran or Yemen, not launch sites or flight paths. Place coordinates come from OpenStreetMap. The satellite imagery (NASA) shows the modern landscape. The war is ongoing: the film covers events up to 26 November 2026, and figures will change.",
+    "youtube": {
+      "titles": [
+        "Iran War 2026, Day by Day | Satellite Map (Day 1 to Day 272)",
+        "Iran War 2026 Explained on a Satellite Map, Day by Day",
+        "How the Strait of Hormuz Closed: The 2026 Iran War Mapped"
+      ],
+      "description_top": "The 2026 Iran war, day by day on a real satellite map: from the US and Israeli strikes of 28 February 2026 that killed Supreme Leader Ali Khamenei, through Iran's missile and drone attacks across the Gulf, the new war in Lebanon, the April ceasefire and the dual blockade of the Strait of Hormuz, the Islamabad Memorandum, and its collapse in July, to where the war stands on 26 November 2026.",
+      "chapter_intro": "Cold open and title",
+      "chapters": [
+        [
+          0,
+          "June 2025: the Twelve-Day War"
+        ],
+        [
+          2,
+          "Day 1: the strike on Tehran"
+        ],
+        [
+          5,
+          "Iran strikes back"
+        ],
+        [
+          9,
+          "Hezbollah opens a front"
+        ],
+        [
+          13,
+          "Kharg Island and the invasion of Lebanon"
+        ],
+        [
+          16,
+          "The energy war"
+        ],
+        [
+          25,
+          "The April ceasefire"
+        ],
+        [
+          27,
+          "The dual blockade"
+        ],
+        [
+          30,
+          "The Islamabad Memorandum"
+        ],
+        [
+          31,
+          "The ceasefire collapses"
+        ],
+        [
+          33,
+          "The war at sea"
+        ],
+        [
+          35,
+          "Where it stands"
+        ]
+      ],
+      "chapter_outro": "Your turn",
+      "description_body": "Every place on the map is at its real position. Casualty figures are shown only with the name of the source that reported them, because the counts differ widely; the film shows no running casualty counter. The war is ongoing, and this film covers events up to 26 November 2026.",
+      "sources": [
+        "Wikipedia, \"2026 Iran war\", \"Timeline of the 2026 Iran war\", \"Casualties of the 2026 Iran war\", \"2026 Lebanon war\", \"Twelve-Day War\" (retrieved 30 November 2026)",
+        "Human Rights Activists in Iran (HRANA), casualty documentation to 7 April 2026",
+        "Satellite imagery: NASA GIBS (Blue Marble, Landsat WELD), public domain",
+        "Map data: Natural Earth; OpenStreetMap contributors (ODbL)"
+      ],
+      "hashtags": [
+        "#IranWar",
+        "#StraitOfHormuz",
+        "#History"
+      ],
+      "tags": [
+        "iran war",
+        "iran war 2026",
+        "iran war map",
+        "iran war explained",
+        "us iran war",
+        "israel iran war",
+        "strait of hormuz",
+        "hormuz blockade",
+        "operation epic fury",
+        "operation roaring lion",
+        "true promise 4",
+        "khamenei",
+        "hezbollah",
+        "lebanon war 2026",
+        "islamabad memorandum",
+        "middle east war map",
+        "war day by day",
+        "satellite map",
+        "era overlay"
+      ],
+      "pinned_comment": "Every strike on this map is placed at its real position, and every number on screen names its source. Which moment changed the course of the war most: the strike on Tehran, the dual blockade, or the collapse of the ceasefire in July?",
+      "category": "Education",
+      "playlist": "Wars mapped month by month"
+    }
+  },
+  "settlements": [
+    {
+      "name": "Tehran",
+      "coordinates": [
+        51.3897,
+        35.6889
+      ],
+      "major": true
+    },
+    {
+      "name": "Baghdad",
+      "coordinates": [
+        44.3661,
+        33.3153
+      ],
+      "major": true
+    },
+    {
+      "name": "Riyadh",
+      "coordinates": [
+        46.715,
+        24.6383
+      ],
+      "major": true
+    },
+    {
+      "name": "Kuwait City",
+      "coordinates": [
+        47.9783,
+        29.3697
+      ],
+      "major": true
+    },
+    {
+      "name": "Doha",
+      "coordinates": [
+        51.5333,
+        25.2867
+      ],
+      "major": true
+    },
+    {
+      "name": "Manama",
+      "coordinates": [
+        50.5875,
+        26.2233
+      ],
+      "major": true
+    },
+    {
+      "name": "Abu Dhabi",
+      "coordinates": [
+        54.3667,
+        24.4667
+      ],
+      "major": true
+    },
+    {
+      "name": "Muscat",
+      "coordinates": [
+        58.4083,
+        23.5889
+      ],
+      "major": true
+    },
+    {
+      "name": "Beirut",
+      "coordinates": [
+        35.5058,
+        33.8981
+      ],
+      "major": true
+    },
+    {
+      "name": "Damascus",
+      "coordinates": [
+        36.3094,
+        33.5131
+      ],
+      "major": true
+    },
+    {
+      "name": "Amman",
+      "coordinates": [
+        35.9328,
+        31.9497
+      ],
+      "major": true
+    },
+    {
+      "name": "Jerusalem",
+      "coordinates": [
+        35.2256,
+        31.7789
+      ],
+      "major": true
+    },
+    {
+      "name": "Sanaa",
+      "coordinates": [
+        44.2064,
+        15.3483
+      ],
+      "major": true
+    },
+    {
+      "name": "Nicosia",
+      "coordinates": [
+        33.365,
+        35.1725
+      ],
+      "major": true
+    },
+    {
+      "name": "Ankara",
+      "coordinates": [
+        32.8547,
+        39.9289
+      ],
+      "major": true
+    },
+    {
+      "name": "Isfahan",
+      "coordinates": [
+        51.6703,
+        32.6653
+      ],
+      "major": false
+    },
+    {
+      "name": "Shiraz",
+      "coordinates": [
+        52.5425,
+        29.61
+      ],
+      "major": false
+    },
+    {
+      "name": "Bushehr",
+      "coordinates": [
+        50.8514,
+        28.9264
+      ],
+      "major": false
+    },
+    {
+      "name": "Bandar Abbas",
+      "coordinates": [
+        56.2878,
+        27.1961
+      ],
+      "major": false
+    },
+    {
+      "name": "Karaj",
+      "coordinates": [
+        50.9675,
+        35.8292
+      ],
+      "major": false
+    },
+    {
+      "name": "Qom",
+      "coordinates": [
+        50.8764,
+        34.64
+      ],
+      "major": false
+    },
+    {
+      "name": "Kermanshah",
+      "coordinates": [
+        47.0911,
+        34.3369
+      ],
+      "major": false
+    },
+    {
+      "name": "Dubai",
+      "coordinates": [
+        55.2708,
+        25.2047
+      ],
+      "major": false
+    },
+    {
+      "name": "Haifa",
+      "coordinates": [
+        34.9992,
+        32.8192
+      ],
+      "major": false
+    },
+    {
+      "name": "Tel Aviv",
+      "coordinates": [
+        34.78,
+        32.08
+      ],
+      "major": false
+    },
+    {
+      "name": "Erbil",
+      "coordinates": [
+        44.0092,
+        36.1912
+      ],
+      "major": false
+    },
+    {
+      "name": "Eilat",
+      "coordinates": [
+        34.9517,
+        29.5569
+      ],
+      "major": false
+    }
+  ],
+  "roads": [],
+  "thumbnails": {
+    "frame_sec": 60,
+    "focus": [
+      960,
+      560
+    ],
+    "zoom": 1.25,
+    "a_big": "DAY 1",
+    "a_banner": "IRAN WAR MAP",
+    "a_small": "The war, day by day",
+    "b_date": "26 Nov 2026",
+    "b_time": "DAY 272",
+    "b_banner": "STILL NOT OVER"
+  },
+  "beats": [
+    {
+      "datetime": "2025-06-13",
+      "camera_bbox": [
+        49.0,
+        32.0,
+        53.6,
+        36.4
+      ],
+      "narration_text": "In June 2025, Israel and Iran fought for twelve days. On the twenty-second, the United States bombed three of Iran's nuclear sites. Under American pressure, a ceasefire followed on the twenty-fourth.",
+      "bottom_card": {
+        "type": "event",
+        "header": "June 2025: the Twelve-Day War",
+        "body": "US and Israeli strikes damaged Natanz, Isfahan and Fordow"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            51.725,
+            33.725
+          ]
+        },
+        {
+          "coordinates": [
+            50.9981,
+            34.8845
+          ]
+        },
+        {
+          "coordinates": [
+            51.6703,
+            32.6653
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Natanz",
+          "coordinates": [
+            51.725,
+            33.725
+          ]
+        },
+        {
+          "text": "Fordow",
+          "coordinates": [
+            50.9981,
+            34.8845
+          ]
+        },
+        {
+          "text": "Isfahan",
+          "coordinates": [
+            51.6703,
+            32.6653
+          ]
+        }
+      ],
+      "beat_id": 1
+    },
+    {
+      "datetime": "2026-02-27",
+      "camera_bbox": [
+        31.5,
+        12.5,
+        63.0,
+        40.0
+      ],
+      "narration_text": "Nine months later, the United States had built up its largest force in the region since the invasion of Iraq in 2003. Talks on Iran's nuclear programme were still going on. On the twenty-seventh of February, aboard Air Force One, President Trump authorised Operation Epic Fury.",
+      "bottom_card": {
+        "type": "event",
+        "header": "27 February 2026",
+        "body": "Trump authorises Operation Epic Fury"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_pause_before": 0.4,
+      "beat_id": 2
+    },
+    {
+      "datetime": "2026-02-28",
+      "camera_bbox": [
+        50.3,
+        35.1,
+        52.3,
+        36.3
+      ],
+      "narration_text": "The next morning, during the month of Ramadan, American and Israeli strikes hit Iran. In Tehran, an Israeli air attack on his compound killed the Supreme Leader, Ali Khamenei. Israeli strikes also killed the defence minister and the commander of the Revolutionary Guards.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Day 1: the Supreme Leader is killed",
+        "body": "Israeli strikes hit three gatherings of leaders at once"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            51.3897,
+            35.6889
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Tehran",
+        "coordinates": [
+          51.3897,
+          35.6889
+        ]
+      },
+      "climax": true,
+      "beat_id": 3
+    },
+    {
+      "datetime": "2026-02-28",
+      "camera_bbox": [
+        44.0,
+        25.0,
+        63.0,
+        39.8
+      ],
+      "narration_text": "Israel called it Operation Roaring Lion. Its air force said it struck five hundred targets, in the largest combat sortie in its history. American warships fired Tomahawk missiles, and bombers struck missile bases. Cyberattacks cut Iran's internet to about one percent of normal.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Operation Roaring Lion",
+        "body": "Israel: 500 targets on the first day"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            51.6703,
+            32.6653
+          ]
+        },
+        {
+          "coordinates": [
+            50.8764,
+            34.64
+          ]
+        },
+        {
+          "coordinates": [
+            47.0911,
+            34.3369
+          ]
+        },
+        {
+          "coordinates": [
+            50.9675,
+            35.8292
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Qom",
+          "coordinates": [
+            50.8764,
+            34.64
+          ]
+        },
+        {
+          "text": "Kermanshah",
+          "coordinates": [
+            47.0911,
+            34.3369
+          ]
+        }
+      ],
+      "beat_id": 4
+    },
+    {
+      "datetime": "2026-02-28",
+      "camera_bbox": [
+        52.4,
+        26.2,
+        57.8,
+        28.2
+      ],
+      "narration_text": "In the south, a missile hit a girls' elementary school in Minab. A United Nations fact-finding mission later found that a US Tomahawk had killed more than one hundred and fifty people there, most of them children. The White House rejected the finding, and US Central Command said it was investigating. In Lamerd, at least eighteen civilians were killed in a sports hall.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Minab: more than 150 killed",
+        "body": "UN fact-finding mission; the US rejects its finding"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Minab",
+          "coordinates": [
+            57.0781,
+            27.135
+          ],
+          "detail": "girls' elementary school"
+        },
+        {
+          "text": "Lamerd",
+          "coordinates": [
+            53.1886,
+            27.3336
+          ],
+          "detail": "sports hall"
+        }
+      ],
+      "tts_pause_before": 0.6,
+      "beat_id": 5
+    },
+    {
+      "datetime": "2026-02-28",
+      "camera_bbox": [
+        33.0,
+        23.0,
+        54.0,
+        38.0
+      ],
+      "narration_text": "Within hours, Iran answered with Operation True Promise Four. Missiles and drones flew at American radars, at Tel Aviv and Haifa, and at cities across the Gulf: Manama, Kuwait, Abu Dhabi and Riyadh, and Erbil in Iraq.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Iran strikes back",
+        "body": "Operation True Promise IV"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              47.0911,
+              34.3369
+            ],
+            [
+              34.78,
+              32.08
+            ]
+          ],
+          "curve": 0.2
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              47.0911,
+              34.3369
+            ],
+            [
+              34.9992,
+              32.8192
+            ]
+          ],
+          "curve": 0.25
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              47.0911,
+              34.3369
+            ],
+            [
+              44.0092,
+              36.1912
+            ]
+          ],
+          "curve": 0.1
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              50.8514,
+              28.9264
+            ],
+            [
+              47.9783,
+              29.3697
+            ]
+          ],
+          "curve": -0.15
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              50.8514,
+              28.9264
+            ],
+            [
+              50.5875,
+              26.2233
+            ]
+          ],
+          "curve": 0.1
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              50.8514,
+              28.9264
+            ],
+            [
+              46.715,
+              24.6383
+            ]
+          ],
+          "curve": 0.15
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              56.2878,
+              27.1961
+            ],
+            [
+              54.3667,
+              24.4667
+            ]
+          ],
+          "curve": 0.15
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "climax": true,
+      "beat_id": 6
+    },
+    {
+      "datetime": "2026-03-01",
+      "camera_bbox": [
+        47.0,
+        28.4,
+        48.9,
+        29.8
+      ],
+      "narration_text": "On day two, an Iranian drone attack near Camp Arifjan in Kuwait killed six American soldiers. Radars for the American THAAD missile defence were hit in Jordan, the Emirates and Saudi Arabia.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Six US soldiers killed",
+        "body": "near Camp Arifjan, Kuwait, 1 March"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            48.1579,
+            28.878
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Camp Arifjan",
+          "coordinates": [
+            48.1579,
+            28.878
+          ]
+        }
+      ],
+      "beat_id": 7
+    },
+    {
+      "datetime": "2026-03-01",
+      "camera_bbox": [
+        54.2,
+        25.0,
+        58.0,
+        27.7
+      ],
+      "narration_text": "Tankers were struck off Oman, and shipping through the Strait of Hormuz came to a standstill: one hundred and fifty freight ships, oil tankers among them, stopped where they were.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Hormuz stops",
+        "body": "150 freight ships stalled"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "stamp": {
+        "name": "Strait of Hormuz",
+        "coordinates": [
+          56.5,
+          26.6
+        ]
+      },
+      "beat_id": 8
+    },
+    {
+      "datetime": "2026-03-01",
+      "camera_bbox": [
+        33.9,
+        30.4,
+        37.6,
+        33.4
+      ],
+      "narration_text": "In Israel, a missile hit a synagogue and homes in Beit Shemesh, killing nine people.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Beit Shemesh: 9 killed",
+        "body": "1 March"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            34.9867,
+            31.7456
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Beit Shemesh",
+          "coordinates": [
+            34.9867,
+            31.7456
+          ]
+        }
+      ],
+      "beat_id": 9
+    },
+    {
+      "datetime": "2026-03-02",
+      "camera_bbox": [
+        34.8,
+        32.8,
+        36.4,
+        34.2
+      ],
+      "narration_text": "On the second of March, Hezbollah fired on northern Israel for the first time since the 2024 ceasefire, saying it was answering Khamenei's killing. Israel struck back across southern Lebanon, Beirut and the Bekaa Valley. Lebanon's own government banned Hezbollah's military activity.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "IDF spokesperson · 2 Mar 2026",
+        "body": "An official declaration of war by Hezbollah.",
+        "citation": "As reported; see FACTS.md"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              35.4836,
+              33.3772
+            ],
+            [
+              34.9992,
+              32.8192
+            ]
+          ],
+          "curve": 0.1
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            35.5058,
+            33.8981
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Haifa",
+          "coordinates": [
+            34.9992,
+            32.8192
+          ]
+        },
+        {
+          "text": "Beirut",
+          "coordinates": [
+            35.5058,
+            33.8981
+          ]
+        }
+      ],
+      "beat_id": 10
+    },
+    {
+      "datetime": "2026-03-02",
+      "camera_bbox": [
+        50.2,
+        24.5,
+        52.4,
+        26.6
+      ],
+      "narration_text": "Iranian drones struck Qatar's Ras Laffan and Mesaieed industrial areas, and Qatar's gas production shut down. Qatari air defences shot down two Iranian bombers.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Qatar's gas stops",
+        "body": "Ras Laffan and Mesaieed struck by drones"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            51.5389,
+            25.8575
+          ]
+        },
+        {
+          "coordinates": [
+            51.55,
+            24.98
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Ras Laffan",
+          "coordinates": [
+            51.5389,
+            25.8575
+          ]
+        },
+        {
+          "text": "Mesaieed",
+          "coordinates": [
+            51.55,
+            24.98
+          ]
+        }
+      ],
+      "beat_id": 11
+    },
+    {
+      "datetime": "2026-03-04",
+      "camera_bbox": [
+        33.0,
+        23.0,
+        54.0,
+        38.0
+      ],
+      "narration_text": "On day five, Iran struck the Al Udeid air base in Qatar and the Ras Tanura refinery in Saudi Arabia. A missile heading into Turkey was shot down by NATO air defences. Far away, off Sri Lanka, an American submarine sank the Iranian frigate Dena. One hundred and four sailors died.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Day 5: the war widens",
+        "body": "Al Udeid, Ras Tanura, Turkey; the frigate Dena sunk off Sri Lanka"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              50.8514,
+              28.9264
+            ],
+            [
+              51.3186,
+              25.1186
+            ]
+          ],
+          "curve": 0.1
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              50.8514,
+              28.9264
+            ],
+            [
+              50.0528,
+              26.7064
+            ]
+          ],
+          "curve": 0.1
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            51.3186,
+            25.1186
+          ]
+        },
+        {
+          "coordinates": [
+            50.0528,
+            26.7064
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Missile intercepted",
+          "coordinates": [
+            36.2244,
+            36.8428
+          ],
+          "detail": "Turkey, 4 March"
+        }
+      ],
+      "beat_id": 12
+    },
+    {
+      "datetime": "2026-03-08",
+      "camera_bbox": [
+        50.3,
+        35.1,
+        52.3,
+        36.3
+      ],
+      "narration_text": "Strikes on fuel depots near Tehran sent what was described as a river of fire through the streets. On the eighth of March, Khamenei's son Mojtaba was named Iran's new Supreme Leader.",
+      "bottom_card": {
+        "type": "event",
+        "header": "A new Supreme Leader",
+        "body": "Mojtaba Khamenei"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            51.3897,
+            35.6889
+          ]
+        }
+      ],
+      "callouts": [],
+      "beat_id": 13
+    },
+    {
+      "datetime": "2026-03-14",
+      "camera_bbox": [
+        49.5,
+        28.4,
+        51.4,
+        29.8
+      ],
+      "narration_text": "In the third week, the United States struck more than ninety military sites on Kharg Island, the terminal for about ninety percent of Iran's oil exports. For now, the oil itself was left alone.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Kharg Island",
+        "body": "90 military sites struck; oil spared, for now"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "stamp": {
+        "name": "Kharg Island",
+        "coordinates": [
+          50.31,
+          29.245
+        ],
+        "detail": "about 90% of Iran's oil exports"
+      },
+      "beat_id": 14
+    },
+    {
+      "datetime": "2026-03-16",
+      "camera_bbox": [
+        34.8,
+        32.8,
+        36.4,
+        34.2
+      ],
+      "narration_text": "In Lebanon, Israeli ground troops crossed the border. Israel blew up the main bridges over the Litani River to cut off the south, and heavy fighting broke out around Bint Jbeil. Israel said it would hold the land up to the Litani.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Israel invades southern Lebanon",
+        "body": "The Litani bridges are blown"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            35.4336,
+            33.1208
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Bint Jbeil",
+          "coordinates": [
+            35.4336,
+            33.1208
+          ]
+        },
+        {
+          "text": "Litani River",
+          "coordinates": [
+            35.2443,
+            33.3397
+          ]
+        }
+      ],
+      "beat_id": 15
+    },
+    {
+      "datetime": "2026-03-17",
+      "camera_bbox": [
+        33.9,
+        30.4,
+        37.6,
+        33.4
+      ],
+      "narration_text": "On the seventeenth, an Israeli strike killed Ali Larijani, secretary of Iran's Supreme National Security Council. Iran's answer was a barrage with cluster warheads; in Ramat Gan, two residents in their seventies were killed.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Larijani killed",
+        "body": "Two killed in Ramat Gan the same day"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              47.0911,
+              34.3369
+            ],
+            [
+              34.8236,
+              32.07
+            ]
+          ],
+          "curve": 0.2
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            34.8236,
+            32.07
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Ramat Gan",
+          "coordinates": [
+            34.8236,
+            32.07
+          ]
+        }
+      ],
+      "beat_id": 16
+    },
+    {
+      "datetime": "2026-03-18",
+      "camera_bbox": [
+        50.6,
+        25.0,
+        53.6,
+        28.0
+      ],
+      "narration_text": "Then the war turned to energy. Israel struck the South Pars gas field and its refineries. Iran hit back at the world's largest LNG plant, at Ras Laffan in Qatar, across the water.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The energy war",
+        "body": "South Pars struck; Iran hits Ras Laffan"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              52.6114,
+              27.4744
+            ],
+            [
+              51.5389,
+              25.8575
+            ]
+          ],
+          "curve": 0.15
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            52.068,
+            26.6191
+          ]
+        },
+        {
+          "coordinates": [
+            51.5389,
+            25.8575
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "South Pars",
+        "coordinates": [
+          52.068,
+          26.6191
+        ]
+      },
+      "climax": true,
+      "beat_id": 17
+    },
+    {
+      "datetime": "2026-03-19",
+      "camera_bbox": [
+        54.2,
+        25.0,
+        58.0,
+        27.7
+      ],
+      "narration_text": "The United States began an air campaign against Iranian boats and drones in the Strait of Hormuz, to force it open to shipping.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Fighting for the strait",
+        "body": "US air campaign begins, 19 March"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            56.5,
+            26.6
+          ]
+        }
+      ],
+      "callouts": [],
+      "beat_id": 18
+    },
+    {
+      "datetime": "2026-03-21",
+      "camera_bbox": [
+        33.0,
+        23.0,
+        54.0,
+        38.0
+      ],
+      "narration_text": "American bunker-busters hit Natanz again. Iran fired at Dimona, home of Israel's nuclear research centre, and at least seventy-eight people were injured.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Natanz and Dimona",
+        "body": "21 March"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              47.0911,
+              34.3369
+            ],
+            [
+              35.1445,
+              31.0013
+            ]
+          ],
+          "curve": 0.2
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            51.725,
+            33.725
+          ]
+        },
+        {
+          "coordinates": [
+            35.1445,
+            31.0013
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Natanz",
+          "coordinates": [
+            51.725,
+            33.725
+          ]
+        },
+        {
+          "text": "Dimona",
+          "coordinates": [
+            35.1445,
+            31.0013
+          ]
+        }
+      ],
+      "beat_id": 19
+    },
+    {
+      "datetime": "2026-03-27",
+      "camera_bbox": [
+        45.0,
+        22.8,
+        50.5,
+        26.5
+      ],
+      "narration_text": "On the twenty-seventh, Iranian missiles and drones hit Prince Sultan Air Base in Saudi Arabia, damaging American tanker planes and an airborne radar plane, and injuring at least fifteen soldiers.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Prince Sultan Air Base",
+        "body": "US tankers and an E-3 damaged; 15 injured"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              50.8514,
+              28.9264
+            ],
+            [
+              47.5636,
+              24.0553
+            ]
+          ],
+          "curve": 0.1
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            47.5636,
+            24.0553
+          ]
+        }
+      ],
+      "callouts": [],
+      "beat_id": 20
+    },
+    {
+      "datetime": "2026-03-28",
+      "camera_bbox": [
+        32.0,
+        12.5,
+        50.0,
+        32.0
+      ],
+      "narration_text": "A day later, the Houthis in Yemen joined the war, firing ballistic missiles at Israel and at Eilat.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The Houthis join",
+        "body": "28 March"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              44.2064,
+              15.3483
+            ],
+            [
+              34.9517,
+              29.5569
+            ]
+          ],
+          "curve": 0.1
+        }
+      ],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Eilat",
+          "coordinates": [
+            34.9517,
+            29.5569
+          ]
+        }
+      ],
+      "beat_id": 21
+    },
+    {
+      "datetime": "2026-04-02",
+      "camera_bbox": [
+        50.3,
+        35.1,
+        52.3,
+        36.3
+      ],
+      "narration_text": "On the second of April, two American strikes brought down the B1 bridge between Tehran and Karaj, as families gathered in the parks beneath it for a spring holiday. Eight people were reported killed.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The B1 bridge",
+        "body": "8 reported killed, 95 wounded"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            51.0367,
+            35.8287
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "B1 bridge",
+          "coordinates": [
+            51.0367,
+            35.8287
+          ],
+          "detail": "Tehran–Karaj"
+        }
+      ],
+      "beat_id": 22
+    },
+    {
+      "datetime": "2026-04-03",
+      "camera_bbox": [
+        49.6,
+        29.6,
+        53.2,
+        31.8
+      ],
+      "narration_text": "The next day, Iran shot down an American F-15E over the province of Kohgiluyeh and Boyer-Ahmad, the first such loss in more than twenty years. The pilot was rescued that day; the second crew member, two days later.",
+      "bottom_card": {
+        "type": "event",
+        "header": "F-15E shot down",
+        "body": "Kohgiluyeh and Boyer-Ahmad province"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Yasuj",
+          "coordinates": [
+            51.5797,
+            30.6672
+          ],
+          "detail": "provincial capital"
+        }
+      ],
+      "beat_id": 23
+    },
+    {
+      "datetime": "2026-04-06",
+      "camera_bbox": [
+        50.6,
+        25.0,
+        53.6,
+        28.0
+      ],
+      "narration_text": "Israel struck the petrochemical plants at Asaluyeh. Its air force said eighty-five percent of Iran's petrochemical exports were now offline.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Asaluyeh",
+        "body": "Israel: 85% of petrochemical exports offline"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            52.6114,
+            27.4744
+          ]
+        }
+      ],
+      "callouts": [],
+      "beat_id": 24
+    },
+    {
+      "datetime": "2026-04-07",
+      "camera_bbox": [
+        49.5,
+        28.4,
+        51.4,
+        29.8
+      ],
+      "narration_text": "On the seventh of April, American strikes began on Kharg Island itself. That day, President Trump wrote that a whole civilization would die that night. Iran said its restraint toward the region's oil was over.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Donald Trump · Truth Social post · 7 Apr 2026",
+        "body": "A whole civilization will die tonight, never to be brought back again.",
+        "citation": "Truth Social, 7 April 2026"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            50.31,
+            29.245
+          ]
+        }
+      ],
+      "callouts": [],
+      "climax": true,
+      "tts_pause_before": 0.5,
+      "beat_id": 25
+    },
+    {
+      "datetime": "2026-04-08",
+      "camera_bbox": [
+        31.5,
+        12.5,
+        63.0,
+        40.0
+      ],
+      "narration_text": "Then, a pause. With Pakistan as mediator, the United States, Israel and Iran agreed to a two-week ceasefire, and Iran was to reopen the strait. By then, the human-rights group HRANA had documented three thousand, six hundred and thirty-six deaths in Iran.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Ceasefire, 8 April",
+        "body": "HRANA: 3,636 deaths in Iran documented by 7 April"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_pause_before": 0.8,
+      "beat_id": 26
+    },
+    {
+      "datetime": "2026-04-08",
+      "camera_bbox": [
+        34.8,
+        32.8,
+        36.4,
+        34.2
+      ],
+      "narration_text": "But Israel said Lebanon was not included. The same day, its strikes across Lebanon killed at least three hundred and fifty-seven people, ninety-two of them in Beirut. Iran stopped traffic in the strait again.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Lebanon: 357 killed in one day",
+        "body": "8 April; 92 in Beirut"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            35.5058,
+            33.8981
+          ]
+        },
+        {
+          "coordinates": [
+            35.4836,
+            33.3772
+          ]
+        },
+        {
+          "coordinates": [
+            35.1961,
+            33.2708
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Beirut",
+        "coordinates": [
+          35.5058,
+          33.8981
+        ]
+      },
+      "beat_id": 27
+    },
+    {
+      "datetime": "2026-04-13",
+      "camera_bbox": [
+        54.2,
+        25.0,
+        58.0,
+        27.7
+      ],
+      "narration_text": "Talks in Islamabad, the highest-level meeting between the two countries since 1979, ran for twenty-one hours and ended without a deal. On the thirteenth of April, the US Navy began blockading ships bound to and from Iranian ports, while Iran kept the strait closed: a dual blockade.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The dual blockade",
+        "body": "US blockade of Iranian ports from 13 April"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            56.2878,
+            27.1961
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Bandar Abbas",
+          "coordinates": [
+            56.2878,
+            27.1961
+          ]
+        }
+      ],
+      "beat_id": 28
+    },
+    {
+      "datetime": "2026-04-21",
+      "camera_bbox": [
+        31.5,
+        12.5,
+        63.0,
+        40.0
+      ],
+      "narration_text": "Israel and Lebanon agreed to a ten-day truce, and on the twenty-first of April the United States declared the ceasefire with Iran indefinite. The blockades stayed.",
+      "bottom_card": {
+        "type": "event",
+        "header": "An indefinite ceasefire",
+        "body": "21 April; the blockades remain"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "beat_id": 29
+    },
+    {
+      "datetime": "2026-06-07",
+      "camera_bbox": [
+        33.6,
+        29.2,
+        37.6,
+        34.9
+      ],
+      "narration_text": "In June, after an Israeli strike near Beirut, Iran fired missiles at northern Israel. Israel struck back, then stopped at President Trump's request.",
+      "bottom_card": {
+        "type": "event",
+        "header": "A flare-up",
+        "body": "7-8 June"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              47.0911,
+              34.3369
+            ],
+            [
+              34.9992,
+              32.8192
+            ]
+          ],
+          "curve": 0.2
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            34.9992,
+            32.8192
+          ]
+        }
+      ],
+      "callouts": [],
+      "beat_id": 30
+    },
+    {
+      "datetime": "2026-06-17",
+      "camera_bbox": [
+        31.5,
+        12.5,
+        63.0,
+        40.0
+      ],
+      "narration_text": "On the seventeenth of June, Trump and Iran's president, Masoud Pezeshkian, signed the Islamabad Memorandum to end the war. The American blockade was lifted the next day, and a truce between Israel and Hezbollah began on the nineteenth.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The Islamabad Memorandum",
+        "body": "Signed 17 June; blockade lifted 18 June"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_pause_before": 0.5,
+      "beat_id": 31
+    },
+    {
+      "datetime": "2026-07-08",
+      "camera_bbox": [
+        54.2,
+        25.0,
+        58.0,
+        27.7
+      ],
+      "narration_text": "It did not last. On the eighth of July, Iran attacked three commercial ships in the Strait of Hormuz, and President Trump declared the agreement over.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The ceasefire collapses",
+        "body": "8 July: three ships attacked"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            56.5,
+            26.6
+          ]
+        }
+      ],
+      "callouts": [],
+      "climax": true,
+      "beat_id": 32
+    },
+    {
+      "datetime": "2026-07-08",
+      "camera_bbox": [
+        33.0,
+        23.0,
+        54.0,
+        38.0
+      ],
+      "narration_text": "US Central Command struck eighty targets across Iran, including the Darkhovin nuclear power plant. The Revolutionary Guards answered with eighty-five attacks; in Jordan, three American soldiers were killed at Muwaffaq Salti Air Base. The blockade of Iran's ports was reimposed.",
+      "bottom_card": {
+        "type": "event",
+        "header": "War again",
+        "body": "80 US strikes; 3 US soldiers killed in Jordan"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              47.0911,
+              34.3369
+            ],
+            [
+              36.7872,
+              31.8342
+            ]
+          ],
+          "curve": 0.15
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            48.38,
+            30.7078
+          ]
+        },
+        {
+          "coordinates": [
+            36.7872,
+            31.8342
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Darkhovin",
+          "coordinates": [
+            48.38,
+            30.7078
+          ]
+        },
+        {
+          "text": "Muwaffaq Salti",
+          "coordinates": [
+            36.7872,
+            31.8342
+          ]
+        }
+      ],
+      "beat_id": 33
+    },
+    {
+      "datetime": "2026-10-09",
+      "camera_bbox": [
+        54.6,
+        24.6,
+        57.2,
+        26.4
+      ],
+      "narration_text": "After a quieter August, the United States and Iran resumed trading attacks in September. In one week alone, the Revolutionary Guards made at least twelve attacks on tankers. On the ninth of October, a projectile hit the tanker Gem Number Two off the Emirates; its oil spread over more than seven hundred and fifty square kilometres.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The war at sea",
+        "body": "Gem No. 2: a slick of over 750 km²"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Umm Al Quwain",
+          "coordinates": [
+            55.5475,
+            25.5533
+          ],
+          "detail": "beaches closed"
+        }
+      ],
+      "beat_id": 34
+    },
+    {
+      "datetime": "2026-11-26",
+      "camera_bbox": [
+        47.0,
+        23.2,
+        57.8,
+        30.6
+      ],
+      "narration_text": "In November, small American strikes hit Qeshm Island, and Iranian drones went for an American radar in Bahrain, again and again. On the twenty-sixth, debris from intercepted drones killed two Italian technicians in Kuwait. Kuwait and Italy blamed Iran, which denied it.",
+      "bottom_card": {
+        "type": "event",
+        "header": "November",
+        "body": "Strikes on Qeshm; drones on Riffa and Kuwait"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              55.7725,
+              26.7675
+            ],
+            [
+              50.555,
+              26.13
+            ]
+          ],
+          "curve": 0.15
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            55.7725,
+            26.7675
+          ]
+        },
+        {
+          "coordinates": [
+            50.555,
+            26.13
+          ]
+        },
+        {
+          "coordinates": [
+            47.9783,
+            29.3697
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Qeshm Island",
+          "coordinates": [
+            55.7725,
+            26.7675
+          ]
+        },
+        {
+          "text": "Riffa",
+          "coordinates": [
+            50.555,
+            26.13
+          ],
+          "detail": "US radar"
+        }
+      ],
+      "beat_id": 35
+    },
+    {
+      "datetime": "2026-11-26",
+      "camera_bbox": [
+        54.2,
+        25.0,
+        58.0,
+        27.7
+      ],
+      "narration_text": "By mid-November, shipping through the Strait of Hormuz was still about sixty-five percent below its pre-war level. Nine months after the first strike, the war is not over.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Where it stands",
+        "body": "Hormuz shipping about 65% below pre-war"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "stamp": {
+        "name": "Strait of Hormuz",
+        "coordinates": [
+          56.5,
+          26.6
+        ]
+      },
+      "tts_pause_before": 0.6,
+      "beat_id": 36
+    }
+  ]
+}

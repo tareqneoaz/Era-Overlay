@@ -220,7 +220,7 @@ Every Wikipedia article on this war is changing daily. Re-pull them just before 
 | Kish Island | 26.5350 | 53.9750 | |
 | Bandar Sirik | 26.5164 | 57.1017 | |
 | Strait of Hormuz | 26.6000 | 56.5000 | label point |
-| Khasab (Oman) | — | — | **not found: get it from OSM** |
+| Khasab (Oman) | — | — | not found; only in the narration (Louise 1 is left out of the film) |
 | Fujairah (UAE) | 25.1222 | 56.3344 | |
 | Abu Dhabi | 24.4667 | 54.3667 | |
 | Al Udeid Air Base (Qatar) | 25.1186 | 51.3186 | |
@@ -249,6 +249,30 @@ Every Wikipedia article on this war is changing daily. Re-pull them just before 
 | Galle (Sri Lanka) | 6.0328 | 80.2156 | Dena sank ~40 nmi S of here: **position approx.** |
 | Diego Garcia | -7.3133 | 72.4111 | disputed event: probably leave out |
 | Islamabad | 33.6931 | 73.0639 | talks, memorandum |
+| Qom | 34.6400 | 50.8764 | explosions 28 Feb `[W2]` |
+| Karaj | 35.8292 | 50.9675 | |
+| Karaj B1 bridge | 35.8287 | 51.0367 | from the Wikipedia article "Karaj B1 bridge" |
+| Yasuj | 30.6672 | 51.5797 | capital of Kohgiluyeh and Boyer-Ahmad: caption point for the F-15E loss (crash site not published) |
+| Darkhovin NPP | 30.7078 | 48.3800 | |
+| Ardakan | 32.3094 | 54.0186 | |
+| Shiraz | 29.6100 | 52.5425 | settlement label only |
+| Bushehr (city) | 28.9264 | 50.8514 | settlement label; nominal origin of arrows to the Gulf |
+| Kermanshah | 34.3369 | 47.0911 | also the nominal origin of arrows to Israel (IDF struck a ballistic-missile unit in the Kermanshah area, 2 Apr `[W1]`) |
+| Umm Al Quwain | 25.5533 | 55.5475 | beaches closed after the Gem No. 2 slick `[W1]` |
+| Doha | 25.2867 | 51.5333 | |
+| Mesaieed | 24.9800 | 51.5500 | |
+| Kuwait City | 29.3697 | 47.9783 | |
+| Baghdad | 33.3153 | 44.3661 | settlement label |
+| Dubai | 25.2047 | 55.2708 | settlement label |
+| Muscat | 23.5889 | 58.4083 | settlement label |
+| Sanaa | 15.3483 | 44.2064 | nominal origin of the Houthi arrow |
+| Amman | 31.9497 | 35.9328 | settlement label |
+| Damascus | 33.5131 | 36.3094 | settlement label |
+| Jerusalem | 31.7789 | 35.2256 | settlement label |
+| Nicosia | 35.1725 | 33.3650 | settlement label |
+| Ankara | 39.9289 | 32.8547 | settlement label |
+| Nabatieh | 33.3772 | 35.4836 | nominal origin of the Hezbollah arrow |
+| Tyre | 33.2708 | 35.1961 | marker on 8 Apr (strikes across southern Lebanon) |
 
 ## 5. Draft `meta.loss_note` points
 - Iranian casualty figures come from HRANA (to 7 Apr, plus 8–17 Jul). Military figures differ widely between sources, so the
