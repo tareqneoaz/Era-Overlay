@@ -19,7 +19,7 @@ OUT = os.path.join(HERE, "voice")
 
 STYLE = (
     "A calm, grounded documentary narrator with a warm, low voice, telling the story of a war that is still going on. "
-    "Measured pace, clear diction, no theatrical flourishes. Let the weight of each moment come through quietly: "
+    "A natural documentary pace of about 150 words per minute, clear diction, no theatrical flourishes. Let the weight of each moment come through quietly: "
     "grave and slower where people die, especially children; taut and slightly faster during strikes and attacks; "
     "softer and relieved at each ceasefire, then flat and sober when it breaks. Numbers are spoken plainly and "
     "carefully. Never sound triumphant about any side. End the final scene slowly, leaving silence after the last line."
