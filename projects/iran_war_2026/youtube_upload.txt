@@ -1,0 +1,57 @@
+====================================================================
+ERA OVERLAY (@EraOverlay) — YOUTUBE UPLOAD PACKAGE
+====================================================================
+
+1. TITLE (A is the main title; test all of them together in YouTube "Test & Compare")
+   A. Iran War 2026, Day by Day | Satellite Map (Day 1 to Day 272)   (60 characters)
+   B. Iran War 2026 Explained on a Satellite Map, Day by Day   (54 characters)
+   C. How the Strait of Hormuz Closed: The 2026 Iran War Mapped   (57 characters)
+
+2. DESCRIPTION (copy everything between the lines)
+--------------------------------------------------------------------
+The 2026 Iran war, day by day on a real satellite map: from the US and Israeli strikes of 28 February 2026, in which an Israeli air attack killed Supreme Leader Ali Khamenei, through Iran's missile and drone attacks across the Gulf, the new war in Lebanon, the April ceasefire and the dual blockade of the Strait of Hormuz, the Islamabad Memorandum, and its collapse in July, to where the war stands on 26 November 2026.
+
+CHAPTERS
+0:00 Cold open and title
+0:25 June 2025: the Twelve-Day War
+0:59 Day 1: the strike on Tehran
+2:05 Iran strikes back
+2:55 Hezbollah opens a front
+4:00 Kharg Island and the war in Lebanon
+4:43 The energy war
+6:25 The April ceasefire
+7:03 The dual blockade
+7:46 The Islamabad Memorandum
+8:05 The ceasefire collapses
+8:34 The war at sea
+9:19 Where it stands
+9:33 Your turn
+
+Places are shown at their Wikipedia coordinates; strike arrows start from nominal points and show direction, not flight paths. Iranian casualty counts differ widely between sources, so the film shows no running casualty counter and names HRANA for its Iranian total. The war is ongoing, and this film covers events up to 26 November 2026.
+
+HOW THIS FILM IS MADE / NOTES
+Casualty figures are as reported by the sources named in the narration. Iranian deaths: HRANA (a US-based human-rights NGO) documented 3,636 deaths in Iran by 7 April 2026; counts of Iranian military dead differ widely between sources (from about 1,200 to over 6,600), so the film shows no running counter. Strike arrows show reported targets and the direction of fire from nominal points in Iran, Lebanon or Yemen, not launch sites or flight paths. Place coordinates come from Wikipedia; the F-15E caption sits on Yasuj, the provincial capital, because the crash site was not published. The satellite imagery (NASA GIBS, public domain) shows the modern landscape. The war is ongoing: the film covers events up to 26 November 2026, and figures will change.
+
+SOURCES
+Wikipedia, "2026 Iran war", "Timeline of the 2026 Iran war", "Casualties of the 2026 Iran war", "2026 Lebanon war", "Twelve-Day War" (retrieved 30 November 2026)
+Human Rights Activists in Iran (HRANA) figures to 7 April 2026, as reported in Wikipedia, "Casualties of the 2026 Iran war"
+Satellite imagery: NASA GIBS (Blue Marble, Landsat WELD), public domain
+Map data: Natural Earth; OpenStreetMap contributors (ODbL)
+
+#IranWar #StraitOfHormuz #History
+--------------------------------------------------------------------
+
+3. TAGS (paste into the Tags box; 309 of 500 characters)
+iran war, iran war 2026, iran war map, iran war explained, us iran war, israel iran war, strait of hormuz, hormuz blockade, operation epic fury, operation roaring lion, true promise 4, khamenei, hezbollah, lebanon war 2026, islamabad memorandum, middle east war map, war day by day, satellite map, era overlay
+
+4. PINNED COMMENT (post and pin right after publishing)
+Every strike on this map is marked where it was reported, with the date it happened. Which moment changed the course of the war most: the strike on Tehran, the dual blockade, or the collapse of the ceasefire in July?
+
+5. YOUTUBE STUDIO SETTINGS
+   - Thumbnails: upload thumb_A.png, then add thumb_B.png under "Test & Compare".
+   - Category: Education.  Language: English.  Audience: not made for kids.
+   - "Altered or synthetic content": Yes (the narration is a synthetic voice).
+   - Video chapters: on (automatic from the timestamps in the description).
+   - End screen: start it at 9:38. Drag the video element (best for viewer) exactly over the framed
+     UP NEXT panel on the right, and the Subscribe element just right of the red SUBSCRIBE button.
+   - Playlist: Wars mapped month by month.

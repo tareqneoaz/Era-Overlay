@@ -52,7 +52,7 @@
         "px": 5000
       }
     ],
-    "region_label": "MIDDLE EAST \u00b7 MODERN BORDERS",
+    "region_label": "MIDDLE EAST · MODERN BORDERS",
     "minimap_bbox": [
       26.0,
       10.0,
@@ -71,14 +71,14 @@
     "sound_style": "punchy",
     "voice": "import",
     "hook": {
-      "kicker": "28 February 2026 \u00b7 Iran",
+      "kicker": "28 February 2026 · Iran",
       "count_to": 3636,
       "count_label": "deaths in Iran documented by HRANA, to 7 April 2026",
       "line": "Then the ceasefire broke.",
       "narration": "Three thousand, six hundred and thirty-six. That is how many deaths in Iran one human-rights group had documented by the seventh of April, 2026, five weeks into a war that is still not over. This is how it unfolded, day by day."
     },
     "opening": {
-      "kicker": "28 February \u2013 26 November 2026",
+      "kicker": "28 February – 26 November 2026",
       "title": "IRAN",
       "subtitle": "The war, day by day"
     },
@@ -422,12 +422,12 @@
   ],
   "roads": [],
   "thumbnails": {
-    "frame_sec": 60,
+    "frame_sec": 140,
     "focus": [
-      960,
+      900,
       560
     ],
-    "zoom": 1.25,
+    "zoom": 1.2,
     "a_big": "DAY 1",
     "a_banner": "IRAN WAR MAP",
     "a_small": "The war, day by day",
@@ -932,8 +932,8 @@
       "narration_text": "On the second of March, Hezbollah fired on northern Israel for the first time since the 2024 ceasefire. Israel struck back across southern Lebanon, Beirut and the Bekaa Valley. Lebanon's own government banned Hezbollah's military activity.",
       "bottom_card": {
         "type": "quote",
-        "header": "IDF spokesperson \u00b7 statement \u00b7 2 Mar 2026",
-        "body": "\u2026an official declaration of war by Hezbollah.",
+        "header": "IDF spokesperson · statement · 2 Mar 2026",
+        "body": "…an official declaration of war by Hezbollah.",
         "citation": "IDF spokesperson, statement of 2 March 2026, as reported by Wikipedia"
       },
       "sfx_cues": [],
@@ -1111,7 +1111,7 @@
             36.2244,
             36.8428
           ],
-          "detail": "lands at D\u00f6rtyol, 4 March"
+          "detail": "lands at Dörtyol, 4 March"
         }
       ],
       "beat_id": 12,
@@ -1131,7 +1131,7 @@
       "bottom_card": {
         "type": "event",
         "header": "A new Supreme Leader",
-        "body": "Mojtaba Khamenei, named 8\u20139 March"
+        "body": "Mojtaba Khamenei, named 8–9 March"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -1598,7 +1598,7 @@
             51.0367,
             35.8287
           ],
-          "detail": "Tehran\u2013Karaj"
+          "detail": "Tehran–Karaj"
         }
       ],
       "beat_id": 22,
@@ -1687,7 +1687,7 @@
       "narration_text": "On the seventh of April, American strikes began on Kharg Island itself. That day, President Trump wrote that a whole civilization would die that night. Iran said its restraint toward the region's oil was over.",
       "bottom_card": {
         "type": "quote",
-        "header": "Donald Trump \u00b7 Truth Social post \u00b7 7 Apr 2026",
+        "header": "Donald Trump · Truth Social post · 7 Apr 2026",
         "body": "A whole civilization will die tonight, never to be brought back again.",
         "citation": "Truth Social, 7 April 2026"
       },
@@ -2053,7 +2053,7 @@
       "bottom_card": {
         "type": "event",
         "header": "The war at sea",
-        "body": "Gem No. 2: a slick of over 750 km\u00b2"
+        "body": "Gem No. 2: a slick of over 750 km²"
       },
       "sfx_cues": [],
       "mood": "battle",

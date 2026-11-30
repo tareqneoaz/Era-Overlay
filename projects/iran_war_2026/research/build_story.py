@@ -420,7 +420,7 @@ def main():
                       "Haifa", "Tel Aviv", "Erbil", "Eilat")
         ],
         "roads": [],
-        "thumbnails": {"frame_sec": 60, "focus": [960, 560], "zoom": 1.25, "a_big": "DAY 1",
+        "thumbnails": {"frame_sec": 140, "focus": [900, 560], "zoom": 1.2, "a_big": "DAY 1",
                        "a_banner": "IRAN WAR MAP", "a_small": "The war, day by day",
                        "b_date": "26 Nov 2026", "b_time": f"DAY {last_day}", "b_banner": "STILL NOT OVER"},
         "beats": BEATS,
