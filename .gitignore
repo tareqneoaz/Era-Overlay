@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+.env
+*.mp4
+*.wav
+*.mp3
+*.npy
+*.npz
+*.tif
+projects/*/gis/
+projects/*/clips/
+projects/*/temp_frames/
+projects/*/audio/
+projects/*/shorts/
+projects/_tts_cache/
