@@ -1,0 +1,95 @@
+# Style Reference — Target Look (studied 2026-11-02)
+
+Reference videos supplied by the channel owner, all from the YouTube channel **"By The Clock"**:
+- Where Napoleon Lost His Army in Russia, Day by Day (1812) — https://www.youtube.com/watch?v=LVFcMKdxLRk (8:48, parchment style)
+- The Korean War Every Day (1950-1953), With Real Voices — https://www.youtube.com/watch?v=miWDeqcq3Os (9:24, dark style)
+- The Largest Empire in the World, Every Year Since 3400 BCE — https://www.youtube.com/watch?v=EQSb9Ulq6P0 (8:06, parchment world map + ranked bars)
+
+Use these as the quality bar for craft, not as a template to copy: Era Overlay should stay recognisably its own channel (own palette, unit-marker shape, emblem, card layouts).
+
+## What the references do that our renderer does not yet do
+Items marked DONE are implemented in `engine/gis_fetcher.py` + `engine/basemap.py` (2026-11-02).
+1. **Real base map.** DONE: rivers/streams with italic names, lakes, dotted woods, hillshade and contour lines from real elevation, sea/land from Natural Earth; map is now drawn at true ground proportions. Still open: dark historical road styling.
+2. **Real minimap.** DONE: real countries and lakes with a red viewport box.
+3. **Map memory.** Past battles stay on the map as crossed-swords icons with red date labels ("7 Sep", "24 Oct"); lost squares are left behind along the route as small coloured markers, so the trail of attrition is visible.
+4. **Growing legend.** Loss categories (battle, sickness, captured, hunger and cold) appear in the legend only once they first happen.
+5. **Environment panel.** Temperature sparkline with month axis under the loss bars; big current reading (e.g. "−31 °C (−24 °F)").
+6. **Mid-map event callouts.** Short two-line cards placed on the map near the event ("Stragglers taken by thousands / few prisoners survive the cold").
+7. **Quote card layout.** Small-caps red source line (WHO · WHERE · DATE), large italic quote, right-aligned citation with year and page.
+8. **Camera.** Zooms close on key moments (river crossing, a single battle) and pulls wide for the campaign overview.
+9. **Footer furniture.** (Scale bar and attribution line DONE.) Scale bar in km; data attribution line ("Map data: Natural Earth; rivers © OpenStreetMap contributors (ODbL)") — OSM attribution is required by its licence. Korea video adds a chapter bar ("China's spring offensives 22 Apr – 10 Jul 1951"), a time-scale note ("7 s = 1 week") and a methodology line.
+10. **Territory mode (Korea / empires).** Filled front-line polygons interpolated between dated positions, big strength numbers placed on each side's territory, bilingual place names, "Seoul changed hands 1–4" tracker; empire video uses a ranked "Largest now / Largest in history" sidebar with bars.
+
+## Frame-by-frame study of the Napoleon 1812 film (2026-11-02)
+Sampled every 0.5 s and every 16-33 s across the 8:48 film, read its 65 on-screen captions, and measured its audio.
+
+**Time never stops**
+- The clock ticks continuously: one day every ~1.5 s on the march (16 -> 21 July in 8 s), hours during Borodino (7 Sep 6 a.m., 7 a.m., ... 7 p.m.), and quiet weeks squeezed (8 -> 26 Sep in 33 s). 174 days in 528 s.
+- Units move a little every day, every frame; there are no frozen holds. The camera pans/zooms slowly and only zooms close for key moments (Niemen crossing, Borodino, Berezina).
+
+**Story told by text, not a narrator** (no voice-over at all)
+- A new caption about every 8 s (65 in 528 s), three kinds:
+  1. Headline card with date and time: "7 SEP 1812 · 7 P.M. / Borodino: the bloodiest day / 35,000 French, 40,000 Russians lost".
+  2. Map callout placed at the event: "Sick left in hospital camps / not one in ten who went in came out alive" (two lines: bold claim + small detail).
+  3. Eyewitness quote: "[SÉGUR · SMOLENSK, NIGHT OF 17 AUG 1812] 'One vast blaze ... '".
+- Each caption stays readable for about 6-10 s, then the next replaces it.
+
+**The map remembers**
+- Shaded blue area of French-held territory grows and shrinks with the front.
+- Lost men are left behind as small coloured squares along the route (amber sickness, red battle, grey captured, blue hunger and cold) so the trail of attrition builds up.
+- Past battles stay as crossed swords with red dates ("7 Sep", "24 Oct").
+- The legend grows as each loss type first appears; numbers in it count down live.
+- Temperature sparkline fills in under the loss bars; big current reading in winter (-31 °C).
+- Season tint: the land turns white with snow from November.
+- Ending: map fades, a summary card shows the whole army as squares (483,000 crossed; 70,000 left), then a nod to Minard's 1869 chart.
+
+**Sound** (measured, not listened)
+- Continuous music bed at a steady ~-18 dBFS RMS, warm and dark (energy 120-2,000 Hz, very little above 2 kHz).
+- Battle passages add deep booms (sub-bass surges at Borodino); the first-snow passage drops the bass almost entirely and shifts to a mid-range, wind-like texture. Sound follows the story's mood.
+
+## Sound reference: trailer-style promo reel (studied 2026-11-16)
+A 57-second trailer-style promo reel supplied by the channel owner (music only, no narrator), measured with ffmpeg/numpy:
+- A deep sub-bass boom (about 35 Hz, decaying over about 1 s) on nearly every scene or title change, every 4-10 s.
+- Half a second of near silence just before the biggest hits (the high band drops by 40-50 dB), then the boom.
+- A steady rhythmic pulse under everything; the music gets about 5 dB louder and fuller before the final section.
+- Loudness -13 LUFS with only 5.8 LU range: dense all the way through.
+
+Adopted as `meta.sound_style: "punchy"` (default since 2026-11-16, chosen over the classic mix in an A/B test on the
+1971 film): booms on every scene change, sweep + silence + boom on climax beats and the title reveal, a soft
+clock-tick pulse (fits "History mapped on its real clock"), music that builds through battle beats. Unlike the reel,
+our films keep the narrator on top, so everything stays ducked under the voice. All sounds are made in code
+(`engine/sound_design.py`); nothing is copied from the reel.
+
+## Map-explainer Short (studied 2026-11-27)
+"Two Countries Once Made HALF the World's GDP 🌏 What Happened?" — https://www.youtube.com/shorts/YVsVu3R_200
+(2:17, native vertical 608x1080, @Map_Unboxed). A satellite-globe explainer: countries raised off the globe, big year +
+percentage counters, captions phrase by phrase, a "Part 2" ending and a Related-video link to the long film.
+
+**Adopted (DONE)**
+- Native vertical Shorts: the map fills the 9:16 frame instead of a 16:9 crop in a box (`engine/shorts.py`, `renderer.set_frame`;
+  Missionary Ridge Shorts, Nov 2026). Map drawn at 864x1536 and scaled up, so figures and labels are 25% larger on a phone.
+- Open on a question and close the loop with one ("So... what happened?") — our hook and loop Shorts.
+- Short phrase-by-phrase captions low on the frame — ours are word-timed with the current word in yellow.
+
+**Backlog (worth building; all code-drawn, no assets)**
+1. Lift the focus area: the region that matters rises off the map with a little thickness and a drop shadow while the
+   rest dims (the ridge Bragg held, an army's ground, an empire).
+2. Glow-draw a feature as the narrator names it (river, road, ridge crest, Line of Control), like our route trail.
+3. Big number + split bar (or ring gauge) that counts up for comparisons: strengths, losses, shares — always "about"
+   and sourced.
+4. Shorts pacing: a visual change every 2-4 s (punch-in zooms, cuts) and whip moves with motion blur between places.
+5. One-word concept cards in large Garamond capitals over the map ("ORDERS", "THE CREST").
+6. Big serif place-name lettering for the 2-3 places that matter (CHINA / INDIA style), not every town.
+7. A context pull-back at the start of a Short (region -> battlefield), since vertical Shorts have no minimap.
+8. A slight 3D tilt (perspective) on establishing and pull-back shots for depth.
+9. Re-hook lines about every 30 s in longer Shorts ("So, what was their secret?").
+10. Shorts series: split a story into parts that end on "PART 2 — coming next", each with the Related-video link.
+11. Start in motion: the very first frame of a Short is already moving (no static title frame).
+
+**Rejected (against the channel's rules or tone)**
+- Cartoon faces on countries, crowns, coins, rice bowls, vases, a Colosseum, balance-scale props (mascots and stock-style
+  3D props; Era Overlay draws only data and real photographs).
+  Not rejected: real licensed photographs of the people involved. The owner chose them for thumbnails on
+  29 Nov 2026, cut out and placed on a side panel or outside the story area, never over the map's story
+  (`brand/FILM_LOG.md`).
+- Exact-looking numbers for rough historical estimates ("47%" in 1700) without "about" and a source.

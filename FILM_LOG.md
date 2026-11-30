@@ -1,0 +1,84 @@
+# Film log: final results and the owner's decisions (permanent record)
+
+This file is the channel's memory. It does **not** depend on the video files: `output_master.mp4`, Shorts, clips,
+frames and audio may be deleted to free disk space at any time. A missing video never means a film was not made or
+that a decision is undone. Every film can be rebuilt from its `projects/<slug>/research/` scripts and `story.json`
+(`build_full_video.py --project <slug>`; Shorts with `research/shorts.py`).
+
+Small copies of each film's final thumbnails and its upload texts are kept in `brand/film_log/<slug>/`
+(thumb_*.jpg at 640x360, youtube_upload.txt, shorts_upload.txt, title_audit.md where there is one).
+
+**After every new film, or any change to a finished film's packaging:** add or update its entry below, and refresh
+`brand/film_log/<slug>/`. Use the snippet at the end of this file.
+
+## Standing decisions for every new film (owner's final choices, newest first)
+- **Thumbnails with characters (29 Nov 2026).** Real people are welcome as a supporting element: licensed real
+  photographs (PD, GODL, CC0 or CC BY only; never AI or cartoons) cut out along a hand-traced outline. They must
+  **never block the map**: put them on a solid side panel beside the map, or over ground outside the story area
+  (another country, the sea). The thumbnail script measures the key map pixels (arrows, shaded ground, glow)
+  under a person or the words; the count must be about 0. Note "cut out and colour-adjusted" in the CC BY credit.
+  The owner rejected the first version, where the leaders covered the map. Reference: `projects/russia_ukraine_war/research/thumbnail_faces.py`.
+- **Title trio (Nov 2026).** The owner runs their own 4-stage title prompt (12-point matrix, kill below 11/12) and
+  16-point thumbnail prompt and wants them applied literally. The usual result is a Test & Compare **title trio**
+  from three different archetypes, each paired with its own thumbnail (thumb_A/B/C) that completes the title
+  without repeating its words. AI image prompts from those templates are always replaced by code-drawn builds.
+- **Own voiceover (Nov 2026).** The owner may voice a film in Google AI Studio (gemini-3.8-flash-tts) as one whole
+  paste: cues only as angle-bracket tags; emotions in the Style field. The recording is always checked word by
+  word against the script by transcript, and only the scenes that differ are re-recorded (`CLAUDE.md` §3).
+- **Shorts (Nov 2026).** Three native vertical Shorts per film (hook, moment, loop), each linking to the full
+  film. Use the suitable ideas from the `brand/STYLE_REFERENCE.md` backlog.
+- **Sound (16 Nov 2026).** `"punchy"` trailer-style mix, chosen in an A/B test.
+- **Phone-readable text (Nov 2026).** The type scale in `CLAUDE.md` §3. Text is checked at 640x360, and
+  thumbnails at 168 px; text is never enlarged blindly.
+- **Look.** Satellite map with a dark-glass HUD for modern and US films; parchment was only for the first films.
+  No mascots, props, cartoon faces or AI images. Everything is drawn from data, or from real licensed photographs.
+- **Memory limit.** The PC has 7.6 GB. Never build while another heavy render is running, and never stop the
+  owner's other renders.
+
+## Films
+
+| Film (slug) | Length | Style | Final titles (A / B / C) | Thumbnails | Shorts |
+|---|---|---|---|---|---|
+| Russia-Ukraine war, month by month (`russia_ukraine_war`) | 10:35 | NASA satellite, VIINA territory shading, owner's AI Studio voice | A "How Russia Came to Hold One Fifth of Ukraine" / B "Russia Held a Quarter of Ukraine Within One Month" / C "Ukraine Won Back Kherson Yet Russia Holds More Now" (title trio) | A "DAY 1" (Putin on a side panel, arrows on Kyiv) · B "NOW 20%" (Zelensky west of Ukraine, Putin over Russia) · C "STILL MOVING" (Zelensky on a side panel, ground taken since Kherson glowing) | hook 32 s, moment 30 s, loop 29 s |
+| Missionary Ridge 1863 (`missionary_ridge_1863`) | 5:40 | slate satellite, computed dead ground, ridge profile | "23,000 Men Disobeyed Orders and Charged a Ridge" (live) / alternatives "Bragg's Guns Couldn't See the Men Climbing Toward Them", "Battle of Missionary Ridge, the Charge Nobody Ordered" | thumbnail test: three thumbnails under title A | hook 35 s, moment 45 s, loop 33 s |
+| Kargil 1999 (`kargil_1999`) | 5:31 | NASA + Sentinel-2 close-ups, Line of Control, portrait cards | "How India Took Back Peaks 5,000 m High (Kargil 1999)" / "Kargil 1999 Began While Both Sides Signed for Peace" / "Kargil War and the Guns Above India's Only Road" (title trio) | thumb_A/B/C, one per title | none |
+| India-Pakistan War 1971 (`india_pakistan_1971`) | 5:46 | NASA satellite, two fronts, portrait cards | "India Pakistan War 1971, Day by Day \| Satellite Map (13 Days)" / "1971 War: 13 Days That Made Bangladesh, Day by Day" / "India Pakistan War 1971 Explained on a Satellite Map" | A/B, designed from the real surrender photograph | none |
+| Antietam 1862 (`antietam_1862`) | 5:50 | natural satellite + dark-glass HUD, cold-open hook (reference for US battles) | "Battle of Antietam, Hour by Hour \| Satellite Battle Map (1862)" / "Antietam: The Bloodiest Day in American History, Hour by Hour" / "Battle of Antietam Explained on a Real Satellite Map (17 Sept 1862)" | A/B | none |
+| Fredericksburg 1862 (`fredericksburg_1862`) | 5:50 | natural satellite | "Battle of Fredericksburg, Hour by Hour \| Satellite Battle Map (1862)" / "Fredericksburg: 14 Charges at Marye's Heights, Hour by Hour" / "Battle of Fredericksburg Explained on a Real Satellite Map (1862)" | A/B | none |
+| Gettysburg 1863 (`gettysburg_1863`) | 8:59 | parchment | "Battle of Gettysburg, Hour by Hour \| Animated Map (All 3 Days)" / "Gettysburg Day 1, 2 and 3 on an Animated Map, Hour by Hour" / "Pickett's Charge and All 3 Days of Gettysburg \| Animated Map" | A/B | none |
+| Waterloo 1815 demo (`example_waterloo_1815`) | 1:42 | parchment demo | "Battle of Waterloo, Hour by Hour \| Animated Map (18 June 1815)" / "Waterloo in Under 2 Minutes: The Whole Day on an Animated Map" / "How Napoleon Lost Waterloo, Hour by Hour \| Animated Map" | A/B | none |
+
+### Russia-Ukraine war (finished 29 Nov 2026)
+- Scope: the whole war from the eve of 24 Feb 2022 to 16 Nov 2026, in 41 scenes. Hook: 1,727 days. Closing
+  stat: "About 1 in 5". Russia held about 7% of Ukraine before 2022, about a quarter (peak about 27%) within a month,
+  and about 20% by Nov 2026 (VIINA).
+- Master: 1080p60, -14.0 LUFS; true peak -0.5 dBTP (0.5 dB over the -1 target, AAC overshoot; accepted).
+- Voice: the owner's own AI Studio recording. Scenes 09, 16, 27 and 28 were re-recorded after the transcript check,
+  and two small "has"→"is" slips (scenes 06 and 22) were kept.
+- Thumbnails: character versions installed. The map-only versions are kept in `projects/russia_ukraine_war/previews/thumb_options/map_only/`.
+- Playlist: "Wars mapped month by month". Description credits VIINA (ODbL; the derived file is offered on
+  request), NASA, Natural Earth, OSM and the CC BY portraits.
+- Not verified: portrait licences were checked from Commons metadata only. Events after June 2025 are based on
+  contemporary reporting. The VIINA shading in the first days is broad.
+
+### Missionary Ridge 1863
+- Reference for terrain-driven assaults: slate grade, computed dead ground, ridge profile, phone type scale.
+- Thumbnail test under title A (`"test": "thumbnails"`), from `research/thumbnail_title_a.py`. The trio designs
+  are in `research/thumbnail_trio.py`. First film with the three native vertical Shorts.
+
+### Kargil 1999
+- Reference for mountain and non-US films: NASA base + Sentinel-2 close-ups, Line of Control as a border road,
+  portrait cards, punchy sound. First title trio with thumb_C (`research/thumbnail_trio.py`).
+
+### India-Pakistan 1971
+- Two fronts across a subcontinent, portrait cards, `hide_losses` with ranges in captions. Thumbnails designed in
+  `research/thumbnail_design.py` from the real surrender photograph.
+
+### Antietam, Fredericksburg, Gettysburg, Waterloo
+- Antietam is the reference for new US battles (natural satellite, dark-glass HUD, cold-open hook). Gettysburg and
+  Waterloo are the early parchment style, no longer used for new films.
+
+## Snippet: refresh `brand/film_log/<slug>/` after a film's packaging changes
+```
+.venv\Scripts\python.exe -c "import os,glob,shutil;from PIL import Image;s='<slug>';p='projects/'+s;d='brand/film_log/'+s;os.makedirs(d,exist_ok=True);[Image.open(t).convert('RGB').resize((640,360)).save(d+'/'+os.path.basename(t)[:-4]+'.jpg',quality=88) for t in glob.glob(p+'/thumb_*.png')];[shutil.copy(p+'/'+f,d) for f in ('youtube_upload.txt','shorts/shorts_upload.txt','research/title_audit.md') if os.path.exists(p+'/'+f)]"
+```

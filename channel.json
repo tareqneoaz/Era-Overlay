@@ -1,0 +1,45 @@
+{
+  "channel_name": "Era Overlay",
+  "handle": "@EraOverlay",
+  "tagline": "History mapped on its real clock, layer by layer.",
+  "channel_description": "Battles and campaigns mapped on their real clock: hour by hour, on the real ground.\n\nEra Overlay turns history into animated map films. Every film plays out on a running clock: armies drawn at one fixed scale (1 figure = 2,000 men), movement arrows that grow as the troops march, and casualty counters that climb as the fighting happens, on real terrain, rivers and roads.\n\nWhat you'll find here:\n• Decisive battles, hour by hour: Gettysburg, Waterloo and more\n• Campaigns and sieges, day by day\n• Numbers you can check: strengths, losses and times come from historians and first-hand accounts, listed in every video's description, with ranges where sources disagree\n\nNo reenactment footage, no stock clips, no AI-generated images: every frame is drawn by code from real map data.\n\nSpot something that should be corrected? Reply with a source. Verified fixes are noted in the video's description.\n\nSubscribe, and tell us which battle we should map next.\n",
+  "voice_engine": {
+    "primary": "edge-tts en-US-AndrewNeural (free, default)",
+    "optional": "elevenlabs (build_full_video.py --voice elevenlabs, needs ELEVENLABS_API_KEY)",
+    "archival_voices_enabled": true
+  },
+  "theme_palette": {
+    "parchment_land": "#EDE3C1",
+    "hillshade_contour": "#D8D0BE",
+    "water_fill": "#9FCBE6",
+    "coastline_stroke": "#4A86B5",
+    "river_stroke": "#4F98D0",
+    "road_stroke": "#8F8270",
+    "hud_card_bg": "#F7F1DF",
+    "hud_card_border": "#8C8270",
+    "hud_accent_gold": "#D4A84F",
+    "text_ink": "#1E1E1C",
+    "text_muted": "#5A554C",
+    "faction_primary_navy": "#283868",
+    "faction_secondary_crimson": "#8B2635",
+    "faction_tertiary_slate": "#2B2D2F",
+    "loss_sickness_amber": "#D98A3C",
+    "loss_battle_red": "#C83E3B",
+    "loss_cold_blue": "#6BAED6",
+    "river_casing": "#2C6A9A",
+    "river_label": "#2A66A0",
+    "road_casing": "#7D7262",
+    "road_fill": "#F6EED6",
+    "woods_fill": "#D5DDB0",
+    "woods_dots": "#AAB984",
+    "contour_stroke": "#B9AA86"
+  },
+  "channel_keywords": "\"Era Overlay\" \"animated battle map\" \"battle map\" \"history map\" \"map animation\" \"military history\" \"history documentary\" \"battles hour by hour\" \"battle explained\" \"american civil war\" \"civil war battles\" \"napoleonic wars\" \"battle of gettysburg\" \"battle of waterloo\" \"pickett's charge\" \"world history\" \"war history\" \"history explained\" \"animated history\"",
+  "default_audio_mode": "narrator_plus_text",
+  "assets": {
+    "logo": "brand/logo_800x800.png",
+    "banner": "brand/banner_2560x1440.png",
+    "setup_kit": "brand/CHANNEL_METADATA.md",
+    "regenerate": ".venv\\Scripts\\python.exe engine/brand_gen.py"
+  }
+}
