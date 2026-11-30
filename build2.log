@@ -1,0 +1,650 @@
+=== ERA OVERLAY STUDIO: Building 'russia_ukraine_war' ===
+[GIS] Map is continental scale; Natural Earth rivers are used instead of OpenStreetMap.
+[GIS] NASA imagery ready
+[SFX] Synthesized procedural WAV sound effects in projects\russia_ukraine_war\audio\sfx
+[Voiceover] Scene 1: your recording, 14.8 s
+[Voiceover] Scene 2: your recording, 13.6 s
+[Voiceover] Scene 3: your recording, 11.6 s
+[Voiceover] Scene 4: your recording, 10.6 s
+[Voiceover] Scene 5: your recording, 10.9 s
+[Voiceover] Scene 6: your recording, 10.5 s
+[Voiceover] Scene 7: your recording, 8.3 s
+[Voiceover] Scene 8: your recording, 11.5 s
+[Voiceover] Scene 9: your recording, 11.8 s
+[Voiceover] Scene 10: your recording, 9.4 s
+[Voiceover] Scene 11: your recording, 14.1 s
+[Voiceover] Scene 12: your recording, 14.9 s
+[Voiceover] Scene 13: your recording, 7.8 s
+[Voiceover] Scene 14: your recording, 10.9 s
+[Voiceover] Scene 15: your recording, 17.6 s
+[Voiceover] Scene 16: your recording, 19.5 s
+[Voiceover] Scene 17: your recording, 16.3 s
+[Voiceover] Scene 18: your recording, 5.8 s
+[Voiceover] Scene 19: your recording, 14.3 s
+[Voiceover] Scene 20: your recording, 7.6 s
+[Voiceover] Scene 21: your recording, 11.6 s
+[Voiceover] Scene 22: your recording, 6.8 s
+[Voiceover] Scene 23: your recording, 9.7 s
+[Voiceover] Scene 24: your recording, 11.0 s
+[Voiceover] Scene 25: your recording, 14.3 s
+[Voiceover] Scene 26: your recording, 15.3 s
+[Voiceover] Scene 27: your recording, 12.3 s
+[Voiceover] Scene 28: your recording, 13.8 s
+[Voiceover] Scene 29: your recording, 9.0 s
+[Voiceover] Scene 30: your recording, 12.2 s
+[Voiceover] Scene 31: your recording, 17.4 s
+[Voiceover] Scene 32: your recording, 17.1 s
+[Voiceover] Scene 33: your recording, 10.4 s
+[Voiceover] Scene 34: your recording, 18.6 s
+[Voiceover] Scene 35: your recording, 11.1 s
+[Voiceover] Scene 36: your recording, 7.9 s
+[Voiceover] Scene 37: your recording, 8.9 s
+[Voiceover] Scene 38: your recording, 14.4 s
+[Voiceover] Scene 39: your recording, 18.1 s
+[Voiceover] Scene 40: your recording, 14.2 s
+[Voiceover] Scene 41: your recording, 14.9 s
+[Voiceover] Beat durations locked to audio timings in story.json.
+[Base map] Drawn per frame (meta base_mosaic: false)
+[Render] 2 parallel workers drawing 15321 frames for 41 beats at 60fps...
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Kharkiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Chernihiv
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kherson
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kherson
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kherson
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kherson
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kherson
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Zaporizhzhia
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Luhansk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Donetsk
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Mariupol
+[Layout QA] Town label left out (no clear spot): Kyiv
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=13628, pipe_handle=1008)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\process.py", line 338, in _bootstrap
+    util._flush_std_streams()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\util.py", line 565, in _flush_std_streams
+    sys.stdout.flush()
+    ~~~~~~~~~~~~~~~~^^
+OSError: [Errno 28] No space left on device
+Exception ignored while flushing sys.stdout:
+OSError: [Errno 28] No space left on device
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\PIL\ImageFile.py", line 669, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^
+AttributeError: '_idat' object has no attribute 'fileno'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\PIL\Image.py", line 2712, in save
+    save_handler(self, fp, filename)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1560, in _save
+    ImageFile._save(
+    ~~~~~~~~~~~~~~~^
+        single_im,
+        ^^^^^^^^^^
+        cast("IO[bytes]", _idat(fp, chunk)),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        [ImageFile._Tile("zip", (0, 0, *single_im.size), 0, rawmode)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\PIL\ImageFile.py", line 673, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\PIL\ImageFile.py", line 700, in _encode_tile
+    fp.write(data)
+    ~~~~~~~~^^^^^^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1165, in write
+    self.chunk(self.fp, b"IDAT", data)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1152, in putchunk
+    fp.write(byte_data)
+    ~~~~~~~~^^^^^^^^^^^
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\process.py", line 204, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "D:\era-overlay-studio_for claude\build_full_video.py", line 355, in render_frames_chunk
+    render_beat_frame(story, st, p["palette"], os.path.join(p["frames_dir"], f"f_{i:04d}.png"),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      progress=t, gis_dir=p["gis_dir"], base=p["base"])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\era-overlay-studio_for claude\engine\renderer.py", line 1302, in render_beat_frame
+    fig.savefig(out_png, dpi=100, pil_kwargs={"compress_level": 1})
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\matplotlib\figure.py", line 3515, in savefig
+    self.canvas.print_figure(fname, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\matplotlib\backend_bases.py", line 2289, in print_figure
+    result = print_method(
+        filename,
+    ...<3 lines>...
+        bbox_inches_restore=_bbox_inches_restore,
+        **kwargs)
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\matplotlib\backend_bases.py", line 2146, in <lambda>
+    print_method = functools.wraps(meth)(lambda *args, **kwargs: meth(
+                                                                 ~~~~^
+        *args, **{k: v for k, v in kwargs.items() if k not in skip}))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\matplotlib\backends\backend_agg.py", line 537, in print_png
+    self._print_pil(filename_or_obj, "png", pil_kwargs, metadata)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\matplotlib\backends\backend_agg.py", line 486, in _print_pil
+    mpl.image.imsave(
+    ~~~~~~~~~~~~~~~~^
+        filename_or_obj, self.buffer_rgba(), format=fmt, origin="upper",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dpi=self.figure.dpi, metadata=metadata, pil_kwargs=pil_kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\matplotlib\image.py", line 1729, in imsave
+    image.save(fname, **pil_kwargs)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\era-overlay-studio_for claude\.venv\Lib\site-packages\PIL\Image.py", line 2715, in save
+    fp.close()
+    ~~~~~~~~^^
+OSError: [Errno 28] No space left on device
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\era-overlay-studio_for claude\build_full_video.py", line 728, in <module>
+    main()
+    ~~~~^^
+  File "D:\era-overlay-studio_for claude\build_full_video.py", line 651, in main
+    list(pool.map(render_frames_chunk, tasks))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\process.py", line 713, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+OSError: [Errno 28] No space left on device
+EXIT 1

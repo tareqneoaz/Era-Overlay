@@ -1,0 +1,2305 @@
+{
+  "meta": {
+    "title": "The Russia-Ukraine War, Month by Month (24 February 2022 - 16 November 2026)",
+    "unit_scale": 1,
+    "unit_label": "Who holds the ground",
+    "fps": 60,
+    "master_bbox": [
+      21.6,
+      43.8,
+      41.2,
+      53.0
+    ],
+    "map_style": "satellite",
+    "satellite_source": "nasa",
+    "satellite_grade": "natural",
+    "base_mosaic": false,
+    "satellite_tiles": [
+      {
+        "bbox": [
+          36.2,
+          47.2,
+          39.4,
+          49.6
+        ],
+        "px": 6000
+      },
+      {
+        "bbox": [
+          28.4,
+          49.4,
+          33.2,
+          52.1
+        ],
+        "px": 5000
+      },
+      {
+        "bbox": [
+          33.4,
+          48.3,
+          39.8,
+          52.3
+        ],
+        "px": 6000
+      },
+      {
+        "bbox": [
+          30.0,
+          44.3,
+          38.6,
+          48.9
+        ],
+        "px": 6500
+      }
+    ],
+    "region_label": "UKRAINE · RECOGNISED BORDERS",
+    "minimap_bbox": [
+      12.0,
+      40.0,
+      52.0,
+      60.0
+    ],
+    "clock": "days",
+    "day_label": "Day {n} of the full-scale invasion",
+    "day_one": "2022-02-24",
+    "territory": {
+      "bbox": [
+        22.0,
+        44.2,
+        40.4,
+        52.5
+      ],
+      "res": 0.01,
+      "start": "2022-02-24"
+    },
+    "palette": {
+      "faction_primary_navy": "#4D8DFF",
+      "faction_tertiary_slate": "#F0473E"
+    },
+    "intro_zoom": 1.15,
+    "voice": "import",
+    "sound_style": "punchy",
+    "hook": {
+      "kicker": "24 February 2022 · Ukraine",
+      "count_to": 1727,
+      "count_label": "days of full-scale war, to 16 November 2026",
+      "line": "The front line is still moving.",
+      "narration": "One thousand, seven hundred and twenty-seven days. That is how long the war had run by the sixteenth of November, 2026, counting from the first day of Russia's full-scale invasion. This is how the front line moved, month by month."
+    },
+    "opening": {
+      "kicker": "24 February 2022 – 16 November 2026",
+      "title": "UKRAINE",
+      "subtitle": "The front line of the war, month by month"
+    },
+    "closing": {
+      "stat": "About 1 in 5",
+      "stat_detail": "of Ukraine held by Russia on 16 November 2026",
+      "question": "Which war should we map next?",
+      "prompt": "Tell us in the comments.",
+      "cta": "History mapped on its real clock, on the real ground.",
+      "tagline": "History mapped on its real clock, layer by layer."
+    },
+    "pronunciations": {},
+    "loss_note": "Territorial control is drawn from VIINA (Zhukov & Ayers, University of Michigan), which combines DeepStateMap, ISW and Wikipedia maps by majority vote; each daily map describes the end of its day, boundaries between days are interpolated for animation and are approximate, especially in grey zones. Contains information from VIINA (Zhukov & Ayers), made available under the Open Database License (ODbL); the monthly control file derived for this film is available on request under the same licence. Shading covers Ukraine only: ground Ukraine held in Russia's Kursk region (Aug 2024 - spring 2025) is shown by arrows, not shading. The share of territory held is our own calculation from VIINA (about 20% on 16 Nov 2026; DeepState 19.25% on 1 Jan 2026). \"Claims\" are statements by Russia's or Ukraine's government not independently confirmed at the time; where analysts (ISW, DeepState) disagree, the film says so. No running casualty counter: military casualty estimates (CSIS; Mediazona/BBC Russian; official statements) differ widely. Civilian figures are UN-verified minimums (OHCHR, to 31 Oct 2026: 17,994 killed, 57,854 injured); the UN says the real toll is considerably higher. Satellite imagery: NASA Blue Marble and NASA/USGS Landsat WELD (public domain), from about 2000-2004, so it shows the Kakhovka reservoir that drained after June 2023 and not today's landscape. Borders: Natural Earth (public domain), internationally recognised borders. Place positions: OpenStreetMap contributors (ODbL). Quotes: official English translations from kremlin.ru and the US Government Publishing Office; Zelensky's 25 Feb 2022 words and Zaluzhnyi's 2023 interview in press translation as marked. Portraits (Wikimedia Commons): Vladimir Putin, Presidential Executive Office of Russia (kremlin.ru), CC BY 4.0; Volodymyr Zelensky, Office of the President of Ukraine (president.gov.ua), CC BY 4.0; Valerii Zaluzhnyi, Armed Forces of Ukraine (mil.gov.ua), CC BY 4.0; Oleksandr Syrskyi, Office of the President of Ukraine, CC0; Valery Gerasimov, Press Service of the President of Russia (kremlin.ru), CC BY 4.0. Events after June 2025 are based on contemporary reporting (Reuters, AP, BBC, Al Jazeera, Kyiv Independent, Meduza and others) and may be revised.",
+    "youtube": {
+      "titles": [
+        "How Russia Came to Hold One Fifth of Ukraine",
+        "Russia Held a Quarter of Ukraine Within One Month",
+        "Ukraine Won Back Kherson Yet Russia Holds More Now"
+      ],
+      "description_top": "From 24 February 2022 to 16 November 2026: the whole Russia-Ukraine war on one map, month by month. Russia held about 7% of Ukraine before the full-scale invasion, about a quarter within a month, and about one fifth by November 2026. The shaded ground comes from daily control data for some 33,000 Ukrainian places, drawn on real satellite imagery, with the dates, claims and quotes sourced below.\n\nWhere Russia's and Ukraine's governments disagree, the film says who claims what. No running casualty counter: estimates differ too widely.",
+      "chapter_intro": "1,727 days",
+      "chapters": [
+        [
+          0,
+          "The eve of the invasion"
+        ],
+        [
+          1,
+          "24 February 2022"
+        ],
+        [
+          3,
+          "Kherson and Mariupol"
+        ],
+        [
+          5,
+          "The high-water mark"
+        ],
+        [
+          6,
+          "Withdrawal from the north"
+        ],
+        [
+          10,
+          "The Kharkiv counteroffensive"
+        ],
+        [
+          11,
+          "Annexation claims"
+        ],
+        [
+          13,
+          "Kherson retaken"
+        ],
+        [
+          14,
+          "Bakhmut"
+        ],
+        [
+          15,
+          "The dam and the mutiny"
+        ],
+        [
+          18,
+          "The 2023 counteroffensive"
+        ],
+        [
+          20,
+          "Avdiivka"
+        ],
+        [
+          22,
+          "Into Russia: Kursk"
+        ],
+        [
+          24,
+          "2025: Washington, Istanbul, Alaska"
+        ],
+        [
+          29,
+          "Kupiansk, Pokrovsk, Siversk"
+        ],
+        [
+          31,
+          "2026: talks and counter-attacks"
+        ],
+        [
+          34,
+          "Strikes and truces"
+        ],
+        [
+          39,
+          "Where it stands"
+        ]
+      ],
+      "chapter_outro": "What should we map next?",
+      "description_body": "Era Overlay maps history on its real clock, layer by layer: the real ground, the moves on it, and the clock always running. This film covers an ongoing war; events after June 2025 are based on contemporary reporting and may be revised. The shading shows Ukraine only, so ground Ukraine held inside Russia's Kursk region is shown by arrows. If you spot a date, a place or a claim that should be corrected, reply with a source and verified fixes will be noted here.",
+      "sources": [
+        "• Territorial control: VIINA 2.0, Zhukov & Ayers (2023), University of Michigan (https://github.com/zhukovyuri/VIINA). Contains information from VIINA, made available under the Open Database License (ODbL); the monthly control file derived for this film is available on request under the same licence.",
+        "• Britannica: Russia-Ukraine War · Wikipedia: Russian invasion of Ukraine and the battle pages named in the film",
+        "• Institute for the Study of War (ISW), daily assessments · DeepStateMap",
+        "• Watling & Reynolds, Preliminary Lessons in Conventional Warfighting from Russia's Invasion of Ukraine, RUSI, 2022",
+        "• Official English translations: kremlin.ru (24 Feb 2022, 30 Sep 2022, 24 Jun 2023) · US Government Publishing Office (15 Aug 2025) · UN General Assembly resolution ES-11/1",
+        "• UN OHCHR, civilian casualties in Ukraine, update to 31 October 2026",
+        "• Reporting: Reuters, AP, BBC, Al Jazeera, NPR, CNN, Kyiv Independent, Ukrainska Pravda, Meduza, The Moscow Times, Euronews, The New York Times, The Economist",
+        "• Portraits (Wikimedia Commons): Vladimir Putin and Valery Gerasimov, kremlin.ru (CC BY 4.0); Volodymyr Zelensky, Office of the President of Ukraine (CC BY 4.0); Oleksandr Syrskyi, Office of the President of Ukraine (CC0); Valerii Zaluzhnyi, Armed Forces of Ukraine (CC BY 4.0). In the thumbnails, the Putin and Zelensky photos are cut out from their backgrounds and colour-adjusted",
+        "• Map: NASA Blue Marble and NASA/USGS Landsat WELD imagery, about 2000-2004 (public domain; it still shows the Kakhovka reservoir, drained in 2023); borders Natural Earth (public domain); places © OpenStreetMap contributors (ODbL)"
+      ],
+      "hashtags": [
+        "#Ukraine",
+        "#WarMap",
+        "#History"
+      ],
+      "tags": [
+        "russia ukraine war map",
+        "ukraine war map",
+        "russia ukraine war",
+        "ukraine war",
+        "war in ukraine",
+        "ukraine front line",
+        "ukraine war explained",
+        "russian invasion of ukraine",
+        "ukraine war 2022",
+        "ukraine war 2026",
+        "kharkiv counteroffensive",
+        "kherson",
+        "bakhmut",
+        "pokrovsk",
+        "kursk incursion",
+        "mariupol",
+        "month by month",
+        "animated war map",
+        "satellite map",
+        "history documentary"
+      ],
+      "pinned_comment": "Before February 2022, Russia already held about 7% of Ukraine. A month into the invasion it held about a quarter; by November 2026, about one fifth. The map is drawn from daily control data for some 33,000 places (VIINA), so every shaded patch has a date behind it.\n\nWhich moment changed the war most, in your view? And which war should we map next?",
+      "category": "Education",
+      "playlist": "Wars mapped month by month"
+    },
+    "hook_vo": "projects\\russia_ukraine_war\\audio\\vo\\hook.mp3",
+    "hook_sec": 16.23
+  },
+  "thumbnails": {
+    "frame_sec": 200,
+    "focus": [
+      1200,
+      560
+    ],
+    "zoom": 1.3,
+    "a_big": "1,727 DAYS",
+    "a_banner": "ABOUT 1 IN 5 HELD",
+    "a_small": "The front line, month by month",
+    "b_date": "16 Nov 2026",
+    "b_time": "DAY 1,727",
+    "b_banner": "UKRAINE WAR MAP"
+  },
+  "roads": [],
+  "settlements": [
+    {
+      "name": "Kyiv",
+      "coordinates": [
+        30.5241,
+        50.45
+      ],
+      "major": true
+    },
+    {
+      "name": "Kharkiv",
+      "coordinates": [
+        36.231,
+        49.9923
+      ],
+      "major": true
+    },
+    {
+      "name": "Odesa",
+      "coordinates": [
+        30.7323,
+        46.4843
+      ],
+      "major": true
+    },
+    {
+      "name": "Dnipro",
+      "coordinates": [
+        35.0418,
+        48.468
+      ],
+      "major": true
+    },
+    {
+      "name": "Zaporizhzhia",
+      "coordinates": [
+        35.1183,
+        47.8508
+      ],
+      "major": true
+    },
+    {
+      "name": "Kherson",
+      "coordinates": [
+        32.6144,
+        46.6401
+      ],
+      "major": true
+    },
+    {
+      "name": "Mariupol",
+      "coordinates": [
+        37.55,
+        47.0958
+      ],
+      "major": true
+    },
+    {
+      "name": "Donetsk",
+      "coordinates": [
+        37.8013,
+        48.0159
+      ],
+      "major": true
+    },
+    {
+      "name": "Luhansk",
+      "coordinates": [
+        39.2973,
+        48.5717
+      ],
+      "major": false,
+      "max_view": 9.0
+    },
+    {
+      "name": "Siversk",
+      "coordinates": [
+        38.0902,
+        48.8676
+      ],
+      "major": false,
+      "max_view": 3.5
+    },
+    {
+      "name": "Lysychansk",
+      "coordinates": [
+        38.4286,
+        48.9173
+      ],
+      "major": false,
+      "max_view": 3.0
+    },
+    {
+      "name": "Chernihiv",
+      "coordinates": [
+        31.2943,
+        51.4941
+      ],
+      "major": false,
+      "max_view": 9.0
+    },
+    {
+      "name": "Sumy",
+      "coordinates": [
+        34.8028,
+        50.912
+      ],
+      "major": false,
+      "max_view": 9.0
+    },
+    {
+      "name": "Melitopol",
+      "coordinates": [
+        35.3827,
+        46.8467
+      ],
+      "major": false,
+      "max_view": 9.0
+    },
+    {
+      "name": "Sevastopol",
+      "coordinates": [
+        33.5221,
+        44.6054
+      ],
+      "major": false,
+      "max_view": 9.0
+    },
+    {
+      "name": "Izium",
+      "coordinates": [
+        37.2784,
+        49.1913
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Kupiansk",
+      "coordinates": [
+        37.6142,
+        49.7133
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Balakliia",
+      "coordinates": [
+        36.8398,
+        49.4521
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Lyman",
+      "coordinates": [
+        37.8168,
+        48.9801
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Sievierodonetsk",
+      "coordinates": [
+        38.4936,
+        48.9479
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Bakhmut",
+      "coordinates": [
+        38.0021,
+        48.5894
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Avdiivka",
+      "coordinates": [
+        37.7467,
+        48.1339
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Pokrovsk",
+      "coordinates": [
+        37.1772,
+        48.2771
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Kramatorsk",
+      "coordinates": [
+        37.5844,
+        48.7389
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Kostiantynivka",
+      "coordinates": [
+        37.6924,
+        48.5349
+      ],
+      "major": false,
+      "max_view": 3.0
+    },
+    {
+      "name": "Vuhledar",
+      "coordinates": [
+        37.2461,
+        47.781
+      ],
+      "major": false,
+      "max_view": 3.0
+    },
+    {
+      "name": "Oleshky",
+      "coordinates": [
+        32.722,
+        46.6261
+      ],
+      "major": false,
+      "max_view": 3.5
+    },
+    {
+      "name": "Myrnohrad",
+      "coordinates": [
+        37.2591,
+        48.3079
+      ],
+      "major": false,
+      "max_view": 2.5
+    },
+    {
+      "name": "Selydove",
+      "coordinates": [
+        37.3018,
+        48.1478
+      ],
+      "major": false,
+      "max_view": 2.5
+    },
+    {
+      "name": "Kurakhove",
+      "coordinates": [
+        37.2826,
+        47.9835
+      ],
+      "major": false,
+      "max_view": 3.0
+    },
+    {
+      "name": "Vovchansk",
+      "coordinates": [
+        36.937,
+        50.2929
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Sudzha",
+      "coordinates": [
+        35.2709,
+        51.1906
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Kursk",
+      "coordinates": [
+        36.1922,
+        51.727
+      ],
+      "major": false,
+      "max_view": 9.0
+    },
+    {
+      "name": "Belgorod",
+      "coordinates": [
+        36.5873,
+        50.5956
+      ],
+      "major": false,
+      "max_view": 9.0
+    },
+    {
+      "name": "Robotyne",
+      "coordinates": [
+        35.8348,
+        47.4465
+      ],
+      "major": false,
+      "max_view": 3.5
+    },
+    {
+      "name": "Nova Kakhovka",
+      "coordinates": [
+        33.3567,
+        46.7583
+      ],
+      "major": false,
+      "max_view": 5.5
+    },
+    {
+      "name": "Huliaipole",
+      "coordinates": [
+        36.2657,
+        47.6655
+      ],
+      "major": false,
+      "max_view": 3.5
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": 1,
+      "datetime": "2022-02-23T22:00",
+      "camera_bbox": [
+        21.6,
+        43.8,
+        41.2,
+        53.0
+      ],
+      "narration_text": "On the twenty-third of February, 2022, Russia already holds part of Ukraine. Crimea was annexed in 2014. Parts of the Donbas have been run by Russian-backed forces since that year. Together, about seven percent of the country.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The eve of the invasion",
+        "body": "Crimea and parts of the Donbas, held since 2014: about 7% of Ukraine"
+      },
+      "sfx_cues": [
+        "bell_toll"
+      ],
+      "mood": "calm",
+      "duration_sec": 16.86,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Crimea",
+          "detail": "annexed by Russia, 2014",
+          "coordinates": [
+            34.2,
+            45.3
+          ]
+        },
+        {
+          "text": "Held since 2014",
+          "detail": "parts of Donetsk and Luhansk",
+          "coordinates": [
+            38.7,
+            48.2
+          ]
+        }
+      ],
+      "tts_input": "On the twenty-third of February, 2022, Russia already holds part of Ukraine. Crimea was annexed in 2014. Parts of the Donbas have been run by Russian-backed forces since that year. Together, about seven percent of the country.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_001.mp3",
+      "share_floor": true
+    },
+    {
+      "beat_id": 2,
+      "datetime": "2022-02-24T22:00",
+      "camera_bbox": [
+        21.6,
+        43.8,
+        41.2,
+        53.0
+      ],
+      "narration_text": "Before dawn on the twenty-fourth, Vladimir Putin goes on television. Missiles strike across Ukraine. Then Russian troops cross the border from Belarus, from Russia and from Crimea, on several axes at once.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Vladimir Putin · televised address · 24 Feb 2022",
+        "body": "I made a decision to carry out a special military operation.",
+        "citation": "Official English translation, kremlin.ru"
+      },
+      "sfx_cues": [
+        "cannon_salvo",
+        "marching_drums"
+      ],
+      "mood": "battle",
+      "duration_sec": 16.09,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              30.1,
+              51.5
+            ],
+            [
+              30.15,
+              50.78
+            ]
+          ],
+          "curve": 0.1,
+          "label": "From Belarus"
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              32.0,
+              51.9
+            ],
+            [
+              31.35,
+              51.55
+            ]
+          ],
+          "curve": 0.1
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              35.6,
+              51.3
+            ],
+            [
+              34.95,
+              50.95
+            ]
+          ],
+          "curve": 0.1
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              36.75,
+              50.45
+            ],
+            [
+              36.35,
+              50.08
+            ]
+          ],
+          "curve": 0.1
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              38.6,
+              48.2
+            ],
+            [
+              37.9,
+              47.5
+            ]
+          ],
+          "curve": 0.1
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              33.72,
+              46.15
+            ],
+            [
+              32.9,
+              46.6
+            ]
+          ],
+          "curve": 0.1,
+          "label": "From Crimea"
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              34.75,
+              46.2
+            ],
+            [
+              35.3,
+              46.75
+            ]
+          ],
+          "curve": 0.1
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "climax": true,
+      "tts_pause_before": 0.4,
+      "portrait": {
+        "img": "projects\\russia_ukraine_war\\research\\images\\portraits\\putin.png",
+        "name": "Vladimir Putin",
+        "role": "President of Russia"
+      },
+      "tts_input": "Before dawn on the twenty-fourth, Vladimir Putin goes on television. Missiles strike across Ukraine. Then Russian troops cross the border from Belarus, from Russia and from Crimea, on several axes at once.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_002.mp3"
+    },
+    {
+      "beat_id": 3,
+      "datetime": "2022-02-25T22:00",
+      "camera_bbox": [
+        28.8,
+        49.6,
+        32.6,
+        51.9
+      ],
+      "narration_text": "Russian airborne troops land at Hostomel airport, just outside Kyiv, and take it on the second day. On the twenty-fifth, President Volodymyr Zelensky records a video outside his office in central Kyiv.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Volodymyr Zelensky · video from central Kyiv · 25 Feb 2022",
+        "body": "We are all here.",
+        "citation": "Press translation (The New York Times); official English not available"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "duration_sec": 14.14,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            30.1909,
+            50.6048
+          ]
+        }
+      ],
+      "callouts": [],
+      "tts_pause_before": 0.4,
+      "portrait": {
+        "img": "projects\\russia_ukraine_war\\research\\images\\portraits\\zelensky.png",
+        "name": "Volodymyr Zelensky",
+        "role": "President of Ukraine"
+      },
+      "stamp": {
+        "name": "Kyiv",
+        "coordinates": [
+          30.5241,
+          50.45
+        ]
+      },
+      "tts_input": "Russian airborne troops land at Hostomel airport, just outside Kyiv, and take it on the second day. On the twenty-fifth, President Volodymyr Zelensky records a video outside his office in central Kyiv.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_003.mp3"
+    },
+    {
+      "beat_id": 4,
+      "datetime": "2022-03-02T22:00",
+      "camera_bbox": [
+        31.0,
+        45.7,
+        35.8,
+        48.0
+      ],
+      "narration_text": "In the south, troops from Crimea take Melitopol with little fighting. On the second of March they enter Kherson. So far, it is the only regional capital Russia has taken in this war.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Kherson falls",
+        "body": "So far the only regional capital Russia has taken"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "duration_sec": 12.69,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              33.4,
+              46.2
+            ],
+            [
+              32.75,
+              46.62
+            ]
+          ],
+          "curve": 0.1
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "In the south, troops from Crimea take Melitopol with little fighting. On the second of March they enter Kherson. So far, it is the only regional capital Russia has taken in this war.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_004.mp3"
+    },
+    {
+      "beat_id": 5,
+      "datetime": "2022-03-16T22:00",
+      "camera_bbox": [
+        36.2,
+        46.6,
+        38.6,
+        47.8
+      ],
+      "narration_text": "Mariupol, on the Sea of Azov, is under siege. On the sixteenth of March, an air strike hits the city's drama theatre, where civilians are sheltering. Estimates of the dead run as high as about six hundred.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The siege of Mariupol",
+        "body": "The drama theatre, a shelter, is struck on 16 March"
+      },
+      "sfx_cues": [
+        "cannon_salvo",
+        "bell_toll"
+      ],
+      "mood": "battle",
+      "duration_sec": 12.97,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            37.5486,
+            47.096
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Mariupol",
+        "coordinates": [
+          37.55,
+          47.0958
+        ]
+      },
+      "tts_input": "Mariupol, on the Sea of Azov, is under siege. On the sixteenth of March, an air strike hits the city's drama theatre, where civilians are sheltering. Estimates of the dead run as high as about six hundred.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_005.mp3"
+    },
+    {
+      "beat_id": 6,
+      "datetime": "2022-03-22T22:00",
+      "camera_bbox": [
+        21.6,
+        43.8,
+        41.2,
+        53.0
+      ],
+      "narration_text": "By late March, Russia holds about a quarter of Ukraine, the most it has held at any point in the war. But Russian forces have not taken Kyiv, and the attack on Kharkiv has been repulsed.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The high-water mark",
+        "body": "About a quarter of Ukraine held; Kyiv and Kharkiv hold"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "duration_sec": 12.56,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "By late March, Russia holds about a quarter of Ukraine, the most it has held at any point in the war. But Russian forces have not taken Kyiv, and the attack on Kharkiv has been repulsed.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_006.mp3"
+    },
+    {
+      "beat_id": 7,
+      "datetime": "2022-04-02T22:00",
+      "camera_bbox": [
+        28.2,
+        48.8,
+        38.8,
+        52.6
+      ],
+      "narration_text": "Russia pulls its forces out of the Kyiv, Chernihiv and Sumy regions. In Bucha, the bodies of civilians are found after the troops leave.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Withdrawal from the north",
+        "body": "Bucha: civilians found killed after the withdrawal"
+      },
+      "sfx_cues": [
+        "bell_toll"
+      ],
+      "mood": "calm",
+      "duration_sec": 10.44,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              30.3,
+              50.75
+            ],
+            [
+              30.25,
+              51.45
+            ]
+          ],
+          "curve": 0.1,
+          "label": "Withdrawal"
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "Russia pulls its forces out of the Kyiv, Chernihiv and Sumy regions. In Bucha, the bodies of civilians are found after the troops leave.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_007.mp3"
+    },
+    {
+      "beat_id": 8,
+      "datetime": "2022-04-14T22:00",
+      "camera_bbox": [
+        30.2,
+        44.5,
+        38.4,
+        48.7
+      ],
+      "narration_text": "In the Black Sea, the cruiser Moskva, flagship of Russia's Black Sea Fleet, sinks on the fourteenth of April. Ukraine says two of its Neptune missiles hit her. Russia says a fire set off ammunition.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The Moskva sinks",
+        "body": "Ukraine: two Neptune missiles · Russia: a fire"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "duration_sec": 13.65,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Moskva",
+          "detail": "approx. position · hit 13 April, sank 14 April",
+          "coordinates": [
+            30.9251,
+            45.1787
+          ]
+        }
+      ],
+      "tts_input": "In the Black Sea, the cruiser Moskva, flagship of Russia's Black Sea Fleet, sinks on the fourteenth of April. Ukraine says two of its Neptune missiles hit her. Russia says a fire set off ammunition.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_008.mp3"
+    },
+    {
+      "beat_id": 9,
+      "datetime": "2022-05-20T22:00",
+      "camera_bbox": [
+        36.2,
+        46.6,
+        38.6,
+        47.8
+      ],
+      "narration_text": "In Mariupol, the last defenders hold out in the Azovstal steelworks. On the twentieth of May, they surrender. The siege is over.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Azovstal",
+        "body": "The last defenders of Mariupol surrender"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "duration_sec": 13.86,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            37.5991,
+            47.1062
+          ]
+        }
+      ],
+      "callouts": [],
+      "tts_input": "In Mariupol, the last defenders hold out in the Azovstal steelworks. On the twentieth of May, they surrender. The siege is over.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_009.mp3"
+    },
+    {
+      "beat_id": 10,
+      "datetime": "2022-07-03T22:00",
+      "camera_bbox": [
+        35.6,
+        47.0,
+        40.4,
+        49.7
+      ],
+      "narration_text": "The fighting shifts to the Donbas. Sievierodonetsk falls in late June. On the third of July, Ukraine confirms its withdrawal from Lysychansk.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The battle for Luhansk region",
+        "body": "Sievierodonetsk falls; Ukraine leaves Lysychansk"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "duration_sec": 11.5,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            38.4286,
+            48.9173
+          ]
+        }
+      ],
+      "callouts": [],
+      "tts_input": "The fighting shifts to the Donbas. Sievierodonetsk falls in late June. On the third of July, Ukraine confirms its withdrawal from Lysychansk.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_010.mp3"
+    },
+    {
+      "beat_id": 11,
+      "datetime": "2022-09-11T22:00",
+      "camera_bbox": [
+        34.6,
+        48.4,
+        39.6,
+        50.8
+      ],
+      "narration_text": "Then the map moves the other way. On the sixth of September, Ukraine attacks near Kharkiv. Balakliia, Izium and Kupiansk are retaken within days. About eight thousand eight hundred square kilometres in a week.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The Kharkiv counteroffensive",
+        "body": "About 8,800 km² retaken in a week"
+      },
+      "sfx_cues": [
+        "cannon_salvo",
+        "marching_drums"
+      ],
+      "mood": "battle",
+      "duration_sec": 16.19,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              36.5,
+              49.55
+            ],
+            [
+              37.55,
+              49.7
+            ]
+          ],
+          "curve": 0.1,
+          "route": true
+        },
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              36.85,
+              49.45
+            ],
+            [
+              37.25,
+              49.22
+            ]
+          ],
+          "curve": 0.1,
+          "route": true
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "climax": true,
+      "tts_input": "Then the map moves the other way. On the sixth of September, Ukraine attacks near Kharkiv. Balakliia, Izium and Kupiansk are retaken within days. About eight thousand eight hundred square kilometres in a week.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_011.mp3"
+    },
+    {
+      "beat_id": 12,
+      "datetime": "2022-09-30T22:00",
+      "camera_bbox": [
+        27.8,
+        44.0,
+        41.6,
+        52.6
+      ],
+      "narration_text": "On the twenty-first of September, Putin announces a partial mobilisation; his defence minister sets the target at three hundred thousand men. On the thirtieth of September he claims four Ukrainian regions for Russia, at a ceremony in the Kremlin.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Vladimir Putin · Kremlin ceremony · 30 Sep 2022",
+        "body": "…the people living in Lugansk and Donetsk, in Kherson and Zaporozhye have become our citizens, forever.",
+        "citation": "Official English translation, kremlin.ru"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "duration_sec": 17.44,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_pause_before": 0.4,
+      "tts_input": "On the twenty-first of September, Putin announces a partial mobilisation; his defence minister sets the target at three hundred thousand men. On the thirtieth of September he claims four Ukrainian regions for Russia, at a ceremony in the Kremlin.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_012.mp3"
+    },
+    {
+      "beat_id": 13,
+      "datetime": "2022-10-31T22:00",
+      "camera_bbox": [
+        27.8,
+        44.0,
+        41.6,
+        52.6
+      ],
+      "narration_text": "The next day, Ukraine retakes Lyman. Through the autumn, Russian missiles strike Ukraine's power grid and other civilian infrastructure.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Lyman retaken, 1 Oct; the grid under fire",
+        "body": "Missile strikes on the power grid through the autumn"
+      },
+      "sfx_cues": [
+        "winter_wind"
+      ],
+      "mood": "calm",
+      "duration_sec": 9.89,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            37.8168,
+            48.9801
+          ],
+          "label": "1 Oct"
+        }
+      ],
+      "callouts": [],
+      "tts_input": "The next day, Ukraine retakes Lyman. Through the autumn, Russian missiles strike Ukraine's power grid and other civilian infrastructure.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_013.mp3"
+    },
+    {
+      "beat_id": 14,
+      "datetime": "2022-11-11T22:00",
+      "camera_bbox": [
+        31.0,
+        45.7,
+        35.8,
+        48.0
+      ],
+      "narration_text": "Six weeks after the Kremlin ceremony, Russia announces it will leave Kherson. On the eleventh of November, Ukrainian troops enter the city. The Dnipro becomes the front line.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Kherson retaken",
+        "body": "Russian forces withdraw across the Dnipro"
+      },
+      "sfx_cues": [
+        "bell_toll"
+      ],
+      "mood": "battle",
+      "duration_sec": 13.0,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              32.8,
+              46.75
+            ],
+            [
+              33.2,
+              46.45
+            ]
+          ],
+          "curve": 0.1,
+          "label": "Withdrawal"
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "climax": true,
+      "stamp": {
+        "name": "Kherson",
+        "coordinates": [
+          32.6144,
+          46.6401
+        ]
+      },
+      "tts_input": "Six weeks after the Kremlin ceremony, Russia announces it will leave Kherson. On the eleventh of November, Ukrainian troops enter the city. The Dnipro becomes the front line.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_014.mp3"
+    },
+    {
+      "beat_id": 15,
+      "datetime": "2023-05-20T22:00",
+      "camera_bbox": [
+        37.2,
+        48.2,
+        38.8,
+        49.1
+      ],
+      "narration_text": "Winter turns into a grinding war of attrition. Russian forces take Soledar in mid-January; Ukraine confirms its withdrawal on the twenty-fifth. The Wagner mercenary group then pushes into Bakhmut. On the twentieth of May, Wagner's chief, Yevgeny Prigozhin, claims the town.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Bakhmut",
+        "body": "Wagner claims the town, 20 May 2023"
+      },
+      "sfx_cues": [
+        "cannon_salvo",
+        "musket_volley"
+      ],
+      "mood": "battle",
+      "duration_sec": 19.73,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            38.0672,
+            48.6957
+          ],
+          "label": "mid-Jan"
+        },
+        {
+          "coordinates": [
+            38.0021,
+            48.5894
+          ]
+        }
+      ],
+      "callouts": [],
+      "climax": true,
+      "stamp": {
+        "name": "Bakhmut",
+        "coordinates": [
+          38.0021,
+          48.5894
+        ]
+      },
+      "tts_input": "Winter turns into a grinding war of attrition. Russian forces take Soledar in mid-January; Ukraine confirms its withdrawal on the twenty-fifth. The Wagner mercenary group then pushes into Bakhmut. On the twentieth of May, Wagner's chief, Yevgeny Prigozhin, claims the town.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_015.mp3"
+    },
+    {
+      "beat_id": 16,
+      "datetime": "2023-06-06T22:00",
+      "camera_bbox": [
+        31.0,
+        45.7,
+        35.8,
+        48.0
+      ],
+      "narration_text": "In the early hours of the sixth of June, the Kakhovka dam on the Dnipro, held by Russian forces, is destroyed. The flood covers about six hundred and twenty square kilometres. Many experts concluded Russian forces likely blew it up. Russia denies this.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The Kakhovka dam",
+        "body": "Floods cover about 620 km² downstream"
+      },
+      "sfx_cues": [
+        "bell_toll"
+      ],
+      "mood": "calm",
+      "duration_sec": 21.59,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Kakhovka dam",
+          "detail": "destroyed 6 June 2023",
+          "coordinates": [
+            33.3668,
+            46.7806
+          ]
+        }
+      ],
+      "tts_input": "In the early hours of the sixth of June, the Kakhovka dam on the Dnipro, held by Russian forces, is destroyed. The flood covers about six hundred and twenty square kilometres. Many experts concluded Russian forces likely blew it up. Russia denies this.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_016.mp3"
+    },
+    {
+      "beat_id": 17,
+      "datetime": "2023-06-24T22:00",
+      "camera_bbox": [
+        27.8,
+        44.0,
+        41.6,
+        52.6
+      ],
+      "narration_text": "Weeks later, Wagner turns on Moscow. Its fighters seize Rostov-on-Don and drive north. Putin calls it treason. The column stops about two hundred kilometres from Moscow, after a deal brokered by Belarus's leader, Alexander Lukashenko.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Vladimir Putin · televised address · 24 Jun 2023",
+        "body": "This is a knife in the back of our country and our people.",
+        "citation": "Official English translation, kremlin.ru"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "duration_sec": 18.82,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              39.72,
+              47.25
+            ],
+            [
+              39.3,
+              51.9
+            ]
+          ],
+          "curve": 0.05,
+          "label": "Toward Moscow"
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "tts_pause_before": 0.4,
+      "tts_input": "Weeks later, Wagner turns on Moscow. Its fighters seize Rostov-on-Don and drive north. Putin calls it treason. The column stops about two hundred kilometres from Moscow, after a deal brokered by Belarus's leader, Alexander Lukashenko.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_017.mp3"
+    },
+    {
+      "beat_id": 18,
+      "datetime": "2023-08-23T22:00",
+      "camera_bbox": [
+        27.8,
+        44.0,
+        41.6,
+        52.6
+      ],
+      "narration_text": "Two months later, Prigozhin and nine others die when their plane crashes north-west of Moscow.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Prigozhin killed",
+        "body": "Plane crash in Tver region, 23 Aug 2023"
+      },
+      "sfx_cues": [
+        "bell_toll"
+      ],
+      "mood": "calm",
+      "duration_sec": 7.91,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "Two months later, Prigozhin and nine others die when their plane crashes north-west of Moscow.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_018.mp3"
+    },
+    {
+      "beat_id": 19,
+      "datetime": "2023-08-28T22:00",
+      "camera_bbox": [
+        34.4,
+        46.6,
+        37.2,
+        48.1
+      ],
+      "narration_text": "In the south, Ukraine's summer counteroffensive, launched in early June, retakes the village of Robotyne in late August. It retakes fourteen villages in all. By May 2025, Russia has taken all of them back.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The 2023 counteroffensive",
+        "body": "Robotyne retaken; 14 villages in all"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "duration_sec": 16.42,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              35.86,
+              47.62
+            ],
+            [
+              35.84,
+              47.46
+            ]
+          ],
+          "curve": 0.1,
+          "label": "Robotyne"
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            35.8348,
+            47.4465
+          ]
+        }
+      ],
+      "callouts": [],
+      "tts_input": "In the south, Ukraine's summer counteroffensive, launched in early June, retakes the village of Robotyne in late August. It retakes fourteen villages in all. By May 2025, Russia has taken all of them back.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_019.mp3"
+    },
+    {
+      "beat_id": 20,
+      "datetime": "2023-11-01T22:00",
+      "camera_bbox": [
+        34.4,
+        46.6,
+        37.2,
+        48.1
+      ],
+      "narration_text": "In November, Ukraine's commander-in-chief, Valerii Zaluzhnyi, tells The Economist that the war has reached a stalemate.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Gen. Valerii Zaluzhnyi · to The Economist · 1 Nov 2023",
+        "body": "Just like in the First World War we have reached the level of technology that puts us into a stalemate.",
+        "citation": "The Economist's English rendering, quoted by AP"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "duration_sec": 10.12,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_pause_before": 0.4,
+      "portrait": {
+        "img": "projects\\russia_ukraine_war\\research\\images\\portraits\\zaluzhnyi.png",
+        "name": "Valerii Zaluzhnyi",
+        "role": "Commander-in-chief of Ukraine's armed forces"
+      },
+      "tts_input": "In November, Ukraine's commander-in-chief, Valerii Zaluzhnyi, tells The Economist that the war has reached a stalemate.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_020.mp3"
+    },
+    {
+      "beat_id": 21,
+      "datetime": "2024-02-17T22:00",
+      "camera_bbox": [
+        36.4,
+        47.7,
+        38.4,
+        48.8
+      ],
+      "narration_text": "In February 2024, Zelensky replaces Zaluzhnyi with Oleksandr Syrskyi. Days later, Syrskyi orders his troops out of Avdiivka, beside Donetsk, to avoid encirclement.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Avdiivka",
+        "body": "Ukraine announces its withdrawal, 17 February 2024"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "duration_sec": 13.72,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            37.7467,
+            48.1339
+          ]
+        }
+      ],
+      "callouts": [],
+      "climax": true,
+      "portrait": {
+        "img": "projects\\russia_ukraine_war\\research\\images\\portraits\\syrskyi.png",
+        "name": "Oleksandr Syrskyi",
+        "role": "Commander-in-chief from Feb 2024"
+      },
+      "tts_input": "In February 2024, Zelensky replaces Zaluzhnyi with Oleksandr Syrskyi. Days later, Syrskyi orders his troops out of Avdiivka, beside Donetsk, to avoid encirclement.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_021.mp3"
+    },
+    {
+      "beat_id": 22,
+      "datetime": "2024-06-05T22:00",
+      "camera_bbox": [
+        34.6,
+        48.4,
+        39.6,
+        50.8
+      ],
+      "narration_text": "In May, Russia opens a new front north of Kharkiv, toward Vovchansk. By early June it has stalled.",
+      "bottom_card": {
+        "type": "event",
+        "header": "A new front at Kharkiv",
+        "body": "Russian attack toward Vovchansk from 10 May; stalled by early June"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "duration_sec": 8.91,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              36.95,
+              50.47
+            ],
+            [
+              36.94,
+              50.31
+            ]
+          ],
+          "curve": 0.1
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            36.937,
+            50.2929
+          ],
+          "label": "10 May"
+        }
+      ],
+      "callouts": [],
+      "tts_input": "In May, Russia opens a new front north of Kharkiv, toward Vovchansk. By early June it has stalled.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_022.mp3"
+    },
+    {
+      "beat_id": 23,
+      "datetime": "2024-08-13T22:00",
+      "camera_bbox": [
+        33.4,
+        50.0,
+        37.6,
+        52.1
+      ],
+      "narration_text": "In August, Ukraine strikes across the border into Russia's Kursk region. Within a week, Ukraine's commander-in-chief, Oleksandr Syrskyi, claims a thousand square kilometres.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Into Russia: Kursk",
+        "body": "Ukraine claims 1,000 km² within a week"
+      },
+      "sfx_cues": [
+        "cannon_salvo",
+        "marching_drums"
+      ],
+      "mood": "battle",
+      "duration_sec": 11.76,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              35.1,
+              50.95
+            ],
+            [
+              35.28,
+              51.2
+            ]
+          ],
+          "curve": 0.1,
+          "route": true
+        }
+      ],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Shading shows Ukraine only",
+          "detail": "ground taken in Russia is not shaded",
+          "coordinates": [
+            35.5,
+            51.33
+          ]
+        }
+      ],
+      "climax": true,
+      "stamp": {
+        "name": "Sudzha",
+        "coordinates": [
+          35.2709,
+          51.1906
+        ]
+      },
+      "tts_input": "In August, Ukraine strikes across the border into Russia's Kursk region. Within a week, Ukraine's commander-in-chief, Oleksandr Syrskyi, claims a thousand square kilometres.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_023.mp3"
+    },
+    {
+      "beat_id": 24,
+      "datetime": "2025-01-06T22:00",
+      "camera_bbox": [
+        36.4,
+        47.7,
+        38.4,
+        48.8
+      ],
+      "narration_text": "Meanwhile, Russia keeps advancing in the Donbas. Vuhledar falls in October, then Selydove. In January 2025, Russia announces the capture of Kurakhove.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The slow advance",
+        "body": "Vuhledar, Selydove and Kurakhove fall"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "duration_sec": 13.09,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            37.2461,
+            47.781
+          ],
+          "label": "1 Oct 2024"
+        },
+        {
+          "coordinates": [
+            37.3018,
+            48.1478
+          ],
+          "label": "30 Oct 2024"
+        },
+        {
+          "coordinates": [
+            37.2826,
+            47.9835
+          ]
+        }
+      ],
+      "callouts": [],
+      "tts_input": "Meanwhile, Russia keeps advancing in the Donbas. Vuhledar falls in October, then Selydove. In January 2025, Russia announces the capture of Kurakhove.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_024.mp3"
+    },
+    {
+      "beat_id": 25,
+      "datetime": "2025-03-11T22:00",
+      "camera_bbox": [
+        21.6,
+        43.8,
+        41.2,
+        53.0
+      ],
+      "narration_text": "On the twenty-eighth of February, Zelensky's meeting with President Donald Trump at the White House ends abruptly. The United States pauses military aid and intelligence, until Ukraine accepts a US proposal for a thirty-day ceasefire on the eleventh of March.",
+      "bottom_card": {
+        "type": "event",
+        "header": "A rift in Washington",
+        "body": "US aid paused, then resumed after Jeddah, 11 March"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "duration_sec": 16.37,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "On the twenty-eighth of February, Zelensky's meeting with President Donald Trump at the White House ends abruptly. The United States pauses military aid and intelligence, until Ukraine accepts a US proposal for a thirty-day ceasefire on the eleventh of March.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_025.mp3"
+    },
+    {
+      "beat_id": 26,
+      "datetime": "2025-03-13T22:00",
+      "camera_bbox": [
+        33.4,
+        50.0,
+        37.6,
+        52.1
+      ],
+      "narration_text": "In Kursk, Russian troops, joined since November by some ten to eleven thousand North Korean soldiers, push into Sudzha. On the thirteenth of March, Russia claims the town. In April, Russia says the whole region is back. Ukraine disputes it.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Sudzha retaken",
+        "body": "Russia claims Sudzha, 13 March 2025"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "duration_sec": 17.37,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              35.6,
+              51.45
+            ],
+            [
+              35.3,
+              51.22
+            ]
+          ],
+          "curve": 0.1
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "In Kursk, Russian troops, joined since November by some ten to eleven thousand North Korean soldiers, push into Sudzha. On the thirteenth of March, Russia claims the town. In April, Russia says the whole region is back. Ukraine disputes it.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_026.mp3"
+    },
+    {
+      "beat_id": 27,
+      "datetime": "2025-05-16T22:00",
+      "camera_bbox": [
+        21.6,
+        43.8,
+        41.2,
+        53.0
+      ],
+      "narration_text": "In May, Russian and Ukrainian delegations meet face to face in Istanbul, for the first time since 2022. They agree only to swap a thousand prisoners each.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Talks in Istanbul",
+        "body": "First direct talks since 2022: a 1,000-for-1,000 prisoner exchange"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "duration_sec": 14.45,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "In May, Russian and Ukrainian delegations meet face to face in Istanbul, for the first time since 2022. They agree only to swap a thousand prisoners each.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_027.mp3"
+    },
+    {
+      "beat_id": 28,
+      "datetime": "2025-06-01T22:00",
+      "camera_bbox": [
+        21.6,
+        43.8,
+        41.2,
+        53.0
+      ],
+      "narration_text": "On the first of June, Ukrainian drones launched from trucks attack five air bases deep inside Russia. Ukraine says more than forty aircraft were hit. American officials put it at about twenty.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Operation Spiderweb",
+        "body": "Drones launched from trucks near five Russian air bases"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "calm",
+      "duration_sec": 15.86,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "On the first of June, Ukrainian drones launched from trucks attack five air bases deep inside Russia. Ukraine says more than forty aircraft were hit. American officials put it at about twenty.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_028.mp3"
+    },
+    {
+      "beat_id": 29,
+      "datetime": "2025-08-15T22:00",
+      "camera_bbox": [
+        27.8,
+        44.0,
+        41.6,
+        52.6
+      ],
+      "narration_text": "On the fifteenth of August, Trump meets Putin in Alaska. They talk for nearly three hours. There is no agreement.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Donald Trump · with Putin, Anchorage · 15 Aug 2025",
+        "body": "So there's no deal until there's a deal.",
+        "citation": "Remarks to the press, US Government Publishing Office"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "duration_sec": 11.53,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_pause_before": 0.4,
+      "tts_input": "On the fifteenth of August, Trump meets Putin in Alaska. They talk for nearly three hours. There is no agreement.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_029.mp3"
+    },
+    {
+      "beat_id": 30,
+      "datetime": "2025-11-20T22:00",
+      "camera_bbox": [
+        34.6,
+        48.4,
+        39.6,
+        50.8
+      ],
+      "narration_text": "In November, a new American peace plan is debated. On the twentieth, Russia's chief of the General Staff, Valery Gerasimov, tells Putin that Kupiansk has been taken. Ukraine denies it.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Kupiansk",
+        "body": "Russia claims the city; Ukraine denies it"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "duration_sec": 14.27,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            37.6142,
+            49.7133
+          ]
+        }
+      ],
+      "callouts": [],
+      "portrait": {
+        "img": "projects\\russia_ukraine_war\\research\\images\\portraits\\gerasimov.png",
+        "name": "Valery Gerasimov",
+        "role": "Chief of Russia's General Staff"
+      },
+      "tts_input": "In November, a new American peace plan is debated. On the twentieth, Russia's chief of the General Staff, Valery Gerasimov, tells Putin that Kupiansk has been taken. Ukraine denies it.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_030.mp3"
+    },
+    {
+      "beat_id": 31,
+      "datetime": "2025-12-23T22:00",
+      "camera_bbox": [
+        35.6,
+        47.0,
+        40.4,
+        49.7
+      ],
+      "narration_text": "On the first of December, Russia claims Pokrovsk. Ukraine says it still holds the north of the city. In mid-December, Ukraine counter-attacks in Kupiansk, and Zelensky films a message in the city. Ukraine holds it. On the twenty-third, Ukraine confirms it has withdrawn from Siversk.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Pokrovsk and Siversk",
+        "body": "Russia claims Pokrovsk; Ukraine leaves Siversk"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "duration_sec": 19.48,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            38.0902,
+            48.8676
+          ]
+        }
+      ],
+      "callouts": [],
+      "tts_input": "On the first of December, Russia claims Pokrovsk. Ukraine says it still holds the north of the city. In mid-December, Ukraine counter-attacks in Kupiansk, and Zelensky films a message in the city. Ukraine holds it. On the twenty-third, Ukraine confirms it has withdrawn from Siversk.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_031.mp3"
+    },
+    {
+      "beat_id": 32,
+      "datetime": "2026-01-24T22:00",
+      "camera_bbox": [
+        21.6,
+        43.8,
+        41.2,
+        53.0
+      ],
+      "narration_text": "In the winter of 2026, Russian strikes leave Kyiv in blackouts, and Ukraine declares an energy emergency. In Abu Dhabi, American, Ukrainian and Russian officials meet together for the first time. Russia demands that Ukraine leave the rest of the Donbas.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Winter talks in Abu Dhabi",
+        "body": "First three-way talks; no agreement"
+      },
+      "sfx_cues": [
+        "winter_wind"
+      ],
+      "mood": "calm",
+      "duration_sec": 19.17,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "In the winter of 2026, Russian strikes leave Kyiv in blackouts, and Ukraine declares an energy emergency. In Abu Dhabi, American, Ukrainian and Russian officials meet together for the first time. Russia demands that Ukraine leave the rest of the Donbas.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_032.mp3"
+    },
+    {
+      "beat_id": 33,
+      "datetime": "2026-01-28T22:00",
+      "camera_bbox": [
+        35.4,
+        47.2,
+        38.4,
+        48.9
+      ],
+      "narration_text": "Analysts later assess that by late January, Pokrovsk and neighbouring Myrnohrad had fallen, and Huliaipole to the south-west. Ukraine never announces a withdrawal from Pokrovsk.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Pokrovsk falls",
+        "body": "Captured by late January 2026 (ISW)"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "duration_sec": 12.48,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            37.1772,
+            48.2771
+          ]
+        },
+        {
+          "coordinates": [
+            36.2657,
+            47.6655
+          ],
+          "label": "Jan"
+        }
+      ],
+      "callouts": [],
+      "climax": true,
+      "stamp": {
+        "name": "Pokrovsk",
+        "coordinates": [
+          37.1772,
+          48.2771
+        ]
+      },
+      "tts_input": "Analysts later assess that by late January, Pokrovsk and neighbouring Myrnohrad had fallen, and Huliaipole to the south-west. Ukraine never announces a withdrawal from Pokrovsk.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_033.mp3"
+    },
+    {
+      "beat_id": 34,
+      "datetime": "2026-03-31T22:00",
+      "camera_bbox": [
+        34.4,
+        46.6,
+        37.2,
+        48.1
+      ],
+      "narration_text": "Then Ukraine strikes back in the south. After SpaceX cuts Russian access to Starlink on the first of February, Ukrainian troops retake villages on the border of the Dnipropetrovsk region. According to ISW, February and March are Ukraine's first months of net gain since the summer of 2023.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Counter-attacks in the south",
+        "body": "First months of net Ukrainian gain since 2023 (ISW)"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "duration_sec": 20.73,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              36.2,
+              48.05
+            ],
+            [
+              36.45,
+              47.85
+            ]
+          ],
+          "curve": 0.1
+        },
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              35.9,
+              47.95
+            ],
+            [
+              36.05,
+              47.78
+            ]
+          ],
+          "curve": 0.1
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "Then Ukraine strikes back in the south. After SpaceX cuts Russian access to Starlink on the first of February, Ukrainian troops retake villages on the border of the Dnipropetrovsk region. According to ISW, February and March are Ukraine's first months of net gain since the summer of 2023.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_034.mp3"
+    },
+    {
+      "beat_id": 35,
+      "datetime": "2026-05-14T22:00",
+      "camera_bbox": [
+        28.8,
+        49.6,
+        32.6,
+        51.9
+      ],
+      "narration_text": "Short truces at Easter and in May come and go. On the fourteenth of May, a Russian strike brings down part of an apartment block in Kyiv. Twenty-four people are killed, three of them children.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Strike on Kyiv",
+        "body": "24 killed in Darnytskyi district, 14 May 2026"
+      },
+      "sfx_cues": [
+        "bell_toll"
+      ],
+      "mood": "calm",
+      "duration_sec": 13.19,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "Short truces at Easter and in May come and go. On the fourteenth of May, a Russian strike brings down part of an apartment block in Kyiv. Twenty-four people are killed, three of them children.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_035.mp3"
+    },
+    {
+      "beat_id": 36,
+      "datetime": "2026-07-04T22:00",
+      "camera_bbox": [
+        37.2,
+        48.2,
+        38.8,
+        49.1
+      ],
+      "narration_text": "On the third of July, Russia claims Kostiantynivka. Zelensky calls it a lie. Through the summer, the town stays contested.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Kostiantynivka",
+        "body": "Russia claims the town; it remains contested"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "duration_sec": 10.02,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            37.6924,
+            48.5349
+          ],
+          "label": "3 Jul"
+        }
+      ],
+      "callouts": [],
+      "tts_input": "On the third of July, Russia claims Kostiantynivka. Zelensky calls it a lie. Through the summer, the town stays contested.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_036.mp3"
+    },
+    {
+      "beat_id": 37,
+      "datetime": "2026-07-22T22:00",
+      "camera_bbox": [
+        21.6,
+        43.8,
+        41.2,
+        53.0
+      ],
+      "narration_text": "In Kyiv, protests follow the dismissal of the defence minister, Mykhailo Fedorov. In late July, Zelensky replaces Syrskyi with Major General Mykhailo Drapatyi.",
+      "bottom_card": {
+        "type": "event",
+        "header": "A new commander",
+        "body": "Syrskyi replaced by Mykhailo Drapatyi"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "duration_sec": 10.95,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "In Kyiv, protests follow the dismissal of the defence minister, Mykhailo Fedorov. In late July, Zelensky replaces Syrskyi with Major General Mykhailo Drapatyi.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_037.mp3"
+    },
+    {
+      "beat_id": 38,
+      "datetime": "2026-10-14T22:00",
+      "camera_bbox": [
+        37.0,
+        48.55,
+        38.8,
+        49.45
+      ],
+      "narration_text": "North of Lyman, Ukrainian counter-attacks run from late May to mid-October. Ukraine says they retook two hundred and seventy-seven square kilometres and sixteen villages; an independent mapper puts it at up to two hundred and forty.",
+      "bottom_card": {
+        "type": "event",
+        "header": "North of Lyman",
+        "body": "Ukraine claims 277 km² and 16 villages; independent estimate up to 240 km²"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "duration_sec": 16.49,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              37.55,
+              49.25
+            ],
+            [
+              37.95,
+              49.15
+            ]
+          ],
+          "curve": 0.1
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "North of Lyman, Ukrainian counter-attacks run from late May to mid-October. Ukraine says they retook two hundred and seventy-seven square kilometres and sixteen villages; an independent mapper puts it at up to two hundred and forty.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_038.mp3"
+    },
+    {
+      "beat_id": 39,
+      "datetime": "2026-11-01T22:00",
+      "camera_bbox": [
+        31.0,
+        45.7,
+        35.8,
+        48.0
+      ],
+      "narration_text": "In October, Russia strikes the power grid again. Then, around Oleshky on the Dnipro, a ceasefire brokered by the United States holds from the twenty-seventh of October to the first of November. Reports call it the longest truce of the war. Nearly eight hundred people are evacuated.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The Oleshky truce",
+        "body": "27 October – 1 November 2026; nearly 800 evacuated"
+      },
+      "sfx_cues": [
+        "winter_wind"
+      ],
+      "mood": "calm",
+      "duration_sec": 20.21,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "stamp": {
+        "name": "Oleshky",
+        "coordinates": [
+          32.722,
+          46.6261
+        ]
+      },
+      "tts_input": "In October, Russia strikes the power grid again. Then, around Oleshky on the Dnipro, a ceasefire brokered by the United States holds from the twenty-seventh of October to the first of November. Reports call it the longest truce of the war. Nearly eight hundred people are evacuated.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_039.mp3"
+    },
+    {
+      "beat_id": 40,
+      "datetime": "2026-11-16T22:00",
+      "camera_bbox": [
+        21.6,
+        43.8,
+        41.2,
+        53.0
+      ],
+      "narration_text": "In Abu Dhabi, on the tenth and eleventh of November, Russia and Ukraine, with US mediators, agree in principle on a large prisoner exchange. There is no ceasefire. Russia still holds about one fifth of Ukraine.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Talks, but no ceasefire",
+        "body": "Abu Dhabi, 10–11 November 2026: a prisoner exchange agreed in principle"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "duration_sec": 16.33,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "In Abu Dhabi, on the tenth and eleventh of November, Russia and Ukraine, with US mediators, agree in principle on a large prisoner exchange. There is no ceasefire. Russia still holds about one fifth of Ukraine.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_040.mp3"
+    },
+    {
+      "beat_id": 41,
+      "datetime": "2026-11-16T23:00",
+      "camera_bbox": [
+        21.6,
+        43.8,
+        41.2,
+        53.0
+      ],
+      "narration_text": "The United Nations has verified the deaths of almost eighteen thousand civilians, and says the real toll is considerably higher. Estimates of the soldiers killed run into the hundreds of thousands, and differ widely. And the front line is still moving.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The cost",
+        "body": "UN-verified: 17,994 civilians killed, 57,854 injured (to 31 Oct 2026)"
+      },
+      "sfx_cues": [
+        "bell_toll"
+      ],
+      "mood": "calm",
+      "duration_sec": 17.03,
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_input": "The United Nations has verified the deaths of almost eighteen thousand civilians, and says the real toll is considerably higher. Estimates of the soldiers killed run into the hundreds of thousands, and differ widely. And the front line is still moving.",
+      "vo_file": "projects\\russia_ukraine_war\\audio\\vo\\beat_041.mp3"
+    }
+  ]
+}
