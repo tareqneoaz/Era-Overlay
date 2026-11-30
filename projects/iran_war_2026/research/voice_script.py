@@ -66,6 +66,10 @@ def main():
         f.write(STYLE + "\n")
     with open(os.path.join(OUT, "full_script.txt"), "w", encoding="utf-8") as f:
         f.write("\n<long pause>\n".join(parts) + "\n")
+    # Fallback without the [tone] tags, for a recording where the tags get read aloud
+    import re
+    with open(os.path.join(OUT, "full_script_plain.txt"), "w", encoding="utf-8") as f:
+        f.write(re.sub(r"\[[^\]]*\] ", "", "\n<long pause>\n".join(parts)) + "\n")
     with open(os.path.join(OUT, "scenes.json"), "w", encoding="utf-8") as f:
         json.dump(scenes, f, indent=2, ensure_ascii=False)
     words = sum(len(t.split()) for t in scenes.values())
