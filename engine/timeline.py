@@ -396,6 +396,17 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     if leave > 0:
         s["icons"] += [dict(ic, move=1.0, since=1e9, alpha=leave, hit=False) for ic in prev.get("icons", [])]
 
+    # Glowing line traces (engine/trace.py): draw on as the clock arrives, name pops in; fade at the next beat
+    s["traces"] = [dict(tr, t=1e9, alpha=0.35) for b in beats[:max(0, i - 1)] for tr in as_list(b.get("trace"))
+                   if tr.get("persist")]
+    if prev is not cur:
+        prev_fade = max(0.0, 1.0 - since / 1.0)
+        s["traces"] += [dict(tr, t=1e9, alpha=max(0.35 if tr.get("persist") else 0.0, prev_fade))
+                        for tr in as_list(prev.get("trace"))]
+    s["traces"] += [dict(tr, t=started - float(tr.get("start", 0.0)), alpha=1.0)
+                    for tr in as_list(cur.get("trace")) if started - float(tr.get("start", 0.0)) > 0]
+    s["_frame_seed"] = 0.0 if since >= 1e8 else since
+
     if leave > 0 and prev.get("bottom_card"):
         s["bottom_card"], s["card_alpha"] = prev["bottom_card"], leave
     else:
@@ -410,7 +421,7 @@ def opening_state(story, intro_zoom, scale_bbox):
     first["routes"], first["stamp_alpha"] = [], 0.0
     first["dead_alpha"], first["profile_alpha"] = 0.0, 0.0
     first["highlights"], first["highlight"], first["locate"] = [], None, None
-    first["icons"] = []
+    first["icons"], first["traces"], first["trace"] = [], [], None
     first["camera_bbox"] = scale_bbox(first["camera_bbox"], intro_zoom)
     if story.get("_timeline"):
         first["_drops"] = []

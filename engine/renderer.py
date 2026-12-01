@@ -481,7 +481,10 @@ def draw_callout(ax, placer, co, palette):
     inv = ax.transData.inverted()
     px, py = ax.transData.transform(co["coordinates"])
     rend = placer.renderer
-    title = ax.text(0, 0, co["text"].upper() if "label_font" in palette else co["text"], fontsize=19 if "label_font" in palette else 19,
+    # the title pops in with a small overshoot as the caption arrives (reference Short, 1 Dec 2026)
+    from engine.highlight import ease_out_back
+    pop = 0.7 + 0.3 * ease_out_back(a)
+    title = ax.text(0, 0, co["text"].upper() if "label_font" in palette else co["text"], fontsize=19 * pop,
                     fontweight="semibold" if "label_font" in palette else "bold",
                     **({"family": palette["label_font"]} if "label_font" in palette else {}),
                     color=palette.get("label_ink", palette.get("map_ink", palette["text_ink"])), alpha=a, zorder=9.2,
@@ -596,7 +599,7 @@ def draw_stamp(ax, placer, stamp, palette):
     ax.plot(*inv.transform((px, py)), marker="o", markersize=9 * max(0.0, ease_out_back(a)), color=red,
             markeredgecolor="#FFFFFF", markeredgewidth=2.0, alpha=min(1.0, a * 2), zorder=9.4)
     rend = placer.renderer
-    name = ax.text(0, 0, stamp["name"].upper(), fontsize=26, fontweight="bold", color=ink, alpha=a, zorder=9.4,
+    name = ax.text(0, 0, stamp["name"].upper(), fontsize=26 * (0.7 + 0.3 * ease_out_back(a)), fontweight="bold", color=ink, alpha=a, zorder=9.4,
                    ha="left", va="top", path_effects=shadow, **fam)
     sub = _fmt_coord(*stamp["coordinates"], approx=stamp.get("approx", False))
     if stamp.get("detail"):
@@ -914,6 +917,11 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         from engine.highlight import draw_highlight
         for hl in beat["highlights"]:
             draw_highlight(ax, hl, palette, gis_dir)
+    # Glowing line traces: a named river, border or front line draws itself on (engine/trace.py)
+    if beat.get("traces"):
+        from engine.trace import draw_trace
+        for tr in beat["traces"]:
+            draw_trace(ax, tr, palette, gis_dir, frame_seed=beat.get("_frame_seed", 0.0))
 
     # A place named by a caption card right now does not also show its static name next to it
     captioned = [c["coordinates"] for c in beat.get("callouts", []) if c.get("alpha", 1.0) > 0.05]

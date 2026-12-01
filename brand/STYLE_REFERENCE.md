@@ -140,3 +140,30 @@ weapon the sources name; illustrative positions disclosed in the description.
   waves of projectiles (2-3 s flights, contrails, flash + expanding ring on impact) launched once the camera has
   arrived, faint trails linking launch and target, ships with wakes and a slight bob, tanks with dust, smoke rising
   from hit ships.
+
+## Regions-of-Europe explainer Short (studied 2026-12-01)
+https://www.youtube.com/shorts/uQLT5aDBjIA (1:43, vertical, satellite map). Supplied by the owner "to take better
+animation style for future films".
+
+What it does: rapid region flashcards (a new coloured region and label every ~0.8 s); the Ural Mountains and the
+Ural River traced point by point as glowing lines (orange for the mountains, blue for the river) with labels fading
+in; Kazakhstan and Turkey split along that line; Europe lifted off a blueprint grid with a 3D drop shadow before
+Eurasia slides in around it; the Iron Curtain drawn in gold, the two sides filled blue and crimson, then the line
+"ignites" into a jittering fire glow; flag badges floating on each side; a 3D eraser wiping the line away; regions
+filling one by one with white labels popping in (scale 0 -> 108% -> 100% in 0.25 s); thick curved white arrows; a
+final pull-back to the whole patchwork.
+
+**Adopted (DONE, 1 Dec 2026)**
+- Glowing line trace (beat `trace`, `engine/trace.py`): rivers by name from Natural Earth, or any sourced line, in
+  the channel's colours by kind (river blue, border gold, front red, mountains amber), 1.8 s with a moving head, name
+  popping in when complete. This was backlog item 2 of the map-explainer Short ("glow-draw a feature as it is named").
+- Live front (`style: "fire"`): a flickering red-orange-pale core with slight jitter, redrawn every frame; for
+  contested lines only.
+- Lifted territory (`highlight.lift`): soft offset shadow, brighter fill, thin white rim (backlog item 1, "lift the
+  focus area"), without the blueprint grid.
+- Popping labels: map captions and stamp names scale in with a small overshoot.
+
+**Not adopted**
+- The blueprint grid background, the multi-colour region palette and rapid 0.8 s flashcards (off the channel's
+  look and pace for long films; flashcard pacing stays an option for Shorts, backlog item 4).
+- Flag badges (owner's no-flags decision) and the 3D eraser (a prop).

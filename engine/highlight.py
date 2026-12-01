@@ -113,6 +113,18 @@ def draw_highlight(ax, hl, palette, gis_dir):
         verts += list(r) + [r[0]]
         codes += [Path.MOVETO] + [Path.LINETO] * (len(r) - 1) + [Path.CLOSEPOLY]
     area = Path(np.asarray(verts), codes)
+    if hl.get("lift") and fill_a > 0.005:
+        # the territory lifts off the map: a soft dark shadow offset down-right under it (three stacked layers
+        # stand in for a blur), a brighter fill and a thin white rim (reference Short, 1 Dec 2026)
+        from matplotlib.transforms import Affine2D
+        k = fill_a / max(1e-6, float(hl.get("fill_alpha", 0.22)) * alpha)
+        for off, sa in ((6, 0.20), (11, 0.14), (16, 0.08)):
+            sh = PathPatch(area, facecolor="#0A1826", edgecolor="none", alpha=sa * k * alpha, zorder=3.25,
+                           transform=ax.transData + Affine2D().translate(off * 0.6, -off))
+            ax.add_patch(sh)
+        fill_a = min(0.6, fill_a * 1.5)
+        ax.add_patch(PathPatch(area, facecolor="none", edgecolor="#FFFFFF", linewidth=1.2, alpha=0.6 * k * alpha,
+                               zorder=3.55))
     if fill_a > 0.005:
         ax.add_patch(PathPatch(area, facecolor=fill_col, edgecolor="none", alpha=fill_a, zorder=3.3))
     flag = hl.get("flag")
