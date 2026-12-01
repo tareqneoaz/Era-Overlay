@@ -39,7 +39,7 @@ FOCUS = {
     2: (960, 520, 1000),      # Tehran, Day 1
     5: (1000, 560, 1500),     # Iran strikes back: Israel and the Gulf
     7: (1060, 470, 900),      # Hormuz stops
-    24: (960, 520, 1000),     # Kharg, 7 April
+    24: (866, 488, 560),      # Kharg, 7 April: close, so the island reads on a phone
     25: (960, 560, 1300),     # ceasefire, the region
     27: (1060, 500, 1000),    # the dual blockade
     31: (1060, 500, 1000),    # three ships attacked
