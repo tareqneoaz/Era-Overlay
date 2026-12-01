@@ -17,3 +17,5 @@ projects/*/shorts/
 projects/_tts_cache/
 projects/*/research/voice/samples/
 projects/*/previews/_thumb_source.png
+projects/*/shorts/_frames/
+projects/*/shorts/_tmp/
