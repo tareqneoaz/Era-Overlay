@@ -354,12 +354,11 @@ def draw_arrow(ax, placer, vec, color, palette):
         placer.block((route[-1][0] - 16, route[-1][1] - 16, route[-1][0] + 16, route[-1][1] + 16))
 
     flying = vec.get("icon") in ("missile", "drone", "jet")
-    if flying and progress > 0.02:
-        # Anything that flies leaves a thin trail instead of a bold arrow: the symbol itself is the head
-        part, _ = _cut_polyline(route, progress)
-        if len(part) >= 2:
-            ax.plot(*inv.transform(part).T, color=color, linewidth=3.0, alpha=0.9, solid_capstyle="round", zorder=7,
-                    path_effects=[pe.withStroke(linewidth=5.2, foreground=palette.get("figure_edge", "#FFFFFF"), alpha=0.55)])
+    if flying:
+        # Anything that flies is animated in real seconds: waves of projectiles with contrails, animated impacts,
+        # and a faint trail that keeps launch point and target linked (engine/war_icons.py)
+        from engine.war_icons import animate_flight
+        animate_flight(ax, vec, route, color, palette, _cut_polyline)
     elif progress > 0.02:
         part, total_len = _cut_polyline(route, progress)
         if len(part) >= 2:

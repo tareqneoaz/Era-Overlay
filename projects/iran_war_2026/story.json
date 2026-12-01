@@ -572,6 +572,15 @@
         ]
       },
       "climax": true,
+      "locate": {
+        "country": "Iran",
+        "wide": [
+          44.0,
+          25.0,
+          63.0,
+          39.8
+        ]
+      },
       "beat_id": 3,
       "duration_sec": 17.2,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_003.mp3",
@@ -674,9 +683,6 @@
           ]
         }
       ],
-      "highlight": {
-        "country": "Iran"
-      },
       "beat_id": 4,
       "duration_sec": 18.87,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_004.mp3",
@@ -1009,6 +1015,18 @@
           "drift": 0.0
         }
       ],
+      "locate": {
+        "country": [
+          "Iran",
+          "Oman"
+        ],
+        "wide": [
+          47.0,
+          23.2,
+          57.8,
+          30.6
+        ]
+      },
       "beat_id": 8,
       "duration_sec": 11.82,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_008.mp3",
@@ -1393,6 +1411,15 @@
         ],
         "detail": "about 90% of Iran's oil exports"
       },
+      "locate": {
+        "country": "Iran",
+        "wide": [
+          47.0,
+          23.2,
+          57.8,
+          30.6
+        ]
+      },
       "beat_id": 14,
       "duration_sec": 13.2,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_014.mp3",
@@ -1608,6 +1635,18 @@
         }
       ],
       "callouts": [],
+      "locate": {
+        "country": [
+          "Iran",
+          "Qatar"
+        ],
+        "wide": [
+          47.0,
+          23.2,
+          57.8,
+          30.6
+        ]
+      },
       "stamp": {
         "name": "South Pars",
         "coordinates": [
@@ -2166,6 +2205,15 @@
           33.8981
         ]
       },
+      "locate": {
+        "country": "Lebanon",
+        "wide": [
+          33.6,
+          29.2,
+          37.6,
+          34.9
+        ]
+      },
       "beat_id": 27,
       "duration_sec": 17.9,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_027.mp3",
@@ -2707,6 +2755,18 @@
         ]
       },
       "tts_pause_before": 0.6,
+      "locate": {
+        "country": [
+          "Iran",
+          "Oman"
+        ],
+        "wide": [
+          47.0,
+          23.2,
+          57.8,
+          30.6
+        ]
+      },
       "icons": [
         {
           "type": "tanker",

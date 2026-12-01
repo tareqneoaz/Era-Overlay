@@ -249,6 +249,25 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
         story["_cam_limits"] = [min(b[0] for b in boxes), min(b[1] for b in boxes),
                                 max(b[2] for b in boxes), max(b[3] for b in boxes)]
     s["camera_bbox"] = camera_path(prev["camera_bbox"], cur["camera_bbox"], move, story["_cam_limits"])
+    # "Locate" (beat key "locate": {"country": name or list, "wide": bbox}; owner request, 1 Dec 2026): the camera
+    # pulls out to a wide view of the country, its border draws itself on with the glow, then the camera zooms in
+    # on the place, where the stamp and captions pop in once it has landed.
+    loc = cur.get("locate")
+    locate_t, zoomed, zoom_k = None, 1.0, 1.0
+    if loc and prev is not cur:
+        wide = loc.get("wide") or cur["camera_bbox"]
+        sm = lambda v: v * v * (3.0 - 2.0 * v)
+        A, B, C = 0.30, 0.55, 0.88
+        if move < A:
+            s["camera_bbox"] = camera_path(prev["camera_bbox"], wide, sm(move / A), story["_cam_limits"])
+        elif move < B:
+            s["camera_bbox"] = list(wide)
+        else:
+            s["camera_bbox"] = camera_path(wide, cur["camera_bbox"], sm(min(1.0, (move - B) / (C - B))),
+                                           story["_cam_limits"])
+        locate_t = (move - (A - 0.02)) / (B - A + 0.02)          # 0..1 across the border phase
+        zoomed = max(0.0, min(1.0, (move - C) / 0.08))
+        zoom_k = max(0.0, min(1.0, (move - B) / (C - B)))         # the tint fades as the camera closes in
 
     prev_fac = {f["name"]: f for f in prev.get("factions", [])}
     for fac in s.get("factions", []):
@@ -289,8 +308,20 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
                 gone["opacity"] = (1.0 - move) * (0.25 if p.get("rout") else 1.0) * float(prev.get("troop_opacity", 1.0))                     * hop_troop_fade(prev["camera_bbox"], cur["camera_bbox"], move)
                 s["corps"].append(gone)
 
+    # Seconds into the beat and the length of its motion, so flying symbols launch once the camera has arrived
+    # and keep coming in waves until the beat ends (engine/war_icons.py)
+    move_dur = None
+    if since is not None and 0.0 < move < 1.0 and since > 0.05:
+        lo, hi = 0.0, 1.0
+        for _ in range(30):                                  # invert the smoothstep easing: t with 3t^2 - 2t^3 = move
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if mid * mid * (3 - 2 * mid) < move else (lo, mid)
+        move_dur = since / max(1e-3, (lo + hi) / 2)
     for v in s.get("vectors", []):
         v["progress"] = move
+        v["since"] = 1e9 if since is None else since
+        if move_dur:
+            v["move_dur"] = move_dur
 
     if not story.get("_timeline"):
         return s
@@ -323,12 +354,12 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     # A battle marker lands once the troops have mostly arrived, not while the attack is still on its way
     landed = min(arrive, max(0.0, min(1.0, (move - 0.6) / 0.2)))
     s["markers"] += [dict(m, alpha=landed, label=m.get("label", label_of(cur))) for m in cur.get("markers", [])]
-    s["callouts"] = [dict(c, alpha=arrive) for c in cur.get("callouts", [])]
+    s["callouts"] = [dict(c, alpha=min(arrive, zoomed)) for c in cur.get("callouts", [])]
     # Route trails: every earlier "route" move stays as a faint trail; this beat's draws itself with its arrow
     s["routes"] = [dict(v, progress=1.0, alpha=0.8) for b in beats[:i] for v in b.get("vectors", []) if v.get("route")]
     s["routes"] += [dict(v, progress=move, alpha=1.0, live=move < 0.999) for v in cur.get("vectors", []) if v.get("route")]
     # Location stamp lands with the clock, like the captions
-    s["stamp_alpha"] = arrive if cur.get("stamp") else 0.0
+    s["stamp_alpha"] = min(arrive, zoomed) if cur.get("stamp") else 0.0
     # Computed dead ground and the ridge-profile panel fade in with the clock and out at the next beat
     s["dead_alpha"] = arrive if cur.get("dead_ground") else (leave if prev.get("dead_ground") else 0.0)
     s["profile_alpha"] = arrive if cur.get("profile") else 0.0
@@ -339,22 +370,31 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     # fills; `t` is seconds since it started. It fades out over the next beat's first second, or with
     # "persist": true stays faintly (finished, no flag) for the rest of the film.
     as_list = lambda h: [] if not h else (h if isinstance(h, list) else [h])
+    loc_hl = lambda b: ([{"country": c} for c in as_list((b.get("locate") or {}).get("country"))]
+                        if b.get("locate") else [])
     started = since - (lead - 0.4)
     s["highlights"] = [dict(h, t=1e9, alpha=0.35) for b in beats[:max(0, i - 1)] for h in as_list(b.get("highlight"))
                        if h.get("persist")]
     if prev is not cur:
         prev_fade = max(0.0, 1.0 - since / 1.0)
         s["highlights"] += [dict(h, t=1e9, alpha=max(0.35 if h.get("persist") else 0.0, prev_fade))
-                            for h in as_list(prev.get("highlight"))]
+                            for h in as_list(prev.get("highlight")) + loc_hl(prev)]
     s["highlights"] += [dict(h, t=started - float(h.get("start", 0.0)), alpha=1.0)
                         for h in as_list(cur.get("highlight")) if started - float(h.get("start", 0.0)) > 0]
+    if loc:   # the locate border draws during the wide shot (2.6 s draw + 1 s fill across the border phase)
+        t_hl = 1e9 if locate_t is None else locate_t * 3.6
+        a_hl = 1.0 if locate_t is None else 1.0 - 0.8 * zoom_k
+        s["highlights"] += [dict(h, t=t_hl, alpha=a_hl) for h in loc_hl(cur) if t_hl > 0]
 
     # Placed war symbols (engine/war_icons.py) appear with the clock and drift along their heading as the beat
     # plays; a "hit" burst shows once the beat's markers have landed. The previous beat's fade out with its captions.
-    s["icons"] = [dict(ic, move=move, alpha=arrive, hit_alpha=landed if cur.get("markers") else arrive)
-                  for ic in cur.get("icons", [])]
+    # placed symbols appear once the camera is closing in (they are drawn at a fixed size: on a wide view in
+    # mid-flight they would pile up), and a hit lands at 55% of the beat's motion, with the place in frame
+    near = 1.0 if prev is cur else max(0.0, min(1.0, (move - 0.45) / 0.2))
+    s["icons"] = [dict(ic, move=move, since=since, alpha=min(arrive, near),
+                       **({"move_dur": move_dur} if move_dur else {})) for ic in cur.get("icons", [])]
     if leave > 0:
-        s["icons"] += [dict(ic, move=1.0, alpha=leave, hit_alpha=0.0) for ic in prev.get("icons", [])]
+        s["icons"] += [dict(ic, move=1.0, since=1e9, alpha=leave, hit=False) for ic in prev.get("icons", [])]
 
     if leave > 0 and prev.get("bottom_card"):
         s["bottom_card"], s["card_alpha"] = prev["bottom_card"], leave
@@ -369,7 +409,7 @@ def opening_state(story, intro_zoom, scale_bbox):
     first["corps"], first["vectors"], first["callouts"], first["markers"] = [], [], [], []
     first["routes"], first["stamp_alpha"] = [], 0.0
     first["dead_alpha"], first["profile_alpha"] = 0.0, 0.0
-    first["highlights"], first["highlight"] = [], None
+    first["highlights"], first["highlight"], first["locate"] = [], None, None
     first["icons"] = []
     first["camera_bbox"] = scale_bbox(first["camera_bbox"], intro_zoom)
     if story.get("_timeline"):

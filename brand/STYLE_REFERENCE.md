@@ -131,3 +131,12 @@ silhouettes in the army colours with white outlines, in the same family as the s
 - Sizes at 1080p: missile 40 px, drone 34, jet 46, warship 58, tanker 64, tank 38 (map scale, not real size).
 Kept within the channel's rules: no 3D props, no cartoon styling, every symbol tied to a sourced event and the kind of
 weapon the sources name; illustrative positions disclosed in the description.
+
+## Locate sequence and animated symbols (owner feedback, 2026-12-01)
+- "When pointing to any location, show the border line and glow, then zoom in on the location": beat `locate` pulls
+  the camera out to the country, draws its border with the gold glow and tint, then zooms in on the place, where the
+  stamp pops in. The tint fades to a trace on the way in so the close-up keeps its true colours.
+- "The war elements are like a still image": symbols are now animated in seconds, not by the beat's progress:
+  waves of projectiles (2-3 s flights, contrails, flash + expanding ring on impact) launched once the camera has
+  arrived, faint trails linking launch and target, ships with wakes and a slight bob, tanks with dust, smoke rising
+  from hit ships.

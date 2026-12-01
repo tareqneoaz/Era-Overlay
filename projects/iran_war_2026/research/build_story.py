@@ -164,6 +164,7 @@ BEATS = [
          "minister and the commander of the Revolutionary Guards.",
          ev("Day 1: the Supreme Leader is killed", "Three gatherings of leaders hit within half a minute"),
          stamp=stamp("Tehran"), markers=mk("Tehran"), climax=True, sfx=["cannon_salvo"],
+         locate={"country": "Iran", "wide": IRAN},
          vectors=[jets("Israel (nominal)", "Tehran", curve=0.05)]),
     beat("2026-02-28", IRAN,
          "Israel called it Operation Roaring Lion. Its air force said it struck five hundred targets, in the largest "
@@ -172,7 +173,6 @@ BEATS = [
          ev("Operation Roaring Lion", "Israel: 500 targets on the first day"),
          markers=mk("Isfahan", "Qom", "Kermanshah", "Karaj"),
          callouts=[co("Qom", "Qom"), co("Kermanshah", "Kermanshah")], sfx=["cannon_salvo"],
-         highlight={"country": "Iran"},
          vectors=[jets("Israel (nominal)", "Kermanshah", curve=0.05),
                   missiles("Gulf of Oman (nominal)", "Isfahan", curve=-0.12, faction=BLUE)]),
     beat("2026-02-28", HORMOZGAN,
@@ -205,7 +205,8 @@ BEATS = [
          "Tankers were struck off Oman, and shipping through the Strait of Hormuz came to a standstill: one hundred and "
          "fifty freight ships, oil tankers among them, stopped where they were.",
          ev("Hormuz stops", "150 freight ships stalled"),
-         stamp=stamp("Strait of Hormuz"), mood="calm", icons=ships("tanker", STRAIT_TANKERS, "neutral")),
+         stamp=stamp("Strait of Hormuz"), mood="calm", icons=ships("tanker", STRAIT_TANKERS, "neutral"),
+         locate={"country": ["Iran", "Oman"], "wide": GULF}),
     beat("2026-03-01", ISRAEL_JORDAN,
          "In Israel, a missile hit a synagogue and homes in Beit Shemesh, killing nine people.",
          ev("Beit Shemesh: 9 killed", "1 March"), markers=mk("Beit Shemesh"),
@@ -246,6 +247,7 @@ BEATS = [
          "for about ninety percent of Iran's oil exports. For now, the oil itself was left alone.",
          ev("Kharg Island", "90 military sites struck; oil spared, for now"),
          stamp=stamp("Kharg Island", detail="about 90% of Iran's oil exports"),
+         locate={"country": "Iran", "wide": GULF},
          vectors=[jets("Gulf of Oman (nominal)", "Kharg Island", curve=-0.05)]),
     beat("2026-03-16", LEBANON,
          "On the sixteenth of March, Israel announced a ground operation in southern Lebanon, and the next day sent in a "
@@ -266,7 +268,7 @@ BEATS = [
          "world's largest LNG plant, at Ras Laffan in Qatar, across the water.",
          ev("The energy war", "South Pars struck; Iran hits Ras Laffan"),
          vectors=[jets("Israel (nominal)", "South Pars", curve=0.05), missiles("Asaluyeh", "Ras Laffan", curve=0.15)],
-         markers=mk("South Pars", "Ras Laffan"),
+         markers=mk("South Pars", "Ras Laffan"), locate={"country": ["Iran", "Qatar"], "wide": GULF},
          stamp=stamp("South Pars"), climax=True, sfx=["cannon_salvo"]),
     beat("2026-03-19", HORMUZ,
          "The United States began an air campaign against Iranian boats and drones in the Strait of Hormuz, to force "
@@ -328,7 +330,7 @@ BEATS = [
          "The same day, its strikes across Lebanon killed at least three "
          "hundred and fifty-seven people, ninety-two of them in Beirut. Iran stopped traffic in the strait again.",
          ev("Lebanon: at least 357 killed", "8 April; 92 in Beirut"),
-         stamp=stamp("Beirut"), markers=mk("Beirut", "Tyre")),
+         stamp=stamp("Beirut"), markers=mk("Beirut", "Tyre"), locate={"country": "Lebanon", "wide": LEVANT}),
     beat("2026-04-13", HORMUZ,
          "Talks in Islamabad, the highest-level meeting between the two countries since 1979, ran for twenty-one hours "
          "and ended without a deal. On the thirteenth of April, the US Navy began blockading ships bound to and from "
@@ -387,6 +389,7 @@ BEATS = [
          "level. Nine months after the first strike, the war is not over.",
          ev("Where it stands", "Hormuz shipping about 65% below pre-war"),
          stamp=stamp("Strait of Hormuz"), mood="calm", tts_pause_before=0.6,
+         locate={"country": ["Iran", "Oman"], "wide": GULF},
          icons=ships("tanker", STRAIT_TANKERS[:2], "neutral", drift=12) + ships("warship", BLOCKADE_SHIPS[:1], "primary", drift=12)),
 ]
 

@@ -86,54 +86,143 @@ def draw_burst(ax, px, py, palette, alpha=1.0, size=16, zorder=7.7):
             markeredgecolor=BURST, markeredgewidth=1.5, alpha=0.45 * alpha, zorder=zorder - 0.01)
 
 
-def ride_arrow(ax, vec, route, color, palette, cut):
-    """Symbols on a growing arrow (vector key "icon"). `route` is the arrow's full pixel polyline and `cut` the
-    renderer's polyline cutter. Flying symbols trail a contrail and burst on arrival; ships and tanks stay at the end."""
-    kind = vec.get("icon")
-    if kind not in SHAPES:
+# ---------------------------------------------------------------- animation (seconds into the beat)
+# Owner feedback, 1 Dec 2026: symbols must move like the real thing, not slide like a still picture. Everything
+# below is timed by `since` (seconds into the beat, set by engine/timeline.py); held frames and previews get the
+# finished state (since = 1e9): faint trails linking launch and target, no symbols in the air.
+FLIGHT_SEC = {"missile": 2.2, "drone": 3.2, "jet": 2.0}
+SALVO_GAP, WAVE_GAP, FIRST_LAUNCH = 0.35, 3.2, 0.6
+BURST_SEC = 0.9
+_HOLD_SINCE = 12.0          # placed ships and tanks: where they are once the beat's motion is over
+
+
+def _ease_in(u):            # launches accelerate, then cruise
+    return u * u * (3.0 - 2.0 * u) * 0.35 + u * 0.65
+
+
+def _at(route, frac, cut):
+    part, _ = cut(route, min(max(frac, 0.0), 1.0))
+    if len(part) < 2:
+        return part[-1], 0.0, part
+    d = part[-1] - part[max(0, len(part) - 4)]
+    return part[-1], math.atan2(d[1], d[0]), part
+
+
+def _line(ax, pts, color, lw, alpha, z):
+    if len(pts) >= 2 and alpha > 0.01:
+        ax.plot(*ax.transData.inverted().transform(pts).T, color=color, linewidth=lw, alpha=alpha,
+                solid_capstyle="round", zorder=z)
+
+
+def animate_burst(ax, px, py, age, palette, size=16, zorder=7.7):
+    """Impact `age` seconds after it lands: a bright flash that shrinks while a ring expands and fades."""
+    if age < 0 or age > BURST_SEC:
         return
-    progress = float(vec.get("progress", 1.0))
+    k = age / BURST_SEC
+    draw_burst(ax, px, py, palette, alpha=1.0 - k, size=size * (1.25 - 0.6 * k), zorder=zorder)
     inv = ax.transData.inverted()
+    ax.plot(*inv.transform((px, py)), marker="o", markersize=size * (1.2 + 4.0 * k), markerfacecolor="none",
+            markeredgecolor=BURST, markeredgewidth=2.5 * (1 - k) + 0.5, alpha=0.8 * (1 - k), zorder=zorder - 0.02)
+
+
+def animate_flight(ax, vec, route, color, palette, cut):
+    """Strike vector with a flying symbol (vector keys "icon": missile | drone | jet, "salvo": n per wave,
+    "waves": number of waves, default 2; "launch": seconds into the beat of the first launch). Each projectile
+    flies the route in about 2-3 s with a contrail, lands with an animated burst; the route stays as a faint
+    trail linking launch point and target, so it is always clear what hit what."""
+    kind = vec["icon"]
+    since = float(vec.get("since", 1e9))
+    F = float(vec.get("flight_sec", FLIGHT_SEC[kind]))
     n = max(1, int(vec.get("salvo", 1)))
-    for k in range(n):
-        f = progress - 0.07 * k
-        if f <= 0.03:
-            continue
-        if kind in FLYING and f >= 0.995:
-            if k == 0 and vec.get("impact", True):
-                draw_burst(ax, *route[-1], palette)
-            continue
-        part, _ = cut(route, min(f, 1.0))
-        if len(part) < 2:
-            continue
-        head = part[-1]
-        d = part[-1] - part[max(0, len(part) - 4)]
-        heading = math.atan2(d[1], d[0])
-        if kind in FLYING:
-            # contrail: the last stretch behind the symbol, fading out backwards
-            tail = part[-min(len(part), 14):]
-            for j in range(len(tail) - 1):
-                ax.plot(*inv.transform(tail[j:j + 2]).T, color="#FFFFFF", linewidth=2.2,
-                        alpha=0.55 * (j + 1) / len(tail), solid_capstyle="round", zorder=7.55)
-        if kind not in FLYING:
-            ahead = SIZE_PX[kind] * 0.7 * palette.get("arrow_scale", 1.0)
-            head = head + ahead * np.array([math.cos(heading), math.sin(heading)])
-        draw_icon(ax, kind, head[0], head[1], heading, color, palette)
+    move_dur = float(vec.get("move_dur", 0.0))
+    if since >= 1e8:                      # held frame: everything has landed
+        t0, waves = 0.0, 1
+    elif move_dur > 0:
+        # first wave once the camera has mostly arrived; then waves until the beat's motion ends
+        t0 = float(vec.get("launch", 0.4 * move_dur))
+        waves = int(vec.get("waves", max(1, int((0.97 * move_dur - t0 - F) / WAVE_GAP) + 1)))
+    else:
+        t0, waves = float(vec.get("launch", FIRST_LAUNCH)), max(1, int(vec.get("waves", 2)))
+    launches = [t0 + w * WAVE_GAP + k * SALVO_GAP for w in range(waves) for k in range(n)]
+    if since < launches[0]:
+        return
+    edge = palette.get("figure_edge", "#FFFFFF")
+    # the link between launch point and target: grows with the first flight, then stays faint
+    first = min(1.0, max(0.0, (since - launches[0]) / F))
+    link_alpha = 0.55 if since < launches[-1] + F + 1.0 else 0.38
+    _, _, part = _at(route, _ease_in(first), cut)
+    _line(ax, part, edge, 4.6, link_alpha * 0.45, 6.9)
+    _line(ax, part, color, 2.4, link_alpha, 6.95)
+    for tl in launches:
+        u = (since - tl) / F
+        if 0.0 < u < 1.0:
+            head, heading, part = _at(route, _ease_in(u), cut)
+            tail = part[-min(len(part), 16):]
+            for j in range(len(tail) - 1):                       # contrail, fading backwards
+                _line(ax, tail[j:j + 2], "#FFFFFF", 2.6, 0.7 * (j + 1) / len(tail), 7.55)
+            draw_icon(ax, kind, head[0], head[1], heading, color, palette)
+        elif u >= 1.0 and vec.get("impact", True):
+            animate_burst(ax, route[-1][0], route[-1][1], since - (tl + F), palette)
+            if kind == "jet" and since - (tl + F) < 0.6:          # the jet carries on past the target and fades
+                d = route[-1] - route[-4]
+                h = math.atan2(d[1], d[0])
+                a = since - (tl + F)
+                p = route[-1] + np.array([math.cos(h), math.sin(h)]) * 90 * a
+                draw_icon(ax, "jet", p[0], p[1], h, color, palette, alpha=1.0 - a / 0.6)
+
+
+def ride_arrow(ax, vec, route, color, palette, cut):
+    """Ships and tanks on a growing arrow (vector key "icon"): the symbol sits just ahead of the arrow head and
+    stays at the end. Flying symbols are drawn by animate_flight instead."""
+    kind = vec.get("icon")
+    if kind not in SHAPES or kind in FLYING:
+        return
+    head, heading, part = _at(route, float(vec.get("progress", 1.0)), cut)
+    if len(part) < 2:
+        return
+    ahead = SIZE_PX[kind] * 0.7 * palette.get("arrow_scale", 1.0)
+    head = head + ahead * np.array([math.cos(heading), math.sin(heading)])
+    draw_icon(ax, kind, head[0], head[1], heading, color, palette)
 
 
 def draw_beat_icons(ax, icons, faction_colors, palette):
-    """Placed symbols (beat key "icons"), each nudged along its heading by `drift` px as the beat plays."""
+    """Placed symbols (beat key "icons") that move: ships steam along their heading with a wake, tanks roll
+    with dust, a hit ship flashes and then trails smoke. Speed = "drift" px per 10 s (default 0 = moored)."""
+    inv = ax.transData.inverted()
     for ic in icons:
         a = float(ic.get("alpha", 1.0))
         if a <= 0.01:
             continue
+        kind = ic["type"]
+        since = min(float(ic.get("since", 1e9)), _HOLD_SINCE)
         px, py = ax.transData.transform(ic["coordinates"])
         h = math.radians(float(ic.get("heading", 0.0)))
-        m = float(ic.get("drift", 0.0)) * float(ic.get("move", 1.0))
-        px, py = px + m * math.cos(h), py + m * math.sin(h)
-        # civilian ships take a neutral grey ("faction": "neutral"), never an army colour
+        fwd = np.array([math.cos(h), math.sin(h)])
+        side = np.array([-fwd[1], fwd[0]])
+        speed = float(ic.get("drift", 0.0)) / 10.0                    # px per second
+        bob = 1.5 * math.sin(since * 2.1 + px * 0.01) if kind in ("tanker", "warship") else 0.0
+        pos = np.array([px, py]) + fwd * speed * since + side * bob
         color = ic.get("color") or ("#B9B2A3" if ic.get("faction") == "neutral" else
                                     faction_colors.get(ic.get("faction", "primary"), "#283868"))
-        draw_icon(ax, ic["type"], px, py, h, color, palette, alpha=a, scale=float(ic.get("scale", 1.0)))
-        if ic.get("hit") and float(ic.get("hit_alpha", a)) > 0.01:
-            draw_burst(ax, px, py, palette, alpha=float(ic.get("hit_alpha", a)), size=14)
+        L = SIZE_PX.get(kind, 40) * float(ic.get("scale", 1.0)) * palette.get("arrow_scale", 1.0)
+        if speed > 0 and kind in ("tanker", "warship"):
+            stern = pos - fwd * L * 0.5
+            for sgn in (1, -1):                                       # a V-shaped wake opening behind the stern
+                _line(ax, np.array([stern, stern - fwd * L * 0.9 + side * sgn * L * 0.35]), "#FFFFFF", 1.4, 0.35 * a, 7.5)
+        if speed > 0 and kind == "tank":
+            for j in range(4):                                        # dust puffs left behind, fading
+                q = pos - fwd * (L * 0.6 + j * 9) + side * (3 if j % 2 else -3)
+                ax.plot(*inv.transform(q), marker="o", markersize=5 + 2 * j, color="#D9C9A8", markeredgecolor="none",
+                        alpha=(0.45 - 0.1 * j) * a, zorder=7.5)
+        draw_icon(ax, kind, pos[0], pos[1], h, color, palette, alpha=a, scale=float(ic.get("scale", 1.0)))
+        if ic.get("hit"):
+            hit_at = ic.get("hit_at", 0.55 * float(ic["move_dur"]) if ic.get("move_dur") else 2.0)
+            age = float(ic.get("since", 1e9)) - float(hit_at)
+            if 0 <= age <= BURST_SEC:
+                animate_burst(ax, pos[0], pos[1], age, palette, size=14)
+            if age > 0:                                               # smoke rising from the ship
+                for j in range(5):
+                    rise = (age * 14 + j * 11) % 55
+                    q = pos + np.array([j * 2.5 - 5, 8 + rise])
+                    ax.plot(*inv.transform(q), marker="o", markersize=6 + rise * 0.18, color="#5A5650",
+                            markeredgecolor="none", alpha=0.55 * (1 - rise / 55) * a, zorder=7.65)
