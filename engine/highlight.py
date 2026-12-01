@@ -152,12 +152,12 @@ def draw_highlight(ax, hl, palette, gis_dir):
             pe.Normal()]
     for seg in _prefix(rings, frac):
         if len(seg) >= 2:
-            ax.plot(seg[:, 0], seg[:, 1], color=line_col, linewidth=2.6, alpha=alpha, zorder=3.6,
+            ax.plot(seg[:, 0], seg[:, 1], color=line_col, linewidth=3.4, alpha=alpha, zorder=3.6,
                     solid_capstyle="round", solid_joinstyle="round", path_effects=glow)
     # A bright head on the moving end of the line while it draws
     if frac < 0.999:
         segs = _prefix(rings, frac)
         if segs and len(segs[-1]):
             hx, hy = segs[-1][-1]
-            ax.plot(hx, hy, marker="o", markersize=7, color="#FFFFFF", markeredgecolor=line_col, markeredgewidth=2,
+            ax.plot(hx, hy, marker="o", markersize=10, color="#FFFFFF", markeredgecolor=line_col, markeredgewidth=2,
                     alpha=alpha, zorder=3.65)

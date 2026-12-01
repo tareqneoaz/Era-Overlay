@@ -41,7 +41,9 @@ SHAPES = {
     "tank": [np.array([(0.34, 0.20), (-0.36, 0.20), (-0.36, -0.20), (0.34, -0.20)]),
              np.array([(0.04, 0.025), (0.56, 0.025), (0.56, -0.025), (0.04, -0.025)])],
 }
-SIZE_PX = {"missile": 40, "drone": 34, "jet": 46, "warship": 58, "tanker": 64, "tank": 38}
+# Phone-first sizes (owner rule, 1 Dec 2026): a 1080p frame shows at about a third of its size on a phone, so
+# every symbol is at least ~18 px there
+SIZE_PX = {"missile": 56, "drone": 50, "jet": 62, "warship": 74, "tanker": 80, "tank": 52}
 FLYING = {"missile", "drone", "jet"}
 BURST = "#FFB347"
 
@@ -72,7 +74,7 @@ def draw_icon(ax, kind, px, py, heading_rad, color, palette, alpha=1.0, scale=1.
                              alpha=0.95 * alpha, zorder=zorder + 0.05))
 
 
-def draw_burst(ax, px, py, palette, alpha=1.0, size=16, zorder=7.7):
+def draw_burst(ax, px, py, palette, alpha=1.0, size=24, zorder=7.7):
     """Impact: a small eight-point starburst with a soft ring, where a strike lands."""
     if alpha <= 0.01:
         return
@@ -114,7 +116,7 @@ def _line(ax, pts, color, lw, alpha, z):
                 solid_capstyle="round", zorder=z)
 
 
-def animate_burst(ax, px, py, age, palette, size=16, zorder=7.7):
+def animate_burst(ax, px, py, age, palette, size=24, zorder=7.7):
     """Impact `age` seconds after it lands: a bright flash that shrinks while a ring expands and fades."""
     if age < 0 or age > BURST_SEC:
         return
@@ -151,15 +153,15 @@ def animate_flight(ax, vec, route, color, palette, cut):
     first = min(1.0, max(0.0, (since - launches[0]) / F))
     link_alpha = 0.55 if since < launches[-1] + F + 1.0 else 0.38
     _, _, part = _at(route, _ease_in(first), cut)
-    _line(ax, part, edge, 4.6, link_alpha * 0.45, 6.9)
-    _line(ax, part, color, 2.4, link_alpha, 6.95)
+    _line(ax, part, edge, 6.0, link_alpha * 0.45, 6.9)
+    _line(ax, part, color, 3.2, link_alpha, 6.95)
     for tl in launches:
         u = (since - tl) / F
         if 0.0 < u < 1.0:
             head, heading, part = _at(route, _ease_in(u), cut)
             tail = part[-min(len(part), 16):]
             for j in range(len(tail) - 1):                       # contrail, fading backwards
-                _line(ax, tail[j:j + 2], "#FFFFFF", 2.6, 0.7 * (j + 1) / len(tail), 7.55)
+                _line(ax, tail[j:j + 2], "#FFFFFF", 3.4, 0.75 * (j + 1) / len(tail), 7.55)
             draw_icon(ax, kind, head[0], head[1], heading, color, palette)
         elif u >= 1.0 and vec.get("impact", True):
             animate_burst(ax, route[-1][0], route[-1][1], since - (tl + F), palette)
@@ -219,7 +221,7 @@ def draw_beat_icons(ax, icons, faction_colors, palette):
             hit_at = ic.get("hit_at", 0.55 * float(ic["move_dur"]) if ic.get("move_dur") else 2.0)
             age = float(ic.get("since", 1e9)) - float(hit_at)
             if 0 <= age <= BURST_SEC:
-                animate_burst(ax, pos[0], pos[1], age, palette, size=14)
+                animate_burst(ax, pos[0], pos[1], age, palette, size=22)
             if age > 0:                                               # smoke rising from the ship
                 for j in range(5):
                     rise = (age * 14 + j * 11) % 55

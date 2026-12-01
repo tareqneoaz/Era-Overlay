@@ -167,3 +167,10 @@ final pull-back to the whole patchwork.
 - The blueprint grid background, the multi-colour region palette and rapid 0.8 s flashcards (off the channel's
   look and pace for long films; flashcard pacing stays an option for Shorts, backlog item 4).
 - Flag badges (owner's no-flags decision) and the 3D eraser (a prop).
+
+## Phone-first scenes (owner rule, 2026-12-01)
+"Most viewers use a mobile phone, so every visual scene should be clearly and easily visible on a phone." Applied to
+the engine at once: war symbols about 40% larger (missile 56 px, drone 50, jet 62, warship 74, tanker 80, tank 52 at
+1080p), trails, borders and traced lines about 30% thicker (3.4 pt cores), impact bursts 24 px, larger moving heads;
+`renderer.py --preview` now checks animated elements mid-motion in `phone_check.png`. Story rules (one idea per scene,
+close framing, contrast first, action clear of the HUD) are in `CLAUDE.md` §3.

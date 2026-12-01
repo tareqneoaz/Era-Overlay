@@ -1356,8 +1356,22 @@ def run_preview(project_slug):
         out_png = os.path.join(preview_dir, f"preview_beat_{idx+1:02d}.png")
         render_beat_frame(story, beat, palette, out_png, gis_dir=os.path.join("projects", project_slug, "gis"))
         print(f"[Preview QA] Rendered {out_png}")
-    phone_sheet([os.path.join(preview_dir, f"preview_beat_{i+1:02d}.png") for i in indices],
-                os.path.join(preview_dir, "phone_check.png"))
+    # Phone-first check (owner rule, 1 Dec 2026): animated elements are judged in motion, at phone size. For every
+    # preview beat with symbols, traces or highlights, also render a mid-motion frame (60% of the move).
+    frames = []
+    for idx in indices:
+        frames.append(os.path.join(preview_dir, f"preview_beat_{idx+1:02d}.png"))
+        b = beats[idx]
+        if any(v.get("icon") for v in b.get("vectors", [])) or b.get("icons") or b.get("trace") or \
+                b.get("highlight") or b.get("locate"):
+            move_dur = max(1.5, float(b.get("duration_sec", 10.0)) * 0.85)
+            t = 0.6
+            st = state_at(story, idx, beats[idx - 1] if idx else beats[idx], t * t * (3 - 2 * t), 1.0, since=t * move_dur)
+            out_png = os.path.join(preview_dir, f"preview_beat_{idx+1:02d}_motion.png")
+            render_beat_frame(story, st, palette, out_png, progress=t, gis_dir=os.path.join("projects", project_slug, "gis"))
+            frames.append(out_png)
+            print(f"[Preview QA] Rendered {out_png} (mid-motion)")
+    phone_sheet(frames, os.path.join(preview_dir, "phone_check.png"))
 
 
 def phone_sheet(frames, out_png):

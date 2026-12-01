@@ -83,14 +83,14 @@ def draw_trace(ax, tr, palette, gis_dir, frame_seed=0):
             continue
         glow = [pe.Stroke(linewidth=12 + 8 * pulse, foreground=col, alpha=(0.16 + 0.3 * pulse) * alpha),
                 pe.Stroke(linewidth=6, foreground=col, alpha=0.35 * alpha), pe.Normal()]
-        ax.plot(seg[:, 0], seg[:, 1], color="#FFFFFF" if kind == "river" else col, linewidth=2.6, alpha=0.95 * alpha,
+        ax.plot(seg[:, 0], seg[:, 1], color="#FFFFFF" if kind == "river" else col, linewidth=3.4, alpha=0.95 * alpha,
                 zorder=6.6, solid_capstyle="round", solid_joinstyle="round", path_effects=glow)
     # moving head while drawing
     if frac < 0.999:
         segs = _prefix(lines, frac)
         if segs and len(segs[-1]):
             hx, hy = segs[-1][-1]
-            ax.plot(hx, hy, marker="o", markersize=7, color="#FFFFFF", markeredgecolor=col, markeredgewidth=2,
+            ax.plot(hx, hy, marker="o", markersize=10, color="#FFFFFF", markeredgecolor=col, markeredgewidth=2,
                     alpha=alpha, zorder=6.65)
     # the name pops in (scale overshoot) once the line is complete, beside the middle of the longest piece
     label = tr.get("label", tr.get("river"))

@@ -53,7 +53,7 @@ Run the `fact-checker` agent on `story.json` against `FACTS.md`; apply fixes in 
 ### Stage 5: Map data and Lock 3 previews
 1. `.venv\Scripts\python.exe engine/gis_fetcher.py --project <slug>` (add `--force` to re-download).
 2. `.venv\Scripts\python.exe engine/renderer.py --project <slug> --preview` → 5 frames in `previews/`.
-3. Inspect every frame with `Read` (or the `cartography-inspector` agent), and `previews/phone_check.png` for phone
+3. Inspect every frame with `Read` (or the `cartography-inspector` agent), and `previews/phone_check.png` (which now includes mid-motion frames, owner's phone-first rule of 1 Dec 2026: symbols, routes and key labels must read at 640x360) for phone
    readability (type scale in `CLAUDE.md`; size text deliberately, never blindly enlarge). Fix `[Layout QA]` warnings with a wider or closer
    `camera_bbox`, never by moving historical positions. Repeat until clean.
 
