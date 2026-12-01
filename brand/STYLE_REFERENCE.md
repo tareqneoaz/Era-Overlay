@@ -112,8 +112,8 @@ What it does, second by second:
   for satellite imagery), from real Natural Earth borders; 2.6 s, ease in-out.
 - Glow flash when the border closes, then a soft fill in the channel red (#C83E3B) at about 22%, 1 s ease-out; lighter
   than the reference so the satellite ground stays readable under it.
-- Optional flag crossfade clipped to the border (`flag`: a licensed PNG), 0.5 s in / 1.5 s hold / 0.8 s out. Off by
-  default: flags of warring states can read as taking sides, so it is used only with the owner's go-ahead per film.
+- Optional flag crossfade clipped to the border (`flag`: a licensed PNG), 0.5 s in / 1.5 s hold / 0.8 s out. Not used:
+  the owner decided on 1 Dec 2026 on border and tint only, no flags.
 - Pop-in: location-stamp pins now scale in with a small overshoot (ease-out-back).
 - First film: `iran_war_2026` (Iran on Day 1, Lebanon on 2 March, Yemen on 28 March).
 
