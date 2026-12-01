@@ -44,7 +44,14 @@ P = {
     "Jerusalem": [35.2256, 31.7789], "Beit Shemesh": [34.9867, 31.7456], "Dimona": [35.1445, 31.0013],
     "Eilat": [34.9517, 29.5569], "Sanaa": [44.2064, 15.3483], "Nicosia": [33.3650, 35.1725],
     "RAF Akrotiri": [32.9878, 34.5903], "Dortyol": [36.2244, 36.8428], "Ankara": [32.8547, 39.9289],
+    # Nominal start points for US and Israeli strike arrows (direction only; launch sites and routes not published)
+    "Israel (nominal)": [34.95, 31.25], "Gulf of Oman (nominal)": [58.30, 24.60],
 }
+
+# Illustrative symbol positions (sourced events, positions not published; disclosed in meta.loss_note)
+STRAIT_TANKERS = [([55.95, 26.55], 150), ([56.30, 26.62], 330), ([56.62, 26.42], 300), ([56.85, 26.15], 120),
+                  ([57.05, 25.95], 300)]
+BLOCKADE_SHIPS = [([56.80, 25.90], 200), ([57.05, 25.70], 200), ([57.30, 25.50], 200)]
 
 # Camera views [lon0, lat0, lon1, lat1]; fit_aspect widens them to 16:9 without stretching the ground
 REGION = [31.5, 12.5, 63.0, 40.0]
@@ -88,12 +95,33 @@ def quote(header, body, citation):
     return {"type": "quote", "header": header, "body": body, "citation": citation}
 
 
-def vec(a, b, faction=RED, curve=0.15, label=None):
+def vec(a, b, faction=RED, curve=0.15, label=None, icon=None, salvo=1):
     v = {"faction": faction, "coordinates": [P[a] if isinstance(a, str) else a, P[b] if isinstance(b, str) else b],
          "curve": curve}
     if label:
         v["label"] = label
+    if icon:                          # war symbol riding the arrow (engine/war_icons.py)
+        v["icon"] = icon
+        if salvo > 1:
+            v["salvo"] = salvo
     return v
+
+
+def missiles(a, b, curve=0.15, salvo=3, faction=RED):
+    return vec(a, b, faction=faction, curve=curve, icon="missile", salvo=salvo)
+
+
+def drones(a, b, curve=0.15, salvo=2, faction=RED):
+    return vec(a, b, faction=faction, curve=curve, icon="drone", salvo=salvo)
+
+
+def jets(a, b, curve=0.12, salvo=2, faction=BLUE):
+    return vec(a, b, faction=faction, curve=curve, icon="jet", salvo=salvo)
+
+
+def ships(kind, spots, faction, drift=0.0, hit=False):
+    return [{"type": kind, "coordinates": xy, "heading": h, "faction": faction, "drift": drift, **({"hit": True} if hit else {})}
+            for xy, h in spots]
 
 
 def mk(*names):
@@ -135,7 +163,8 @@ BEATS = [
          "air attack on his compound killed the Supreme Leader, Ali Khamenei. Israeli strikes also killed the defence "
          "minister and the commander of the Revolutionary Guards.",
          ev("Day 1: the Supreme Leader is killed", "Three gatherings of leaders hit within half a minute"),
-         stamp=stamp("Tehran"), markers=mk("Tehran"), climax=True, sfx=["cannon_salvo"]),
+         stamp=stamp("Tehran"), markers=mk("Tehran"), climax=True, sfx=["cannon_salvo"],
+         vectors=[jets("Israel (nominal)", "Tehran", curve=0.05)]),
     beat("2026-02-28", IRAN,
          "Israel called it Operation Roaring Lion. Its air force said it struck five hundred targets, in the largest "
          "combat sortie in its history. American warships fired Tomahawk missiles, and bombers struck missile bases. "
@@ -143,7 +172,9 @@ BEATS = [
          ev("Operation Roaring Lion", "Israel: 500 targets on the first day"),
          markers=mk("Isfahan", "Qom", "Kermanshah", "Karaj"),
          callouts=[co("Qom", "Qom"), co("Kermanshah", "Kermanshah")], sfx=["cannon_salvo"],
-         highlight={"country": "Iran"}),
+         highlight={"country": "Iran"},
+         vectors=[jets("Israel (nominal)", "Kermanshah", curve=0.05),
+                  missiles("Gulf of Oman (nominal)", "Isfahan", curve=-0.12, faction=BLUE)]),
     beat("2026-02-28", HORMOZGAN,
          "In the south, a missile hit a girls' elementary school in Minab. A United Nations fact-finding mission later "
          "found that a US Tomahawk had killed more than one hundred and fifty people there, about one hundred and twenty "
@@ -158,25 +189,27 @@ BEATS = [
          "at Tel Aviv and Haifa, and at cities across the Gulf: Manama, Kuwait, Abu Dhabi and Riyadh, and Erbil in "
          "Iraq.",
          ev("Iran strikes back", "Operation True Promise IV"),
-         vectors=[vec("Kermanshah", "Tel Aviv", curve=0.2), vec("Kermanshah", "Haifa", curve=0.25),
-                  vec("Kermanshah", "Erbil", curve=0.1), vec("Bushehr", "Kuwait International Airport", curve=-0.15),
-                  vec("Bushehr", "Manama", curve=0.1), vec("Bushehr", "Riyadh", curve=0.15),
-                  vec("Bandar Abbas", "Abu Dhabi", curve=0.15)],
+         vectors=[missiles("Kermanshah", "Tel Aviv", curve=0.2), missiles("Kermanshah", "Haifa", curve=0.25, salvo=2),
+                  drones("Kermanshah", "Erbil", curve=0.1), drones("Bushehr", "Kuwait International Airport", curve=-0.15),
+                  missiles("Bushehr", "Manama", curve=0.1, salvo=2), missiles("Bushehr", "Riyadh", curve=0.15, salvo=2),
+                  drones("Bandar Abbas", "Abu Dhabi", curve=0.15)],
          climax=True, sfx=["cannon_salvo"]),
     # ---- Day 2 ----
     beat("2026-03-01", KUWAIT,
          "On day two, an Iranian drone attack near Camp Arifjan in Kuwait killed six American soldiers. Radars for the "
          "American THAAD missile defence were hit in Jordan, the Emirates and Saudi Arabia.",
          ev("Six US soldiers killed", "near Camp Arifjan, Kuwait, 1 March"),
-         markers=mk("Camp Arifjan"), callouts=[co("Camp Arifjan", "Camp Arifjan")]),
+         markers=mk("Camp Arifjan"), callouts=[co("Camp Arifjan", "Camp Arifjan")],
+         vectors=[drones("Bushehr", "Camp Arifjan", curve=-0.1, salvo=1)]),
     beat("2026-03-01", HORMUZ,
          "Tankers were struck off Oman, and shipping through the Strait of Hormuz came to a standstill: one hundred and "
          "fifty freight ships, oil tankers among them, stopped where they were.",
          ev("Hormuz stops", "150 freight ships stalled"),
-         stamp=stamp("Strait of Hormuz"), mood="calm"),
+         stamp=stamp("Strait of Hormuz"), mood="calm", icons=ships("tanker", STRAIT_TANKERS, "neutral")),
     beat("2026-03-01", ISRAEL_JORDAN,
          "In Israel, a missile hit a synagogue and homes in Beit Shemesh, killing nine people.",
          ev("Beit Shemesh: 9 killed", "1 March"), markers=mk("Beit Shemesh"),
+         vectors=[missiles("Kermanshah", "Beit Shemesh", curve=0.1, salvo=2)],
          callouts=[co("Beit Shemesh", "Beit Shemesh")]),
     # ---- Day 3: Lebanon opens ----
     beat("2026-03-02", LEBANON,
@@ -185,21 +218,22 @@ BEATS = [
          "Bekaa Valley. Lebanon's own government banned Hezbollah's military activity.",
          quote("IDF spokesperson · statement · 2 Mar 2026", "…an official declaration of war by Hezbollah.",
                "IDF spokesperson, statement of 2 March 2026, as reported by Wikipedia"),
-         vectors=[vec("Nabatieh", "Haifa", curve=0.1)], markers=mk("Beirut"), highlight={"country": "Lebanon"},
+         vectors=[missiles("Nabatieh", "Haifa", curve=0.1)], markers=mk("Beirut"), highlight={"country": "Lebanon"},
          callouts=[co("Haifa", "Haifa"), co("Beirut", "Beirut")]),
     beat("2026-03-02", QATAR,
          "Iranian drones struck Qatar's Ras Laffan and Mesaieed industrial areas, and Qatar's gas production "
          "shut down. Qatari air defences shot down two Iranian bombers.",
          ev("Qatar's gas stops", "Ras Laffan and Mesaieed struck by drones"),
          markers=mk("Ras Laffan", "Mesaieed"),
-         callouts=[co("Ras Laffan", "Ras Laffan"), co("Mesaieed", "Mesaieed")]),
+         callouts=[co("Ras Laffan", "Ras Laffan"), co("Mesaieed", "Mesaieed")],
+         vectors=[drones("Bushehr", "Ras Laffan", curve=0.1), drones("Bushehr", "Mesaieed", curve=-0.1, salvo=1)]),
     # ---- Week 1 ----
     beat("2026-03-04", NORTH_FRONT,
          "On day five, Iran struck the Al Udeid air base in Qatar and the Ras Tanura refinery in Saudi Arabia. A "
          "missile heading into Turkey was shot down by NATO air defences. Far away, off Sri Lanka, an American "
          "submarine sank the Iranian frigate Dena. One hundred and four sailors died.",
          ev("Day 5: the war widens", "Al Udeid, Ras Tanura, Turkey; the frigate Dena sunk off Sri Lanka"),
-         vectors=[vec("Bushehr", "Al Udeid Air Base", curve=0.1), vec("Bushehr", "Ras Tanura", curve=0.1)],
+         vectors=[missiles("Bushehr", "Al Udeid Air Base", curve=0.1), missiles("Bushehr", "Ras Tanura", curve=0.1, salvo=2)],
          markers=mk("Al Udeid Air Base", "Ras Tanura"),
          callouts=[co("Missile intercepted over Turkey", "Dortyol", "lands at Dörtyol, 4 March")]),
     beat("2026-03-08", TEHRAN,
@@ -211,44 +245,50 @@ BEATS = [
          "On the thirteenth of March, the United States struck more than ninety military sites on Kharg Island, the terminal "
          "for about ninety percent of Iran's oil exports. For now, the oil itself was left alone.",
          ev("Kharg Island", "90 military sites struck; oil spared, for now"),
-         stamp=stamp("Kharg Island", detail="about 90% of Iran's oil exports")),
+         stamp=stamp("Kharg Island", detail="about 90% of Iran's oil exports"),
+         vectors=[jets("Gulf of Oman (nominal)", "Kharg Island", curve=-0.05)]),
     beat("2026-03-16", LEBANON,
          "On the sixteenth of March, Israel announced a ground operation in southern Lebanon, and the next day sent in a "
          "second division. Over the following weeks it blew up the bridges over the Litani River, and Bint Jbeil became "
          "the main site of ground fighting.",
          ev("Israel's ground operation in Lebanon", "Announced 16 March; a second division 17 March"),
-         markers=mk("Bint Jbeil"), callouts=[co("Bint Jbeil", "Bint Jbeil"), co("Litani River", "Litani River")]),
+         markers=mk("Bint Jbeil"), callouts=[co("Bint Jbeil", "Bint Jbeil"), co("Litani River", "Litani River")],
+         icons=ships("tank", [([35.40, 33.10], 90), ([35.47, 33.09], 90), ([35.54, 33.10], 90)], "primary", drift=30)),
     beat("2026-03-17", ISRAEL_JORDAN,
          "On the seventeenth, an Israeli strike killed Ali Larijani, secretary of Iran's Supreme National Security Council. "
          "Iran's answer was a barrage with cluster warheads; in Ramat Gan, two residents in their seventies were "
          "killed.",
          ev("Larijani killed", "Two killed in Ramat Gan the same day"),
-         vectors=[vec("Kermanshah", "Ramat Gan", curve=0.2)], markers=mk("Ramat Gan"),
+         vectors=[missiles("Kermanshah", "Ramat Gan", curve=0.2)], markers=mk("Ramat Gan"),
          callouts=[co("Ramat Gan", "Ramat Gan")]),
     beat("2026-03-18", SOUTH_PARS,
          "Then the war turned to energy. Israel struck the South Pars gas field and its refineries. Iran hit back at the "
          "world's largest LNG plant, at Ras Laffan in Qatar, across the water.",
          ev("The energy war", "South Pars struck; Iran hits Ras Laffan"),
-         vectors=[vec("Asaluyeh", "Ras Laffan", curve=0.15)], markers=mk("South Pars", "Ras Laffan"),
+         vectors=[jets("Israel (nominal)", "South Pars", curve=0.05), missiles("Asaluyeh", "Ras Laffan", curve=0.15)],
+         markers=mk("South Pars", "Ras Laffan"),
          stamp=stamp("South Pars"), climax=True, sfx=["cannon_salvo"]),
     beat("2026-03-19", HORMUZ,
          "The United States began an air campaign against Iranian boats and drones in the Strait of Hormuz, to force "
          "it open to shipping.",
-         ev("Fighting for the strait", "US air campaign begins, 19 March"), markers=mk("Strait of Hormuz")),
+         ev("Fighting for the strait", "US air campaign begins, 19 March"), markers=mk("Strait of Hormuz"),
+         vectors=[jets("Gulf of Oman (nominal)", "Strait of Hormuz", curve=0.1)]),
     beat("2026-03-21", NORTH_FRONT,
          "American bunker-busters hit Natanz again. Iran fired at Dimona, home of Israel's nuclear research centre, "
          "and at least seventy-eight people were injured.",
          ev("Natanz and Dimona", "21 March"),
-         vectors=[vec("Kermanshah", "Dimona", curve=0.2)], markers=mk("Natanz", "Dimona"),
+         vectors=[jets("Gulf of Oman (nominal)", "Natanz", curve=0.1), missiles("Kermanshah", "Dimona", curve=0.2, salvo=2)],
+         markers=mk("Natanz", "Dimona"),
          callouts=[co("Natanz", "Natanz"), co("Negev Nuclear Research Center", "Dimona", "Iran's stated target")]),
     beat("2026-03-27", SAUDI_CENTRE,
          "On the twenty-seventh, Iranian missiles and drones hit Prince Sultan Air Base in Saudi Arabia, damaging "
          "American tanker planes and an airborne radar plane, and injuring at least fifteen soldiers.",
          ev("Prince Sultan Air Base", "US tankers and an E-3 damaged; at least 15 injured"),
-         vectors=[vec("Bushehr", "Prince Sultan Air Base", curve=0.1)], markers=mk("Prince Sultan Air Base")),
+         vectors=[missiles("Bushehr", "Prince Sultan Air Base", curve=0.1), drones("Bushehr", "Prince Sultan Air Base", curve=-0.1)],
+         markers=mk("Prince Sultan Air Base")),
     beat("2026-03-28", RED_SEA,
          "A day later, the Houthis in Yemen joined the war, firing ballistic missiles at Israel and at Eilat.",
-         ev("The Houthis join", "28 March"), vectors=[vec("Sanaa", "Eilat", curve=0.1)],
+         ev("The Houthis join", "28 March"), vectors=[missiles("Sanaa", "Eilat", curve=0.1, salvo=2)],
          highlight={"country": "Yemen"},
          callouts=[co("Eilat", "Eilat")]),
     # ---- Weeks 5-6 ----
@@ -256,22 +296,26 @@ BEATS = [
          "On the second of April, two American strikes brought down the B1 bridge between Tehran and Karaj, as families "
          "gathered in the parks beneath it for a spring holiday. Eight people were reported killed.",
          ev("The B1 bridge", "8 reported killed, 95 wounded"),
-         markers=mk("B1 bridge"), callouts=[co("B1 bridge", "B1 bridge", "Tehran–Karaj")], mood="calm"),
+         markers=mk("B1 bridge"), callouts=[co("B1 bridge", "B1 bridge", "Tehran–Karaj")], mood="calm",
+         vectors=[jets("Gulf of Oman (nominal)", "B1 bridge", curve=0.05)]),
     beat("2026-04-03", ZAGROS,
          "The next day, Iran shot down an American F-15E over the province of Kohgiluyeh and Boyer-Ahmad. "
          "The pilot was rescued that day; the second crew member, two days later.",
          ev("F-15E shot down", "Kohgiluyeh and Boyer-Ahmad province"),
-         callouts=[co("Yasuj", "Yasuj", "provincial capital")]),
+         callouts=[co("Yasuj", "Yasuj", "provincial capital")],
+         icons=[{"type": "jet", "coordinates": P["Yasuj"], "heading": 40, "faction": "primary", "hit": True}]),
     beat("2026-04-06", SOUTH_PARS,
          "Israel struck the petrochemical plants at Asaluyeh. Its air force said eighty-five percent of Iran's "
          "petrochemical exports were now offline.",
-         ev("Asaluyeh", "Israel: 85% of petrochemical exports offline"), markers=mk("Asaluyeh")),
+         ev("Asaluyeh", "Israel: 85% of petrochemical exports offline"), markers=mk("Asaluyeh"),
+         vectors=[jets("Israel (nominal)", "Asaluyeh", curve=0.05)]),
     beat("2026-04-07", KHARG,
          "On the seventh of April, American strikes began on Kharg Island itself. That day, President Trump wrote "
          "that a whole civilization would die that night. Iran said its restraint toward the region's oil was over.",
          quote("Donald Trump · Truth Social post · 7 Apr 2026",
                "A whole civilization will die tonight, never to be brought back again.", "Truth Social, 7 April 2026"),
-         markers=mk("Kharg Island"), climax=True, tts_pause_before=0.5),
+         markers=mk("Kharg Island"), climax=True, tts_pause_before=0.5,
+         vectors=[jets("Gulf of Oman (nominal)", "Kharg Island", curve=-0.05, salvo=3)]),
     # ---- Ceasefire, dual blockade, memorandum ----
     beat("2026-04-08", REGION,
          "Then, a pause. With Pakistan as mediator, the United States, Israel and Iran agreed to a two-week ceasefire, "
@@ -290,7 +334,8 @@ BEATS = [
          "and ended without a deal. On the thirteenth of April, the US Navy began blockading ships bound to and from "
          "Iranian ports, while Iran kept the strait closed: a dual blockade.",
          ev("The dual blockade", "US blockade of Iranian ports from 13 April"),
-         callouts=[co("Bandar Abbas", "Bandar Abbas"), co("Strait of Hormuz", "Strait of Hormuz")]),
+         callouts=[co("Bandar Abbas", "Bandar Abbas"), co("Strait of Hormuz", "Strait of Hormuz")],
+         icons=ships("warship", BLOCKADE_SHIPS, "primary", drift=20) + ships("tanker", STRAIT_TANKERS[:3], "neutral")),
     beat("2026-04-21", REGION,
          "Israel and Lebanon agreed to a ten-day truce, and on the twenty-first of April the United States declared the "
          "ceasefire with Iran indefinite. The blockades stayed.",
@@ -298,7 +343,7 @@ BEATS = [
     beat("2026-06-07", LEVANT,
          "In June, after an Israeli strike near Beirut, Iran fired missiles at northern Israel. Israel struck back, "
          "then stopped at President Trump's request.",
-         ev("A flare-up", "7-8 June"), vectors=[vec("Kermanshah", "Haifa", curve=0.2)], markers=mk("Haifa")),
+         ev("A flare-up", "7-8 June"), vectors=[missiles("Kermanshah", "Haifa", curve=0.2, salvo=2)], markers=mk("Haifa")),
     beat("2026-06-17", REGION,
          "After a deal agreed in mid-June, Trump and Iran's president, Masoud Pezeshkian, signed the Islamabad "
          "Memorandum on the seventeenth of June to end the war. The American blockade was lifted the next day, and a truce between Israel and Hezbollah "
@@ -310,13 +355,15 @@ BEATS = [
          "It did not last. On the eighth of July, Iran attacked three commercial ships in the Strait of "
          "Hormuz, and President Trump declared the agreement over.",
          ev("The ceasefire collapses", "8 July: three ships attacked"), markers=mk("Strait of Hormuz"),
+         icons=ships("tanker", STRAIT_TANKERS[1:4], "neutral", hit=True),
          climax=True, sfx=["cannon_salvo"]),
     beat("2026-07-08", NORTH_FRONT,
          "US Central Command struck eighty targets across Iran, including the Darkhovin nuclear power plant. The "
          "Revolutionary Guards answered with eighty-five attacks; in Jordan, three American soldiers were killed at "
          "Muwaffaq Salti Air Base. The blockade of Iran's ports was reimposed.",
          ev("War again", "80 US strikes; 3 US soldiers killed in Jordan"),
-         vectors=[vec("Kermanshah", "Muwaffaq Salti Air Base", curve=0.15)],
+         vectors=[jets("Gulf of Oman (nominal)", "Darkhovin NPP", curve=0.1, salvo=3),
+                  missiles("Kermanshah", "Muwaffaq Salti Air Base", curve=0.15)],
          markers=mk("Darkhovin NPP", "Muwaffaq Salti Air Base"),
          callouts=[co("Darkhovin", "Darkhovin NPP"), co("Muwaffaq Salti", "Muwaffaq Salti Air Base")]),
     # ---- The war at sea, Sep-Nov ----
@@ -325,19 +372,22 @@ BEATS = [
          "week alone, the Revolutionary Guards made at least twelve attacks on tankers. On the ninth of October, a projectile hit the tanker Gem Number Two "
          "off the Emirates; its oil spread over more than seven hundred and fifty square kilometres.",
          ev("The war at sea", "Gem No. 2: a slick of over 750 km²"),
-         callouts=[co("Umm Al Quwain", "Umm Al Quwain", "beaches closed")]),
+         callouts=[co("Umm Al Quwain", "Umm Al Quwain", "beaches closed")],
+         icons=[{"type": "tanker", "coordinates": [55.40, 25.72], "heading": 300, "faction": "neutral", "hit": True}]),
     beat("2026-11-26", GULF,
          "In November, small American strikes hit Qeshm Island, and Iranian drones went for an American radar in "
          "Bahrain, again and again. On the twenty-sixth, debris from intercepted drones killed two Italian technicians "
          "in Kuwait. Kuwait and Italy blamed Iran, which denied it.",
          ev("November", "Strikes on Qeshm; drones on Riffa and Kuwait"),
-         vectors=[vec("Bushehr", "Riffa", curve=0.15)], markers=mk("Qeshm Island", "Riffa"),
+         vectors=[drones("Bushehr", "Riffa", curve=0.15), jets("Gulf of Oman (nominal)", "Qeshm Island", curve=0.1, salvo=1)],
+         markers=mk("Qeshm Island", "Riffa"),
          callouts=[co("Qeshm Island", "Qeshm Island"), co("Riffa", "Riffa", "US radar")]),
     beat("2026-11-26", HORMUZ,
          "By mid-November, shipping through the Strait of Hormuz was still about sixty-five percent below its pre-war "
          "level. Nine months after the first strike, the war is not over.",
          ev("Where it stands", "Hormuz shipping about 65% below pre-war"),
-         stamp=stamp("Strait of Hormuz"), mood="calm", tts_pause_before=0.6),
+         stamp=stamp("Strait of Hormuz"), mood="calm", tts_pause_before=0.6,
+         icons=ships("tanker", STRAIT_TANKERS[:2], "neutral", drift=12) + ships("warship", BLOCKADE_SHIPS[:1], "primary", drift=12)),
 ]
 
 
@@ -406,7 +456,10 @@ def main():
                 "US-based human-rights NGO) documented 3,636 deaths in Iran by 7 April 2026; counts of Iranian military "
                 "dead differ widely between sources (from about 1,200 to over 6,600), so the film shows no running "
                 "counter. Strike arrows show reported targets and the direction of fire from nominal points in Iran, "
-                "Lebanon or Yemen, not launch sites or flight paths. Place coordinates come from Wikipedia; the F-15E "
+                "Lebanon or Yemen, and US and Israeli strike arrows from nominal points in Israel or the Gulf of Oman, not launch "
+                "sites or flight paths. Missile, drone, jet, ship and tank symbols show the kind of weapon reported, not "
+                "numbers or real size; the tankers and warships in the strait and the tank column in Lebanon are placed "
+                "illustratively. Place coordinates come from Wikipedia; the F-15E "
                 "caption sits on Yasuj, the provincial capital, because the crash site was not published. The "
                 "satellite imagery (NASA GIBS, public domain) shows the modern landscape. The war is ongoing: the film "
                 "covers events up to 26 November 2026, and figures will change."),

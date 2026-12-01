@@ -12,6 +12,7 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 `brand/film_log/<slug>/`. Use the snippet at the end of this file.
 
 ## Standing decisions for every new film (owner's final choices, newest first)
+- **War symbols to make the map feel alive (1 Dec 2026).** Missiles, drones, jets, warships, tankers and tanks as flat code-drawn silhouettes in the army colours (`engine/war_icons.py`; vector `icon`, beat `icons`), each standing for a reported event, with impact bursts on arrival. Not cartoons or 3D props. First used on `iran_war_2026`.
 - **Country highlight in every film (1 Dec 2026).** The owner asked for the border draw-on animation of a reference Short (https://www.youtube.com/shorts/J23wym4IMmM) in this and all future films: the border of the country or area entering the story traces itself on in gold with a glow, flashes, then fills with a soft red tint (beat key `highlight`, `engine/highlight.py`). First used on `iran_war_2026` (Iran on Day 1, Lebanon on 2 March, Yemen on 28 March). **No flags** (owner's decision, 1 Dec 2026): border and tint only; the engine's flag fill stays unused.
 - **Narrator voice: Charon (30 Nov 2026).** The owner records in Google AI Studio with `gemini-3.8-flash-tts`,
   voice **Charon**, so every film sounds like the same narrator. First used on `iran_war_2026`. Method that worked:

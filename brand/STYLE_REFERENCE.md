@@ -120,3 +120,14 @@ What it does, second by second:
 **Not adopted**
 - Neon yellow and a ~45% orange fill: replaced by the brand gold and a lighter channel red, to keep one channel look.
 - Star "bounce" on the flag: a flag is shown as the real image only, never animated parts.
+
+## War symbols (owner request, 2026-12-01)
+The owner asked for missiles, planes, tanks and ships so the map "feels alive". Built as flat, code-drawn top-view
+silhouettes in the army colours with white outlines, in the same family as the soldier figures (`engine/war_icons.py`):
+- Flying symbols (missile, drone, jet) are the head of a thin trail that draws itself along the strike route, with a
+  short white contrail; `salvo` sends several in a row; each lands with a small orange starburst and ring.
+- Ships and tanks ride just ahead of a normal arrow, or sit at sourced positions (beat `icons`) and drift slowly along
+  their heading; attacked ships get the impact burst. Civilian ships are neutral grey.
+- Sizes at 1080p: missile 40 px, drone 34, jet 46, warship 58, tanker 64, tank 38 (map scale, not real size).
+Kept within the channel's rules: no 3D props, no cartoon styling, every symbol tied to a sourced event and the kind of
+weapon the sources name; illustrative positions disclosed in the description.

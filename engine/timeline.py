@@ -349,6 +349,13 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     s["highlights"] += [dict(h, t=started - float(h.get("start", 0.0)), alpha=1.0)
                         for h in as_list(cur.get("highlight")) if started - float(h.get("start", 0.0)) > 0]
 
+    # Placed war symbols (engine/war_icons.py) appear with the clock and drift along their heading as the beat
+    # plays; a "hit" burst shows once the beat's markers have landed. The previous beat's fade out with its captions.
+    s["icons"] = [dict(ic, move=move, alpha=arrive, hit_alpha=landed if cur.get("markers") else arrive)
+                  for ic in cur.get("icons", [])]
+    if leave > 0:
+        s["icons"] += [dict(ic, move=1.0, alpha=leave, hit_alpha=0.0) for ic in prev.get("icons", [])]
+
     if leave > 0 and prev.get("bottom_card"):
         s["bottom_card"], s["card_alpha"] = prev["bottom_card"], leave
     else:
@@ -363,6 +370,7 @@ def opening_state(story, intro_zoom, scale_bbox):
     first["routes"], first["stamp_alpha"] = [], 0.0
     first["dead_alpha"], first["profile_alpha"] = 0.0, 0.0
     first["highlights"], first["highlight"] = [], None
+    first["icons"] = []
     first["camera_bbox"] = scale_bbox(first["camera_bbox"], intro_zoom)
     if story.get("_timeline"):
         first["_drops"] = []

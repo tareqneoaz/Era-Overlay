@@ -308,6 +308,17 @@ Every Wikipedia article on this war is changing daily. Re-pull them just before 
 | Nabatieh | 33.3772 | 35.4836 | nominal origin of the Hezbollah arrow |
 | Tyre | 33.2708 | 35.1961 | marker on 8 Apr (strikes across southern Lebanon) |
 
+### Symbol and arrow positions that are nominal or illustrative (disclosed in meta.loss_note)
+| Item | Position | Basis |
+|---|---|---|
+| Israel (nominal) | 31.25 N, 34.95 E | start of Israeli strike arrows ("Israeli fighter jets began striking Iran" `[W1]`); bases not published |
+| Gulf of Oman (nominal) | 24.60 N, 58.30 E | start of US strike arrows ("planes based around the Middle East and from aircraft carriers", Tomahawks from US warships `[W1]` `[W2 28 Feb]`) |
+| Stalled tankers in the strait | five spots between 55.95 E and 57.05 E | "150 freight ships ... stalled" `[W1]`; positions illustrative |
+| US blockade warships | 25.5-25.9 N, 56.8-57.3 E | US naval blockade from 13 Apr `[W1]`; positions illustrative |
+| Tank column, southern Lebanon | 33.09-33.10 N, 35.40-35.54 E | Israeli ground operation, Bint Jbeil fighting `[W4]`; positions illustrative |
+| Gem No. 2 | 25.72 N, 55.40 E | "off the coast of the UAE", beaches closed at Umm Al Quwain `[W1]`; position illustrative |
+| Downed F-15E | Yasuj (provincial capital) | crash site not published |
+
 ## 5. Draft `meta.loss_note` points
 - Iranian casualty figures come from HRANA (to 7 Apr, plus 8–17 Jul). Military figures differ widely between sources, so the
   film shows ranges, not one number. No running Iranian counter after April.

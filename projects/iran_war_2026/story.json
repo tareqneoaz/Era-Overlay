@@ -102,7 +102,7 @@
       "Lamerd": "Lah-merd",
       "Muwaffaq Salti": "Moo-waf-fak Sal-tee"
     },
-    "loss_note": "Casualty figures are as reported by the sources named in the narration. Iranian deaths: HRANA (a US-based human-rights NGO) documented 3,636 deaths in Iran by 7 April 2026; counts of Iranian military dead differ widely between sources (from about 1,200 to over 6,600), so the film shows no running counter. Strike arrows show reported targets and the direction of fire from nominal points in Iran, Lebanon or Yemen, not launch sites or flight paths. Place coordinates come from Wikipedia; the F-15E caption sits on Yasuj, the provincial capital, because the crash site was not published. The satellite imagery (NASA GIBS, public domain) shows the modern landscape. The war is ongoing: the film covers events up to 26 November 2026, and figures will change.",
+    "loss_note": "Casualty figures are as reported by the sources named in the narration. Iranian deaths: HRANA (a US-based human-rights NGO) documented 3,636 deaths in Iran by 7 April 2026; counts of Iranian military dead differ widely between sources (from about 1,200 to over 6,600), so the film shows no running counter. Strike arrows show reported targets and the direction of fire from nominal points in Iran, Lebanon or Yemen, and US and Israeli strike arrows from nominal points in Israel or the Gulf of Oman, not launch sites or flight paths. Missile, drone, jet, ship and tank symbols show the kind of weapon reported, not numbers or real size; the tankers and warships in the strait and the tank column in Lebanon are placed illustratively. Place coordinates come from Wikipedia; the F-15E caption sits on Yasuj, the provincial capital, because the crash site was not published. The satellite imagery (NASA GIBS, public domain) shows the modern landscape. The war is ongoing: the film covers events up to 26 November 2026, and figures will change.",
     "youtube": {
       "titles": [
         "Iran War 2026, Day by Day | Satellite Map (Day 1 to Day 272)",
@@ -537,7 +537,24 @@
       "hide_losses": true,
       "factions": [],
       "corps": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              34.95,
+              31.25
+            ],
+            [
+              51.3897,
+              35.6889
+            ]
+          ],
+          "curve": 0.05,
+          "icon": "jet",
+          "salvo": 2
+        }
+      ],
       "markers": [
         {
           "coordinates": [
@@ -581,7 +598,40 @@
       "hide_losses": true,
       "factions": [],
       "corps": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              34.95,
+              31.25
+            ],
+            [
+              47.0911,
+              34.3369
+            ]
+          ],
+          "curve": 0.05,
+          "icon": "jet",
+          "salvo": 2
+        },
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              58.3,
+              24.6
+            ],
+            [
+              51.6703,
+              32.6653
+            ]
+          ],
+          "curve": -0.12,
+          "icon": "missile",
+          "salvo": 3
+        }
+      ],
       "markers": [
         {
           "coordinates": [
@@ -711,7 +761,9 @@
               32.08
             ]
           ],
-          "curve": 0.2
+          "curve": 0.2,
+          "icon": "missile",
+          "salvo": 3
         },
         {
           "faction": "tertiary",
@@ -725,7 +777,9 @@
               32.8192
             ]
           ],
-          "curve": 0.25
+          "curve": 0.25,
+          "icon": "missile",
+          "salvo": 2
         },
         {
           "faction": "tertiary",
@@ -739,7 +793,9 @@
               36.1912
             ]
           ],
-          "curve": 0.1
+          "curve": 0.1,
+          "icon": "drone",
+          "salvo": 2
         },
         {
           "faction": "tertiary",
@@ -753,7 +809,9 @@
               29.2267
             ]
           ],
-          "curve": -0.15
+          "curve": -0.15,
+          "icon": "drone",
+          "salvo": 2
         },
         {
           "faction": "tertiary",
@@ -767,7 +825,9 @@
               26.2233
             ]
           ],
-          "curve": 0.1
+          "curve": 0.1,
+          "icon": "missile",
+          "salvo": 2
         },
         {
           "faction": "tertiary",
@@ -781,7 +841,9 @@
               24.6383
             ]
           ],
-          "curve": 0.15
+          "curve": 0.15,
+          "icon": "missile",
+          "salvo": 2
         },
         {
           "faction": "tertiary",
@@ -795,7 +857,9 @@
               24.4667
             ]
           ],
-          "curve": 0.15
+          "curve": 0.15,
+          "icon": "drone",
+          "salvo": 2
         }
       ],
       "markers": [],
@@ -825,7 +889,23 @@
       "hide_losses": true,
       "factions": [],
       "corps": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              50.8514,
+              28.9264
+            ],
+            [
+              48.1579,
+              28.878
+            ]
+          ],
+          "curve": -0.1,
+          "icon": "drone"
+        }
+      ],
       "markers": [
         {
           "coordinates": [
@@ -877,6 +957,58 @@
           26.6
         ]
       },
+      "icons": [
+        {
+          "type": "tanker",
+          "coordinates": [
+            55.95,
+            26.55
+          ],
+          "heading": 150,
+          "faction": "neutral",
+          "drift": 0.0
+        },
+        {
+          "type": "tanker",
+          "coordinates": [
+            56.3,
+            26.62
+          ],
+          "heading": 330,
+          "faction": "neutral",
+          "drift": 0.0
+        },
+        {
+          "type": "tanker",
+          "coordinates": [
+            56.62,
+            26.42
+          ],
+          "heading": 300,
+          "faction": "neutral",
+          "drift": 0.0
+        },
+        {
+          "type": "tanker",
+          "coordinates": [
+            56.85,
+            26.15
+          ],
+          "heading": 120,
+          "faction": "neutral",
+          "drift": 0.0
+        },
+        {
+          "type": "tanker",
+          "coordinates": [
+            57.05,
+            25.95
+          ],
+          "heading": 300,
+          "faction": "neutral",
+          "drift": 0.0
+        }
+      ],
       "beat_id": 8,
       "duration_sec": 11.82,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_008.mp3",
@@ -901,7 +1033,24 @@
       "hide_losses": true,
       "factions": [],
       "corps": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              47.0911,
+              34.3369
+            ],
+            [
+              34.9867,
+              31.7456
+            ]
+          ],
+          "curve": 0.1,
+          "icon": "missile",
+          "salvo": 2
+        }
+      ],
       "markers": [
         {
           "coordinates": [
@@ -957,7 +1106,9 @@
               32.8192
             ]
           ],
-          "curve": 0.1
+          "curve": 0.1,
+          "icon": "missile",
+          "salvo": 3
         }
       ],
       "markers": [
@@ -1011,7 +1162,39 @@
       "hide_losses": true,
       "factions": [],
       "corps": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              50.8514,
+              28.9264
+            ],
+            [
+              51.5389,
+              25.8575
+            ]
+          ],
+          "curve": 0.1,
+          "icon": "drone",
+          "salvo": 2
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              50.8514,
+              28.9264
+            ],
+            [
+              51.55,
+              24.98
+            ]
+          ],
+          "curve": -0.1,
+          "icon": "drone"
+        }
+      ],
       "markers": [
         {
           "coordinates": [
@@ -1079,7 +1262,9 @@
               25.1186
             ]
           ],
-          "curve": 0.1
+          "curve": 0.1,
+          "icon": "missile",
+          "salvo": 3
         },
         {
           "faction": "tertiary",
@@ -1093,7 +1278,9 @@
               26.7064
             ]
           ],
-          "curve": 0.1
+          "curve": 0.1,
+          "icon": "missile",
+          "salvo": 2
         }
       ],
       "markers": [
@@ -1178,7 +1365,24 @@
       "hide_losses": true,
       "factions": [],
       "corps": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              58.3,
+              24.6
+            ],
+            [
+              50.31,
+              29.245
+            ]
+          ],
+          "curve": -0.05,
+          "icon": "jet",
+          "salvo": 2
+        }
+      ],
       "markers": [],
       "callouts": [],
       "stamp": {
@@ -1238,6 +1442,38 @@
           ]
         }
       ],
+      "icons": [
+        {
+          "type": "tank",
+          "coordinates": [
+            35.4,
+            33.1
+          ],
+          "heading": 90,
+          "faction": "primary",
+          "drift": 30
+        },
+        {
+          "type": "tank",
+          "coordinates": [
+            35.47,
+            33.09
+          ],
+          "heading": 90,
+          "faction": "primary",
+          "drift": 30
+        },
+        {
+          "type": "tank",
+          "coordinates": [
+            35.54,
+            33.1
+          ],
+          "heading": 90,
+          "faction": "primary",
+          "drift": 30
+        }
+      ],
       "beat_id": 15,
       "duration_sec": 15.19,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_015.mp3",
@@ -1275,7 +1511,9 @@
               32.07
             ]
           ],
-          "curve": 0.2
+          "curve": 0.2,
+          "icon": "missile",
+          "salvo": 3
         }
       ],
       "markers": [
@@ -1323,6 +1561,22 @@
       "corps": [],
       "vectors": [
         {
+          "faction": "primary",
+          "coordinates": [
+            [
+              34.95,
+              31.25
+            ],
+            [
+              52.068,
+              26.6191
+            ]
+          ],
+          "curve": 0.05,
+          "icon": "jet",
+          "salvo": 2
+        },
+        {
           "faction": "tertiary",
           "coordinates": [
             [
@@ -1334,7 +1588,9 @@
               25.8575
             ]
           ],
-          "curve": 0.15
+          "curve": 0.15,
+          "icon": "missile",
+          "salvo": 3
         }
       ],
       "markers": [
@@ -1384,7 +1640,24 @@
       "hide_losses": true,
       "factions": [],
       "corps": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              58.3,
+              24.6
+            ],
+            [
+              56.5,
+              26.6
+            ]
+          ],
+          "curve": 0.1,
+          "icon": "jet",
+          "salvo": 2
+        }
+      ],
       "markers": [
         {
           "coordinates": [
@@ -1420,6 +1693,22 @@
       "corps": [],
       "vectors": [
         {
+          "faction": "primary",
+          "coordinates": [
+            [
+              58.3,
+              24.6
+            ],
+            [
+              51.725,
+              33.725
+            ]
+          ],
+          "curve": 0.1,
+          "icon": "jet",
+          "salvo": 2
+        },
+        {
           "faction": "tertiary",
           "coordinates": [
             [
@@ -1431,7 +1720,9 @@
               31.0013
             ]
           ],
-          "curve": 0.2
+          "curve": 0.2,
+          "icon": "missile",
+          "salvo": 2
         }
       ],
       "markers": [
@@ -1502,7 +1793,25 @@
               24.0553
             ]
           ],
-          "curve": 0.1
+          "curve": 0.1,
+          "icon": "missile",
+          "salvo": 3
+        },
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              50.8514,
+              28.9264
+            ],
+            [
+              47.5636,
+              24.0553
+            ]
+          ],
+          "curve": -0.1,
+          "icon": "drone",
+          "salvo": 2
         }
       ],
       "markers": [
@@ -1551,7 +1860,9 @@
               29.5569
             ]
           ],
-          "curve": 0.1
+          "curve": 0.1,
+          "icon": "missile",
+          "salvo": 2
         }
       ],
       "markers": [],
@@ -1591,7 +1902,24 @@
       "hide_losses": true,
       "factions": [],
       "corps": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              58.3,
+              24.6
+            ],
+            [
+              51.0367,
+              35.8287
+            ]
+          ],
+          "curve": 0.05,
+          "icon": "jet",
+          "salvo": 2
+        }
+      ],
       "markers": [
         {
           "coordinates": [
@@ -1646,6 +1974,18 @@
           "detail": "provincial capital"
         }
       ],
+      "icons": [
+        {
+          "type": "jet",
+          "coordinates": [
+            51.5797,
+            30.6672
+          ],
+          "heading": 40,
+          "faction": "primary",
+          "hit": true
+        }
+      ],
       "beat_id": 23,
       "duration_sec": 12.5,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_023.mp3",
@@ -1670,7 +2010,24 @@
       "hide_losses": true,
       "factions": [],
       "corps": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              34.95,
+              31.25
+            ],
+            [
+              52.6114,
+              27.4744
+            ]
+          ],
+          "curve": 0.05,
+          "icon": "jet",
+          "salvo": 2
+        }
+      ],
       "markers": [
         {
           "coordinates": [
@@ -1705,7 +2062,24 @@
       "hide_losses": true,
       "factions": [],
       "corps": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              58.3,
+              24.6
+            ],
+            [
+              50.31,
+              29.245
+            ]
+          ],
+          "curve": -0.05,
+          "icon": "jet",
+          "salvo": 3
+        }
+      ],
       "markers": [
         {
           "coordinates": [
@@ -1834,6 +2208,68 @@
           ]
         }
       ],
+      "icons": [
+        {
+          "type": "warship",
+          "coordinates": [
+            56.8,
+            25.9
+          ],
+          "heading": 200,
+          "faction": "primary",
+          "drift": 20
+        },
+        {
+          "type": "warship",
+          "coordinates": [
+            57.05,
+            25.7
+          ],
+          "heading": 200,
+          "faction": "primary",
+          "drift": 20
+        },
+        {
+          "type": "warship",
+          "coordinates": [
+            57.3,
+            25.5
+          ],
+          "heading": 200,
+          "faction": "primary",
+          "drift": 20
+        },
+        {
+          "type": "tanker",
+          "coordinates": [
+            55.95,
+            26.55
+          ],
+          "heading": 150,
+          "faction": "neutral",
+          "drift": 0.0
+        },
+        {
+          "type": "tanker",
+          "coordinates": [
+            56.3,
+            26.62
+          ],
+          "heading": 330,
+          "faction": "neutral",
+          "drift": 0.0
+        },
+        {
+          "type": "tanker",
+          "coordinates": [
+            56.62,
+            26.42
+          ],
+          "heading": 300,
+          "faction": "neutral",
+          "drift": 0.0
+        }
+      ],
       "beat_id": 28,
       "duration_sec": 20.7,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_028.mp3",
@@ -1898,7 +2334,9 @@
               32.8192
             ]
           ],
-          "curve": 0.2
+          "curve": 0.2,
+          "icon": "missile",
+          "salvo": 2
         }
       ],
       "markers": [
@@ -1974,6 +2412,41 @@
         }
       ],
       "callouts": [],
+      "icons": [
+        {
+          "type": "tanker",
+          "coordinates": [
+            56.3,
+            26.62
+          ],
+          "heading": 330,
+          "faction": "neutral",
+          "drift": 0.0,
+          "hit": true
+        },
+        {
+          "type": "tanker",
+          "coordinates": [
+            56.62,
+            26.42
+          ],
+          "heading": 300,
+          "faction": "neutral",
+          "drift": 0.0,
+          "hit": true
+        },
+        {
+          "type": "tanker",
+          "coordinates": [
+            56.85,
+            26.15
+          ],
+          "heading": 120,
+          "faction": "neutral",
+          "drift": 0.0,
+          "hit": true
+        }
+      ],
       "climax": true,
       "beat_id": 32,
       "duration_sec": 10.67,
@@ -2001,6 +2474,22 @@
       "corps": [],
       "vectors": [
         {
+          "faction": "primary",
+          "coordinates": [
+            [
+              58.3,
+              24.6
+            ],
+            [
+              48.38,
+              30.7078
+            ]
+          ],
+          "curve": 0.1,
+          "icon": "jet",
+          "salvo": 3
+        },
+        {
           "faction": "tertiary",
           "coordinates": [
             [
@@ -2012,7 +2501,9 @@
               31.8342
             ]
           ],
-          "curve": 0.15
+          "curve": 0.15,
+          "icon": "missile",
+          "salvo": 3
         }
       ],
       "markers": [
@@ -2081,6 +2572,18 @@
           "detail": "beaches closed"
         }
       ],
+      "icons": [
+        {
+          "type": "tanker",
+          "coordinates": [
+            55.4,
+            25.72
+          ],
+          "heading": 300,
+          "faction": "neutral",
+          "hit": true
+        }
+      ],
       "beat_id": 34,
       "duration_sec": 22.84,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_034.mp3",
@@ -2118,7 +2621,24 @@
               26.13
             ]
           ],
-          "curve": 0.15
+          "curve": 0.15,
+          "icon": "drone",
+          "salvo": 2
+        },
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              58.3,
+              24.6
+            ],
+            [
+              55.7725,
+              26.7675
+            ]
+          ],
+          "curve": 0.1,
+          "icon": "jet"
         }
       ],
       "markers": [
@@ -2187,6 +2707,38 @@
         ]
       },
       "tts_pause_before": 0.6,
+      "icons": [
+        {
+          "type": "tanker",
+          "coordinates": [
+            55.95,
+            26.55
+          ],
+          "heading": 150,
+          "faction": "neutral",
+          "drift": 12
+        },
+        {
+          "type": "tanker",
+          "coordinates": [
+            56.3,
+            26.62
+          ],
+          "heading": 330,
+          "faction": "neutral",
+          "drift": 12
+        },
+        {
+          "type": "warship",
+          "coordinates": [
+            56.8,
+            25.9
+          ],
+          "heading": 200,
+          "faction": "primary",
+          "drift": 12
+        }
+      ],
       "beat_id": 36,
       "duration_sec": 14.12,
       "vo_file": "projects/iran_war_2026/audio/vo/beat_036.mp3",

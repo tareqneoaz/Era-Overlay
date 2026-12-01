@@ -353,7 +353,14 @@ def draw_arrow(ax, placer, vec, color, palette):
     if vec.get("repulsed", False):
         placer.block((route[-1][0] - 16, route[-1][1] - 16, route[-1][0] + 16, route[-1][1] + 16))
 
-    if progress > 0.02:
+    flying = vec.get("icon") in ("missile", "drone", "jet")
+    if flying and progress > 0.02:
+        # Anything that flies leaves a thin trail instead of a bold arrow: the symbol itself is the head
+        part, _ = _cut_polyline(route, progress)
+        if len(part) >= 2:
+            ax.plot(*inv.transform(part).T, color=color, linewidth=3.0, alpha=0.9, solid_capstyle="round", zorder=7,
+                    path_effects=[pe.withStroke(linewidth=5.2, foreground=palette.get("figure_edge", "#FFFFFF"), alpha=0.55)])
+    elif progress > 0.02:
         part, total_len = _cut_polyline(route, progress)
         if len(part) >= 2:
             head_len = min(34.0, 0.45 * total_len * progress) * palette.get("arrow_scale", 1.0)
@@ -377,6 +384,11 @@ def draw_arrow(ax, placer, vec, color, palette):
             poly = Polygon(inv.transform(outline), closed=True, facecolor=color, alpha=0.92,
                            edgecolor=palette.get("figure_edge", palette["parchment_land"]), linewidth=1.6, joinstyle="round", zorder=7)
             ax.add_patch(poly)
+
+    # War symbols riding the arrow (vector key "icon": missile, drone, jet, warship, tanker, tank; engine/war_icons.py)
+    if vec.get("icon"):
+        from engine.war_icons import ride_arrow
+        ride_arrow(ax, vec, route, color, palette, _cut_polyline)
 
     if vec.get("repulsed", False) and progress >= 0.999:
         ex, ey = inv.transform(route[-1])
@@ -984,6 +996,14 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         v_col = faction_colors.get(vec.get("faction", "primary"), "#283868")
         if len(vec["coordinates"]) >= 2:
             draw_arrow(ax, placer, vec, v_col, palette)
+
+    # Placed war symbols (beat key "icons": ships in a strait, a blockade line, a tank column)
+    if beat.get("icons"):
+        from engine.war_icons import draw_beat_icons
+        draw_beat_icons(ax, beat["icons"], faction_colors, palette)
+        for ic in beat["icons"]:
+            qx, qy = to_px(ic["coordinates"])
+            placer.block((qx - 24, qy - 14, qx + 24, qy + 14))
 
     # Event captions on the map, each in a small card linked to its place by a leader line
     stamp_xy = beat["stamp"]["coordinates"] if beat.get("stamp") and beat.get("stamp_alpha", 1.0) > 0.05 else None
