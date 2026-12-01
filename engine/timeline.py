@@ -335,6 +335,20 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     if leave > 0:
         s["callouts"] += [dict(c, alpha=leave) for c in prev.get("callouts", [])]
 
+    # Country / area highlight (engine/highlight.py): the border draws on as the clock arrives, then glows and
+    # fills; `t` is seconds since it started. It fades out over the next beat's first second, or with
+    # "persist": true stays faintly (finished, no flag) for the rest of the film.
+    as_list = lambda h: [] if not h else (h if isinstance(h, list) else [h])
+    started = since - (lead - 0.4)
+    s["highlights"] = [dict(h, t=1e9, alpha=0.35) for b in beats[:max(0, i - 1)] for h in as_list(b.get("highlight"))
+                       if h.get("persist")]
+    if prev is not cur:
+        prev_fade = max(0.0, 1.0 - since / 1.0)
+        s["highlights"] += [dict(h, t=1e9, alpha=max(0.35 if h.get("persist") else 0.0, prev_fade))
+                            for h in as_list(prev.get("highlight"))]
+    s["highlights"] += [dict(h, t=started - float(h.get("start", 0.0)), alpha=1.0)
+                        for h in as_list(cur.get("highlight")) if started - float(h.get("start", 0.0)) > 0]
+
     if leave > 0 and prev.get("bottom_card"):
         s["bottom_card"], s["card_alpha"] = prev["bottom_card"], leave
     else:
@@ -348,6 +362,7 @@ def opening_state(story, intro_zoom, scale_bbox):
     first["corps"], first["vectors"], first["callouts"], first["markers"] = [], [], [], []
     first["routes"], first["stamp_alpha"] = [], 0.0
     first["dead_alpha"], first["profile_alpha"] = 0.0, 0.0
+    first["highlights"], first["highlight"] = [], None
     first["camera_bbox"] = scale_bbox(first["camera_bbox"], intro_zoom)
     if story.get("_timeline"):
         first["_drops"] = []

@@ -142,7 +142,8 @@ BEATS = [
          "Cyberattacks cut Iran's internet to about one percent of normal.",
          ev("Operation Roaring Lion", "Israel: 500 targets on the first day"),
          markers=mk("Isfahan", "Qom", "Kermanshah", "Karaj"),
-         callouts=[co("Qom", "Qom"), co("Kermanshah", "Kermanshah")], sfx=["cannon_salvo"]),
+         callouts=[co("Qom", "Qom"), co("Kermanshah", "Kermanshah")], sfx=["cannon_salvo"],
+         highlight={"country": "Iran"}),
     beat("2026-02-28", HORMOZGAN,
          "In the south, a missile hit a girls' elementary school in Minab. A United Nations fact-finding mission later "
          "found that a US Tomahawk had killed more than one hundred and fifty people there, about one hundred and twenty "
@@ -184,7 +185,7 @@ BEATS = [
          "Bekaa Valley. Lebanon's own government banned Hezbollah's military activity.",
          quote("IDF spokesperson · statement · 2 Mar 2026", "…an official declaration of war by Hezbollah.",
                "IDF spokesperson, statement of 2 March 2026, as reported by Wikipedia"),
-         vectors=[vec("Nabatieh", "Haifa", curve=0.1)], markers=mk("Beirut"),
+         vectors=[vec("Nabatieh", "Haifa", curve=0.1)], markers=mk("Beirut"), highlight={"country": "Lebanon"},
          callouts=[co("Haifa", "Haifa"), co("Beirut", "Beirut")]),
     beat("2026-03-02", QATAR,
          "Iranian drones struck Qatar's Ras Laffan and Mesaieed industrial areas, and Qatar's gas production "
@@ -248,6 +249,7 @@ BEATS = [
     beat("2026-03-28", RED_SEA,
          "A day later, the Houthis in Yemen joined the war, firing ballistic missiles at Israel and at Eilat.",
          ev("The Houthis join", "28 March"), vectors=[vec("Sanaa", "Eilat", curve=0.1)],
+         highlight={"country": "Yemen"},
          callouts=[co("Eilat", "Eilat")]),
     # ---- Weeks 5-6 ----
     beat("2026-04-02", TEHRAN,

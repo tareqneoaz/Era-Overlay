@@ -93,3 +93,30 @@ percentage counters, captions phrase by phrase, a "Part 2" ending and a Related-
   29 Nov 2026, cut out and placed on a side panel or outside the story area, never over the map's story
   (`brand/FILM_LOG.md`).
 - Exact-looking numbers for rough historical estimates ("47%" in 1700) without "about" and a source.
+
+## Border draw-on Short (studied 2026-12-01)
+https://www.youtube.com/shorts/J23wym4IMmM (about 9 s, one continuous shot, satellite map of Asia). Supplied by the owner
+with the instruction to use this animation in the current film and every future one.
+
+What it does, second by second:
+- 0-3 s: a bright neon-yellow line (about #FFE600, ~2.5 px) traces China's border from the south-east, round the west
+  and north, until the polygon closes; the camera eases out at the same time and settles. Ease in-out.
+- 3-4 s: the closed outline flashes with an inner glow; a warm red-orange fill ramps from 0 to about 45% opacity
+  (ease-out, ~1 s).
+- 4-6 s: the national flag fades in clipped exactly to the border (stars pop in with a slight bounce), holds about
+  0.5 s, fades out (ease in-out); the glowing border stays.
+- 6-8 s: a white city dot pops in (scale 0 -> 1.2 -> 1, ease-out-back) and its rounded label box expands with the text.
+
+**Adopted (DONE, 1 Dec 2026)**: beat key `highlight` (`engine/highlight.py`; see `CLAUDE.md` §3 "Country highlight").
+- Border draw-on with a soft glow and a bright moving head, in the channel's gold (#F2C14E, the brand #D4A84F lifted
+  for satellite imagery), from real Natural Earth borders; 2.6 s, ease in-out.
+- Glow flash when the border closes, then a soft fill in the channel red (#C83E3B) at about 22%, 1 s ease-out; lighter
+  than the reference so the satellite ground stays readable under it.
+- Optional flag crossfade clipped to the border (`flag`: a licensed PNG), 0.5 s in / 1.5 s hold / 0.8 s out. Off by
+  default: flags of warring states can read as taking sides, so it is used only with the owner's go-ahead per film.
+- Pop-in: location-stamp pins now scale in with a small overshoot (ease-out-back).
+- First film: `iran_war_2026` (Iran on Day 1, Lebanon on 2 March, Yemen on 28 March).
+
+**Not adopted**
+- Neon yellow and a ~45% orange fill: replaced by the brand gold and a lighter channel red, to keep one channel look.
+- Star "bounce" on the flag: a flag is shown as the real image only, never animated parts.

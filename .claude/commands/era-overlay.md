@@ -40,6 +40,7 @@ Write the builder script so the story can be regenerated after any correction. T
   `opening` `{kicker, title, subtitle}`, `closing` `{stat, stat_detail, question, prompt, cta, tagline}`
   (the closing number must hold for every source: "More than N"), `youtube` (loaded from `research/youtube.json`).
 - Beat extras: `route: true` on the main moves (glowing trail that stays), `stamp` `{name, coordinates, detail?, approx?}` on the 4–6 key places as the camera lands on them, `portrait` `{img, name, role, anchor?}` (anchor = where that person fought) (licensed portraits only: public domain, GODL-India, CC0 or CC BY; never CC BY-SA, non-commercial or AI images), `hide_losses` when sources disagree (ranges go in captions).
+- Country highlight (owner rule, 1 Dec 2026: use it in every film): beat `highlight` `{country}` or `{area, name}` on the 2-5 beats where a country or area enters the story (the border draws on in gold, glows, then fills; see `CLAUDE.md` §3, Country highlight). Optional licensed `flag` PNG, only after asking the owner.
 - Ridge or slope battles: `meta.satellite_grade: "slate"` and `meta.sightlines` (computed dead ground), beat `dead_ground: true` and `profile` `{from, to, label, stage}` (see `CLAUDE.md` §3, Ridge terrain). Avoid stamps and anchored portrait cards on crowded wide views: they cover unit labels; put the card on the left instead.
 - `thumbnails` settings (see `CLAUDE.md` §4).
 

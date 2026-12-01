@@ -52,7 +52,7 @@
         "px": 5000
       }
     ],
-    "region_label": "MIDDLE EAST · MODERN BORDERS",
+    "region_label": "MIDDLE EAST \u00b7 MODERN BORDERS",
     "minimap_bbox": [
       26.0,
       10.0,
@@ -71,14 +71,14 @@
     "sound_style": "punchy",
     "voice": "import",
     "hook": {
-      "kicker": "28 February 2026 · Iran",
+      "kicker": "28 February 2026 \u00b7 Iran",
       "count_to": 3636,
       "count_label": "deaths in Iran documented by HRANA, to 7 April 2026",
       "line": "Then the ceasefire broke.",
       "narration": "Three thousand, six hundred and thirty-six. That is how many deaths in Iran one human-rights group had documented by the seventh of April, 2026, five weeks into a war that is still not over. This is how it unfolded, day by day."
     },
     "opening": {
-      "kicker": "28 February – 26 November 2026",
+      "kicker": "28 February \u2013 26 November 2026",
       "title": "IRAN",
       "subtitle": "The war, day by day"
     },
@@ -484,9 +484,9 @@
         }
       ],
       "beat_id": 1,
-      "tts_input": "In June 2025, Israel and Iran fought for twelve days. On the twenty-second, the United States bombed three of Iran's nuclear sites. Under American pressure, a ceasefire followed on the twenty-fourth.",
       "duration_sec": 14.74,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_001.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_001.mp3",
+      "tts_input": "In June 2025, Israel and Iran fought for twelve days. On the twenty-second, the United States bombed three of Iran's nuclear sites. Under American pressure, a ceasefire followed on the twenty-fourth."
     },
     {
       "datetime": "2026-02-27",
@@ -512,9 +512,9 @@
       "callouts": [],
       "tts_pause_before": 0.4,
       "beat_id": 2,
-      "tts_input": "Eight months later, the United States had built up its largest force in the region since the invasion of Iraq in 2003. Talks on Iran's nuclear programme were still going on. On the twenty-seventh of February, aboard Air Force One, President Trump authorised Operation Epic Fury.",
       "duration_sec": 19.48,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_002.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_002.mp3",
+      "tts_input": "Eight months later, the United States had built up its largest force in the region since the invasion of Iraq in 2003. Talks on Iran's nuclear programme were still going on. On the twenty-seventh of February, aboard Air Force One, President Trump authorised Operation Epic Fury."
     },
     {
       "datetime": "2026-02-28",
@@ -556,9 +556,9 @@
       },
       "climax": true,
       "beat_id": 3,
-      "tts_input": "The next morning, during the month of Ramadan, American and Israeli strikes hit Iran. In Tehran, an Israeli air attack on his compound killed the Supreme Leader, Ali Hah-meh-nay. Israeli strikes also killed the defence minister and the commander of the Revolutionary Guards.",
       "duration_sec": 17.2,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_003.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_003.mp3",
+      "tts_input": "The next morning, during the month of Ramadan, American and Israeli strikes hit Iran. In Tehran, an Israeli air attack on his compound killed the Supreme Leader, Ali Hah-meh-nay. Israeli strikes also killed the defence minister and the commander of the Revolutionary Guards."
     },
     {
       "datetime": "2026-02-28",
@@ -624,10 +624,13 @@
           ]
         }
       ],
+      "highlight": {
+        "country": "Iran"
+      },
       "beat_id": 4,
-      "tts_input": "Israel called it Operation Roaring Lion. Its air force said it struck five hundred targets, in the largest combat sortie in its history. American warships fired Tomahawk missiles, and bombers struck missile bases. Cyberattacks cut Iran's internet to about one percent of normal.",
       "duration_sec": 18.87,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_004.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_004.mp3",
+      "tts_input": "Israel called it Operation Roaring Lion. Its air force said it struck five hundred targets, in the largest combat sortie in its history. American warships fired Tomahawk missiles, and bombers struck missile bases. Cyberattacks cut Iran's internet to about one percent of normal."
     },
     {
       "datetime": "2026-02-28",
@@ -670,9 +673,9 @@
       ],
       "tts_pause_before": 0.6,
       "beat_id": 5,
-      "tts_input": "In the south, a missile hit a girls' elementary school in Mee-nahb. A United Nations fact-finding mission later found that a US Tomahawk had killed more than one hundred and fifty people there, about one hundred and twenty of them children. The White House rejected the finding, and US Central Command said it was investigating. In Lah-merd, witnesses and Iranian state media said at least eighteen civilians were killed in a sports hall; US Central Command denied responsibility.",
       "duration_sec": 29.29,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_005.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_005.mp3",
+      "tts_input": "In the south, a missile hit a girls' elementary school in Mee-nahb. A United Nations fact-finding mission later found that a US Tomahawk had killed more than one hundred and fifty people there, about one hundred and twenty of them children. The White House rejected the finding, and US Central Command said it was investigating. In Lah-merd, witnesses and Iranian state media said at least eighteen civilians were killed in a sports hall; US Central Command denied responsibility."
     },
     {
       "datetime": "2026-02-28",
@@ -799,9 +802,9 @@
       "callouts": [],
       "climax": true,
       "beat_id": 6,
-      "tts_input": "Within hours, Iran answered with Operation True Promise Four. Missiles and drones flew at American radars, at Tel Aviv and Haifa, and at cities across the Gulf: Manama, Kuwait, Abu Dhabi and Riyadh, and Erbil in Iraq.",
       "duration_sec": 16.81,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_006.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_006.mp3",
+      "tts_input": "Within hours, Iran answered with Operation True Promise Four. Missiles and drones flew at American radars, at Tel Aviv and Haifa, and at cities across the Gulf: Manama, Kuwait, Abu Dhabi and Riyadh, and Erbil in Iraq."
     },
     {
       "datetime": "2026-03-01",
@@ -841,9 +844,9 @@
         }
       ],
       "beat_id": 7,
-      "tts_input": "On day two, an Iranian drone attack near Camp Arifjan in Kuwait killed six American soldiers. Radars for the American THAAD missile defence were hit in Jordan, the Emirates and Saudi Arabia.",
       "duration_sec": 13.78,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_007.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_007.mp3",
+      "tts_input": "On day two, an Iranian drone attack near Camp Arifjan in Kuwait killed six American soldiers. Radars for the American THAAD missile defence were hit in Jordan, the Emirates and Saudi Arabia."
     },
     {
       "datetime": "2026-03-01",
@@ -875,9 +878,9 @@
         ]
       },
       "beat_id": 8,
-      "tts_input": "Tankers were struck off Oman, and shipping through the Strait of Hormuz came to a standstill: one hundred and fifty freight ships, oil tankers among them, stopped where they were.",
       "duration_sec": 11.82,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_008.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_008.mp3",
+      "tts_input": "Tankers were struck off Oman, and shipping through the Strait of Hormuz came to a standstill: one hundred and fifty freight ships, oil tankers among them, stopped where they were."
     },
     {
       "datetime": "2026-03-01",
@@ -917,9 +920,9 @@
         }
       ],
       "beat_id": 9,
-      "tts_input": "In Israel, a missile hit a synagogue and homes in Beit Shemesh, killing nine people.",
       "duration_sec": 7.53,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_009.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_009.mp3",
+      "tts_input": "In Israel, a missile hit a synagogue and homes in Beit Shemesh, killing nine people."
     },
     {
       "datetime": "2026-03-02",
@@ -932,8 +935,8 @@
       "narration_text": "On the second of March, Hezbollah fired on northern Israel for the first time since the 2024 ceasefire. Israel struck back across southern Lebanon, Beirut and the Bekaa Valley. Lebanon's own government banned Hezbollah's military activity.",
       "bottom_card": {
         "type": "quote",
-        "header": "IDF spokesperson · statement · 2 Mar 2026",
-        "body": "…an official declaration of war by Hezbollah.",
+        "header": "IDF spokesperson \u00b7 statement \u00b7 2 Mar 2026",
+        "body": "\u2026an official declaration of war by Hezbollah.",
         "citation": "IDF spokesperson, statement of 2 March 2026, as reported by Wikipedia"
       },
       "sfx_cues": [],
@@ -981,10 +984,13 @@
           ]
         }
       ],
+      "highlight": {
+        "country": "Lebanon"
+      },
       "beat_id": 10,
-      "tts_input": "On the second of March, Hezbollah fired on northern Israel for the first time since the 2024 ceasefire. Israel struck back across southern Lebanon, Beirut and the Bekaa Valley. Lebanon's own government banned Hezbollah's military activity.",
       "duration_sec": 16.68,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_010.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_010.mp3",
+      "tts_input": "On the second of March, Hezbollah fired on northern Israel for the first time since the 2024 ceasefire. Israel struck back across southern Lebanon, Beirut and the Bekaa Valley. Lebanon's own government banned Hezbollah's military activity."
     },
     {
       "datetime": "2026-03-02",
@@ -1037,9 +1043,9 @@
         }
       ],
       "beat_id": 11,
-      "tts_input": "Iranian drones struck Qatar's Ras Laffan and Mesaieed industrial areas, and Qatar's gas production shut down. Qatari air defences shot down two Iranian bombers.",
       "duration_sec": 12.37,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_011.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_011.mp3",
+      "tts_input": "Iranian drones struck Qatar's Ras Laffan and Mesaieed industrial areas, and Qatar's gas production shut down. Qatari air defences shot down two Iranian bombers."
     },
     {
       "datetime": "2026-03-04",
@@ -1111,13 +1117,13 @@
             36.2244,
             36.8428
           ],
-          "detail": "lands at Dörtyol, 4 March"
+          "detail": "lands at D\u00f6rtyol, 4 March"
         }
       ],
       "beat_id": 12,
-      "tts_input": "On day five, Iran struck the Al Udeid air base in Qatar and the Ras Tanura refinery in Saudi Arabia. A missile heading into Turkey was shot down by NATO air defences. Far away, off Sri Lanka, an American submarine sank the Iranian frigate Dena. One hundred and four sailors died.",
       "duration_sec": 20.78,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_012.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_012.mp3",
+      "tts_input": "On day five, Iran struck the Al Udeid air base in Qatar and the Ras Tanura refinery in Saudi Arabia. A missile heading into Turkey was shot down by NATO air defences. Far away, off Sri Lanka, an American submarine sank the Iranian frigate Dena. One hundred and four sailors died."
     },
     {
       "datetime": "2026-03-08",
@@ -1131,7 +1137,7 @@
       "bottom_card": {
         "type": "event",
         "header": "A new Supreme Leader",
-        "body": "Mojtaba Khamenei, named 8–9 March"
+        "body": "Mojtaba Khamenei, named 8\u20139 March"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -1149,9 +1155,9 @@
       ],
       "callouts": [],
       "beat_id": 13,
-      "tts_input": "Strikes on fuel depots near Tehran sent what was described as a river of fire through the streets. Within days, Hah-meh-nay's son Moj-tah-bah was named Iran's new Supreme Leader.",
       "duration_sec": 15.24,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_013.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_013.mp3",
+      "tts_input": "Strikes on fuel depots near Tehran sent what was described as a river of fire through the streets. Within days, Hah-meh-nay's son Moj-tah-bah was named Iran's new Supreme Leader."
     },
     {
       "datetime": "2026-03-13",
@@ -1184,9 +1190,9 @@
         "detail": "about 90% of Iran's oil exports"
       },
       "beat_id": 14,
-      "tts_input": "On the thirteenth of March, the United States struck more than ninety military sites on Kharg Island, the terminal for about ninety percent of Iran's oil exports. For now, the oil itself was left alone.",
       "duration_sec": 13.2,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_014.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_014.mp3",
+      "tts_input": "On the thirteenth of March, the United States struck more than ninety military sites on Kharg Island, the terminal for about ninety percent of Iran's oil exports. For now, the oil itself was left alone."
     },
     {
       "datetime": "2026-03-16",
@@ -1233,9 +1239,9 @@
         }
       ],
       "beat_id": 15,
-      "tts_input": "On the sixteenth of March, Israel announced a ground operation in southern Lebanon, and the next day sent in a second division. Over the following weeks it blew up the bridges over the Litani River, and Bint Jbeil became the main site of ground fighting.",
       "duration_sec": 15.19,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_015.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_015.mp3",
+      "tts_input": "On the sixteenth of March, Israel announced a ground operation in southern Lebanon, and the next day sent in a second division. Over the following weeks it blew up the bridges over the Litani River, and Bint Jbeil became the main site of ground fighting."
     },
     {
       "datetime": "2026-03-17",
@@ -1290,9 +1296,9 @@
         }
       ],
       "beat_id": 16,
-      "tts_input": "On the seventeenth, an Israeli strike killed Ali Lah-ree-jah-nee, secretary of Iran's Supreme National Security Council. Iran's answer was a barrage with cluster warheads; in Ramat Gan, two residents in their seventies were killed.",
       "duration_sec": 15.03,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_016.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_016.mp3",
+      "tts_input": "On the seventeenth, an Israeli strike killed Ali Lah-ree-jah-nee, secretary of Iran's Supreme National Security Council. Iran's answer was a barrage with cluster warheads; in Ramat Gan, two residents in their seventies were killed."
     },
     {
       "datetime": "2026-03-18",
@@ -1355,9 +1361,9 @@
       },
       "climax": true,
       "beat_id": 17,
-      "tts_input": "Then the war turned to energy. Israel struck the South Pars gas field and its refineries. Iran hit back at the world's largest LNG plant, at Ras Laffan in Qatar, across the water.",
       "duration_sec": 12.47,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_017.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_017.mp3",
+      "tts_input": "Then the war turned to energy. Israel struck the South Pars gas field and its refineries. Iran hit back at the world's largest LNG plant, at Ras Laffan in Qatar, across the water."
     },
     {
       "datetime": "2026-03-19",
@@ -1389,9 +1395,9 @@
       ],
       "callouts": [],
       "beat_id": 18,
-      "tts_input": "The United States began an air campaign against Iranian boats and drones in the Strait of Hormuz, to force it open to shipping.",
       "duration_sec": 8.13,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_018.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_018.mp3",
+      "tts_input": "The United States began an air campaign against Iranian boats and drones in the Strait of Hormuz, to force it open to shipping."
     },
     {
       "datetime": "2026-03-21",
@@ -1460,9 +1466,9 @@
         }
       ],
       "beat_id": 19,
-      "tts_input": "American bunker-busters hit Nah-tahnz again. Iran fired at Dimona, home of Israel's nuclear research centre, and at least seventy-eight people were injured.",
       "duration_sec": 10.07,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_019.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_019.mp3",
+      "tts_input": "American bunker-busters hit Nah-tahnz again. Iran fired at Dimona, home of Israel's nuclear research centre, and at least seventy-eight people were injured."
     },
     {
       "datetime": "2026-03-27",
@@ -1509,9 +1515,9 @@
       ],
       "callouts": [],
       "beat_id": 20,
-      "tts_input": "On the twenty-seventh, Iranian missiles and drones hit Prince Sultan Air Base in Saudi Arabia, damaging American tanker planes and an airborne radar plane, and injuring at least fifteen soldiers.",
       "duration_sec": 12.1,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_020.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_020.mp3",
+      "tts_input": "On the twenty-seventh, Iranian missiles and drones hit Prince Sultan Air Base in Saudi Arabia, damaging American tanker planes and an airborne radar plane, and injuring at least fifteen soldiers."
     },
     {
       "datetime": "2026-03-28",
@@ -1558,10 +1564,13 @@
           ]
         }
       ],
+      "highlight": {
+        "country": "Yemen"
+      },
       "beat_id": 21,
-      "tts_input": "A day later, the Houthis in Yemen joined the war, firing ballistic missiles at Israel and at Eilat.",
       "duration_sec": 7.79,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_021.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_021.mp3",
+      "tts_input": "A day later, the Houthis in Yemen joined the war, firing ballistic missiles at Israel and at Eilat."
     },
     {
       "datetime": "2026-04-02",
@@ -1598,13 +1607,13 @@
             51.0367,
             35.8287
           ],
-          "detail": "Tehran–Karaj"
+          "detail": "Tehran\u2013Karaj"
         }
       ],
       "beat_id": 22,
-      "tts_input": "On the second of April, two American strikes brought down the B1 bridge between Tehran and Karaj, as families gathered in the parks beneath it for a spring holiday. Eight people were reported killed.",
       "duration_sec": 13.36,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_022.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_022.mp3",
+      "tts_input": "On the second of April, two American strikes brought down the B1 bridge between Tehran and Karaj, as families gathered in the parks beneath it for a spring holiday. Eight people were reported killed."
     },
     {
       "datetime": "2026-04-03",
@@ -1638,9 +1647,9 @@
         }
       ],
       "beat_id": 23,
-      "tts_input": "The next day, Iran shot down an American F-15E over the province of Kohgiluyeh and Boyer-Ahmad. The pilot was rescued that day; the second crew member, two days later.",
       "duration_sec": 12.5,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_023.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_023.mp3",
+      "tts_input": "The next day, Iran shot down an American F-15E over the province of Kohgiluyeh and Boyer-Ahmad. The pilot was rescued that day; the second crew member, two days later."
     },
     {
       "datetime": "2026-04-06",
@@ -1672,9 +1681,9 @@
       ],
       "callouts": [],
       "beat_id": 24,
-      "tts_input": "Israel struck the petrochemical plants at Ah-sah-loo-yeh. Its air force said eighty-five percent of Iran's petrochemical exports were now offline.",
       "duration_sec": 9.91,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_024.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_024.mp3",
+      "tts_input": "Israel struck the petrochemical plants at Ah-sah-loo-yeh. Its air force said eighty-five percent of Iran's petrochemical exports were now offline."
     },
     {
       "datetime": "2026-04-07",
@@ -1687,7 +1696,7 @@
       "narration_text": "On the seventh of April, American strikes began on Kharg Island itself. That day, President Trump wrote that a whole civilization would die that night. Iran said its restraint toward the region's oil was over.",
       "bottom_card": {
         "type": "quote",
-        "header": "Donald Trump · Truth Social post · 7 Apr 2026",
+        "header": "Donald Trump \u00b7 Truth Social post \u00b7 7 Apr 2026",
         "body": "A whole civilization will die tonight, never to be brought back again.",
         "citation": "Truth Social, 7 April 2026"
       },
@@ -1709,9 +1718,9 @@
       "climax": true,
       "tts_pause_before": 0.5,
       "beat_id": 25,
-      "tts_input": "On the seventh of April, American strikes began on Kharg Island itself. That day, President Trump wrote that a whole civilization would die that night. Iran said its restraint toward the region's oil was over.",
       "duration_sec": 15.64,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_025.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_025.mp3",
+      "tts_input": "On the seventh of April, American strikes began on Kharg Island itself. That day, President Trump wrote that a whole civilization would die that night. Iran said its restraint toward the region's oil was over."
     },
     {
       "datetime": "2026-04-08",
@@ -1737,9 +1746,9 @@
       "callouts": [],
       "tts_pause_before": 0.8,
       "beat_id": 26,
-      "tts_input": "Then, a pause. With Pakistan as mediator, the United States, Israel and Iran agreed to a two-week ceasefire, and Iran was to reopen the strait. By then, the human-rights group HRANA had documented three thousand, six hundred and thirty-six deaths in Iran.",
       "duration_sec": 19.83,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_026.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_026.mp3",
+      "tts_input": "Then, a pause. With Pakistan as mediator, the United States, Israel and Iran agreed to a two-week ceasefire, and Iran was to reopen the strait. By then, the human-rights group HRANA had documented three thousand, six hundred and thirty-six deaths in Iran."
     },
     {
       "datetime": "2026-04-08",
@@ -1784,9 +1793,9 @@
         ]
       },
       "beat_id": 27,
-      "tts_input": "But Israel and the United States said Lebanon was not included; Pakistan's mediators and Iran said it was. The same day, its strikes across Lebanon killed at least three hundred and fifty-seven people, ninety-two of them in Beirut. Iran stopped traffic in the strait again.",
       "duration_sec": 17.9,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_027.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_027.mp3",
+      "tts_input": "But Israel and the United States said Lebanon was not included; Pakistan's mediators and Iran said it was. The same day, its strikes across Lebanon killed at least three hundred and fifty-seven people, ninety-two of them in Beirut. Iran stopped traffic in the strait again."
     },
     {
       "datetime": "2026-04-13",
@@ -1826,9 +1835,9 @@
         }
       ],
       "beat_id": 28,
-      "tts_input": "Talks in Islamabad, the highest-level meeting between the two countries since 1979, ran for twenty-one hours and ended without a deal. On the thirteenth of April, the US Navy began blockading ships bound to and from Iranian ports, while Iran kept the strait closed: a dual blockade.",
       "duration_sec": 20.7,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_028.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_028.mp3",
+      "tts_input": "Talks in Islamabad, the highest-level meeting between the two countries since 1979, ran for twenty-one hours and ended without a deal. On the thirteenth of April, the US Navy began blockading ships bound to and from Iranian ports, while Iran kept the strait closed: a dual blockade."
     },
     {
       "datetime": "2026-04-21",
@@ -1853,9 +1862,9 @@
       "markers": [],
       "callouts": [],
       "beat_id": 29,
-      "tts_input": "Israel and Lebanon agreed to a ten-day truce, and on the twenty-first of April the United States declared the ceasefire with Iran indefinite. The blockades stayed.",
       "duration_sec": 11.82,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_029.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_029.mp3",
+      "tts_input": "Israel and Lebanon agreed to a ten-day truce, and on the twenty-first of April the United States declared the ceasefire with Iran indefinite. The blockades stayed."
     },
     {
       "datetime": "2026-06-07",
@@ -1902,9 +1911,9 @@
       ],
       "callouts": [],
       "beat_id": 30,
-      "tts_input": "In June, after an Israeli strike near Beirut, Iran fired missiles at northern Israel. Israel struck back, then stopped at President Trump's request.",
       "duration_sec": 11.14,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_030.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_030.mp3",
+      "tts_input": "In June, after an Israeli strike near Beirut, Iran fired missiles at northern Israel. Israel struck back, then stopped at President Trump's request."
     },
     {
       "datetime": "2026-06-17",
@@ -1930,9 +1939,9 @@
       "callouts": [],
       "tts_pause_before": 0.5,
       "beat_id": 31,
-      "tts_input": "After a deal agreed in mid-June, Trump and Iran's president, Masoud Peh-zesh-kee-ahn, signed the Islamabad Memorandum on the seventeenth of June to end the war. The American blockade was lifted the next day, and a truce between Israel and Hezbollah began on the nineteenth.",
       "duration_sec": 18.72,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_031.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_031.mp3",
+      "tts_input": "After a deal agreed in mid-June, Trump and Iran's president, Masoud Peh-zesh-kee-ahn, signed the Islamabad Memorandum on the seventeenth of June to end the war. The American blockade was lifted the next day, and a truce between Israel and Hezbollah began on the nineteenth."
     },
     {
       "datetime": "2026-07-08",
@@ -1967,9 +1976,9 @@
       "callouts": [],
       "climax": true,
       "beat_id": 32,
-      "tts_input": "It did not last. On the eighth of July, Iran attacked three commercial ships in the Strait of Hormuz, and President Trump declared the agreement over.",
       "duration_sec": 10.67,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_032.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_032.mp3",
+      "tts_input": "It did not last. On the eighth of July, Iran attacked three commercial ships in the Strait of Hormuz, and President Trump declared the agreement over."
     },
     {
       "datetime": "2026-07-08",
@@ -2037,9 +2046,9 @@
         }
       ],
       "beat_id": 33,
-      "tts_input": "US Central Command struck eighty targets across Iran, including the Darkhovin nuclear power plant. The Revolutionary Guards answered with eighty-five attacks; in Jordan, three American soldiers were killed at Moo-waf-fak Sal-tee Air Base. The blockade of Iran's ports was reimposed.",
       "duration_sec": 18.56,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_033.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_033.mp3",
+      "tts_input": "US Central Command struck eighty targets across Iran, including the Darkhovin nuclear power plant. The Revolutionary Guards answered with eighty-five attacks; in Jordan, three American soldiers were killed at Moo-waf-fak Sal-tee Air Base. The blockade of Iran's ports was reimposed."
     },
     {
       "datetime": "2026-10-09",
@@ -2053,7 +2062,7 @@
       "bottom_card": {
         "type": "event",
         "header": "The war at sea",
-        "body": "Gem No. 2: a slick of over 750 km²"
+        "body": "Gem No. 2: a slick of over 750 km\u00b2"
       },
       "sfx_cues": [],
       "mood": "battle",
@@ -2073,9 +2082,9 @@
         }
       ],
       "beat_id": 34,
-      "tts_input": "After a quieter August, the United States and Iran resumed trading attacks in September. In one week alone, the Revolutionary Guards made at least twelve attacks on tankers. On the ninth of October, a projectile hit the tanker Gem Number Two off the Emirates; its oil spread over more than seven hundred and fifty square kilometres.",
       "duration_sec": 22.84,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_034.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_034.mp3",
+      "tts_input": "After a quieter August, the United States and Iran resumed trading attacks in September. In one week alone, the Revolutionary Guards made at least twelve attacks on tankers. On the ninth of October, a projectile hit the tanker Gem Number Two off the Emirates; its oil spread over more than seven hundred and fifty square kilometres."
     },
     {
       "datetime": "2026-11-26",
@@ -2144,9 +2153,9 @@
         }
       ],
       "beat_id": 35,
-      "tts_input": "In November, small American strikes hit Qeshm Island, and Iranian drones went for an American radar in Bahrain, again and again. On the twenty-sixth, debris from intercepted drones killed two Italian technicians in Kuwait. Kuwait and Italy blamed Iran, which denied it.",
       "duration_sec": 21.95,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_035.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_035.mp3",
+      "tts_input": "In November, small American strikes hit Qeshm Island, and Iranian drones went for an American radar in Bahrain, again and again. On the twenty-sixth, debris from intercepted drones killed two Italian technicians in Kuwait. Kuwait and Italy blamed Iran, which denied it."
     },
     {
       "datetime": "2026-11-26",
@@ -2179,9 +2188,9 @@
       },
       "tts_pause_before": 0.6,
       "beat_id": 36,
-      "tts_input": "By mid-November, shipping through the Strait of Hormuz was still about sixty-five percent below its pre-war level. Nine months after the first strike, the war is not over.",
       "duration_sec": 14.12,
-      "vo_file": "projects/iran_war_2026/audio/vo/beat_036.mp3"
+      "vo_file": "projects/iran_war_2026/audio/vo/beat_036.mp3",
+      "tts_input": "By mid-November, shipping through the Strait of Hormuz was still about sixty-five percent below its pre-war level. Nine months after the first strike, the war is not over."
     }
   ]
 }

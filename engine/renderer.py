@@ -580,8 +580,10 @@ def draw_stamp(ax, placer, stamp, palette):
     # pin: a ring that opens as the stamp lands, a solid dot
     ax.plot(*inv.transform((px, py)), marker="o", markersize=10 + 16 * a, markerfacecolor="none", markeredgecolor=red,
             markeredgewidth=2.0, alpha=0.55 * a, zorder=9.3)
-    ax.plot(*inv.transform((px, py)), marker="o", markersize=9, color=red, markeredgecolor="#FFFFFF", markeredgewidth=2.0,
-            alpha=a, zorder=9.4)
+    # the dot pops in with a small overshoot (ease-out-back), as in the reference Short of 1 Dec 2026
+    from engine.highlight import ease_out_back
+    ax.plot(*inv.transform((px, py)), marker="o", markersize=9 * max(0.0, ease_out_back(a)), color=red,
+            markeredgecolor="#FFFFFF", markeredgewidth=2.0, alpha=min(1.0, a * 2), zorder=9.4)
     rend = placer.renderer
     name = ax.text(0, 0, stamp["name"].upper(), fontsize=26, fontweight="bold", color=ink, alpha=a, zorder=9.4,
                    ha="left", va="top", path_effects=shadow, **fam)
@@ -895,6 +897,12 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         draw_territory(ax, terr, view, when, palette, px_w=FW, alpha=float(beat.get("territory_alpha", 1.0)))
         if not VERTICAL:
             placer.block((1454, 22, 1896, 236))         # the taller territory panel bottom-right
+
+    # Country / area highlight: border draws on with a glow, then a soft fill (engine/highlight.py)
+    if beat.get("highlights"):
+        from engine.highlight import draw_highlight
+        for hl in beat["highlights"]:
+            draw_highlight(ax, hl, palette, gis_dir)
 
     # A place named by a caption card right now does not also show its static name next to it
     captioned = [c["coordinates"] for c in beat.get("callouts", []) if c.get("alpha", 1.0) > 0.05]
