@@ -1,0 +1,5459 @@
+{
+  "meta": {
+    "title": "D-Day, Hour by Hour (6 June 1944)",
+    "unit_scale": 2000,
+    "unit_label": "1 figure = about 2,000 men",
+    "fps": 60,
+    "master_bbox": [
+      -4.6,
+      49.0,
+      2.2,
+      51.35
+    ],
+    "map_style": "satellite",
+    "satellite_source": "nasa",
+    "satellite_grade": "natural",
+    "base_mosaic": false,
+    "satellite_tiles": [
+      {
+        "bbox": [
+          -2.6,
+          50.2,
+          0.2,
+          51.1
+        ],
+        "px": 5000
+      },
+      {
+        "bbox": [
+          -1.65,
+          49.05,
+          0.05,
+          49.8
+        ],
+        "px": 6000
+      }
+    ],
+    "sentinel": {
+      "year": 2025,
+      "scenes": [
+        {
+          "path": "data/sentinel2/S2C_30UXV_20250619_TCI.tif",
+          "epsg": 32630,
+          "transform": [
+            10,
+            0,
+            600000,
+            0,
+            -10,
+            5500020
+          ]
+        }
+      ],
+      "tiles": [
+        {
+          "bbox": [
+            -1.5,
+            49.2,
+            -0.8,
+            49.55
+          ],
+          "res_deg": 0.00012
+        },
+        {
+          "bbox": [
+            -0.8,
+            49.12,
+            -0.13,
+            49.42
+          ],
+          "res_deg": 0.00012
+        }
+      ]
+    },
+    "region_label": "NORMANDY · MODERN BORDERS",
+    "minimap_bbox": [
+      -6.0,
+      47.5,
+      4.0,
+      52.5
+    ],
+    "clock": "hours",
+    "palette": {
+      "faction_primary_navy": "#4D8DFF",
+      "faction_tertiary_slate": "#F0473E"
+    },
+    "intro_zoom": 1.1,
+    "sound_style": "punchy",
+    "voice": "import",
+    "loss_label": "KILLED, WOUNDED OR MISSING",
+    "hook": {
+      "kicker": "6 June 1944 · Normandy",
+      "count_to": 156000,
+      "count_label": "Allied soldiers landed by sea and air in one day",
+      "line": "By midnight, Caen still stood.",
+      "narration": "A hundred and fifty-six thousand. That is how many Allied soldiers reached Normandy, by sea and by air, on a single day: the sixth of June, 1944. This is how that day unfolded, hour by hour."
+    },
+    "opening": {
+      "kicker": "6 June 1944 · Normandy",
+      "title": "D-DAY",
+      "subtitle": "Hour by hour, from the first glider to midnight"
+    },
+    "closing": {
+      "stat": "Over 156,000",
+      "stat_detail": "Allied soldiers landed on 6 June 1944 (British official history)",
+      "question": "Which beach should we map minute by minute next?",
+      "prompt": "Tell us in the comments.",
+      "cta": "History mapped on its real clock, on the real ground.",
+      "tagline": "History mapped on its real clock, layer by layer."
+    },
+    "pronunciations": {
+      "Sainte-Mère-Église": "Sant Mair Ay-gleez",
+      "Ouistreham": "Wee-streh-am",
+      "Caen": "Kahn",
+      "Bayeux": "Bye-yuh",
+      "Arromanches": "Arro-monsh",
+      "Courseulles": "Coor-sull",
+      "Bernières": "Bair-nyair",
+      "Merville": "Mair-veel",
+      "Pointe du Hoc": "Pwant doo Ock",
+      "Bény-sur-Mer": "Bay-nee soor Mair"
+    },
+    "loss_note": "Times are British Double Summer Time (UTC+2), as the sources give them; several are approximate and sources differ by 5-60 minutes (e.g. Sainte-Mère-Église 04:30 or 05:00; the 21st Panzer attack 16:00 or 17:00; the commandos at the bridges between 12:00 and 13:53). Allied casualties on 6 June: at least 10,000 killed, wounded, missing or captured, of whom 4,414 confirmed dead (Wikipedia, citing Whitmarsh 2009); German casualties 4,000-9,000 (estimate); French civilians on 6-7 June about 3,000 (estimate). Beach figures differ by source (Omaha from about 2,000 to over 6,000; Gold 1,000-1,100), so the film shows no running casualty counter. Soldier figures: 1 figure = about 2,000 men, rounded; the Juno strength is the division's, not a landed total. Arrows show directions, not exact routes; the transport areas offshore, the fleet's assembly point, the ships, aircraft, landing craft and tanks are placed illustratively, and the parachute drops show the scattering schematically. Symbols show the kind of craft, not numbers or real size. Map: modern coastline and borders (Natural Earth); satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2025).",
+    "youtube": {
+      "titles": [
+        "D-Day, Hour by Hour | Satellite Battle Map (6 June 1944)",
+        "D-Day Explained on a Real Satellite Map, Hour by Hour",
+        "The 24 Hours of D-Day: All Five Beaches on One Map"
+      ],
+      "description_top": "D-Day, 6 June 1944, hour by hour on a real satellite map of Normandy: Eisenhower's decision, the airborne drops and the capture of Pegasus Bridge after midnight, the naval bombardment, the landings on Utah, Omaha, Gold, Juno and Sword, the struggle up the bluffs at Omaha, the 21st Panzer counter-attack, and where the Allies stood at midnight.",
+      "chapter_intro": "Cold open and title",
+      "chapters": [
+        [
+          0,
+          "4 June: the forecast"
+        ],
+        [
+          3,
+          "Midnight: Pegasus Bridge"
+        ],
+        [
+          5,
+          "The airborne drops"
+        ],
+        [
+          9,
+          "05:45: the bombardment"
+        ],
+        [
+          11,
+          "06:30: Utah and Omaha"
+        ],
+        [
+          14,
+          "Pointe du Hoc"
+        ],
+        [
+          15,
+          "Gold, Sword and Juno"
+        ],
+        [
+          18,
+          "Omaha: up the bluffs"
+        ],
+        [
+          20,
+          "Midday: link-ups"
+        ],
+        [
+          24,
+          "The 21st Panzer counter-attack"
+        ],
+        [
+          26,
+          "Midnight"
+        ]
+      ],
+      "chapter_outro": "Your turn",
+      "description_body": "Places are shown at their Wikipedia coordinates; arrows show directions, not exact routes, and ships, aircraft, landing craft and tanks are placed illustratively. Soldier figures: 1 figure = about 2,000 men. Casualty counts differ between sources, so the film shows no running casualty counter and names the source for each number.",
+      "sources": [
+        "Wikipedia: \"Normandy landings\", \"Utah Beach\", \"Omaha Beach\", \"Gold Beach\", \"Juno Beach\", \"Sword Beach\", \"Operation Tonga\", \"American airborne landings in Normandy\", \"Capture of the Caen Canal and Orne River bridges\", \"Pointe du Hoc\", \"Merville Gun Battery\", \"Sainte-Mère-Église\" and related articles (retrieved 5 December 2026)",
+        "L. F. Ellis, Victory in the West, Vol. I (HMSO, 1962), as cited by Wikipedia",
+        "Satellite imagery: NASA GIBS (public domain); contains modified Copernicus Sentinel data 2025",
+        "Map data: Natural Earth"
+      ],
+      "hashtags": [
+        "#DDay",
+        "#WW2",
+        "#History"
+      ],
+      "tags": [
+        "d-day",
+        "d day",
+        "d-day hour by hour",
+        "d-day map",
+        "normandy landings",
+        "operation overlord",
+        "omaha beach",
+        "utah beach",
+        "gold beach",
+        "juno beach",
+        "sword beach",
+        "pegasus bridge",
+        "pointe du hoc",
+        "6 june 1944",
+        "ww2",
+        "world war 2",
+        "satellite battle map",
+        "battle map",
+        "era overlay"
+      ],
+      "pinned_comment": "Every unit and strike on this map is placed where the sources put it, on the clock they give. Which moment of D-Day matters most to you: Pegasus Bridge, the bluffs at Omaha, or the Canadians' push toward Caen?",
+      "category": "Education",
+      "playlist": "Battles hour by hour"
+    }
+  },
+  "settlements": [
+    {
+      "name": "Caen",
+      "coordinates": [
+        -0.3636,
+        49.1814
+      ],
+      "major": true
+    },
+    {
+      "name": "Bayeux",
+      "coordinates": [
+        -0.7028,
+        49.2794
+      ],
+      "major": true
+    },
+    {
+      "name": "Cherbourg",
+      "coordinates": [
+        -1.62,
+        49.63
+      ],
+      "major": true
+    },
+    {
+      "name": "Portsmouth",
+      "coordinates": [
+        -1.0872,
+        50.8058
+      ],
+      "major": true
+    },
+    {
+      "name": "Carentan",
+      "coordinates": [
+        -1.25,
+        49.3
+      ],
+      "major": false,
+      "max_view": 1.6
+    },
+    {
+      "name": "Saint-Lô",
+      "coordinates": [
+        -1.09,
+        49.12
+      ],
+      "major": false,
+      "max_view": 1.6
+    },
+    {
+      "name": "Ouistreham",
+      "coordinates": [
+        -0.26,
+        49.28
+      ],
+      "major": false,
+      "max_view": 1.6
+    },
+    {
+      "name": "Arromanches",
+      "coordinates": [
+        -0.6211,
+        49.34
+      ],
+      "major": false,
+      "max_view": 1.6
+    },
+    {
+      "name": "Courseulles-sur-Mer",
+      "coordinates": [
+        -0.4564,
+        49.3336
+      ],
+      "major": false,
+      "max_view": 1.6
+    },
+    {
+      "name": "Ranville",
+      "coordinates": [
+        -0.2564,
+        49.2319
+      ],
+      "major": false,
+      "max_view": 1.6
+    },
+    {
+      "name": "Hermanville-sur-Mer",
+      "coordinates": [
+        -0.3138,
+        49.284
+      ],
+      "major": false,
+      "max_view": 1.6
+    },
+    {
+      "name": "Vierville-sur-Mer",
+      "coordinates": [
+        -0.9039,
+        49.375
+      ],
+      "major": false,
+      "max_view": 1.6
+    },
+    {
+      "name": "Colleville-sur-Mer",
+      "coordinates": [
+        -0.8422,
+        49.3492
+      ],
+      "major": false,
+      "max_view": 1.6
+    },
+    {
+      "name": "Sainte-Marie-du-Mont",
+      "coordinates": [
+        -1.225,
+        49.3792
+      ],
+      "major": false,
+      "max_view": 1.6
+    },
+    {
+      "name": "Plymouth",
+      "coordinates": [
+        -4.1422,
+        50.3714
+      ],
+      "major": false
+    },
+    {
+      "name": "Dover",
+      "coordinates": [
+        1.3089,
+        51.1295
+      ],
+      "major": false
+    },
+    {
+      "name": "Calais",
+      "coordinates": [
+        1.8564,
+        50.9481
+      ],
+      "major": false
+    },
+    {
+      "name": "Le Havre",
+      "coordinates": [
+        0.1,
+        49.49
+      ],
+      "major": false
+    }
+  ],
+  "roads": [],
+  "thumbnails": {
+    "frame_sec": 160,
+    "focus": [
+      960,
+      540
+    ],
+    "zoom": 1.2,
+    "a_big": "H-HOUR",
+    "a_banner": "D-DAY MAP",
+    "a_small": "6 June 1944, hour by hour",
+    "b_date": "6 Jun 1944",
+    "b_time": "06:30",
+    "b_banner": "OMAHA BEACH"
+  },
+  "beats": [
+    {
+      "datetime": "1944-06-04T21:30",
+      "camera_bbox": [
+        -2.4,
+        50.35,
+        -0.2,
+        51.05
+      ],
+      "narration_text": "On the evening of the fourth of June, at Southwick House near Portsmouth, the chief weather officer, Group Captain James Stagg, told General Eisenhower that a short break in the storm would come. The next suitable tides were two weeks away. After much discussion, Eisenhower decided: the invasion would go ahead on the sixth of June.",
+      "bottom_card": {
+        "type": "event",
+        "header": "4 June: the forecast",
+        "body": "Group Captain Stagg sees a break in the storm"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "stamp": {
+        "name": "Southwick House",
+        "coordinates": [
+          -1.1019,
+          50.8748
+        ]
+      },
+      "locate": {
+        "country": "United Kingdom",
+        "wide": [
+          -4.6,
+          49.0,
+          2.2,
+          51.35
+        ]
+      },
+      "beat_id": 1
+    },
+    {
+      "datetime": "1944-06-05T16:00",
+      "camera_bbox": [
+        -2.4,
+        50.35,
+        -0.2,
+        51.05
+      ],
+      "narration_text": "On the fifth, an Order of the Day went out to one hundred and seventy-five thousand men. That afternoon, Eisenhower also wrote a note in pencil, in case the landings failed. It was never needed. It ended with one line.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Eisenhower · note written in pencil · 5 June 1944",
+        "body": "If any blame or fault attaches to the attempt, it is mine alone.",
+        "citation": "\"In case of failure\" note, never issued; Eisenhower Presidential Library"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_pause_before": 0.5,
+      "beat_id": 2
+    },
+    {
+      "datetime": "1944-06-05T22:30",
+      "camera_bbox": [
+        -4.6,
+        49.0,
+        2.2,
+        51.35
+      ],
+      "narration_text": "That night the fleet sailed: six thousand nine hundred and thirty-nine vessels, from warships to landing craft, gathering south of the Isle of Wight before turning south for Normandy. At half past ten, the first American troop carriers took off.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The fleet sails",
+        "body": "6,939 vessels; minesweepers clear the lanes"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -1.05,
+              50.45
+            ],
+            [
+              -1.0,
+              49.56
+            ]
+          ],
+          "curve": 0.06,
+          "icon": "warship",
+          "route": true,
+          "label": "Western Task Force"
+        },
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -1.05,
+              50.45
+            ],
+            [
+              -0.31,
+              49.39
+            ]
+          ],
+          "curve": -0.06,
+          "icon": "warship",
+          "route": true,
+          "label": "Eastern Task Force"
+        },
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -4.1422,
+              50.3714
+            ],
+            [
+              -1.0,
+              49.56
+            ]
+          ],
+          "curve": 0.15,
+          "icon": "warship"
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "icons": [
+        {
+          "type": "warship",
+          "coordinates": [
+            -1.05,
+            50.45
+          ],
+          "heading": 270,
+          "faction": "primary",
+          "drift": 25
+        },
+        {
+          "type": "warship",
+          "coordinates": [
+            -1.2,
+            50.55
+          ],
+          "heading": 250,
+          "faction": "primary",
+          "drift": 25
+        },
+        {
+          "type": "warship",
+          "coordinates": [
+            -0.85,
+            50.52
+          ],
+          "heading": 290,
+          "faction": "primary",
+          "drift": 25
+        }
+      ],
+      "beat_id": 3
+    },
+    {
+      "datetime": "1944-06-06T00:16",
+      "camera_bbox": [
+        -0.4,
+        49.19,
+        -0.14,
+        49.33
+      ],
+      "narration_text": "Sixteen minutes after midnight, the first glider landed beside the bridge over the Caen Canal. Major John Howard's men took it, and the bridge over the Orne, within fifteen minutes. It was the first Allied action of D-Day.",
+      "bottom_card": {
+        "type": "event",
+        "header": "00:16: Pegasus Bridge",
+        "body": "The first Allied action of D-Day"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2744,
+            49.2422
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.3,
+              49.7
+            ],
+            [
+              -0.2744,
+              49.2422
+            ]
+          ],
+          "curve": 0.08,
+          "icon": "glider",
+          "salvo": 3,
+          "impact": false
+        },
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.24,
+              49.7
+            ],
+            [
+              -0.2667,
+              49.2403
+            ]
+          ],
+          "curve": -0.05,
+          "icon": "glider",
+          "salvo": 2,
+          "impact": false
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            -0.2744,
+            49.2422
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Pegasus Bridge",
+        "coordinates": [
+          -0.2744,
+          49.2422
+        ],
+        "detail": "Caen Canal"
+      },
+      "locate": {
+        "country": "France",
+        "wide": [
+          -1.55,
+          49.1,
+          -0.05,
+          49.72
+        ]
+      },
+      "climax": true,
+      "beat_id": 4
+    },
+    {
+      "datetime": "1944-06-06T00:50",
+      "camera_bbox": [
+        -0.4,
+        49.19,
+        -0.14,
+        49.33
+      ],
+      "narration_text": "Behind them, the main body of the British Sixth Airborne Division jumped east of the Orne, to hold the invasion's left flank. In all, about eight and a half thousand men of the division came by air.",
+      "bottom_card": {
+        "type": "event",
+        "header": "6th Airborne lands",
+        "body": "About 8,500 men east of the Orne"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.1,
+              49.62
+            ],
+            [
+              -0.2564,
+              49.2319
+            ]
+          ],
+          "curve": 0.05,
+          "icon": "plane",
+          "salvo": 3,
+          "impact": false
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "drops": [
+        {
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "radius_km": 4.5,
+          "count": 40
+        }
+      ],
+      "beat_id": 5
+    },
+    {
+      "datetime": "1944-06-06T01:00",
+      "camera_bbox": [
+        -1.5,
+        49.28,
+        -1.1,
+        49.5
+      ],
+      "narration_text": "Fifty kilometres to the west, American paratroopers of the hundred-and-first Airborne were jumping behind Utah Beach: almost seven thousand men from over four hundred transport planes. Cloud and anti-aircraft fire scattered them across the countryside.",
+      "bottom_card": {
+        "type": "event",
+        "header": "101st Airborne drops",
+        "body": "6,928 men from 432 C-47s"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -1.95,
+              49.42
+            ],
+            [
+              -1.225,
+              49.3792
+            ]
+          ],
+          "curve": 0.04,
+          "icon": "plane",
+          "salvo": 3,
+          "impact": false
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "drops": [
+        {
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "radius_km": 7,
+          "count": 44
+        }
+      ],
+      "locate": {
+        "wide": [
+          -1.55,
+          49.1,
+          -0.05,
+          49.72
+        ]
+      },
+      "beat_id": 6
+    },
+    {
+      "datetime": "1944-06-06T01:51",
+      "camera_bbox": [
+        -1.5,
+        49.28,
+        -1.1,
+        49.5
+      ],
+      "narration_text": "Then the eighty-second Airborne, around Sainte-Mère-Église and the Merderet river. During the night, paratroopers killed the commander of the German 91st Division, returning to his headquarters.",
+      "bottom_card": {
+        "type": "event",
+        "header": "82nd Airborne drops",
+        "body": "6,420 men from 369 C-47s"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -1.95,
+              49.42
+            ],
+            [
+              -1.3181,
+              49.4089
+            ]
+          ],
+          "curve": -0.04,
+          "icon": "plane",
+          "salvo": 3,
+          "impact": false
+        }
+      ],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Picauville",
+          "coordinates": [
+            -1.4002,
+            49.3794
+          ],
+          "detail": "91st Division HQ"
+        }
+      ],
+      "drops": [
+        {
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "radius_km": 7,
+          "count": 44
+        }
+      ],
+      "beat_id": 7
+    },
+    {
+      "datetime": "1944-06-06T04:30",
+      "camera_bbox": [
+        -0.4,
+        49.19,
+        -0.14,
+        49.33
+      ],
+      "narration_text": "At half past four, Lieutenant-Colonel Terence Otway's 9th Parachute Battalion stormed the Merville battery, whose guns covered Sword Beach. Of about a hundred and fifty men, seventy-five were killed or wounded. The guns were put out of action.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Merville battery",
+        "body": "Stormed at about 04:30; 75 of about 150 men lost"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            -0.1978,
+            49.2694
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Merville Battery",
+        "coordinates": [
+          -0.1978,
+          49.2694
+        ]
+      },
+      "locate": {
+        "wide": [
+          -0.75,
+          49.14,
+          -0.12,
+          49.42
+        ]
+      },
+      "beat_id": 8
+    },
+    {
+      "datetime": "1944-06-06T04:30",
+      "camera_bbox": [
+        -1.5,
+        49.28,
+        -1.1,
+        49.5
+      ],
+      "narration_text": "Around the same time, men of the eighty-second took Sainte-Mère-Église, by some accounts at half past four, by others at five. It was one of the first French towns freed that day.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Sainte-Mère-Église",
+        "body": "Taken before dawn by the 505th Parachute Infantry"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Sainte-Mère-Église",
+        "coordinates": [
+          -1.3181,
+          49.4089
+        ]
+      },
+      "locate": {
+        "wide": [
+          -1.55,
+          49.1,
+          -0.05,
+          49.72
+        ]
+      },
+      "beat_id": 9
+    },
+    {
+      "datetime": "1944-06-06T05:45",
+      "camera_bbox": [
+        -1.55,
+        49.1,
+        -0.05,
+        49.72
+      ],
+      "narration_text": "At a quarter to six, the warships opened fire: five battleships, twenty cruisers and sixty-five destroyers along eighty kilometres of coast. Overhead, more than nine thousand Allied aircraft faced a few hundred German planes.",
+      "bottom_card": {
+        "type": "event",
+        "header": "05:45: the bombardment",
+        "body": "5 battleships, 20 cruisers, 65 destroyers"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -1.12,
+              49.5
+            ],
+            [
+              -1.1764,
+              49.4181
+            ]
+          ],
+          "curve": 0.2,
+          "icon": "shell",
+          "salvo": 3
+        },
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.7,
+              49.47
+            ],
+            [
+              -0.5828,
+              49.3383
+            ]
+          ],
+          "curve": 0.2,
+          "icon": "shell",
+          "salvo": 3
+        },
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.42,
+              49.42
+            ],
+            [
+              -0.4564,
+              49.3336
+            ]
+          ],
+          "curve": -0.2,
+          "icon": "shell",
+          "salvo": 3
+        },
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.31,
+              49.39
+            ],
+            [
+              -0.26,
+              49.28
+            ]
+          ],
+          "curve": 0.2,
+          "icon": "shell",
+          "salvo": 3
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "icons": [
+        {
+          "type": "warship",
+          "coordinates": [
+            -1.12,
+            49.5
+          ],
+          "heading": 90,
+          "faction": "primary",
+          "drift": 6
+        },
+        {
+          "type": "warship",
+          "coordinates": [
+            -0.88,
+            49.46
+          ],
+          "heading": 90,
+          "faction": "primary",
+          "drift": 6
+        },
+        {
+          "type": "warship",
+          "coordinates": [
+            -0.7,
+            49.47
+          ],
+          "heading": 90,
+          "faction": "primary",
+          "drift": 6
+        },
+        {
+          "type": "warship",
+          "coordinates": [
+            -0.42,
+            49.42
+          ],
+          "heading": 90,
+          "faction": "primary",
+          "drift": 6
+        },
+        {
+          "type": "warship",
+          "coordinates": [
+            -0.31,
+            49.39
+          ],
+          "heading": 90,
+          "faction": "primary",
+          "drift": 6
+        }
+      ],
+      "beat_id": 10
+    },
+    {
+      "datetime": "1944-06-06T06:15",
+      "camera_bbox": [
+        -1.3,
+        49.33,
+        -1.05,
+        49.47
+      ],
+      "narration_text": "Just after six, about three hundred American medium bombers struck the defences behind Utah Beach from low altitude, and hit them hard. Over Omaha, the heavy bombers overshot: only three bombs fell near the beach.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Bombers over Utah and Omaha",
+        "body": "Utah hit hard; at Omaha, 3 bombs near the beach"
+      },
+      "sfx_cues": [
+        "cannon_salvo"
+      ],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -1.05,
+              49.6
+            ],
+            [
+              -1.1764,
+              49.4181
+            ]
+          ],
+          "curve": 0.05,
+          "icon": "plane",
+          "salvo": 3
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "beat_id": 11
+    },
+    {
+      "datetime": "1944-06-06T06:30",
+      "camera_bbox": [
+        -1.3,
+        49.33,
+        -1.05,
+        49.47
+      ],
+      "narration_text": "H-hour, half past six. At Utah, the current carried the first wave about two thousand yards south of its target, to a stretch with only one, badly bombed, strongpoint. Brigadier General Theodore Roosevelt Junior decided to start the war from right there.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Brig. Gen. Theodore Roosevelt Jr. · Utah Beach · 6 June 1944",
+        "body": "…start the war from right here.",
+        "citation": "As reported; Wikipedia, \"Utah Beach\""
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -1.12,
+              49.5
+            ],
+            [
+              -1.1764,
+              49.4181
+            ]
+          ],
+          "curve": 0.0,
+          "icon": "landing_craft",
+          "salvo": 3
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Utah Beach",
+        "coordinates": [
+          -1.1764,
+          49.4181
+        ]
+      },
+      "locate": {
+        "wide": [
+          -1.55,
+          49.1,
+          -0.05,
+          49.72
+        ]
+      },
+      "climax": true,
+      "beat_id": 12
+    },
+    {
+      "datetime": "1944-06-06T06:30",
+      "camera_bbox": [
+        -1.02,
+        49.31,
+        -0.78,
+        49.42
+      ],
+      "narration_text": "At Omaha, everything went wrong at once. The bombs had missed. Most of the swimming tanks launched offshore sank in the heavy sea: twenty-seven of them. The German 352nd Division held the bluffs above the beach.",
+      "bottom_card": {
+        "type": "event",
+        "header": "06:30: Omaha Beach",
+        "body": "27 swimming tanks sink; the bluffs are untouched"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.8686,
+            49.3689
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.88,
+              49.46
+            ],
+            [
+              -0.8686,
+              49.3689
+            ]
+          ],
+          "curve": 0.0,
+          "icon": "landing_craft",
+          "salvo": 3
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            -0.8686,
+            49.3689
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Omaha Beach",
+        "coordinates": [
+          -0.8686,
+          49.3689
+        ]
+      },
+      "locate": {
+        "wide": [
+          -1.55,
+          49.1,
+          -0.05,
+          49.72
+        ]
+      },
+      "climax": true,
+      "beat_id": 13
+    },
+    {
+      "datetime": "1944-06-06T06:45",
+      "camera_bbox": [
+        -1.02,
+        49.31,
+        -0.78,
+        49.42
+      ],
+      "narration_text": "On the western end, at Dog Green, one company of the 116th Infantry was cut to pieces within fifteen minutes: about a hundred and twenty casualties. Men sheltered behind the obstacles and the sea wall.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Dog Green",
+        "body": "Company A, 116th Infantry: about 120 casualties in 15 minutes"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.8686,
+            49.3689
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            -0.9039,
+            49.375
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Vierville",
+          "coordinates": [
+            -0.9039,
+            49.375
+          ],
+          "detail": "Dog Green"
+        }
+      ],
+      "beat_id": 14
+    },
+    {
+      "datetime": "1944-06-06T07:10",
+      "camera_bbox": [
+        -1.06,
+        49.35,
+        -0.92,
+        49.42
+      ],
+      "narration_text": "At ten past seven, forty minutes late, Rangers under Lieutenant-Colonel James Rudder reached the foot of Pointe du Hoc and climbed the cliff. At the top, the gun positions were empty. They found the guns inland later that morning, and destroyed them.",
+      "bottom_card": {
+        "type": "event",
+        "header": "07:10: Pointe du Hoc",
+        "body": "2nd Ranger Battalion climbs the cliff"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.8686,
+            49.3689
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -1.0,
+              49.44
+            ],
+            [
+              -0.9889,
+              49.3958
+            ]
+          ],
+          "curve": 0.0,
+          "icon": "landing_craft",
+          "salvo": 2
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            -0.9889,
+            49.3958
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Pointe du Hoc",
+        "coordinates": [
+          -0.9889,
+          49.3958
+        ]
+      },
+      "locate": {
+        "wide": [
+          -1.45,
+          49.25,
+          -0.75,
+          49.5
+        ]
+      },
+      "beat_id": 15
+    },
+    {
+      "datetime": "1944-06-06T07:25",
+      "camera_bbox": [
+        -0.7,
+        49.27,
+        -0.48,
+        49.38
+      ],
+      "narration_text": "An hour later on the British beaches, because of the tide. At Gold, at twenty-five past seven, the 50th Northumbrian Division landed between Le Hamel and La Rivière.",
+      "bottom_card": {
+        "type": "event",
+        "header": "07:25: Gold Beach",
+        "body": "British 50th Division"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.8686,
+            49.3689
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.5717,
+            49.3453
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.57,
+              49.43
+            ],
+            [
+              -0.5717,
+              49.3453
+            ]
+          ],
+          "curve": 0.0,
+          "icon": "landing_craft",
+          "salvo": 3
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            -0.5828,
+            49.3383
+          ]
+        },
+        {
+          "coordinates": [
+            -0.5283,
+            49.3319
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Gold Beach",
+        "coordinates": [
+          -0.5717,
+          49.3453
+        ]
+      },
+      "locate": {
+        "wide": [
+          -0.75,
+          49.14,
+          -0.12,
+          49.42
+        ]
+      },
+      "beat_id": 16
+    },
+    {
+      "datetime": "1944-06-06T07:25",
+      "camera_bbox": [
+        -0.4,
+        49.23,
+        -0.22,
+        49.33
+      ],
+      "narration_text": "At Sword, at the same hour, the British 3rd Division came ashore with swimming tanks, twenty-one of twenty-five reaching the beach, and commandos, among them a hundred and seventy-six Frenchmen under Philippe Kieffer, who fought their way into Ouistreham.",
+      "bottom_card": {
+        "type": "event",
+        "header": "07:25: Sword Beach",
+        "body": "British 3rd Division and commandos"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.8686,
+            49.3689
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.5717,
+            49.3453
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.3211,
+            49.3064
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.31,
+              49.39
+            ],
+            [
+              -0.3211,
+              49.3064
+            ]
+          ],
+          "curve": 0.0,
+          "icon": "landing_craft",
+          "salvo": 3
+        }
+      ],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Ouistreham",
+          "coordinates": [
+            -0.26,
+            49.28
+          ],
+          "detail": "French commandos"
+        }
+      ],
+      "stamp": {
+        "name": "Sword Beach",
+        "coordinates": [
+          -0.3211,
+          49.3064
+        ]
+      },
+      "locate": {
+        "wide": [
+          -0.75,
+          49.14,
+          -0.12,
+          49.42
+        ]
+      },
+      "beat_id": 17
+    },
+    {
+      "datetime": "1944-06-06T07:45",
+      "camera_bbox": [
+        -0.52,
+        49.25,
+        -0.33,
+        49.36
+      ],
+      "narration_text": "Rough seas delayed Juno by ten minutes. The 3rd Canadian Division landed in front of the strongpoints at Courseulles, Bernières and Saint-Aubin. From one craft, ten of the first eleven men were hit.",
+      "bottom_card": {
+        "type": "event",
+        "header": "About 07:45: Juno Beach",
+        "body": "3rd Canadian Division"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.8686,
+            49.3689
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.5717,
+            49.3453
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.3211,
+            49.3064
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.4153,
+            49.3353
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.42,
+              49.42
+            ],
+            [
+              -0.4153,
+              49.3353
+            ]
+          ],
+          "curve": 0.0,
+          "icon": "landing_craft",
+          "salvo": 3
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            -0.4564,
+            49.3336
+          ]
+        },
+        {
+          "coordinates": [
+            -0.4206,
+            49.3331
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Juno Beach",
+        "coordinates": [
+          -0.4153,
+          49.3353
+        ]
+      },
+      "locate": {
+        "wide": [
+          -0.75,
+          49.14,
+          -0.12,
+          49.42
+        ]
+      },
+      "beat_id": 18
+    },
+    {
+      "datetime": "1944-06-06T08:15",
+      "camera_bbox": [
+        -1.02,
+        49.31,
+        -0.78,
+        49.42
+      ],
+      "narration_text": "Back at Omaha, Colonel George Taylor of the 16th Infantry landed at a quarter past eight, into men pinned on the sand.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Col. George Taylor, 16th Infantry · to his men · Omaha Beach, 6 June 1944",
+        "body": "Two kinds of people are staying on this beach, the dead and those who are going to die – now let's get the hell out of here!",
+        "citation": "As quoted in Wikipedia, \"Omaha Beach\""
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.8686,
+            49.3689
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.5717,
+            49.3453
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.3211,
+            49.3064
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.4153,
+            49.3353
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_pause_before": 0.4,
+      "beat_id": 19
+    },
+    {
+      "datetime": "1944-06-06T09:00",
+      "camera_bbox": [
+        -1.02,
+        49.31,
+        -0.78,
+        49.42
+      ],
+      "narration_text": "Small groups began to climb the bluffs between the defended draws. Brigadier General Norman Cota led men off the western end. By nine, more than six hundred Americans were on the high ground. General Bradley, offshore, had at one stage considered pulling out.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Omaha: up the bluffs",
+        "body": "More than 600 men on the high ground by 09:00"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.86,
+            49.355
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.5717,
+            49.3453
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.3211,
+            49.3064
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.4153,
+            49.3353
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Saint-Laurent",
+          "coordinates": [
+            -0.8764,
+            49.3594
+          ]
+        },
+        {
+          "text": "Colleville",
+          "coordinates": [
+            -0.8422,
+            49.3492
+          ]
+        }
+      ],
+      "beat_id": 20
+    },
+    {
+      "datetime": "1944-06-06T09:32",
+      "camera_bbox": [
+        -4.6,
+        49.0,
+        2.2,
+        51.35
+      ],
+      "narration_text": "At nine thirty-two, the BBC announced that Allied armies had begun landing on the northern coast of France. Eisenhower's Order of the Day followed on the air.",
+      "bottom_card": {
+        "type": "quote",
+        "header": "Eisenhower · Order of the Day · 6 June 1944",
+        "body": "You are about to embark upon the Great Crusade, toward which we have striven these many months.",
+        "citation": "Printed leaflet, 5 June; broadcast after the BBC announcement, 6 June"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.1764,
+            49.4181
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.86,
+            49.355
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.5717,
+            49.3453
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.3211,
+            49.3064
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.4153,
+            49.3353
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "beat_id": 21
+    },
+    {
+      "datetime": "1944-06-06T12:00",
+      "camera_bbox": [
+        -1.3,
+        49.33,
+        -1.05,
+        49.47
+      ],
+      "narration_text": "By noon, Utah's landing area was secure. The 4th Division pushed inland along the causeways across the flooded fields and met the paratroopers near Pouppeville. Its casualties for the day: one hundred and ninety-seven.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Utah: link-up",
+        "body": "4th Infantry Division: 197 casualties"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.385
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.86,
+            49.355
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.5717,
+            49.3453
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.3211,
+            49.3064
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.4153,
+            49.3353
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "beat_id": 22
+    },
+    {
+      "datetime": "1944-06-06T13:00",
+      "camera_bbox": [
+        -0.4,
+        49.19,
+        -0.14,
+        49.33
+      ],
+      "narration_text": "In the early afternoon, Lord Lovat's commandos, with the piper Bill Millin playing, reached the paratroopers holding the bridges.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The bridges relieved",
+        "body": "Lord Lovat's commandos reach the 6th Airborne"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.385
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.86,
+            49.355
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.5717,
+            49.3453
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.3211,
+            49.3064
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.4153,
+            49.3353
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.3211,
+              49.3064
+            ],
+            [
+              -0.2744,
+              49.2422
+            ]
+          ],
+          "curve": 0.05,
+          "route": true,
+          "label": "1st Special Service Bde"
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "beat_id": 23
+    },
+    {
+      "datetime": "1944-06-06T14:00",
+      "camera_bbox": [
+        -0.52,
+        49.25,
+        -0.33,
+        49.36
+      ],
+      "narration_text": "The Canadians pushed inland past Bény-sur-Mer. Juno's casualties that day: nine hundred and sixty-one, of them three hundred and forty killed.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Juno: inland",
+        "body": "961 casualties, 340 killed"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.385
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.86,
+            49.355
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.5717,
+            49.3453
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.3211,
+            49.3064
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.4342,
+            49.29
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Bény-sur-Mer",
+          "coordinates": [
+            -0.4342,
+            49.29
+          ]
+        }
+      ],
+      "beat_id": 24
+    },
+    {
+      "datetime": "1944-06-06T16:00",
+      "camera_bbox": [
+        -0.7,
+        49.27,
+        -0.48,
+        49.38
+      ],
+      "narration_text": "At Gold, the gun at Le Hamel was finally silenced at four, and in the late afternoon the Hampshires and Dorsets took Arromanches. Gold's casualties: about a thousand.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Gold: Arromanches",
+        "body": "About 1,000-1,100 casualties"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.33,
+            49.17
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.385
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.86,
+            49.355
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.6,
+            49.3
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.3211,
+            49.3064
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.4342,
+            49.29
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [
+        {
+          "coordinates": [
+            -0.6211,
+            49.34
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "text": "Arromanches",
+          "coordinates": [
+            -0.6211,
+            49.34
+          ]
+        }
+      ],
+      "beat_id": 25
+    },
+    {
+      "datetime": "1944-06-06T16:00",
+      "camera_bbox": [
+        -0.5,
+        49.14,
+        -0.2,
+        49.34
+      ],
+      "narration_text": "In the late afternoon came the only German armoured counter-attack of the day. The 21st Panzer Division drove north from Caen into the gap between Sword and Juno.",
+      "bottom_card": {
+        "type": "event",
+        "header": "21st Panzer counter-attacks",
+        "body": "Late afternoon, from Caen toward the coast"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.34,
+            49.23
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.32,
+            49.255
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.41,
+            49.27
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "tertiary",
+          "coordinates": [
+            [
+              -0.33,
+              49.17
+            ],
+            [
+              -0.3175,
+              49.3019
+            ]
+          ],
+          "curve": -0.1,
+          "label": "21st Panzer"
+        }
+      ],
+      "markers": [],
+      "callouts": [],
+      "icons": [
+        {
+          "type": "tank",
+          "coordinates": [
+            -0.345,
+            49.22
+          ],
+          "heading": 80,
+          "faction": "tertiary",
+          "drift": 60
+        },
+        {
+          "type": "tank",
+          "coordinates": [
+            -0.33,
+            49.205
+          ],
+          "heading": 80,
+          "faction": "tertiary",
+          "drift": 60
+        },
+        {
+          "type": "tank",
+          "coordinates": [
+            -0.36,
+            49.21
+          ],
+          "heading": 80,
+          "faction": "tertiary",
+          "drift": 60
+        }
+      ],
+      "climax": true,
+      "beat_id": 26
+    },
+    {
+      "datetime": "1944-06-06T20:00",
+      "camera_bbox": [
+        -0.5,
+        49.14,
+        -0.2,
+        49.34
+      ],
+      "narration_text": "At eight in the evening, panzergrenadiers reached the coast at Lion-sur-Mer. Then, at nine, two hundred and twenty gliders brought the rest of the 6th Airborne in over their heads, east of the Orne, and the Germans pulled back.",
+      "bottom_card": {
+        "type": "event",
+        "header": "20:00: Lion-sur-Mer",
+        "body": "21st Panzer reaches the coast, then pulls back"
+      },
+      "sfx_cues": [],
+      "mood": "battle",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.86,
+            49.32
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.45,
+            49.3
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.3175,
+            49.3019
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.32,
+            49.255
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.41,
+            49.27
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [
+        {
+          "faction": "primary",
+          "coordinates": [
+            [
+              -0.15,
+              49.6
+            ],
+            [
+              -0.2564,
+              49.2319
+            ]
+          ],
+          "curve": 0.05,
+          "icon": "glider",
+          "salvo": 3,
+          "impact": false
+        }
+      ],
+      "markers": [
+        {
+          "coordinates": [
+            -0.3175,
+            49.3019
+          ]
+        }
+      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Lion-sur-Mer",
+        "coordinates": [
+          -0.3175,
+          49.3019
+        ]
+      },
+      "locate": {
+        "wide": [
+          -0.75,
+          49.14,
+          -0.12,
+          49.42
+        ]
+      },
+      "beat_id": 27
+    },
+    {
+      "datetime": "1944-06-07T00:00",
+      "camera_bbox": [
+        -1.55,
+        49.1,
+        -0.05,
+        49.72
+      ],
+      "narration_text": "By midnight, all five beachheads were held. Only Gold and Juno had joined up. Omaha was two thin footholds. Caen, the British objective for the first day, was still in German hands; the nearest Canadians were about five kilometres away.",
+      "bottom_card": {
+        "type": "event",
+        "header": "Midnight",
+        "body": "Five beachheads; Caen still German"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.7028,
+            49.2794
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.3636,
+            49.1814
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.3636,
+            49.1814
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.385
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.86,
+            49.355
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.6,
+            49.3
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.32,
+            49.255
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.4081,
+            49.2411
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [],
+      "callouts": [
+        {
+          "text": "Caen",
+          "coordinates": [
+            -0.3636,
+            49.1814
+          ],
+          "detail": "not taken until July"
+        },
+        {
+          "text": "Bayeux",
+          "coordinates": [
+            -0.7028,
+            49.2794
+          ],
+          "detail": "taken 7 June"
+        }
+      ],
+      "tts_pause_before": 0.5,
+      "beat_id": 28
+    },
+    {
+      "datetime": "1944-06-07T00:00",
+      "camera_bbox": [
+        -1.55,
+        49.1,
+        -0.05,
+        49.72
+      ],
+      "narration_text": "In one day, about a hundred and fifty-six thousand men had landed by sea and by air. The Allies lost at least ten thousand killed, wounded or missing, four thousand four hundred and fourteen of them confirmed dead. German losses are estimated at four to nine thousand. About three thousand French civilians died.",
+      "bottom_card": {
+        "type": "event",
+        "header": "The cost of one day",
+        "body": "Allies: at least 10,000 casualties, 4,414 confirmed dead"
+      },
+      "sfx_cues": [],
+      "mood": "calm",
+      "hide_losses": true,
+      "factions": [],
+      "corps": [
+        {
+          "id": "g709",
+          "label": "709th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.38,
+            49.48
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g91",
+          "label": "6th Parachute Regt",
+          "faction": "tertiary",
+          "coordinates": [
+            -1.2711,
+            49.3367
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g352",
+          "label": "352nd Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.7028,
+            49.2794
+          ],
+          "active_squares": 6,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "g716",
+          "label": "716th Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.3636,
+            49.1814
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "pz21",
+          "label": "21st Panzer Division",
+          "faction": "tertiary",
+          "coordinates": [
+            -0.3636,
+            49.1814
+          ],
+          "active_squares": 8,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab6",
+          "label": "6th Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -0.2564,
+            49.2319
+          ],
+          "active_squares": 4,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab101",
+          "label": "101st Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.3792
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "ab82",
+          "label": "82nd Airborne",
+          "faction": "primary",
+          "coordinates": [
+            -1.3181,
+            49.4089
+          ],
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "utah",
+          "label": "4th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -1.225,
+            49.385
+          ],
+          "active_squares": 10,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "omaha",
+          "label": "1st & 29th Infantry Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.86,
+            49.355
+          ],
+          "active_squares": 17,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "gold",
+          "label": "50th Division",
+          "faction": "primary",
+          "coordinates": [
+            -0.6,
+            49.3
+          ],
+          "active_squares": 12,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sword",
+          "label": "British 3rd Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.32,
+            49.255
+          ],
+          "active_squares": 14,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "juno",
+          "label": "3rd Canadian Div",
+          "faction": "primary",
+          "coordinates": [
+            -0.4081,
+            49.2411
+          ],
+          "active_squares": 11,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        }
+      ],
+      "vectors": [],
+      "markers": [],
+      "callouts": [],
+      "tts_pause_before": 0.6,
+      "beat_id": 29
+    }
+  ]
+}

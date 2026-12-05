@@ -391,6 +391,9 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     # placed symbols appear once the camera is closing in (they are drawn at a fixed size: on a wide view in
     # mid-flight they would pile up), and a hit lands at 55% of the beat's motion, with the place in frame
     near = 1.0 if prev is cur else max(0.0, min(1.0, (move - 0.45) / 0.2))
+    s["drops"] = [dict(d, since=since, alpha=1.0) for d in cur.get("drops", [])]
+    if leave > 0:
+        s["drops"] += [dict(d, since=1e9, alpha=leave) for d in prev.get("drops", [])]
     s["icons"] = [dict(ic, move=move, since=since, alpha=min(arrive, near),
                        **({"move_dur": move_dur} if move_dur else {})) for ic in cur.get("icons", [])]
     if leave > 0:
@@ -421,7 +424,7 @@ def opening_state(story, intro_zoom, scale_bbox):
     first["routes"], first["stamp_alpha"] = [], 0.0
     first["dead_alpha"], first["profile_alpha"] = 0.0, 0.0
     first["highlights"], first["highlight"], first["locate"] = [], None, None
-    first["icons"], first["traces"], first["trace"] = [], [], None
+    first["icons"], first["traces"], first["trace"], first["drops"] = [], [], None, []
     first["camera_bbox"] = scale_bbox(first["camera_bbox"], intro_zoom)
     if story.get("_timeline"):
         first["_drops"] = []

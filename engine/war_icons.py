@@ -40,11 +40,23 @@ SHAPES = {
                np.array([(-0.46, 0.08), (-0.33, 0.08), (-0.33, -0.08), (-0.46, -0.08)])],
     "tank": [np.array([(0.34, 0.20), (-0.36, 0.20), (-0.36, -0.20), (0.34, -0.20)]),
              np.array([(0.04, 0.025), (0.56, 0.025), (0.56, -0.025), (0.04, -0.025)])],
+    # WWII additions (D-Day film, Dec 2026): a straight-winged propeller plane (transports and bombers), a long-winged
+    # glider, a boxy landing craft with its bow ramp, and a naval shell
+    "plane": [_mirror([(0.50, 0), (0.44, 0.05), (0.12, 0.06), (0.10, 0.50), (-0.02, 0.50), (-0.04, 0.06),
+                       (-0.36, 0.05), (-0.42, 0.20), (-0.50, 0.20), (-0.47, 0.04), (-0.52, 0.02)])],
+    "glider": [_mirror([(0.50, 0), (0.40, 0.04), (0.06, 0.05), (0.04, 0.56), (-0.05, 0.56), (-0.07, 0.05),
+                        (-0.40, 0.04), (-0.44, 0.17), (-0.50, 0.17), (-0.48, 0.03), (-0.52, 0.02)])],
+    "landing_craft": [np.array([(0.50, 0.20), (-0.50, 0.17), (-0.50, -0.17), (0.50, -0.20)]),
+                      np.array([(0.36, 0.20), (0.50, 0.20), (0.50, -0.20), (0.36, -0.20)])],
+    "shell": [_mirror([(0.50, 0), (0.05, 0.20), (-0.50, 0.12)])],
 }
 # Phone-first sizes (owner rule, 1 Dec 2026): a 1080p frame shows at about a third of its size on a phone, so
 # every symbol is at least ~18 px there
-SIZE_PX = {"missile": 56, "drone": 50, "jet": 62, "warship": 74, "tanker": 80, "tank": 52}
-FLYING = {"missile", "drone", "jet"}
+SIZE_PX = {"missile": 56, "drone": 50, "jet": 62, "warship": 74, "tanker": 80, "tank": 52,
+           "plane": 66, "glider": 62, "landing_craft": 42, "shell": 20}
+FLYING = {"missile", "drone", "jet", "plane", "glider", "shell"}
+BOATS = {"landing_craft"}                 # time-animated like the flyers, but with a wake instead of a contrail
+AIRCRAFT = {"jet", "plane", "glider"}     # carry on past the target and fade
 BURST = "#FFB347"
 
 
@@ -92,7 +104,8 @@ def draw_burst(ax, px, py, palette, alpha=1.0, size=24, zorder=7.7):
 # Owner feedback, 1 Dec 2026: symbols must move like the real thing, not slide like a still picture. Everything
 # below is timed by `since` (seconds into the beat, set by engine/timeline.py); held frames and previews get the
 # finished state (since = 1e9): faint trails linking launch and target, no symbols in the air.
-FLIGHT_SEC = {"missile": 2.2, "drone": 3.2, "jet": 2.0}
+FLIGHT_SEC = {"missile": 2.2, "drone": 3.2, "jet": 2.0, "plane": 3.0, "glider": 3.0, "shell": 1.2,
+              "landing_craft": 4.5}
 SALVO_GAP, WAVE_GAP, FIRST_LAUNCH = 0.35, 3.2, 0.6
 BURST_SEC = 0.9
 _HOLD_SINCE = 12.0          # placed ships and tanks: where they are once the beat's motion is over
@@ -160,17 +173,27 @@ def animate_flight(ax, vec, route, color, palette, cut):
         if 0.0 < u < 1.0:
             head, heading, part = _at(route, _ease_in(u), cut)
             tail = part[-min(len(part), 16):]
-            for j in range(len(tail) - 1):                       # contrail, fading backwards
-                _line(ax, tail[j:j + 2], "#FFFFFF", 3.4, 0.75 * (j + 1) / len(tail), 7.55)
+            if kind in BOATS:                                    # a V-shaped wake opening behind the boat
+                L = SIZE_PX[kind] * palette.get("arrow_scale", 1.0)
+                fwd = np.array([math.cos(heading), math.sin(heading)]); side = np.array([-fwd[1], fwd[0]])
+                stern = head - fwd * L * 0.5
+                for sgn in (1, -1):
+                    _line(ax, np.array([stern, stern - fwd * L * 1.1 + side * sgn * L * 0.45]), "#FFFFFF", 2.0, 0.55, 7.5)
+            else:
+                for j in range(len(tail) - 1):                   # contrail, fading backwards
+                    _line(ax, tail[j:j + 2], "#FFFFFF", 3.4 if kind != "shell" else 2.6,
+                          0.75 * (j + 1) / len(tail), 7.55)
             draw_icon(ax, kind, head[0], head[1], heading, color, palette)
-        elif u >= 1.0 and vec.get("impact", True):
-            animate_burst(ax, route[-1][0], route[-1][1], since - (tl + F), palette)
-            if kind == "jet" and since - (tl + F) < 0.6:          # the jet carries on past the target and fades
+        elif u >= 1.0 and vec.get("impact", kind not in BOATS):
+            animate_burst(ax, route[-1][0], route[-1][1], since - (tl + F), palette,
+                          size=16 if kind == "shell" else 24)
+        if u >= 1.0 and kind in AIRCRAFT:
+            if since - (tl + F) < 0.6:                            # aircraft carry on past the target and fade
                 d = route[-1] - route[-4]
                 h = math.atan2(d[1], d[0])
                 a = since - (tl + F)
                 p = route[-1] + np.array([math.cos(h), math.sin(h)]) * 90 * a
-                draw_icon(ax, "jet", p[0], p[1], h, color, palette, alpha=1.0 - a / 0.6)
+                draw_icon(ax, kind, p[0], p[1], h, color, palette, alpha=1.0 - a / 0.6)
 
 
 def ride_arrow(ax, vec, route, color, palette, cut):
@@ -228,3 +251,40 @@ def draw_beat_icons(ax, icons, faction_colors, palette):
                     q = pos + np.array([j * 2.5 - 5, 8 + rise])
                     ax.plot(*inv.transform(q), marker="o", markersize=6 + rise * 0.18, color="#5A5650",
                             markeredgecolor="none", alpha=0.55 * (1 - rise / 55) * a, zorder=7.65)
+
+
+def draw_drops(ax, drops, faction_colors, palette):
+    """Parachute drops (beat key "drops": [{coordinates, radius_km (default 5), count (default 36), faction,
+    "start": seconds}]): canopies open one after another at scattered spots around the drop zone (the scattering is
+    real, but shown schematically), drift down and leave a small dot where each stick landed. Timed by `since`."""
+    inv = ax.transData.inverted()
+    for d in drops:
+        a = float(d.get("alpha", 1.0))
+        if a <= 0.01:
+            continue
+        since = float(d.get("since", 1e9))
+        lon0, lat0 = d["coordinates"]
+        r_km = float(d.get("radius_km", 5.0))
+        n = int(d.get("count", 36))
+        color = faction_colors.get(d.get("faction", "primary"), "#283868")
+        rng = np.random.default_rng(int(abs(lon0 * 1000 + lat0 * 10)) % (2 ** 31))
+        span = float(d.get("span_sec", 6.0))
+        t0 = float(d.get("start", 0.0))
+        for k in range(n):
+            ang, rad = rng.uniform(0, 2 * math.pi), r_km * math.sqrt(rng.uniform(0, 1))
+            lon = lon0 + rad * math.cos(ang) / (111.0 * math.cos(math.radians(lat0)))
+            lat = lat0 + rad * math.sin(ang) / 111.0
+            age = since - (t0 + span * k / n)
+            if age < 0:
+                continue
+            px, py = ax.transData.transform((lon, lat))
+            if age < 1.6:                                  # canopy opens (overshoot), drifts down, shrinks
+                from engine.highlight import ease_out_back
+                s = ease_out_back(min(1.0, age / 0.35)) * (1.0 - 0.45 * max(0.0, (age - 0.4) / 1.2))
+                y = py + 26 * (1.0 - age / 1.6)
+                ax.plot(*inv.transform((px, y)), marker="o", markersize=max(1.0, 15 * s), color="#FFFFFF",
+                        markeredgecolor=color, markeredgewidth=2.0, alpha=0.95 * a, zorder=7.7)
+                _line(ax, np.array([[px, y - 7 * s], [px, y - 16 * s]]), "#FFFFFF", 1.2, 0.8 * a, 7.69)
+            else:                                          # landed: a small dot stays
+                ax.plot(*inv.transform((px, py)), marker="o", markersize=5, color=color, markeredgecolor="#FFFFFF",
+                        markeredgewidth=1.0, alpha=0.9 * a, zorder=7.4)

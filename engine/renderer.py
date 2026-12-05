@@ -353,7 +353,7 @@ def draw_arrow(ax, placer, vec, color, palette):
     if vec.get("repulsed", False):
         placer.block((route[-1][0] - 16, route[-1][1] - 16, route[-1][0] + 16, route[-1][1] + 16))
 
-    flying = vec.get("icon") in ("missile", "drone", "jet")
+    flying = vec.get("icon") in ("missile", "drone", "jet", "plane", "glider", "shell", "landing_craft")
     if flying:
         # Anything that flies is animated in real seconds: waves of projectiles with contrails, animated impacts,
         # and a faint trail that keeps launch point and target linked (engine/war_icons.py)
@@ -1003,6 +1003,11 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         v_col = faction_colors.get(vec.get("faction", "primary"), "#283868")
         if len(vec["coordinates"]) >= 2:
             draw_arrow(ax, placer, vec, v_col, palette)
+
+    # Parachute drops (beat key "drops"): canopies open over scattered spots and leave dots where sticks landed
+    if beat.get("drops"):
+        from engine.war_icons import draw_drops
+        draw_drops(ax, beat["drops"], faction_colors, palette)
 
     # Placed war symbols (beat key "icons": ships in a strait, a blockade line, a tank column)
     if beat.get("icons"):
