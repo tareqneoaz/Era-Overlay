@@ -1604,7 +1604,7 @@
           "faction": "primary",
           "coordinates": [
             -0.8686,
-            49.3689
+            49.362
           ],
           "active_squares": 17,
           "garrison_squares": 0,
@@ -1695,7 +1695,7 @@
           "faction": "primary",
           "coordinates": [
             -0.8686,
-            49.3689
+            49.362
           ],
           "active_squares": 17,
           "garrison_squares": 0,
@@ -1762,7 +1762,7 @@
           "faction": "primary",
           "coordinates": [
             -0.8686,
-            49.3689
+            49.362
           ],
           "active_squares": 17,
           "garrison_squares": 0,
@@ -1864,8 +1864,8 @@
           "label": "50th Division",
           "faction": "primary",
           "coordinates": [
-            -0.5717,
-            49.3453
+            -0.572,
+            49.338
           ],
           "active_squares": 12,
           "garrison_squares": 0,
@@ -1974,7 +1974,7 @@
           "faction": "primary",
           "coordinates": [
             -0.3211,
-            49.3064
+            49.299
           ],
           "active_squares": 14,
           "garrison_squares": 0,
@@ -2066,7 +2066,7 @@
           "faction": "primary",
           "coordinates": [
             -0.3211,
-            49.3064
+            49.299
           ],
           "active_squares": 14,
           "garrison_squares": 0,
@@ -2079,7 +2079,7 @@
           "faction": "primary",
           "coordinates": [
             -0.4153,
-            49.3353
+            49.328
           ],
           "active_squares": 11,
           "garrison_squares": 0,
@@ -2170,7 +2170,7 @@
           "faction": "primary",
           "coordinates": [
             -0.8686,
-            49.3689
+            49.362
           ],
           "active_squares": 17,
           "garrison_squares": 0,

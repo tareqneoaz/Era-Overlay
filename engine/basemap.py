@@ -371,13 +371,17 @@ def _draw_satellite(ax, view, palette, gis, style_view):
             if (tw, th) != sub.size:
                 sub = sub.resize((tw, th), resample=Image.LANCZOS, reducing_gap=2.0)
             sub = np.asarray(sub)
+            ppd = w / (e2 - e0)
+            covers = e0 <= min_lon and e2 >= max_lon and e1 <= min_lat and e3 >= max_lat
             if n == 0:
-                base_ppd = w / (e2 - e0)                  # pixels per degree of the coarse base tile
+                base_ppd = ppd                            # pixels per degree of the coarse base tile
             else:
-                # a finer tile fades in only as the view needs more detail than the base tile holds,
-                # so wide shots never show its edge and zooming in never pops
+                # a finer tile fades in only as the view needs more detail than the sharpest tile already drawn
+                # under the whole view holds, so wide shots never show its edge and zooming in never pops
                 need_ppd = ax.figure.bbox.width / (max_lon - min_lon)
                 zoom_a = float(np.clip((need_ppd / base_ppd - 0.9) / 0.6, 0, 1)) if base_ppd else 1.0
+                if covers and base_ppd:
+                    base_ppd = max(base_ppd, base_ppd + (ppd - base_ppd) * zoom_a)   # detail now under the whole view
                 if zoom_a <= 0.01:
                     continue
                 # soft edge measured from the tile's own borders (not the screen's), so it blends into the base

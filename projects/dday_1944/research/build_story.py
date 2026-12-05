@@ -39,7 +39,9 @@ P = {
 X = {
     "Piccadilly Circus": [-1.05, 50.45],          # assembly area south-east of the Isle of Wight [W2] [W14]: approx.
     "West transport area": [-1.00, 49.56],        # Utah/Omaha lowering positions offshore: approx.
-    "Utah offshore": [-1.12, 49.50], "Utah landing": [-1.19, 49.408],   # 4th Div ashore, on land: approx.
+    "Utah offshore": [-1.12, 49.50], "Utah landing": [-1.19, 49.408],   # landing blocks: troops ashore, just inland of each beach: approx.
+    "Omaha landing": [-0.8686, 49.362], "Gold landing": [-0.572, 49.338], "Juno landing": [-0.4153, 49.328],
+    "Sword landing": [-0.3211, 49.299],
     "Omaha offshore": [-0.88, 49.46], "Gold offshore": [-0.57, 49.43],
     "Juno offshore": [-0.42, 49.42], "Sword offshore": [-0.31, 49.39],
     "Bombardment line": [-0.70, 49.47],
@@ -146,10 +148,10 @@ AB6 = lambda p="Ranville": corps("ab6", "6th Airborne", p, 4)
 AB101 = lambda p="101st area": corps("ab101", "101st Airborne", p, 3)
 AB82 = lambda p="Sainte-Mère-Église": corps("ab82", "82nd Airborne", p, 3)
 UT = lambda p="Utah landing": corps("utah", "4th Infantry Div", p, 10)
-OM = lambda p="Omaha Beach": corps("omaha", "1st & 29th Infantry Div", p, 17)
-GO = lambda p="Gold Beach": corps("gold", "50th Division", p, 12)
-JU = lambda p="Juno Beach": corps("juno", "3rd Canadian Div", p, 11)
-SW = lambda p="Sword Beach": corps("sword", "British 3rd Div", p, 14)
+OM = lambda p="Omaha landing": corps("omaha", "1st & 29th Infantry Div", p, 17)
+GO = lambda p="Gold landing": corps("gold", "50th Division", p, 12)
+JU = lambda p="Juno landing": corps("juno", "3rd Canadian Div", p, 11)
+SW = lambda p="Sword landing": corps("sword", "British 3rd Div", p, 14)
 GERMANS = lambda: [G709(), G91(), G352(), G716(), PZ21()]
 NIGHT_W = lambda: [G709(), G91(), AB101(), AB82()]
 # The wide midnight view: formations grouped by beachhead (figures summed), so the five beachheads read on a phone
