@@ -191,6 +191,9 @@ def satellite_palette(palette):
                                pe.withStroke(linewidth=2.6, foreground="#0B0F14", alpha=0.55)],
               "fallen_alpha": 0.5, "vignette": 0.24, "bottom_style": "fade", "fig_scale": 1.65, "figure_edge_w": 1.3, "bottom_scrim": 0.86, "unit_plate": False, "bottom_plain": True,
               "map_halo": "#0E1116", "map_ink": "#F6F1E3", "map_muted": "#E2DAC6", "figure_edge": "#FFFFFF",
+              # soldier figures: solid army colour with a thin dark outline (owner, 5 Dec 2026: white outlines
+              # made the armies look "too white"); arrows and symbols keep their white edge
+              "unit_edge": "#0A0F18", "unit_edge_w": 1.1,
               "town_dot": "#F6F1E3", "fallen_color": "#F2EFE8", "river_label": "#A8D8FF",
               "river_stroke": "#4FA3E8", "river_casing": "#173F63"})
     return p
@@ -980,9 +983,10 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
             corps.get("garrison_squares", 0),
             corps.get("lost_sickness_squares", 0),
             corps.get("lost_battle_squares", 0),
-            f_col, dx, dy, opacity=corps.get("opacity", 1.0), edge_color=palette.get("figure_edge", palette["parchment_land"]),
+            f_col, dx, dy, opacity=corps.get("opacity", 1.0),
+            edge_color=palette.get("unit_edge", palette.get("figure_edge", palette["parchment_land"])),
             fallen_color=palette.get("fallen_color", "#C83E3B"), fig_scale=palette.get("fig_scale", 1.0),
-            plate=palette.get("unit_plate"), edge_w=palette.get("figure_edge_w", 0.5),
+            plate=palette.get("unit_plate"), edge_w=palette.get("unit_edge_w", palette.get("figure_edge_w", 0.5)),
             squares=corps.get("squares", 0.0), rout=corps.get("rout_amount", 0.0), seed=corps["id"]
         )
         if area is None or corps.get("opacity", 1.0) < 0.05:
