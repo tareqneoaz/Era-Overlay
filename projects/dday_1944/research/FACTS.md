@@ -511,3 +511,33 @@ external links; **no geometry is drawn yet**):
 14. Fleet: 6,939 (W1) vs 7,016 (W5) vessels.
 15. Snap every coordinate to OSM; place La Fière, Pouppeville, Mont Fleury, the Omaha draws and WN-62 from OSM if the film shows them.
 16. Every image licence in §8.
+
+## 11. Lock 2 audit (5 Dec 2026): added source lines and decisions
+Lines the film uses that had no tagged entry above (from the cached article texts):
+- Meeting place: "Stagg met Eisenhower and other senior commanders at their headquarters at Southwick House in Hampshire to
+  discuss the situation." `[W14]` `[W18]`
+- US drops scattered by cloud and flak: "Of the 20 serials making up the two missions, nine plunged into the cloud bank and
+  were badly dispersed"; the 506th PIR serials "were badly dispersed by the clouds, then subjected to intense antiaircraft
+  fire." `[W12]`
+- Sainte-Mère-Église "one of the first towns liberated in the invasion" `[W11]`; W1 calls it "the first town liberated".
+- Merville battery "overlooking Sword Beach" `[W1]`.
+- British H-hour later "because of differences in the tide" (Gold 07:25, "50 minutes later than in the American
+  landings") `[W4]`.
+- Omaha: "a bank of shingle 2.5 m (8 ft) high"; a sea wall at the western end `[W3]`.
+- "the 21st Panzer Division, based around Caen, launched the only major German counterattack of D-Day" `[W1]`.
+- Operation Mallard at 21:00, "the final wave of the 6th Airborne Division's landings … 220 Horsa and Hamilcar gliders,
+  carrying the 6th Airlanding Brigade" `[W7]` (W6: 250).
+- Sword and Juno not linked at midnight (Lion-sur-Mer/Langrune gap) `[W5]` `[W6]` (§ above).
+
+Decisions from the audit (48 findings, applied in `build_story.py` and `youtube.json`):
+- Disputed numbers shown as ranges or rounded ("nearly seven thousand vessels", "150–160 men", "about 600 men by
+  mid-morning", "more than two hundred gliders"); disputed times shown with "about" and listed in `meta.loss_note`.
+- The 21:00 glider landing is its own beat (the clock no longer runs to 20:00 while gliders land).
+- No 6th Airborne block at Pegasus Bridge at 00:16 (only Howard's company of 181 men).
+- 21st Panzer arrow starts west of the Caen Canal and the Orne; only the 192nd Panzergrenadiers' arrow reaches Lion-sur-Mer.
+- Formations are shown per scene (phone-first rule: about 6 labels at once); a formation off screen is left out. At midnight
+  the wide view groups them by beachhead ("Utah & US airborne", "Omaha", "Gold & Juno", "Sword & 6th Airborne"), figures summed
+  from §3. Disclosed in `meta.loss_note`.
+- Still open before upload: Britannica (§10.1), primary pages (§10.2), who compiled 4,414 (§10.3; kept as "Wikipedia, citing
+  Whitmarsh 2009"), OpenStreetMap snapping of the coarse points (Arromanches, Ouistreham, Bény-sur-Mer, Le Hamel, La Rivière,
+  Utah; §10.15); the comma in Eisenhower's note against the library facsimile.

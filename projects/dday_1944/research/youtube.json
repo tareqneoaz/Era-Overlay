@@ -7,33 +7,88 @@
   "description_top": "D-Day, 6 June 1944, hour by hour on a real satellite map of Normandy: Eisenhower's decision, the airborne drops and the capture of Pegasus Bridge after midnight, the naval bombardment, the landings on Utah, Omaha, Gold, Juno and Sword, the struggle up the bluffs at Omaha, the 21st Panzer counter-attack, and where the Allies stood at midnight.",
   "chapter_intro": "Cold open and title",
   "chapters": [
-    [0, "4 June: the forecast"],
-    [3, "Midnight: Pegasus Bridge"],
-    [5, "The airborne drops"],
-    [9, "05:45: the bombardment"],
-    [11, "06:30: Utah and Omaha"],
-    [14, "Pointe du Hoc"],
-    [15, "Gold, Sword and Juno"],
-    [18, "Omaha: up the bluffs"],
-    [20, "Midday: link-ups"],
-    [24, "The 21st Panzer counter-attack"],
-    [26, "Midnight"]
+    [
+      0,
+      "4 June: the forecast"
+    ],
+    [
+      3,
+      "Midnight: Pegasus Bridge"
+    ],
+    [
+      4,
+      "The airborne drops"
+    ],
+    [
+      9,
+      "05:30: the bombardment"
+    ],
+    [
+      11,
+      "06:30: Utah and Omaha"
+    ],
+    [
+      14,
+      "Pointe du Hoc"
+    ],
+    [
+      15,
+      "Gold, Sword and Juno"
+    ],
+    [
+      18,
+      "Omaha: up the bluffs"
+    ],
+    [
+      21,
+      "Midday: link-ups"
+    ],
+    [
+      25,
+      "The 21st Panzer counter-attack"
+    ],
+    [
+      28,
+      "Midnight"
+    ]
   ],
   "chapter_outro": "Your turn",
-  "description_body": "Places are shown at their Wikipedia coordinates; arrows show directions, not exact routes, and ships, aircraft, landing craft and tanks are placed illustratively. Soldier figures: 1 figure = about 2,000 men. Casualty counts differ between sources, so the film shows no running casualty counter and names the source for each number.",
+  "description_body": "Places are shown at their Wikipedia coordinates; arrows show directions, not exact routes, and ships, aircraft, landing craft and tanks are placed illustratively. Soldier figures: 1 figure = about 2,000 men. Casualty counts differ between sources, so the film shows no running casualty counter and gives ranges where sources disagree; notes and sources are listed below.",
   "sources": [
-    "Wikipedia: \"Normandy landings\", \"Utah Beach\", \"Omaha Beach\", \"Gold Beach\", \"Juno Beach\", \"Sword Beach\", \"Operation Tonga\", \"American airborne landings in Normandy\", \"Capture of the Caen Canal and Orne River bridges\", \"Pointe du Hoc\", \"Merville Gun Battery\", \"Sainte-Mère-Église\" and related articles (retrieved 5 December 2026)",
+    "Wikipedia: \"Normandy landings\", \"Utah Beach\", \"Omaha Beach\", \"Gold Beach\", \"Juno Beach\", \"Sword Beach\", \"Operation Tonga\", \"American airborne landings in Normandy\", \"Capture of the Caen Canal and Orne River bridges\", \"Pointe du Hoc\", \"Merville Gun Battery\", \"Sainte-Mère-Église\", \"Operation Overlord\", \"June 6, 1944, order of the day\", \"Dwight D. Eisenhower\", \"James Stagg\", \"Southwick House\" and related articles (retrieved 5 December 2026)",
     "L. F. Ellis, Victory in the West, Vol. I (HMSO, 1962), as cited by Wikipedia",
+    "Andrew Whitmarsh, D-Day in Photographs (2009), as cited by Wikipedia (4,414 Allied dead)",
+    "Antony Beevor, D-Day (2009), as cited by Wikipedia (Juno casualties)",
     "Satellite imagery: NASA GIBS (public domain); contains modified Copernicus Sentinel data 2025",
     "Map data: Natural Earth"
   ],
-  "hashtags": ["#DDay", "#WW2", "#History"],
-  "tags": [
-    "d-day", "d day", "d-day hour by hour", "d-day map", "normandy landings", "operation overlord", "omaha beach",
-    "utah beach", "gold beach", "juno beach", "sword beach", "pegasus bridge", "pointe du hoc", "6 june 1944",
-    "ww2", "world war 2", "satellite battle map", "battle map", "era overlay"
+  "hashtags": [
+    "#DDay",
+    "#WW2",
+    "#History"
   ],
-  "pinned_comment": "Every unit and strike on this map is placed where the sources put it, on the clock they give. Which moment of D-Day matters most to you: Pegasus Bridge, the bluffs at Omaha, or the Canadians' push toward Caen?",
+  "tags": [
+    "d-day",
+    "d day",
+    "d-day hour by hour",
+    "d-day map",
+    "normandy landings",
+    "operation overlord",
+    "omaha beach",
+    "utah beach",
+    "gold beach",
+    "juno beach",
+    "sword beach",
+    "pegasus bridge",
+    "pointe du hoc",
+    "6 june 1944",
+    "ww2",
+    "world war 2",
+    "satellite battle map",
+    "battle map",
+    "era overlay"
+  ],
+  "pinned_comment": "Every event sits on the clock the sources give; where they differ, the description says so. Ships, aircraft and unit blocks are placed approximately. Which moment of D-Day matters most to you: Pegasus Bridge, the bluffs at Omaha, or the Canadians' push toward Caen?",
   "category": "Education",
   "playlist": "Battles hour by hour"
 }

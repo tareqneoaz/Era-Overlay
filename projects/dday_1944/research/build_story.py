@@ -39,34 +39,38 @@ P = {
 X = {
     "Piccadilly Circus": [-1.05, 50.45],          # assembly area south-east of the Isle of Wight [W2] [W14]: approx.
     "West transport area": [-1.00, 49.56],        # Utah/Omaha lowering positions offshore: approx.
-    "Utah offshore": [-1.12, 49.50], "Omaha offshore": [-0.88, 49.46], "Gold offshore": [-0.57, 49.43],
+    "Utah offshore": [-1.12, 49.50], "Utah landing": [-1.19, 49.408],   # 4th Div ashore, on land: approx.
+    "Omaha offshore": [-0.88, 49.46], "Gold offshore": [-0.57, 49.43],
     "Juno offshore": [-0.42, 49.42], "Sword offshore": [-0.31, 49.39],
     "Bombardment line": [-0.70, 49.47],
     "Cotentin west": [-1.95, 49.42],              # US troop carriers came in over the Cotentin from the west: approx.
     "Channel north": [-0.30, 49.70],              # bridge gliders' approach from the north: approx.
-    "21st Panzer start": [-0.33, 49.17],          # 21st Panzer around Caen [W6]: approx.
+    "21st Panzer start": [-0.38, 49.20],          # 21st Panzer around Caen [W6]: approx.
     "Montebourg area": [-1.38, 49.48],            # 709th Division, Cotentin east coast [W1]: approx.
     "Omaha bluffs": [-0.86, 49.355], "Gold inland": [-0.60, 49.30], "Juno inland": [-0.41, 49.27],
-    "Sword inland": [-0.32, 49.255], "Utah inland": [-1.225, 49.385], "352nd area": [-0.86, 49.32],
-    "716th area": [-0.45, 49.30],
+    "Sword inland": [-0.31, 49.265], "Utah inland": [-1.20, 49.40], "352nd area": [-0.90, 49.335],
+    "716th area": [-0.36, 49.285], "101st area": [-1.245, 49.36],      # 101st held the southern exits [W]: approx.
+    "Panzer advance": [-0.37, 49.215],            # 21st Panzer driving north from Caen [W6]: approx.
+    "German rear west": [-0.78, 49.24],            # 352nd Division falling back south of the beaches: approx.
 }
 P.update(X)
 
 # Camera views [lon0, lat0, lon1, lat1]
 CHANNEL = [-4.6, 49.0, 2.2, 51.35]
 SOUTH_ENGLAND = [-2.4, 50.35, -0.2, 51.05]
-NORMANDY = [-1.55, 49.10, -0.05, 49.72]
+NORMANDY = [-1.55, 49.03, -0.05, 49.66]
 COTENTIN = [-1.50, 49.28, -1.10, 49.50]
-UTAH = [-1.30, 49.33, -1.05, 49.47]
-OMAHA = [-1.02, 49.31, -0.78, 49.42]
+UTAH = [-1.36, 49.30, -1.06, 49.46]
+OMAHA = [-1.02, 49.29, -0.78, 49.42]
 HOC = [-1.06, 49.35, -0.92, 49.42]
 GOLD = [-0.70, 49.27, -0.48, 49.38]
-JUNO = [-0.52, 49.25, -0.33, 49.36]
+JUNO = [-0.48, 49.225, -0.28, 49.36]
 SWORD_ORNE = [-0.40, 49.19, -0.14, 49.33]
-SWORD = [-0.40, 49.23, -0.22, 49.33]
+SWORD = [-0.42, 49.20, -0.20, 49.33]
 CAEN_FRONT = [-0.50, 49.14, -0.20, 49.34]
 EAST = [-0.75, 49.14, -0.12, 49.42]
 WEST = [-1.45, 49.25, -0.75, 49.50]
+MIDNIGHT_VIEW = [-1.45, 49.06, 0.00, 49.58]   # the whole front, tight enough for the beachheads to read
 
 BLUE, RED = "primary", "tertiary"   # Allies / Germans (colours set in meta.palette)
 
@@ -139,14 +143,21 @@ G352 = lambda p="352nd area": corps("g352", "352nd Division", p, 6, RED)
 G716 = lambda p="716th area": corps("g716", "716th Division", p, 3, RED)
 PZ21 = lambda p="21st Panzer start": corps("pz21", "21st Panzer Division", p, 8, RED)
 AB6 = lambda p="Ranville": corps("ab6", "6th Airborne", p, 4)
-AB101 = lambda p="Sainte-Marie-du-Mont": corps("ab101", "101st Airborne", p, 3)
+AB101 = lambda p="101st area": corps("ab101", "101st Airborne", p, 3)
 AB82 = lambda p="Sainte-Mère-Église": corps("ab82", "82nd Airborne", p, 3)
-UT = lambda p="Utah Beach": corps("utah", "4th Infantry Div", p, 10)
+UT = lambda p="Utah landing": corps("utah", "4th Infantry Div", p, 10)
 OM = lambda p="Omaha Beach": corps("omaha", "1st & 29th Infantry Div", p, 17)
 GO = lambda p="Gold Beach": corps("gold", "50th Division", p, 12)
 JU = lambda p="Juno Beach": corps("juno", "3rd Canadian Div", p, 11)
 SW = lambda p="Sword Beach": corps("sword", "British 3rd Div", p, 14)
 GERMANS = lambda: [G709(), G91(), G352(), G716(), PZ21()]
+NIGHT_W = lambda: [G709(), G91(), AB101(), AB82()]
+# The wide midnight view: formations grouped by beachhead (figures summed), so the five beachheads read on a phone
+MIDNIGHT = lambda: [corps("bh_utah", "Utah & US airborne", [-1.24, 49.37], 16),
+                    corps("bh_omaha", "Omaha", "Omaha bluffs", 17),
+                    corps("bh_goldjuno", "Gold & Juno", [-0.52, 49.29], 23),
+                    corps("bh_sword", "Sword & 6th Airborne", [-0.28, 49.255], 18),
+                    G352("German rear west"), PZ21([-0.45, 49.185])]
 
 LOC = lambda wide=NORMANDY, country=None: ({"country": country, "wide": wide} if country else {"wide": wide})
 
@@ -155,28 +166,29 @@ BEATS = [
     beat("1944-06-04T21:30", SOUTH_ENGLAND,
          "On the evening of the fourth of June, at Southwick House near Portsmouth, the chief weather officer, Group "
          "Captain James Stagg, told General Eisenhower that a short break in the storm would come. The next suitable "
-         "tides were two weeks away. After much discussion, Eisenhower decided: the invasion would go ahead on the "
-         "sixth of June.",
+         "tides were two weeks away. After much discussion, Eisenhower chose the sixth of June; he gave the final "
+         "order the next morning.",
          ev("4 June: the forecast", "Group Captain Stagg sees a break in the storm"),
          stamp=stamp("Southwick House"), locate={"country": "United Kingdom", "wide": CHANNEL}, mood="calm"),
     beat("1944-06-05T16:00", SOUTH_ENGLAND,
          "On the fifth, an Order of the Day went out to one hundred and seventy-five thousand men. That afternoon, "
-         "Eisenhower also wrote a note in pencil, in case the landings failed. It was never needed. It ended with one "
-         "line.",
+         "Eisenhower also wrote a note in pencil, in case the landings failed. It was never needed. It ended: if any "
+         "blame or fault attaches to the attempt, it is mine alone.",
          quote("Eisenhower · note written in pencil · 5 June 1944",
                "If any blame or fault attaches to the attempt, it is mine alone.",
                "\"In case of failure\" note, never issued; Eisenhower Presidential Library"),
          mood="calm", tts_pause_before=0.5),
     beat("1944-06-05T22:30", CHANNEL,
-         "That night the fleet sailed: six thousand nine hundred and thirty-nine vessels, from warships to landing "
-         "craft, gathering south of the Isle of Wight before turning south for Normandy. At half past ten, the first "
+         "By that night the fleet was at sea: nearly seven thousand vessels, from warships to landing "
+         "craft, gathering south-east of the Isle of Wight before turning south for Normandy. At half past ten, the first "
          "American troop carriers took off.",
-         ev("The fleet sails", "6,939 vessels; minesweepers clear the lanes"),
+         ev("The fleet sails", "About 7,000 vessels; minesweepers clear the lanes"),
          vectors=[vec("Piccadilly Circus", "West transport area", curve=0.06, icon="warship", route=True, label="Western Task Force"),
                   vec("Piccadilly Circus", "Sword offshore", curve=-0.06, icon="warship", route=True, label="Eastern Task Force"),
-                  vec("Plymouth", "West transport area", curve=0.15, icon="warship")],
+                  {"faction": BLUE, "coordinates": [[-4.15, 50.30], [-3.60, 50.15], [-1.40, 49.85], P["West transport area"]],
+                   "curve": 0, "icon": "warship"}],
          icons=ships("warship", [("Piccadilly Circus", 270), ([-1.20, 50.55], 250), ([-0.85, 50.52], 290)], drift=25),
-         corps=GERMANS(), mood="calm"),
+         corps=[], mood="calm"),
     # ---- Night: the airborne assault ----
     beat("1944-06-06T00:16", SWORD_ORNE,
          "Sixteen minutes after midnight, the first glider landed beside the bridge over the Caen Canal. Major John "
@@ -186,83 +198,83 @@ BEATS = [
          vectors=[vec("Channel north", "Pegasus Bridge", curve=0.08, icon="glider", salvo=3, impact=False),
                   vec([-0.24, 49.70], "Horsa Bridge", curve=-0.05, icon="glider", salvo=2, impact=False)],
          stamp=stamp("Pegasus Bridge", detail="Caen Canal"), locate={"country": "France", "wide": NORMANDY},
-         markers=mk("Pegasus Bridge"), corps=GERMANS() + [AB6("Pegasus Bridge")], climax=True),
+         markers=mk("Pegasus Bridge"), corps=[G716()], climax=True),
     beat("1944-06-06T00:50", SWORD_ORNE,
          "Behind them, the main body of the British Sixth Airborne Division jumped east of the Orne, to hold the "
-         "invasion's left flank. In all, about eight and a half thousand men of the division came by air.",
-         ev("6th Airborne lands", "About 8,500 men east of the Orne"),
+         "invasion's left flank. By the next day, about eight and a half thousand men of the division had come in.",
+         ev("6th Airborne lands", "3rd and 5th Parachute Brigades jump"),
          vectors=[vec([-0.10, 49.62], "Ranville", curve=0.05, icon="plane", salvo=3, impact=False)],
-         drops=[{"coordinates": P["Ranville"], "radius_km": 4.5, "count": 40}], corps=GERMANS() + [AB6()]),
+         drops=[{"coordinates": P["Ranville"], "radius_km": 4.5, "count": 40}], corps=[G716(), AB6()]),
     beat("1944-06-06T01:00", COTENTIN,
-         "Fifty kilometres to the west, American paratroopers of the hundred-and-first Airborne were jumping behind "
+         "Seventy kilometres to the west, American paratroopers of the hundred-and-first Airborne were jumping behind "
          "Utah Beach: almost seven thousand men from over four hundred transport planes. Cloud and anti-aircraft fire "
          "scattered them across the countryside.",
          ev("101st Airborne drops", "6,928 men from 432 C-47s"),
          vectors=[vec("Cotentin west", "Sainte-Marie-du-Mont", curve=0.04, icon="plane", salvo=3, impact=False)],
          drops=[{"coordinates": P["Sainte-Marie-du-Mont"], "radius_km": 7, "count": 44}],
-         corps=GERMANS() + [AB6(), AB101()], locate=LOC(NORMANDY)),
+         corps=[G709(), G91(), AB101()], locate=LOC(NORMANDY)),
     beat("1944-06-06T01:51", COTENTIN,
          "Then the eighty-second Airborne, around Sainte-Mère-Église and the Merderet river. During the night, "
          "paratroopers killed the commander of the German 91st Division, returning to his headquarters.",
          ev("82nd Airborne drops", "6,420 men from 369 C-47s"),
          vectors=[vec("Cotentin west", "Sainte-Mère-Église", curve=-0.04, icon="plane", salvo=3, impact=False)],
          drops=[{"coordinates": P["Sainte-Mère-Église"], "radius_km": 7, "count": 44}],
-         corps=GERMANS() + [AB6(), AB101(), AB82()], callouts=[co("Picauville", "Picauville", "91st Division HQ")]),
+         corps=NIGHT_W(), callouts=[co("Picauville", "Picauville", "91st Div. HQ nearby")]),
     beat("1944-06-06T04:30", SWORD_ORNE,
          "At half past four, Lieutenant-Colonel Terence Otway's 9th Parachute Battalion stormed the Merville battery, "
-         "whose guns covered Sword Beach. Of about a hundred and fifty men, seventy-five were killed or wounded. The "
+         "whose guns covered Sword Beach. Of the hundred and fifty to hundred and sixty men who reached it, seventy-five were killed or wounded. The "
          "guns were put out of action.",
-         ev("Merville battery", "Stormed at about 04:30; 75 of about 150 men lost"),
+         ev("Merville battery", "Stormed about 04:30; 75 of 150-160 men hit"),
          stamp=stamp("Merville Battery"), markers=mk("Merville Battery"), locate=LOC(EAST),
-         corps=GERMANS() + [AB6(), AB101(), AB82()]),
-    beat("1944-06-06T04:30", COTENTIN,
+         corps=[G716(), AB6()]),
+    beat("1944-06-06T04:45", COTENTIN,
          "Around the same time, men of the eighty-second took Sainte-Mère-Église, by some accounts at half past four, "
          "by others at five. It was one of the first French towns freed that day.",
          ev("Sainte-Mère-Église", "Taken before dawn by the 505th Parachute Infantry"),
          stamp=stamp("Sainte-Mère-Église"), markers=mk("Sainte-Mère-Église"), locate=LOC(NORMANDY),
-         corps=GERMANS() + [AB6(), AB101(), AB82()]),
+         corps=NIGHT_W()),
     # ---- Dawn: the bombardment ----
-    beat("1944-06-06T05:45", NORMANDY,
-         "At a quarter to six, the warships opened fire: five battleships, twenty cruisers and sixty-five destroyers "
-         "along eighty kilometres of coast. Overhead, more than nine thousand Allied aircraft faced a few hundred "
-         "German planes.",
-         ev("05:45: the bombardment", "5 battleships, 20 cruisers, 65 destroyers"),
+    beat("1944-06-06T05:30", NORMANDY,
+         "From half past five, the warships opened fire: five battleships, twenty cruisers and sixty-five destroyers "
+         "along eighty kilometres of coast. The Allies had more than nine thousand aircraft; the Luftwaffe had fewer "
+         "than a thousand over Normandy.",
+         ev("From 05:30: the bombardment", "5 battleships, 20 cruisers, 65 destroyers"),
          vectors=[vec("Utah offshore", "Utah Beach", curve=0.2, icon="shell", salvo=3),
                   vec("Bombardment line", "Le Hamel", curve=0.2, icon="shell", salvo=3),
                   vec("Juno offshore", "Courseulles-sur-Mer", curve=-0.2, icon="shell", salvo=3),
                   vec("Sword offshore", "Ouistreham", curve=0.2, icon="shell", salvo=3)],
          icons=ships("warship", [("Utah offshore", 90), ("Omaha offshore", 90), ("Bombardment line", 90),
                                  ("Juno offshore", 90), ("Sword offshore", 90)], drift=6),
-         corps=GERMANS() + [AB6(), AB101(), AB82()], sfx=["cannon_salvo"]),
+         corps=[G352(), G716(), AB6(), AB101(), AB82()], sfx=["cannon_salvo"]),
     beat("1944-06-06T06:15", UTAH,
-         "Just after six, about three hundred American medium bombers struck the defences behind Utah Beach from low "
-         "altitude, and hit them hard. Over Omaha, the heavy bombers overshot: only three bombs fell near the beach.",
+         "Just after six, about three hundred American medium bombers struck the beach defences at Utah from below "
+         "the cloud, and hit them hard. Over Omaha, the heavy bombers overshot: only three bombs fell near the beach.",
          ev("Bombers over Utah and Omaha", "Utah hit hard; at Omaha, 3 bombs near the beach"),
          vectors=[vec([-1.05, 49.60], "Utah Beach", curve=0.05, icon="plane", salvo=3)],
-         corps=GERMANS() + [AB101(), AB82()], sfx=["cannon_salvo"]),
+         corps=NIGHT_W(), sfx=["cannon_salvo"]),
     # ---- H-hour: the American beaches ----
     beat("1944-06-06T06:30", UTAH,
          "H-hour, half past six. At Utah, the current carried the first wave about two thousand yards south of its "
          "target, to a stretch with only one, badly bombed, strongpoint. Brigadier General Theodore Roosevelt Junior "
          "decided to start the war from right there.",
-         quote("Brig. Gen. Theodore Roosevelt Jr. · Utah Beach · 6 June 1944",
+         quote("Brig. Gen. Theodore Roosevelt Jr. · his decision, as reported",
                "…start the war from right here.", "As reported; Wikipedia, \"Utah Beach\""),
          vectors=[vec("Utah offshore", "Utah Beach", curve=0.0, icon="landing_craft", salvo=3)],
          stamp=stamp("Utah Beach"), locate=LOC(NORMANDY), markers=mk("Utah Beach"),
-         corps=GERMANS() + [AB101(), AB82(), UT()], climax=True),
+         corps=NIGHT_W() + [UT()], climax=True),
     beat("1944-06-06T06:30", OMAHA,
          "At Omaha, everything went wrong at once. The bombs had missed. Most of the swimming tanks launched offshore "
          "sank in the heavy sea: twenty-seven of them. The German 352nd Division held the bluffs above the beach.",
-         ev("06:30: Omaha Beach", "27 swimming tanks sink; the bluffs are untouched"),
+         ev("06:30: Omaha Beach", "27 swimming tanks sink; the bombs missed"),
          vectors=[vec("Omaha offshore", "Omaha Beach", curve=0.0, icon="landing_craft", salvo=3)],
          stamp=stamp("Omaha Beach"), locate=LOC(NORMANDY), markers=mk("Omaha Beach"),
-         corps=GERMANS() + [AB101(), AB82(), UT(), OM()], climax=True),
+         corps=[G352(), OM()], climax=True),
     beat("1944-06-06T06:45", OMAHA,
          "On the western end, at Dog Green, one company of the 116th Infantry was cut to pieces within fifteen "
          "minutes: about a hundred and twenty casualties. Men sheltered behind the obstacles and the sea wall.",
          ev("Dog Green", "Company A, 116th Infantry: about 120 casualties in 15 minutes"),
          callouts=[co("Vierville", "Vierville-sur-Mer", "Dog Green")], markers=mk("Vierville-sur-Mer"),
-         corps=GERMANS() + [AB101(), AB82(), UT(), OM()], mood="calm"),
+         corps=[G352(), OM()], mood="calm"),
     beat("1944-06-06T07:10", HOC,
          "At ten past seven, forty minutes late, Rangers under Lieutenant-Colonel James Rudder reached the foot of "
          "Pointe du Hoc and climbed the cliff. At the top, the gun positions were empty. They found the guns inland "
@@ -270,115 +282,115 @@ BEATS = [
          ev("07:10: Pointe du Hoc", "2nd Ranger Battalion climbs the cliff"),
          stamp=stamp("Pointe du Hoc"), markers=mk("Pointe du Hoc"), locate=LOC(WEST),
          vectors=[vec([-1.00, 49.44], "Pointe du Hoc", curve=0.0, icon="landing_craft", salvo=2)],
-         corps=GERMANS() + [AB101(), AB82(), UT(), OM()]),
+         corps=[G352(), OM()]),
     # ---- H-hour: the British and Canadian beaches ----
     beat("1944-06-06T07:25", GOLD,
-         "An hour later on the British beaches, because of the tide. At Gold, at twenty-five past seven, the 50th "
+         "About an hour later on the British beaches, because of the tide. At Gold, at twenty-five past seven, the 50th "
          "Northumbrian Division landed between Le Hamel and La Rivière.",
          ev("07:25: Gold Beach", "British 50th Division"),
          vectors=[vec("Gold offshore", "Gold Beach", curve=0.0, icon="landing_craft", salvo=3)],
          stamp=stamp("Gold Beach"), locate=LOC(EAST), markers=mk("Le Hamel", "La Rivière"),
-         corps=GERMANS() + [AB6(), AB101(), AB82(), UT(), OM(), GO()]),
+         corps=[G352(), G716(), GO()]),
     beat("1944-06-06T07:25", SWORD,
-         "At Sword, at the same hour, the British 3rd Division came ashore with swimming tanks, twenty-one of "
+         "At Sword, at about the same time, the British 3rd Division came ashore with swimming tanks, twenty-one of "
          "twenty-five reaching the beach, and commandos, among them a hundred and seventy-six Frenchmen under "
          "Philippe Kieffer, who fought their way into Ouistreham.",
-         ev("07:25: Sword Beach", "British 3rd Division and commandos"),
+         ev("About 07:25: Sword Beach", "British 3rd Division and commandos"),
          vectors=[vec("Sword offshore", "Sword Beach", curve=0.0, icon="landing_craft", salvo=3)],
          stamp=stamp("Sword Beach"), locate=LOC(EAST), callouts=[co("Ouistreham", "Ouistreham", "French commandos")],
-         corps=GERMANS() + [AB6(), AB101(), AB82(), UT(), OM(), GO(), SW()]),
+         corps=[G716(), AB6(), SW()]),
     beat("1944-06-06T07:45", JUNO,
          "Rough seas delayed Juno by ten minutes. The 3rd Canadian Division landed in front of the strongpoints at "
-         "Courseulles, Bernières and Saint-Aubin. From one craft, ten of the first eleven men were hit.",
+         "Courseulles, Bernières and Saint-Aubin. At Bernières, ten of the first eleven men off one Queen's Own Rifles craft were hit.",
          ev("About 07:45: Juno Beach", "3rd Canadian Division"),
          vectors=[vec("Juno offshore", "Juno Beach", curve=0.0, icon="landing_craft", salvo=3)],
-         stamp=stamp("Juno Beach"), locate=LOC(EAST), markers=mk("Courseulles-sur-Mer", "Bernières-sur-Mer"),
-         corps=GERMANS() + [AB6(), AB101(), AB82(), UT(), OM(), GO(), SW(), JU()]),
+         stamp=stamp("Juno Beach"), locate=LOC(EAST), markers=mk("Courseulles-sur-Mer"),
+         corps=[G716(), SW(), JU()]),
     # ---- Morning: Omaha holds by a thread ----
     beat("1944-06-06T08:15", OMAHA,
          "Back at Omaha, Colonel George Taylor of the 16th Infantry landed at a quarter past eight, into men pinned "
-         "on the sand.",
-         quote("Col. George Taylor, 16th Infantry · to his men · Omaha Beach, 6 June 1944",
+         "on the sand. He told them: two kinds of people are staying on this beach, the dead and those who are "
+         "going to die. Now let's get the hell out of here.",
+         quote("Col. George Taylor · 16th Infantry · said to his men",
                "Two kinds of people are staying on this beach, the dead and those who are going to die – now let's get the hell out of here!",
                "As quoted in Wikipedia, \"Omaha Beach\""),
-         corps=GERMANS() + [AB6(), AB101(), AB82(), UT(), OM(), GO(), SW(), JU()], tts_pause_before=0.4),
+         corps=[G352(), OM()], tts_pause_before=0.4),
     beat("1944-06-06T09:00", OMAHA,
          "Small groups began to climb the bluffs between the defended draws. Brigadier General Norman Cota led men "
-         "off the western end. By nine, more than six hundred Americans were on the high ground. General Bradley, "
-         "offshore, had at one stage considered pulling out.",
-         ev("Omaha: up the bluffs", "More than 600 men on the high ground by 09:00"),
-         corps=GERMANS()[:2] + [G352("352nd area"), G716(), PZ21(), AB6(), AB101(), AB82(), UT(),
-                                OM("Omaha bluffs"), GO(), SW(), JU()],
+         "off the western end. By mid-morning, about six hundred men were on the high ground. General "
+         "Bradley at one stage considered evacuating Omaha.",
+         ev("Omaha: up the bluffs", "About 600 men on the bluffs by mid-morning"),
+         corps=[G352(), OM("Omaha bluffs")],
          callouts=[co("Saint-Laurent", "Saint-Laurent-sur-Mer"), co("Colleville", "Colleville-sur-Mer")]),
     beat("1944-06-06T09:32", CHANNEL,
          "At nine thirty-two, the BBC announced that Allied armies had begun landing on the northern coast of France. "
-         "Eisenhower's Order of the Day followed on the air.",
-         quote("Eisenhower · Order of the Day · 6 June 1944",
+         "Eisenhower's Order of the Day followed on the air: you are about to embark upon the Great Crusade, toward "
+         "which we have striven these many months.",
+         quote("Eisenhower · Order of the Day · broadcast 6 June 1944",
                "You are about to embark upon the Great Crusade, toward which we have striven these many months.",
                "Printed leaflet, 5 June; broadcast after the BBC announcement, 6 June"),
-         mood="calm", corps=GERMANS() + [AB6(), AB101(), AB82(), UT(), OM("Omaha bluffs"), GO(), SW(), JU()]),
+         mood="calm", corps=[]),
     # ---- Midday ----
     beat("1944-06-06T12:00", UTAH,
          "By noon, Utah's landing area was secure. The 4th Division pushed inland along the causeways across the "
-         "flooded fields and met the paratroopers near Pouppeville. Its casualties for the day: one hundred and "
-         "ninety-seven.",
-         ev("Utah: link-up", "4th Infantry Division: 197 casualties"),
-         corps=GERMANS() + [AB6(), AB101(), AB82(), UT("Utah inland"), OM("Omaha bluffs"), GO(), SW(), JU()]),
+         "flooded fields and met the paratroopers near Pouppeville. The 4th Division lost one hundred and "
+         "ninety-seven men; about seven hundred more were lost in attached units and sunk vessels.",
+         ev("Utah: link-up", "4th Div: 197 casualties; about 700 more in attached units"),
+         corps=NIGHT_W() + [UT("Utah inland")]),
     beat("1944-06-06T13:00", SWORD_ORNE,
          "In the early afternoon, Lord Lovat's commandos, with the piper Bill Millin playing, reached the paratroopers "
          "holding the bridges.",
          ev("The bridges relieved", "Lord Lovat's commandos reach the 6th Airborne"),
          vectors=[vec("Sword Beach", "Pegasus Bridge", curve=0.05, route=True, label="1st Special Service Bde")],
-         corps=GERMANS() + [AB6(), AB101(), AB82(), UT("Utah inland"), OM("Omaha bluffs"), GO(), SW(), JU()]),
+         corps=[G716(), AB6(), SW("Sword inland")]),
     beat("1944-06-06T14:00", JUNO,
-         "The Canadians pushed inland past Bény-sur-Mer. Juno's casualties that day: nine hundred and sixty-one, of "
+         "The Canadians reached Bény-sur-Mer. Juno's casualties that day: nine hundred and sixty-one, of "
          "them three hundred and forty killed.",
          ev("Juno: inland", "961 casualties, 340 killed"),
-         corps=GERMANS() + [AB6(), AB101(), AB82(), UT("Utah inland"), OM("Omaha bluffs"), GO(), SW(),
-                            JU("Bény-sur-Mer")],
+         corps=[G716(), GO("Gold inland"), SW("Sword inland"), JU("Bény-sur-Mer")],
          callouts=[co("Bény-sur-Mer", "Bény-sur-Mer")]),
     beat("1944-06-06T16:00", GOLD,
          "At Gold, the gun at Le Hamel was finally silenced at four, and in the late afternoon the Hampshires and "
          "Dorsets took Arromanches. Gold's casualties: about a thousand.",
          ev("Gold: Arromanches", "About 1,000-1,100 casualties"),
-         corps=GERMANS() + [AB6(), AB101(), AB82(), UT("Utah inland"), OM("Omaha bluffs"), GO("Gold inland"), SW(),
-                            JU("Bény-sur-Mer")],
-         markers=mk("Arromanches"), callouts=[co("Arromanches", "Arromanches")]),
+         corps=[G352(), GO("Gold inland")],
+         callouts=[co("Arromanches", "Arromanches", "taken late afternoon")]),
     # ---- The counter-attack ----
-    beat("1944-06-06T16:00", CAEN_FRONT,
-         "In the late afternoon came the only German armoured counter-attack of the day. The 21st Panzer Division "
+    beat("1944-06-06T16:30", CAEN_FRONT,
+         "In the late afternoon came the only major German counter-attack of the day. The 21st Panzer Division "
          "drove north from Caen into the gap between Sword and Juno.",
          ev("21st Panzer counter-attacks", "Late afternoon, from Caen toward the coast"),
          vectors=[vec("21st Panzer start", "Lion-sur-Mer", faction=RED, curve=-0.1, label="21st Panzer")],
-         icons=ships("tank", [([-0.345, 49.22], 80), ([-0.33, 49.205], 80), ([-0.36, 49.21], 80)], RED, drift=60),
-         corps=GERMANS()[:4] + [PZ21([-0.34, 49.23]), AB6(), SW("Sword inland"), JU("Juno inland")], climax=True),
+         icons=ships("tank", [([-0.375, 49.225], 80), ([-0.36, 49.21], 80), ([-0.39, 49.21], 80)], RED, drift=60),
+         corps=[G716(), PZ21("Panzer advance"), AB6(), SW("Sword inland"), JU("Juno inland")], climax=True),
     beat("1944-06-06T20:00", CAEN_FRONT,
-         "At eight in the evening, panzergrenadiers reached the coast at Lion-sur-Mer. Then, at nine, two hundred and "
-         "twenty gliders brought the rest of the 6th Airborne in over their heads, east of the Orne, and the Germans "
-         "pulled back.",
-         ev("20:00: Lion-sur-Mer", "21st Panzer reaches the coast, then pulls back"),
-         vectors=[vec([-0.15, 49.60], "Ranville", curve=0.05, icon="glider", salvo=3, impact=False)],
-         corps=GERMANS()[:4] + [PZ21("Lion-sur-Mer"), AB6(), SW("Sword inland"), JU("Juno inland")],
+         "At eight in the evening, panzergrenadiers reached the coast at Lion-sur-Mer, by one account; others say "
+         "they came close. The gap between Sword and Juno was still open.",
+         ev("20:00: Lion-sur-Mer", "21st Panzer at or near the coast"),
+         vectors=[vec("Panzer advance", "Lion-sur-Mer", faction=RED, curve=-0.08, label="192nd Panzergrenadiers")],
+         corps=[PZ21("Panzer advance"), AB6(), SW("Sword inland"), JU("Juno inland")],
          markers=mk("Lion-sur-Mer"), stamp=stamp("Lion-sur-Mer"), locate=LOC(EAST)),
+    beat("1944-06-06T21:00", CAEN_FRONT,
+         "At nine, more than two hundred gliders brought the 6th Airlanding Brigade in over their heads, east of the "
+         "Orne, and the Germans pulled back.",
+         ev("21:00: Operation Mallard", "The 6th Airlanding Brigade lands by glider"),
+         vectors=[vec([-0.15, 49.60], "Ranville", curve=0.05, icon="glider", salvo=3, impact=False)],
+         corps=[PZ21("21st Panzer start"), AB6(), SW("Sword inland"), JU("Juno inland")]),
     # ---- Midnight ----
-    beat("1944-06-07T00:00", NORMANDY,
+    beat("1944-06-07T00:00", MIDNIGHT_VIEW,
          "By midnight, all five beachheads were held. Only Gold and Juno had joined up. Omaha was two thin footholds. "
          "Caen, the British objective for the first day, was still in German hands; the nearest Canadians were about "
          "five kilometres away.",
          ev("Midnight", "Five beachheads; Caen still German"),
-         corps=[G709(), G91(), G352("Bayeux"), G716("Caen"), PZ21("Caen"), AB6(), AB101(), AB82(),
-                UT("Utah inland"), OM("Omaha bluffs"), GO("Gold inland"), SW("Sword inland"),
-                JU("Villons-les-Buissons")],
+         corps=MIDNIGHT(),
          callouts=[co("Caen", "Caen", "not taken until July"), co("Bayeux", "Bayeux", "taken 7 June")],
          mood="calm", tts_pause_before=0.5),
-    beat("1944-06-07T00:00", NORMANDY,
+    beat("1944-06-07T00:00", MIDNIGHT_VIEW,
          "In one day, about a hundred and fifty-six thousand men had landed by sea and by air. The Allies lost at "
-         "least ten thousand killed, wounded or missing, four thousand four hundred and fourteen of them confirmed "
-         "dead. German losses are estimated at four to nine thousand. About three thousand French civilians died.",
+         "least ten thousand killed, wounded, missing or captured, four thousand four hundred and fourteen of them confirmed "
+         "dead. German losses are estimated at four to nine thousand. About three thousand French civilians died on D-Day and the day after.",
          ev("The cost of one day", "Allies: at least 10,000 casualties, 4,414 confirmed dead"),
-         corps=[G709(), G91(), G352("Bayeux"), G716("Caen"), PZ21("Caen"), AB6(), AB101(), AB82(),
-                UT("Utah inland"), OM("Omaha bluffs"), GO("Gold inland"), SW("Sword inland"),
-                JU("Villons-les-Buissons")],
+         corps=MIDNIGHT(),
          mood="calm", tts_pause_before=0.6),
 ]
 
@@ -417,18 +429,18 @@ def main():
             "intro_zoom": 1.1,
             "sound_style": "punchy",
             "voice": "import",
-            "loss_label": "KILLED, WOUNDED OR MISSING",
+            "loss_label": "KILLED, WOUNDED, MISSING OR CAPTURED",
             "hook": {
                 "kicker": "6 June 1944 · Normandy",
                 "count_to": 156000,
                 "count_label": "Allied soldiers landed by sea and air in one day",
-                "line": "By midnight, Caen still stood.",
-                "narration": "A hundred and fifty-six thousand. That is how many Allied soldiers reached Normandy, by "
+                "line": "By midnight, Caen was still in German hands.",
+                "narration": "More than a hundred and fifty-six thousand. That is how many Allied soldiers reached Normandy, by "
                              "sea and by air, on a single day: the sixth of June, 1944. This is how that day unfolded, "
                              "hour by hour.",
             },
             "opening": {"kicker": "6 June 1944 · Normandy", "title": "D-DAY",
-                        "subtitle": "Hour by hour, from the first glider to midnight"},
+                        "subtitle": "Hour by hour, from the decision to midnight"},
             "closing": {
                 "stat": "Over 156,000",
                 "stat_detail": "Allied soldiers landed on 6 June 1944 (British official history)",
@@ -454,7 +466,15 @@ def main():
                 "are placed illustratively, and the parachute drops show the scattering schematically. Symbols show "
                 "the kind of craft, not numbers or real size. Map: modern coastline and borders (Natural Earth); "
                 "satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus "
-                "Sentinel data 2025)."),
+                "Sentinel data 2025). The clock times of the 4 June meeting (evening) and the 5 June note (afternoon) are "
+                "approximate. US airborne drop times follow the USAF official history as summarised by Wikipedia (101st "
+                "from 00:48, 82nd from 01:51); other accounts give about 01:30 and 02:30. Sources also differ on the "
+                "bombardment start (05:30-06:00), Sword H-hour (07:25 or 07:30), Juno H-hour (07:35-07:55), the fleet "
+                "(6,939 or 7,016 vessels), the Merville force (150 or 160), the men on the Omaha bluffs by mid-morning "
+                "(about 600), the Mallard gliders (220 or 250) and whether the 21st Panzer reached the coast. Each "
+                "beach's figures show the total landed by midnight from the moment it lands, not the numbers ashore at "
+                "that hour; at midnight the formations are grouped by beachhead. Unit blocks are placed approximately; "
+                "places are at Wikipedia coordinates."),
             "youtube": youtube,
         },
         "settlements": [
