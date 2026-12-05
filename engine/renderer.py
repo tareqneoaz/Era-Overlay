@@ -1163,6 +1163,10 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         draw_minimap(fig, hud, story, view, minimap_bbox(story), palette, gis)
         if story["meta"].get("territory"):
             gis["extra_credit"] = story["meta"]["territory"].get("credit", "control of places: VIINA, Zhukov & Ayers (ODbL)")
+        if story["meta"].get("sentinel"):
+            gis["sentinel_year"] = story["meta"]["sentinel"].get("year", 2024)
+        if story["meta"].get("extra_credit"):
+            gis["extra_credit"] = story["meta"]["extra_credit"]     # e.g. traced rivers from OpenStreetMap
         draw_scale_and_credits(hud, view, palette, gis)
 
     else:

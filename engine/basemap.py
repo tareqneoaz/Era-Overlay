@@ -640,7 +640,7 @@ def draw_scale_and_credits(hud, view, palette, gis):
         img_credit = ("satellite imagery: NASA Blue Marble, NASA/USGS Landsat WELD (modern)" if "NASA" in gis.get("sat_source", "")
                       else "aerial imagery: USGS National Map / USDA NAIP (modern)")
         if "Sentinel" in gis.get("sat_sources", ""):
-            img_credit += "; contains modified Copernicus Sentinel data 2024"
+            img_credit += f"; contains modified Copernicus Sentinel data {gis.get('sentinel_year', 2024)}"
         parts = [p for p in parts if not p.startswith("rivers")] + [img_credit] + (["rivers © OpenStreetMap contributors (ODbL)"] if "osm" in gis["sources"] else [])
     elif "elev" in gis["sources"]:
         parts.append("elevation: Mapzen Terrain Tiles")

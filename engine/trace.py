@@ -13,7 +13,7 @@ Story format (one dict or a list, on any beat):
     kinds and default colours: "river" (blue #4FC3F7), "border" (gold #F2C14E), "front" (red #F0473E),
              "mountains" (amber #E8A33C); "style": "fire" for a live front; "draw_sec" (default 1.8),
              "label" (default: the river's name), "persist": true (stays faintly), "start" (seconds after the clock
-             arrives)
+             arrives), "label_at": [lon, lat] (fixed spot for the name), "label_side": "left" (name to the left)
 Timed by `t` (seconds since it started; engine/timeline.py); held frames get the finished line.
 """
 import json
@@ -100,9 +100,14 @@ def draw_trace(ax, tr, palette, gis_dir, frame_seed=0):
         x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim()
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + (y1 - y0) * 0.08
         pts = np.vstack(lines)
-        mid = pts[int(np.argmin(np.hypot(pts[:, 0] - cx, pts[:, 1] - cy)))]
+        if tr.get("label_at"):           # a fixed spot for the name (two traces side by side keep apart)
+            mid = np.asarray(tr["label_at"], float)
+        else:
+            mid = pts[int(np.argmin(np.hypot(pts[:, 0] - cx, pts[:, 1] - cy)))]
+        left = tr.get("label_side") == "left"
         fam = {"family": palette["label_font"]} if "label_font" in palette else {}
         shadow = palette.get("label_shadow") or [pe.withStroke(linewidth=4, foreground="#000000", alpha=0.6)]
-        ax.text(mid[0], mid[1], "  " + label.upper(), fontsize=max(1.0, 20 * pop), fontweight="bold", style="italic",
-                color=col if kind != "river" else "#BFE9FF", alpha=min(1.0, after / 0.2) * alpha, ha="left",
+        ax.text(mid[0], mid[1], label.upper() + "  " if left else "  " + label.upper(), fontsize=max(1.0, 20 * pop),
+                fontweight="bold", style="italic",
+                color=col if kind != "river" else "#BFE9FF", alpha=min(1.0, after / 0.2) * alpha, ha="right" if left else "left",
                 va="center", zorder=8.4, path_effects=shadow, **fam)

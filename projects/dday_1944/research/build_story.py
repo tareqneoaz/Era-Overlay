@@ -138,6 +138,24 @@ def ships(kind, spots, faction=BLUE, drift=0.0):
              "drift": drift} for s, h in spots]
 
 
+# Rivers and canal named in the narration, traced from OpenStreetMap (research/osm/lines.json, fetched 5 Dec 2026
+# with research/osm/q.txt; © OpenStreetMap contributors, ODbL): they draw themselves on as the narrator names them
+with open(os.path.join(HERE, "osm", "lines.json"), encoding="utf-8") as _f:
+    OSM = json.load(_f)
+
+
+def river(osm_name, label):
+    return {"line": OSM[osm_name], "label": label, "kind": "river"}
+
+
+# Portrait cards: public-domain photographs from Wikimedia Commons (sources and licences in FACTS §8), cropped
+def portrait(img, name, role, anchor=None):
+    pc = {"img": f"projects/dday_1944/portraits/{img}", "name": name, "role": role}
+    if anchor:
+        pc["anchor"] = P[anchor] if isinstance(anchor, str) else anchor
+    return pc
+
+
 # Formations (FACTS §3, 1 figure = 2,000 men, rounded down; "about")
 G709 = lambda p="Montebourg area": corps("g709", "709th Division", p, 6, RED)
 G91 = lambda p="Saint-Côme-du-Mont": corps("g91", "6th Parachute Regt", p, 1, RED)
@@ -171,7 +189,8 @@ BEATS = [
          "tides were two weeks away. After much discussion, Eisenhower chose the sixth of June; he gave the final "
          "order the next morning.",
          ev("4 June: the forecast", "Group Captain Stagg sees a break in the storm"),
-         stamp=stamp("Southwick House"), locate={"country": "United Kingdom", "wide": CHANNEL}, mood="calm"),
+         stamp=stamp("Southwick House"), locate={"country": "United Kingdom", "wide": CHANNEL}, mood="calm",
+         sfx=["winter_wind"], portrait=portrait("stagg.jpg", "James Stagg", "Group Captain, chief meteorologist, SHAEF")),
     beat("1944-06-05T16:00", SOUTH_ENGLAND,
          "On the fifth, an Order of the Day went out to one hundred and seventy-five thousand men. That afternoon, "
          "Eisenhower also wrote a note in pencil, in case the landings failed. It was never needed. It ended: if any "
@@ -179,7 +198,8 @@ BEATS = [
          quote("Eisenhower · note written in pencil · 5 June 1944",
                "If any blame or fault attaches to the attempt, it is mine alone.",
                "\"In case of failure\" note, never issued; Eisenhower Presidential Library"),
-         mood="calm", tts_pause_before=0.5),
+         mood="calm", tts_pause_before=0.5,
+         portrait=portrait("eisenhower.jpg", "Dwight D. Eisenhower", "General · with the 101st Airborne, 5 June 1944")),
     beat("1944-06-05T22:30", CHANNEL,
          "By that night the fleet was at sea: nearly seven thousand vessels, from warships to landing "
          "craft, gathering south-east of the Isle of Wight before turning south for Normandy. At half past ten, the first "
@@ -200,7 +220,10 @@ BEATS = [
          vectors=[vec("Channel north", "Pegasus Bridge", curve=0.08, icon="glider", salvo=3, impact=False),
                   vec([-0.24, 49.70], "Horsa Bridge", curve=-0.05, icon="glider", salvo=2, impact=False)],
          stamp=stamp("Pegasus Bridge", detail="Caen Canal"), locate={"country": "France", "wide": NORMANDY},
-         markers=mk("Pegasus Bridge"), corps=[G716()], climax=True),
+         markers=mk("Pegasus Bridge"), corps=[G716()], climax=True,
+         trace=[dict(river("Canal de Caen à la Mer", "Caen Canal"), start=1.0, label_at=[-0.307, 49.222], label_side="left"),
+                dict(river("L'Orne", "Orne"), start=2.2, label_at=[-0.234, 49.272])],
+         portrait=portrait("howard.jpg", "Major John Howard", "Glider force at the bridges", anchor="Pegasus Bridge")),
     beat("1944-06-06T00:50", SWORD_ORNE,
          "Behind them, the main body of the British Sixth Airborne Division jumped east of the Orne, to hold the "
          "invasion's left flank. By the next day, about eight and a half thousand men of the division had come in.",
@@ -221,7 +244,8 @@ BEATS = [
          ev("82nd Airborne drops", "6,420 men from 369 C-47s"),
          vectors=[vec("Cotentin west", "Sainte-Mère-Église", curve=-0.04, icon="plane", salvo=3, impact=False)],
          drops=[{"coordinates": P["Sainte-Mère-Église"], "radius_km": 7, "count": 44}],
-         corps=NIGHT_W(), callouts=[co("Picauville", "Picauville", "91st Div. HQ nearby")]),
+         corps=NIGHT_W(), callouts=[co("Picauville", "Picauville", "91st Div. HQ nearby")],
+         trace=dict(river("Le Merderet", "Merderet"), start=1.5)),
     beat("1944-06-06T04:30", SWORD_ORNE,
          "At half past four, Lieutenant-Colonel Terence Otway's 9th Parachute Battalion stormed the Merville battery, "
          "whose guns covered Sword Beach. Of the hundred and fifty to hundred and sixty men who reached it, seventy-five were killed or wounded. The "
@@ -262,6 +286,7 @@ BEATS = [
          quote("Brig. Gen. Theodore Roosevelt Jr. · his decision, as reported",
                "…start the war from right here.", "As reported; Wikipedia, \"Utah Beach\""),
          vectors=[vec("Utah offshore", "Utah Beach", curve=0.0, icon="landing_craft", salvo=3)],
+         icons=ships("warship", [([-1.10, 49.445], 120)], drift=12),
          stamp=stamp("Utah Beach"), locate=LOC(NORMANDY), markers=mk("Utah Beach"),
          corps=NIGHT_W() + [UT()], climax=True),
     beat("1944-06-06T06:30", OMAHA,
@@ -269,6 +294,7 @@ BEATS = [
          "sank in the heavy sea: twenty-seven of them. The German 352nd Division held the bluffs above the beach.",
          ev("06:30: Omaha Beach", "27 swimming tanks sink; the bombs missed"),
          vectors=[vec("Omaha offshore", "Omaha Beach", curve=0.0, icon="landing_craft", salvo=3)],
+         icons=ships("warship", [([-0.93, 49.405], 0)], drift=12),
          stamp=stamp("Omaha Beach"), locate=LOC(NORMANDY), markers=mk("Omaha Beach"),
          corps=[G352(), OM()], climax=True),
     beat("1944-06-06T06:45", OMAHA,
@@ -284,6 +310,7 @@ BEATS = [
          ev("07:10: Pointe du Hoc", "2nd Ranger Battalion climbs the cliff"),
          stamp=stamp("Pointe du Hoc"), markers=mk("Pointe du Hoc"), locate=LOC(WEST),
          vectors=[vec([-1.00, 49.44], "Pointe du Hoc", curve=0.0, icon="landing_craft", salvo=2)],
+         portrait=portrait("rudder.jpg", "James Earl Rudder", "Lt-Col, 2nd Ranger Battalion (later photo)", anchor="Pointe du Hoc"),
          corps=[G352(), OM()]),
     # ---- H-hour: the British and Canadian beaches ----
     beat("1944-06-06T07:25", GOLD,
@@ -291,6 +318,7 @@ BEATS = [
          "Northumbrian Division landed between Le Hamel and La Rivière.",
          ev("07:25: Gold Beach", "British 50th Division"),
          vectors=[vec("Gold offshore", "Gold Beach", curve=0.0, icon="landing_craft", salvo=3)],
+         icons=ships("warship", [([-0.64, 49.37], 0)], drift=12),
          stamp=stamp("Gold Beach"), locate=LOC(EAST), markers=mk("Le Hamel", "La Rivière"),
          corps=[G352(), G716(), GO()]),
     beat("1944-06-06T07:25", SWORD,
@@ -299,6 +327,7 @@ BEATS = [
          "Philippe Kieffer, who fought their way into Ouistreham.",
          ev("About 07:25: Sword Beach", "British 3rd Division and commandos"),
          vectors=[vec("Sword offshore", "Sword Beach", curve=0.0, icon="landing_craft", salvo=3)],
+         icons=ships("warship", [([-0.37, 49.325], 0)], drift=12),
          stamp=stamp("Sword Beach"), locate=LOC(EAST), callouts=[co("Ouistreham", "Ouistreham", "French commandos")],
          corps=[G716(), AB6(), SW()]),
     beat("1944-06-06T07:45", JUNO,
@@ -306,6 +335,7 @@ BEATS = [
          "Courseulles, Bernières and Saint-Aubin. At Bernières, ten of the first eleven men off one Queen's Own Rifles craft were hit.",
          ev("About 07:45: Juno Beach", "3rd Canadian Division"),
          vectors=[vec("Juno offshore", "Juno Beach", curve=0.0, icon="landing_craft", salvo=3)],
+         icons=ships("warship", [([-0.46, 49.35], 0)], drift=12),
          stamp=stamp("Juno Beach"), locate=LOC(EAST), markers=mk("Courseulles-sur-Mer"),
          corps=[G716(), SW(), JU()]),
     # ---- Morning: Omaha holds by a thread ----
@@ -316,7 +346,8 @@ BEATS = [
          quote("Col. George Taylor · 16th Infantry · said to his men",
                "Two kinds of people are staying on this beach, the dead and those who are going to die – now let's get the hell out of here!",
                "As quoted in Wikipedia, \"Omaha Beach\""),
-         corps=[G352(), OM()], tts_pause_before=0.4),
+         corps=[G352(), OM()], tts_pause_before=0.4,
+         portrait=portrait("taylor.jpg", "George A. Taylor", "Colonel, 16th Infantry (later photo)", anchor="Omaha Beach")),
     beat("1944-06-06T09:00", OMAHA,
          "Small groups began to climb the bluffs between the defended draws. Brigadier General Norman Cota led men "
          "off the western end. By mid-morning, about six hundred men were on the high ground. General "
@@ -344,6 +375,8 @@ BEATS = [
          "holding the bridges.",
          ev("The bridges relieved", "Lord Lovat's commandos reach the 6th Airborne"),
          vectors=[vec("Sword Beach", "Pegasus Bridge", curve=0.05, route=True, label="1st Special Service Bde")],
+         trace=[dict(river("Canal de Caen à la Mer", "Caen Canal"), draw_sec=1.2, label_at=[-0.307, 49.222], label_side="left"),
+                dict(river("L'Orne", "Orne"), draw_sec=1.2, label_at=[-0.234, 49.272])],
          corps=[G716(), AB6(), SW("Sword inland")]),
     beat("1944-06-06T14:00", JUNO,
          "The Canadians reached Bény-sur-Mer. Juno's casualties that day: nine hundred and sixty-one, of "
@@ -393,7 +426,7 @@ BEATS = [
          "dead. German losses are estimated at four to nine thousand. About three thousand French civilians died on D-Day and the day after.",
          ev("The cost of one day", "Allies: at least 10,000 casualties, 4,414 confirmed dead"),
          corps=MIDNIGHT(),
-         mood="calm", tts_pause_before=0.6),
+         mood="calm", tts_pause_before=0.6, sfx=["bell_toll"]),
 ]
 
 
@@ -432,6 +465,7 @@ def main():
             "sound_style": "punchy",
             "voice": "import",
             "loss_label": "KILLED, WOUNDED, MISSING OR CAPTURED",
+            "extra_credit": "Orne, Caen Canal, Merderet © OpenStreetMap contributors (ODbL)",
             "hook": {
                 "kicker": "6 June 1944 · Normandy",
                 "count_to": 156000,
@@ -476,7 +510,10 @@ def main():
                 "(about 600), the Mallard gliders (220 or 250) and whether the 21st Panzer reached the coast. Each "
                 "beach's figures show the total landed by midnight from the moment it lands, not the numbers ashore at "
                 "that hour; at midnight the formations are grouped by beachhead. Unit blocks are placed approximately; "
-                "places are at Wikipedia coordinates."),
+                "places are at Wikipedia coordinates. The Orne, the Caen Canal and the Merderet are traced from OpenStreetMap "
+                "(© OpenStreetMap contributors, ODbL), modern courses. Portraits: public-domain photographs via Wikimedia "
+                "Commons (US Army; Imperial War Museum / Crown copyright expired), cropped; the photos of Rudder and Taylor "
+                "were taken after 1944."),
             "youtube": youtube,
         },
         "settlements": [

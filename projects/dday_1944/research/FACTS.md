@@ -471,6 +471,14 @@ external links; **no geometry is drawn yet**):
 - Portrait cards wanted: Eisenhower, Rommel (needs a PD source), Bradley, Montgomery, Rudder, Howard, Keller, Kraiss. Record each
   file's source and licence here once chosen.
 
+### Portrait cards used (5 Dec 2026; Commons licence checked on each file page via the API, all "Public domain")
+- `portraits/eisenhower.jpg` ← Commons `File:Eisenhower_d-day.jpg` (https://commons.wikimedia.org/wiki/File:Eisenhower_d-day.jpg): Eisenhower with 101st Airborne paratroopers, 5 June 1944 (US Army); licence: Public domain; converted to greyscale and cropped to the face.
+- `portraits/stagg.jpg` ← Commons `File:James_stagg120.jpg` (https://commons.wikimedia.org/wiki/File:James_stagg120.jpg): James Stagg, 1944; licence: Public domain; converted to greyscale and cropped to the face.
+- `portraits/howard.jpg` ← Commons `File:MajorJohnHoward.jpeg` (https://commons.wikimedia.org/wiki/File:MajorJohnHoward.jpeg): Major John Howard; licence: Public domain; converted to greyscale and cropped to the face.
+- `portraits/rudder.jpg` ← Commons `File:Major_General_James_Earl_Rudder_Army.gif` (https://commons.wikimedia.org/wiki/File:Major_General_James_Earl_Rudder_Army.gif): James Earl Rudder as Major General (after 1944); licence: Public domain; converted to greyscale and cropped to the face.
+- `portraits/taylor.jpg` ← Commons `File:George_A.Taylor.jpg` (https://commons.wikimedia.org/wiki/File:George_A.Taylor.jpg): George A. Taylor as Brigadier General (after D-Day; US War Department); licence: Public domain; converted to greyscale and cropped to the face.
+- Rivers traced in the film: OSM ways named "L'Orne", "Canal de Caen à la Mer", "Le Merderet" (Overpass query `research/osm/q.txt`, merged in `research/osm/lines.json`; © OpenStreetMap contributors, ODbL; modern courses).
+
 ---
 
 ## 9. Draft `meta.loss_note` points

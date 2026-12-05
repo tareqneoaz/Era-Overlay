@@ -1,0 +1,5 @@
+[out:json][timeout:90];
+(
+  way["waterway"~"river|canal"]["name"~"^(L'Orne|Orne|Canal de Caen à la Mer|Le Merderet|Merderet|La Douve|Douve)$"](49.15,-1.45,49.45,-0.20);
+);
+out geom;
