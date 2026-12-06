@@ -1,0 +1,60 @@
+====================================================================
+ERA OVERLAY (@EraOverlay) — YOUTUBE UPLOAD PACKAGE
+====================================================================
+
+1. TITLE (A is the main title; test all of them together in YouTube "Test & Compare")
+   A. D-Day, Hour by Hour | Satellite Battle Map (6 June 1944)   (56 characters)
+   B. D-Day Explained on a Real Satellite Map, Hour by Hour   (53 characters)
+   C. The 24 Hours of D-Day: All Five Beaches on One Map   (50 characters)
+
+2. DESCRIPTION (copy everything between the lines)
+--------------------------------------------------------------------
+D-Day, 6 June 1944, hour by hour on a real satellite map of Normandy: Eisenhower's decision, the airborne drops and the capture of Pegasus Bridge after midnight, the naval bombardment, the landings on Utah, Omaha, Gold, Juno and Sword, the struggle up the bluffs at Omaha, the 21st Panzer counter-attack, and where the Allies stood at midnight.
+
+CHAPTERS
+0:00 Cold open and title
+0:23 4 June: the forecast
+1:21 Midnight: Pegasus Bridge
+1:36 The airborne drops
+2:48 05:30: the bombardment
+3:21 06:30: Utah and Omaha
+4:13 Pointe du Hoc
+4:29 Gold, Sword and Juno
+5:15 Omaha: up the bluffs
+6:07 Midday: link-ups
+6:58 The 21st Panzer counter-attack
+7:32 Midnight
+8:15 Your turn
+
+Places are shown at their Wikipedia coordinates; arrows show directions, not exact routes, and ships, aircraft, landing craft and tanks are placed illustratively. Soldier figures: 1 figure = about 2,000 men. Casualty counts differ between sources, so the film shows no running casualty counter and gives ranges where sources disagree; notes and sources are listed below.
+
+HOW THIS FILM IS MADE / NOTES
+Times are British Double Summer Time (UTC+2), as the sources give them; several are approximate and sources differ by 5-60 minutes (e.g. Sainte-Mère-Église 04:30 or 05:00; the 21st Panzer attack 16:00 or 17:00; the commandos at the bridges between 12:00 and 13:53). Allied casualties on 6 June: at least 10,000 killed, wounded, missing or captured, of whom 4,414 confirmed dead (Wikipedia, citing Whitmarsh 2009); German casualties 4,000-9,000 (estimate); French civilians on 6-7 June about 3,000 (estimate). Beach figures differ by source (Omaha from about 2,000 to over 6,000; Gold 1,000-1,100), so the film shows no running casualty counter. Soldier figures: 1 figure = about 2,000 men, rounded; the Juno strength is the division's, not a landed total. Arrows show directions, not exact routes; the transport areas offshore, the fleet's assembly point, the ships, aircraft, landing craft and tanks are placed illustratively, and the parachute drops show the scattering schematically. Symbols show the kind of craft, not numbers or real size. Map: modern coastline and borders (Natural Earth); satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2025). The clock times of the 4 June meeting (evening) and the 5 June note (afternoon) are approximate. US airborne drop times follow the USAF official history as summarised by Wikipedia (101st from 00:48, 82nd from 01:51); other accounts give about 01:30 and 02:30. Sources also differ on the bombardment start (05:30-06:00), Sword H-hour (07:25 or 07:30), Juno H-hour (07:35-07:55), the fleet (6,939 or 7,016 vessels), the Merville force (150 or 160), the men on the Omaha bluffs by mid-morning (about 600), the Mallard gliders (220 or 250) and whether the 21st Panzer reached the coast. Each beach's figures show the total landed by midnight from the moment it lands, not the numbers ashore at that hour; at midnight the formations are grouped by beachhead. Unit blocks are placed approximately; places are at Wikipedia coordinates. The Orne, the Caen Canal and the Merderet are traced from OpenStreetMap (© OpenStreetMap contributors, ODbL), modern courses. Portraits: public-domain photographs via Wikimedia Commons (US Army; Imperial War Museum / Crown copyright expired), cropped; the photos of Rudder and Taylor were taken after 1944.
+
+SOURCES
+Wikipedia: "Normandy landings", "Utah Beach", "Omaha Beach", "Gold Beach", "Juno Beach", "Sword Beach", "Operation Tonga", "American airborne landings in Normandy", "Capture of the Caen Canal and Orne River bridges", "Pointe du Hoc", "Merville Gun Battery", "Sainte-Mère-Église", "Operation Overlord", "June 6, 1944, order of the day", "Dwight D. Eisenhower", "James Stagg", "Southwick House" and related articles (retrieved 5 December 2026)
+L. F. Ellis, Victory in the West, Vol. I (HMSO, 1962), as cited by Wikipedia
+Andrew Whitmarsh, D-Day in Photographs (2009), as cited by Wikipedia (4,414 Allied dead)
+Antony Beevor, D-Day (2009), as cited by Wikipedia (Juno casualties)
+Satellite imagery: NASA GIBS (public domain); contains modified Copernicus Sentinel data 2025
+Map data: Natural Earth
+Portraits: public-domain photographs via Wikimedia Commons (US Army; Imperial War Museum, Crown copyright expired)
+Orne, Caen Canal and Merderet: © OpenStreetMap contributors (ODbL)
+
+#DDay #WW2 #History
+--------------------------------------------------------------------
+
+3. TAGS (paste into the Tags box; 253 of 500 characters)
+d-day, d day, d-day hour by hour, d-day map, normandy landings, operation overlord, omaha beach, utah beach, gold beach, juno beach, sword beach, pegasus bridge, pointe du hoc, 6 june 1944, ww2, world war 2, satellite battle map, battle map, era overlay
+
+4. PINNED COMMENT (post and pin right after publishing)
+Every event sits on the clock the sources give; where they differ, the description says so. Ships, aircraft and unit blocks are placed approximately. Which moment of D-Day matters most to you: Pegasus Bridge, the bluffs at Omaha, or the Canadians' push toward Caen?
+
+5. YOUTUBE STUDIO SETTINGS
+   - Thumbnails: upload thumb_A.png, then add thumb_B.png under "Test & Compare".
+   - Category: Education.  Language: English.  Audience: not made for kids.
+   - "Altered or synthetic content": Yes (the narration is a synthetic voice).
+   - Video chapters: on (automatic from the timestamps in the description).
+   - End screen: start it at 8:20. Drag the video element (best for viewer) exactly over the framed
+     UP NEXT panel on the right, and the Subscribe element just right of the red SUBSCRIBE button.
+   - Playlist: Battles hour by hour.
