@@ -73,6 +73,9 @@ LIB = [32.7, 30.85, 34.3, 31.75]
 GOLAN = [34.9, 32.6, 36.65, 33.58]
 GOLAN_N = [35.53, 33.08, 35.95, 33.29]
 CAIRO = [30.3, 29.45, 32.9, 30.95]
+FRONTS = [32.0, 29.8, 37.6, 33.6]       # the three fronts on 4 June, one block each
+RETREAT = [32.2, 29.5, 35.2, 31.2]      # central Sinai, the retreat order
+PASSES = [32.4, 29.4, 34.6, 30.95]      # the Mitla and Gidi passes
 
 BLUE, RED, NEUTRAL = "primary", "tertiary", "neutral"   # Israel / Egypt, Jordan, Syria (colours in meta.palette)
 BRIGADE = "1 figure = 1 brigade"
@@ -222,13 +225,17 @@ BEATS = [
                "The battle will be a general one and our basic objective will be to destroy Israel.",
                "As quoted in Wikipedia, \"Waiting period (Six-Day War)\""),
          corps=JORDAN(), mood="calm", portrait=NASSER, tts_pause_before=0.4),
-    beat("1967-06-04", THEATRE,
+    beat("1967-06-04", FRONTS,
          "In Israel, on the first of June, a national unity government was formed, with Moshe Dayan as Defence "
          "Minister. On Sunday, the fourth of June, the cabinet decided to go to war. Its forces faced Egypt in the "
          "south, Jordan in the east and Syria in the north.",
          ev("4 June: the decision", "Israel's cabinet decides to go to war"),
-         corps=EGYPT() + ISRAEL_S() + JORDAN() + ISRAEL_E() + [corps("sy_all", "Syrian Army", [35.95, 33.05], 12, RED)],
-         mood="calm", portrait=DAYAN),
+         # one block per front (1 figure = about 10,000 men, rounded down; FACTS §3): Egypt ~100,000 in Sinai, Israel
+         # ~70,000 v Egypt and ~40,000 v Jordan, Jordan 45,000 in the West Bank, Syria 75,000
+         corps=[corps("f_eg", "Egypt, Sinai", [33.55, 30.65], 10, RED), corps("f_is_s", "Israel v Egypt", [34.75, 31.05], 7),
+                corps("f_is_e", "Israel v Jordan", [34.97, 31.86], 4), corps("f_jo", "Jordan", [35.42, 32.18], 4, RED),
+                corps("f_sy", "Syria", [36.05, 33.05], 7, RED)],
+         unit_label="1 figure = about 10,000 men", mood="calm", portrait=DAYAN),
     # ---- Day 1: Monday 5 June ----
     beat("1967-06-05T07:45", AIR,
          "At a quarter to eight on Monday, the fifth of June, Israel's air force struck. All but twelve of its nearly "
@@ -274,7 +281,7 @@ BEATS = [
          ev("Day 1: the air war", "Jordan's Hunters destroyed; Syria loses about two-thirds of its air force"),
          vectors=[vec("Ramat David", "Mafraq", curve=0.1, icon="jet", salvo=2)],
          markers=mk("Mafraq"), callouts=[co("Mafraq", "Mafraq", "air base")],
-         corps=JORDAN() + ISRAEL_E(), sfx=["cannon_salvo"]),
+         sfx=["cannon_salvo"]),
     beat("1967-06-05T23:00", NORTH_SINAI,
          "In northern Sinai, Tal's tanks broke through at Rafah after heavy fighting, and pushed on through the Jiradi "
          "pass toward El Arish. That night Sharon attacked Um Katef: some six thousand shells in under twenty minutes, "
@@ -285,7 +292,7 @@ BEATS = [
                   vec([34.30, 30.96], [34.24, 30.87], curve=0.0, label="Paratroopers (helicopters)")],
          stamp=stamp("Um Katef", detail="Egyptian fortified position", approx=True), locate=LOC(SINAI),
          markers=mk("Um Katef"), hide_time=True, climax=True,
-         corps=[E7([34.05, 31.20], 3), E20(), E2(), TAL("Tal El Arish"), YOFFE([34.25, 31.02]), SHARON([34.33, 30.83])],
+         corps=[E7([34.15, 31.22], 3), E20(), E2(), TAL("Tal El Arish"), YOFFE([34.25, 31.02]), SHARON([34.33, 30.83])],
          sfx=["cannon_salvo"]),
     # ---- Day 2: Tuesday 6 June ----
     beat("1967-06-06T06:30", JER,
@@ -315,7 +322,7 @@ BEATS = [
          corps=[IS_JER([35.17, 31.84]), IS_PELED("Jenin"), IS_C("Latrun"),
                 JO_JER([35.33, 31.72]), JO_N([35.30, 32.25], 3), JO_ARM()],
          hide_time=True, tts_pause_before=0.4, mood="calm"),
-    beat("1967-06-06T20:00", SINAI,
+    beat("1967-06-06T20:00", RETREAT,
          "That day, hearing that Abu Ageila had fallen, Field Marshal Abdel Hakim Amer, Egypt's commander-in-chief, "
          "ordered every unit in Sinai to retreat. The withdrawal became a rout. The UN Security Council called for a "
          "ceasefire, and Egypt closed the Suez Canal.",
@@ -323,8 +330,7 @@ BEATS = [
          vectors=[vec([33.80, 30.62], "Gidi Pass", faction=RED, curve=0.1),
                   vec([34.00, 30.15], "Mitla Pass", faction=RED, curve=-0.1),
                   vec([33.25, 30.48], [32.55, 30.55], faction=RED, curve=0.05)],
-         corps=[E3(), E4(), E6(), E2([34.00, 30.78], 1), TAL("El Arish"), YOFFE("Yoffe Lahfan"), SHARON("Abu Ageila"), M8("Kuntilla")],
-         portrait=AMER, hide_time=True),
+         corps=[E3(), E4(), E6(), E2([34.00, 30.80], 1)], portrait=AMER, hide_time=True),
     # ---- Day 3: Wednesday 7 June ----
     beat("1967-06-07T10:00", JER,
          "On the seventh, told that a UN ceasefire was near, Moshe Dayan decided, without the cabinet's approval, to "
@@ -360,7 +366,7 @@ BEATS = [
          corps=[IS_JER("Bethlehem"), IS_PELED("Nablus"), IS_C([35.10, 31.56]),
                 JO_N([35.78, 32.10], 4), JO_ARM([35.80, 31.90], 4)]),
     # ---- Day 4: Thursday 8 June ----
-    beat("1967-06-08T09:00", SINAI,
+    beat("1967-06-08T09:00", PASSES,
          "In Sinai, Egypt's army streamed west toward the Mitla and Gidi passes, the roads back to the canal, under "
          "Israeli air attack. Israeli divisions raced to block the passes; at Nakhl, "
          "retreating Egyptian units were driven into an ambush laid by Sharon's division.",
@@ -370,8 +376,8 @@ BEATS = [
                   vec("Abu Ageila", "Nakhl", "Mitla Pass", curve=0.05, route=True),
                   vec([33.90, 30.40], [33.05, 30.15], faction=RED, curve=0.05)],
          callouts=[co("Mitla Pass", "Mitla Pass"), co("Gidi Pass", "Gidi Pass")], markers=mk("Nakhl"),
-         corps=[E4([33.00, 30.20], 3), E6([33.55, 29.98], 3), TAL("Bir Gifgafa"), YOFFE([33.30, 30.30]),
-                SHARON("Nakhl"), M8([33.90, 29.95])], hide_time=True),
+         corps=[E4([33.00, 30.20], 3), E6([33.28, 29.97], 3), TAL("Bir Gifgafa"), YOFFE([33.50, 30.18]),
+                SHARON("Nakhl"), M8([33.95, 30.05])], hide_time=True),
     beat("1967-06-08T14:35", LIB,
          "Shortly after two that afternoon, off the coast of Sinai, Israeli jets attacked the USS Liberty, an American "
          "intelligence ship; at twenty-five to three, a torpedo from an Israeli boat hit it. Thirty-four of its crew "
