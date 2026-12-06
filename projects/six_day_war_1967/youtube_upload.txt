@@ -58,7 +58,7 @@ six-day war, six day war, 1967 war, six-day war map, six-day war day by day, ope
 Events are placed on the clock the sources give, in Israel time, where they give one; where they differ or give no hour, the description says so, and casualty figures are shown as the ranges the sources give. Unit blocks, aircraft and boats are placed approximately. Which day of the war should we map hour by hour next?
 
 5. YOUTUBE STUDIO SETTINGS
-   - Thumbnails: upload thumb_A.png, then add thumb_B.png under "Test & Compare".
+   - Thumbnails: upload thumb_A.png, then add thumb_B.png and thumb_C.png under "Test & Compare" (title A goes with thumb_A, B with thumb_B, C with thumb_C).
    - Category: Education.  Language: English.  Audience: not made for kids.
    - "Altered or synthetic content": Yes (the narration is a synthetic voice).
    - Video chapters: on (automatic from the timestamps in the description).
