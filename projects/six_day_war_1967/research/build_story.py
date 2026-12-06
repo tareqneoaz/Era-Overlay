@@ -419,8 +419,6 @@ BEATS = [
          ev("9 June: up the escarpment", "8th Armored and Golani Brigades attack"),
          vectors=[vec("Givat HaEm", "Za'ura", curve=0.15, label="8th Armored Bde", icon="tank", route=True),
                   vec("Golani start", "Tel Faher", curve=-0.1, label="Golani Bde")],
-         profile={"from": [35.640, 33.205], "to": [35.705, 33.228], "label": "The escarpment below Tel Faher",
-                  "stage": "crest"},
          stamp=stamp("Tel Faher", detail="Syrian fortified position", approx=True), locate=LOC(GOLAN),
          corps=[SY_N(), IS_8([35.67, 33.212]), IS_GOL()], unit_label=BRIGADE, hide_time=True, climax=True),
     beat("1967-06-09T16:00", GOLAN_N,
@@ -514,7 +512,6 @@ def main():
                 {"bbox": [35.45, 33.0, 36.05, 33.35], "px": 3500},    # Golan escarpment and Quneitra
                 {"bbox": [35.10, 31.70, 35.37, 31.86], "px": 2600},   # Jerusalem
             ],
-            "profile_elevation": {"bbox": [35.55, 33.12, 35.80, 33.30]},
             "region_label": "MIDDLE EAST · MODERN BORDERS",
             "minimap_bbox": [26.0, 25.0, 42.0, 36.0],
             "clock": "hours",

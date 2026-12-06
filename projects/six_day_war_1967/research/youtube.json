@@ -1,0 +1,67 @@
+{
+  "titles": [
+    "The Six-Day War, Day by Day | Satellite Map (June 1967)",
+    "07:45, 5 June 1967: The Strike That Opened the Six-Day War",
+    "Six Days That Redrew the Middle East Map (1967)"
+  ],
+  "description_top": "The Six-Day War, 5-10 June 1967, day by day on a real satellite map of the Middle East: the May crisis and the closing of the Straits of Tiran, Israel's opening air strike on Egypt's airfields, the battles for Sinai at Rafah and Um Katef, the Jordanian front and Ammunition Hill, the Old City of Jerusalem, Egypt's retreat to the Suez Canal, the USS Liberty, the assault on the Golan Heights at Tel Faher, Quneitra and the ceasefire. Told neutrally, with both sides' accounts and casualty ranges as the sources give them.",
+  "chapter_intro": "Cold open and title",
+  "chapters": [
+    [0, "May 1967: the crisis"],
+    [3, "5 June, 07:45: the air strike"],
+    [4, "Into Sinai"],
+    [6, "The Jordanian front"],
+    [8, "Um Katef"],
+    [9, "Ammunition Hill"],
+    [12, "Amer's retreat order"],
+    [13, "The Old City"],
+    [15, "The West Bank"],
+    [16, "The passes and the canal"],
+    [17, "USS Liberty"],
+    [19, "The Golan Heights"],
+    [22, "Nasser's broadcast"],
+    [23, "Quneitra"],
+    [25, "Ceasefire"],
+    [26, "After six days"]
+  ],
+  "chapter_outro": "Your turn",
+  "description_body": "Times are Israel time (UTC+2); Egypt and Syria were an hour ahead. Where the sources date an event but give no hour, the clock shows the date only. Places are shown at their Wikipedia coordinates; arrows show directions, not exact routes, and aircraft, boats, tanks and unit blocks are placed illustratively. Soldier figures: 1 figure = about 5,000 men (on the Golan, 1 figure = 1 brigade). Casualty counts differ widely between sources, so the film shows no running counter and gives ranges; notes and sources are listed below.",
+  "sources": [
+    "Wikipedia: \"Six-Day War\", \"Operation Focus\", \"Battle of Abu-Ageila\", \"Battle of Ammunition Hill\", \"Battle of Tel Faher\", \"USS Liberty incident\", \"Straits of Tiran\", \"Origins of the Six-Day War\", \"Waiting period (Six-Day War)\", \"Quneitra\", \"Mordechai Gur\", \"Gamal Abdel Nasser\", \"Abdel Hakim Amer\", \"United Nations Security Council Resolutions 233-236\" and related articles (retrieved 6 December 2026)",
+    "Michael B. Oren, Six Days of War (Oxford University Press, 2002), as cited by Wikipedia",
+    "Kenneth M. Pollack, Arabs at War (University of Nebraska Press, 2004), as cited by Wikipedia",
+    "Samir A. Mutawi, Jordan in the 1967 War (Cambridge University Press, 2002), as cited by Wikipedia",
+    "Avi Shlaim, The Iron Wall (2000) and Lion of Jordan (2007), as cited by Wikipedia",
+    "George W. Gawrych, The Albatross of Decisive Victory (2000), as cited by Wikipedia",
+    "Satellite imagery: NASA GIBS (public domain)",
+    "Map data and highlighted areas: Natural Earth (public domain), modern definitions",
+    "Portraits: public-domain photographs via Wikimedia Commons (Israel Government Press Office; Egypt and Jordan, expired copyright); Mordechai Gur: Boris Carmi / Meitar Collection / National Library of Israel, CC BY 4.0, cropped"
+  ],
+  "hashtags": [
+    "#SixDayWar",
+    "#History",
+    "#MiddleEast"
+  ],
+  "tags": [
+    "six-day war",
+    "six day war",
+    "1967 war",
+    "six-day war map",
+    "six-day war day by day",
+    "operation focus",
+    "june 1967",
+    "arab-israeli war",
+    "sinai 1967",
+    "battle of ammunition hill",
+    "golan heights 1967",
+    "battle of tel faher",
+    "uss liberty",
+    "straits of tiran",
+    "satellite battle map",
+    "battle map",
+    "era overlay"
+  ],
+  "pinned_comment": "Every event sits on the clock the sources give, in Israel time; where they differ, the description says so, and casualty figures are shown as the ranges the sources give. Unit blocks, aircraft and boats are placed approximately. Which day of the war should we map hour by hour next?",
+  "category": "Education",
+  "playlist": "Wars day by day"
+}

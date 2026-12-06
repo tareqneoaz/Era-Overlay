@@ -46,7 +46,7 @@ def main():
         ii = page["imageinfo"][0]
         md = ii.get("extmetadata", {})
         lic = md.get("LicenseShortName", {}).get("value", "?")
-        url = ii.get("thumburl") or ii["url"]
+        url = (ii.get("thumburl") or ii["url"]).replace("//thumb.wikimedia.org/", "//upload.wikimedia.org/")
         for attempt in range(5):          # Commons asks for gentle use: standard thumbnail sizes, pauses on 429
             img = requests.get(url, headers=HEADERS, timeout=120)
             if img.status_code != 429:
