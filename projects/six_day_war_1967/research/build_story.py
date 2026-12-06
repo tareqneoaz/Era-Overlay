@@ -509,6 +509,15 @@ def main():
                 {"bbox": [35.45, 33.0, 36.05, 33.35], "px": 3500},    # Golan escarpment and Quneitra
                 {"bbox": [35.10, 31.70, 35.37, 31.86], "px": 2600},   # Jerusalem
             ],
+            "sentinel": {
+                "year": 2025,
+                "scenes": [{"path": "data/sentinel2/S2A_36SYA_20250819_TCI.tif", "epsg": 32636,
+                            "transform": [10, 0, 699960, 0, -10, 3600000]},
+                           {"path": "data/sentinel2/S2A_36SYB_20250928_TCI.tif", "epsg": 32636,
+                            "transform": [10, 0, 699960, 0, -10, 3700020]}],
+                "tiles": [{"bbox": [35.12, 31.70, 35.37, 31.86], "res_deg": 0.00009},     # Jerusalem
+                          {"bbox": [35.45, 33.00, 36.05, 33.35], "res_deg": 0.00012}],    # Golan escarpment, Quneitra
+            },
             "region_label": "MIDDLE EAST · MODERN BORDERS",
             "minimap_bbox": [26.0, 25.0, 42.0, 36.0],
             "clock": "hours",
@@ -568,7 +577,8 @@ def main():
                 "no-man's-land areas (which follow the 1949 armistice lines), an approximate Sinai (Egypt east of the "
                 "Suez Canal and the Gulf of Suez) and an approximate Golan (today's Golan Heights and UNDOF zone; the "
                 "1967 ceasefire line differs). Places are at Wikipedia coordinates. Map: modern coastline and borders "
-                "(Natural Earth); satellite imagery shows the modern landscape (NASA GIBS, public domain). Portraits: "
+                "(Natural Earth); satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus "
+                "Sentinel data 2025). Portraits: "
                 "public-domain photographs (Israel GPO; Egypt and Jordan, expired copyright) and Mordechai Gur by Boris "
                 "Carmi / Meitar Collection / National Library of Israel (CC BY 4.0), cropped; several were taken "
                 "before or after 1967."),
