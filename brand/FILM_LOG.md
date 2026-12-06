@@ -12,6 +12,7 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 `brand/film_log/<slug>/`. Use the snippet at the end of this file.
 
 ## Standing decisions for every new film (owner's final choices, newest first)
+- **Dynamic music, never a sound break (6 Dec 2026).** "Background music should be dynamic. Should not have a sound break." The score runs continuously from the cold open to the end card and keeps moving with the story (quieter under the cold open, swell on the title, builds through battle scenes, gentle swells on calm scenes, lifts on climaxes); it never drops out: the trailer "suck-out" before booms only dips to about half, quote scenes go softer but stay audible (engine default in `engine/sound_design.py`).
 - **Style engine kept up to date (6 Dec 2026).** `brand/ANIMATION_STYLE.md` holds every approved style. Claude picks the best-fit techniques for each new film from it, and adds or updates it with every new style the owner approves in a film (what, story keys, when to use and not, source film), before the film is logged here.
 - **Highlight the focus area (6 Dec 2026).** The area the story is pointing at gets the gold draw-on highlight (the key one lifted), with limits from the sources (D-Day: the four beach sectors, Omaha lifted).
 - **Army figures in solid colour (5 Dec 2026).** "Army's colour too white": soldier figures are drawn in the army colour with a thin dark outline, not a white one (engine default for aerial films, `unit_edge` in `engine/renderer.py`); arrows and war symbols keep their white edge.

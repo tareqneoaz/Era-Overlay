@@ -203,7 +203,8 @@ or comes from real public-domain photographs.
 - **Mix:** `meta.sound_style: "punchy"` (`engine/sound_design.py`).
   - **Narration:** goes through a broadcast chain.
   - **Music:** a minor-key bed by mood, about 26 dB under the voice. `mood: "calm"` for the decision, the BBC broadcast, Pointe du Hoc's empty casemates and midnight; `"battle"` elsewhere.
-  - **Scene changes:** a trailer boom, with a sweep and half a second of silence before it on climax scenes.
+  - **Scene changes:** a trailer boom, with a sweep and a short dip (to about half, never silence) before it on climax scenes.
+  - **Never a sound break (owner rule, 6 Dec 2026):** the score is continuous and dynamic from the cold open to the end card; it rises and falls with the story (builds through battle scenes, gentle swells on calm ones, lifts on climaxes, softer on quotes) but never drops out.
   - **Pulse:** a soft clock-tick pulse under the narration.
   - **Battle bed:** a living battle bed under battle scenes.
   - **Effects:** panned to the action.
@@ -256,7 +257,7 @@ eight films.
 2. **Promise the clock.** The opening subtitle says exactly what the viewer will get ("Hour by hour, from the decision to midnight"). The running clock card then keeps that promise in every frame.
 3. **Something changes every 3–5 seconds.** A camera move, an arrow growing, a stamp landing, a border drawing on, a symbol launching. The hold drift (3.5%) means the picture is never still, even during a long sentence.
 4. **Re-hook at the turns.** Each new phase opens with a change of view, sound (a boom, a sweep on climax scenes) and tone. Chapters follow the same turns, so YouTube's chapter bar reads as a story ("05:30: the bombardment", "06:30: Utah and Omaha").
-5. **Give the worst moment time.** Spend 4–5 scenes where the stakes peak (Omaha: the bombs missed, the tanks sank, Dog Green, "two kinds of people", up the bluffs). Lower the music under quotes almost to silence.
+5. **Give the worst moment time.** Spend 4–5 scenes where the stakes peak (Omaha: the bombs missed, the tanks sank, Dog Green, "two kinds of people", up the bluffs). Lower the music under quotes, softer but never silent.
 
 **Clarity on a phone**
 6. **One idea per scene.** One place, at most 4–6 formations, about 6 labels and 3–4 moving symbol groups. If a moment is busy, split it over two scenes.
@@ -273,7 +274,7 @@ eight films.
 
 **Sound and voice**
 15. **One narrator for the channel** (Charon), calm and never triumphant, with a tone tag per scene (hushed at night, taut at the landings, grave where men die, reflective at the end).
-16. **Sound follows the picture.** A boom on each scene change, effects panned to where the action is, a battle bed only under fighting, a bell on the final toll, silence under quotes. Loudness −14 LUFS.
+16. **Sound follows the picture.** A boom on each scene change, effects panned to where the action is, a battle bed only under fighting, a bell on the final toll, softer music under quotes; the score never breaks. Loudness −14 LUFS.
 
 **Ending and packaging**
 17. **End on the cost and a question.** The final scene states the sourced toll. The end card asks the viewer a specific, answerable question ("Which beach should we map minute by minute next?"), which drives comments.

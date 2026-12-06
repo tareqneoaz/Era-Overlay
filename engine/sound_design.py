@@ -5,14 +5,14 @@ Era Overlay sound design: the whole film's soundtrack, mixed like a documentary.
   Voice     narration stem cleaned and shaped with an FFmpeg broadcast chain: high-pass, warmth cut,
             presence lift, de-esser, compressor, limiter.
   Music     the code-made score follows the story: calm or battle bed per beat, an intensity curve
-            (quiet under the cold-open counter, a swell on the title, lifted on "climax" beats, a near-drop
-            to silence on quote beats), and three-band ducking: the voice's band (300 Hz-4 kHz) is carved
+            (quiet under the cold-open counter, a swell on the title, lifted on "climax" beats, softer but
+            never silent on quote beats; owner rule 6 Dec 2026: the music never breaks), and three-band ducking: the voice's band (300 Hz-4 kHz) is carved
             deepest, so the words stay clear while the low end and air keep the music full.
   Space     every effect is panned toward where its action sits on screen; ambience is wide and decorrelated.
   Accents   a rising sweep into the title and into climax beats; deep impacts on the title reveal, at the end
             of the cold-open counter and when a battle marker lands; soft ticks while the counter runs.
   Punchy    (default, meta.sound_style; "classic" turns it off) a trailer boom on every scene change, a sweep
-            then half a second of silence before the boom on climax beats and the title reveal, a clock-tick
+            then a short dip (to about half, never silence) before the boom on climax beats and the title reveal, a clock-tick
             pulse with low drums on battle beats, music that builds through battle beats, louder whooshes.
   Master    peak-safe sum here; build_full_video.py applies glue compression and two-pass loudness
             normalisation (-14 LUFS, true peak -1 dB) when muxing.
@@ -121,9 +121,10 @@ def pulse_track(total, beats, moods, starts):
     return out
 
 
-def _dip(total, at_list, length=0.55, floor=0.06):
-    """Gain curve that drops to near silence just before each hit and snaps back on it (the trailer
-    "suck-out" that makes a hit land)."""
+def _dip(total, at_list, length=0.45, floor=0.55):
+    """Gain curve that leans back just before each hit and snaps back on it, so the hit lands. Owner rule
+    (6 Dec 2026): the music must never break, so it only dips to about half (it used to drop to near
+    silence, a trailer "suck-out" that read as a gap in the sound)."""
     g = np.ones(total)
     n = int(length * SR)
     ramp = int(0.15 * SR)
@@ -303,10 +304,12 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
         if b.get("climax"):
             lv = 1.25
         if float(b.get("tts_pause_before", 0.0)) > 0:
-            lv = 0.3                                                    # let a quote land in near silence
+            lv = 0.6                                                    # quotes: softer, never silent (owner, 6 Dec 2026)
         level[i0:i1] = lv
         if punch and m == "battle":
             level[i0:i1] = lv * np.linspace(0.85, 1.15, i1 - i0)            # the music builds through the beat
+        elif punch:
+            level[i0:i1] = lv * np.linspace(0.9, 1.08, i1 - i0)             # calm beats swell gently too: always moving
     smooth = int(1.5 * SR)
     music = sum(beds[m] * _moving_average(weight[m], smooth)[:, None] for m in beds)
     music *= _moving_average(level, int(2.0 * SR))[:, None]
@@ -348,7 +351,7 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
     whooshes = ["whoosh", "whoosh_2", "whoosh_3"]
     hit, rise = impact(), riser()
     bm = boom() if punch else None
-    dips = []                                  # moments the music and ambience drop out just before a hit
+    dips = []                                  # moments the music and ambience lean back just before a hit
     for i, (b, s) in enumerate(zip(beats, starts)):
         pan = _action_pan(b)
         dur = float(b.get("duration_sec", 5.0))
@@ -367,7 +370,7 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
             _place(fx, _pan(hit.mean(axis=1), pan), s + 0.6 * 0.85 * dur, 0.32)    # the marker lands
         if punch:
             if b.get("climax"):
-                _place(fx, rise, max(0.0, s - 0.45 - len(rise) / SR), 0.5)        # sweep, silence, boom
+                _place(fx, rise, max(0.0, s - 0.45 - len(rise) / SR), 0.5)        # sweep, dip, boom
                 dips.append(s)
                 _place(fx, bm, s, 1.4)
             elif i > 0 and not float(b.get("tts_pause_before", 0.0)):
