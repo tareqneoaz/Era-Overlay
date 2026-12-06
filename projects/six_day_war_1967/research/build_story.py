@@ -492,6 +492,16 @@ BEATS = [
 ]
 
 
+# Portrait credit: only the cards whose image is in portraits/ are drawn (the renderer skips missing ones)
+_PORTRAITS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "portraits")
+if all(os.path.exists(os.path.join(_PORTRAITS_DIR, f)) for f in ("hussein.jpg", "dayan.jpg", "amer.jpg", "gur.jpg")):
+    PORTRAIT_CREDIT = ("Portraits: public-domain photographs (Israel GPO; Egypt and Jordan, expired copyright) and "
+                       "Mordechai Gur by Boris Carmi / Meitar Collection / National Library of Israel (CC BY 4.0), "
+                       "cropped; several were taken before or after 1967.")
+else:
+    PORTRAIT_CREDIT = "Portrait: Gamal Abdel Nasser, 1968, public domain (Egypt), cropped."
+
+
 def main():
     for i, b in enumerate(BEATS, 1):
         b["beat_id"] = i
@@ -586,10 +596,7 @@ def main():
                 "Suez Canal and the Gulf of Suez) and an approximate Golan (today's Golan Heights and UNDOF zone; the "
                 "1967 ceasefire line differs). Places are at Wikipedia coordinates. Map: modern coastline and borders "
                 "(Natural Earth); satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus "
-                "Sentinel data 2025). Portraits: "
-                "public-domain photographs (Israel GPO; Egypt and Jordan, expired copyright) and Mordechai Gur by Boris "
-                "Carmi / Meitar Collection / National Library of Israel (CC BY 4.0), cropped; several were taken "
-                "before or after 1967."),
+                "Sentinel data 2025). " + PORTRAIT_CREDIT),
             "youtube": youtube,
         },
         "settlements": [
