@@ -36,18 +36,18 @@ FRAMES = os.path.join(PROJ, "shorts", "_frames")
 FILM_TITLE = "D-Day, Hour by Hour"
 
 # Vertical view per beat (0-based beat index = scene number - 1): centre (x, y) and width in the 1920x1080 frame
-FOCUS = {
-    2: (820, 500, 1100),      # 5 June, 22:30: the fleet sails (Portsmouth to the bay)
-    3: (860, 330, 800),       # 00:16 Pegasus Bridge, Howard's portrait beside it
-    5: (720, 500, 900),       # 01:00 the 101st drops behind Utah
-    11: (700, 400, 1000),     # 06:30 Utah: 4th Division ashore, the 82nd and 101st inland
-    12: (740, 560, 900),      # 06:30 Omaha: the sector, the 1st & 29th on the sand, the 352nd behind
-    13: (820, 560, 900),      # 06:45 Dog Green
-    17: (740, 250, 1200),     # 07:45 Juno, the British 3rd beside it
-    18: (820, 560, 900),      # 08:15 Taylor on Omaha
-    19: (640, 560, 900),      # 09:00 up the bluffs
-    25: (840, 470, 1100),     # 16:30 the 21st Panzer counter-attack
-    28: (620, 560, 1300),     # midnight: five beachheads
+FOCUS = {   # centres measured from the beats' unit, stamp and arrow positions (camera_bbox -> 1920x1080 pixels)
+    2: (1000, 600, 900),      # 5 June, 22:30: the fleet sails (Portsmouth to the bay)
+    3: (800, 560, 900),       # 00:16 Pegasus Bridge (937, 677) and the 716th (506, 347)
+    5: (1000, 560, 900),      # 01:00 the 101st (1052, 801) and the 6th Parachute Regt behind Utah
+    11: (800, 560, 1000),     # 06:30 Utah: 4th Division (1047, 350), the 82nd (484, 344), the 101st inland
+    12: (1045, 590, 800),     # 06:30 Omaha: the 1st & 29th (1129, 481), the 352nd (960, 706)
+    13: (1045, 590, 800),     # 06:45 Dog Green
+    17: (1020, 420, 900),     # 07:45 Juno (775, 255), the British 3rd (1267, 488)
+    18: (1045, 590, 800),     # 08:15 Taylor on Omaha, portrait at (1129, 424)
+    19: (1070, 620, 800),     # 09:00 up the bluffs
+    25: (1020, 480, 1000),    # 16:30 the 21st Panzer counter-attack (748-1289 across)
+    28: (910, 620, 1500),     # midnight: five beachheads (278-1549 across)
 }
 
 SHORTS = {

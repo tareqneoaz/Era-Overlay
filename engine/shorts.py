@@ -585,7 +585,14 @@ def render_vertical_frames(project_slug, story_v, jobs, frames_dir, workers=3):
                   fit_aspect(B.previous_state(st, i)["camera_bbox"])]
     gis = os.path.join("projects", project_slug, "gis")
     prepare_satellite_tiles(gis, st["meta"].get("satellite_grade", "dark"))
-    R.build_base_mosaic(st, R.load_palette(), gis, os.path.join(gis, "base_mosaic_v.png"), views)
+    if st["meta"].get("base_mosaic", True):
+        R.build_base_mosaic(st, R.load_palette(), gis, os.path.join(gis, "base_mosaic_v.png"), views)
+    else:
+        # films spanning a sea and single bridges (meta.base_mosaic false; D-Day, Dec 2026) draw the map per frame,
+        # as the film does: one mosaic cannot cover the locate pull-outs and stay sharp on the close-ups
+        for f in ("base_mosaic_v.png", "base_mosaic_v.png.json"):
+            if os.path.exists(os.path.join(gis, f)):
+                os.remove(os.path.join(gis, f))
     todo, seen = [], set()
     for kind, bi, x in jobs:
         key = (kind, bi, x if kind == "move" else 0)

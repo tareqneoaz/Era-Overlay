@@ -132,7 +132,7 @@ def main():
     # A: midnight, all five beachheads (scene 30, "The cost of one day", settled); words on a band across the top that also covers the
     # film's clock card and minimap; the crop stops above the bottom card
     f = frame_at(beat_time(story, 29, 0.92), "A")
-    img = grade(crop(f, (60, 15, 1700, 938)))
+    img = grade(crop(f, (62, 8, 1742, 953)))
     img = top_band(img, 172)
     d = ImageDraw.Draw(img)
     line(d, 86, [("5 BEACHES", CREAM), ("1 DAY", RED)], 138)
