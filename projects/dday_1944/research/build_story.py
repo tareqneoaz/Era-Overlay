@@ -59,6 +59,7 @@ P.update(X)
 
 # Camera views [lon0, lat0, lon1, lat1]
 CHANNEL = [-4.6, 49.0, 2.2, 51.35]
+CHANNEL_LOW = [-4.6, 48.75, 2.2, 51.10]   # BBC beat: Normandy higher, clear of the quote card
 SOUTH_ENGLAND = [-2.4, 50.35, -0.2, 51.05]
 NORMANDY = [-1.55, 49.03, -0.05, 49.66]
 COTENTIN = [-1.50, 49.28, -1.10, 49.50]
@@ -355,7 +356,7 @@ BEATS = [
          ev("Omaha: up the bluffs", "About 600 men on the bluffs by mid-morning"),
          corps=[G352(), OM("Omaha bluffs")],
          callouts=[co("Saint-Laurent", "Saint-Laurent-sur-Mer"), co("Colleville", "Colleville-sur-Mer")]),
-    beat("1944-06-06T09:32", CHANNEL,
+    beat("1944-06-06T09:32", CHANNEL_LOW,
          "At nine thirty-two, the BBC announced that Allied armies had begun landing on the northern coast of France. "
          "Eisenhower's Order of the Day followed on the air: you are about to embark upon the Great Crusade, toward "
          "which we have striven these many months.",
