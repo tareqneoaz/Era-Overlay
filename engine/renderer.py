@@ -61,7 +61,7 @@ def draw_vertical_clock(story, beat, fit, card_box, palette, ink, muted, sans_b)
     x, top = 40 * VS, FH - 330 * VS
     fit.text(x + 20 * VS, top - 14 * VS, beat["clock_main_label"], 440 * VS, 30 * VS, 20 * VS, fontweight="bold", color=ink, va="top")
     fit.text(x + 20 * VS, top - 60 * VS, beat["clock_sub_label"], 440 * VS, 21 * VS, 14 * VS, color=muted, va="top")
-    unit = story["meta"].get("unit_label", f"1 figure = {story['meta'].get('unit_scale', 2000):,} men")
+    unit = beat.get("unit_label") or story["meta"].get("unit_label", f"1 figure = {story['meta'].get('unit_scale', 2000):,} men")
     fit.text(x + 20 * VS, top - 98 * VS, unit, 440 * VS, 16 * VS, 12 * VS, color=ink, va="top", **sans_b)
     card_box(x, top - 134 * VS, x + 480 * VS, top)
 
@@ -1132,7 +1132,7 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         hud.plot([44, 402], [962, 962], color=to_rgba(palette.get("hud_rule", palette["hud_card_border"]), palette.get("hud_rule_alpha", 1.0)), linewidth=0.8)
 
         unit_scale = story["meta"].get("unit_scale", 2000)
-        fit.text(44, 948, story["meta"].get("unit_label", f"1 figure = {unit_scale:,} men"), 360, 16 if SANS else 17, 12,
+        fit.text(44, 948, beat.get("unit_label") or story["meta"].get("unit_label", f"1 figure = {unit_scale:,} men"), 360, 16 if SANS else 17, 12,
                  color=ink, va="top", **SANS_B)
 
         y_cursor = 908

@@ -66,6 +66,11 @@ def prepare_story(story):
     story["_timeline"] = True
     for b in beats:
         b["_dt"], b["_has_time"] = _parse(b["datetime"])
+        # beat key "hide_time" (Six-Day War, Dec 2026): the hour only orders the beat among its neighbours (an event
+        # the sources date but do not time, e.g. "that morning"); the clock and markers show the date alone
+        b["_hide_time"] = bool(b.get("hide_time"))
+        if b["_hide_time"]:
+            b["_has_time"] = False
     story["_t0"] = beats[0]["_dt"]
     # Hour-and-minute clock for films spanning up to a week (story meta "clock": "hours" or "days" overrides)
     style = story["meta"].get("clock")
@@ -333,7 +338,9 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     # Running clock
     p_dt = prev.get("_dt", cur["_dt"])
     dt = p_dt + (cur["_dt"] - p_dt) * clock
-    show_time = cur["_has_time"] or clock < 0.999
+    # an untimed beat at either end of the move keeps the hour off the clock while it runs, so no hour is implied
+    hidden = cur.get("_hide_time") or prev.get("_hide_time")
+    show_time = (cur["_has_time"] and (clock >= 0.999 or not hidden)) or (clock < 0.999 and not hidden)
     s["clock_main_label"], s["clock_sub_label"] = clock_labels(story, dt, show_time)
     s["_when"] = dt                    # the moment on the clock (territory mode draws the ground held then)
     s["_clock_fraction"] = (dt - story["_t0"]).total_seconds() / max(1.0, (beats[-1]["_dt"] - story["_t0"]).total_seconds())
