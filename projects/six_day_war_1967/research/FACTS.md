@@ -679,7 +679,7 @@ No geometry is drawn yet.
 
 ---
 
-## 8. Images and licences (**nothing downloaded**; licence = the template on the Commons file page, read 6 Dec 2026 `[CM]`)
+## 8. Images and licences (final picks at the end of the table notes; licence = the template on the Commons file page, read 6 Dec 2026 `[CM]`)
 
 Usable on a monetised channel only if PD, CC0, CC BY, or a PD template with a stated basis. **Excluded: CC BY-SA** (most IDF Spokesperson's
 Unit uploads, many GPO Flickr uploads, the National Photo Collection items uploaded as CC BY-SA 4.0), NC, unknown, AI, colourised.
@@ -705,6 +705,8 @@ Excluded on sight: `File:Moshe Dayan, Chief of General Staff.jpg` (CC BY-SA 3.0)
 3.0); the GPO "Dayan, Rabin, Narkiss in the Old City, 7 June 1967" Flickr upload (CC BY-SA 3.0); the GPO Rabin Mount Scopus photo (CC BY-SA
 4.0); David Rubinger's paratroopers at the Western Wall (not checked; assume restricted). Record the final choice per portrait here
 before use. "PD-Israel" relies on Israeli law for photographs taken before 2008 (50 years from creation): Lock 2 re-read the template text.
+
+**Final picks (6 Dec 2026).** Used: Nasser = `File:Nasser portrait2.jpg` (PD-Egypt, Commons extmetadata "Public domain", 1968), cropped square to `portraits/nasser.jpg`. **Not downloaded:** Hussein, Dayan, Amer, Gur: Wikimedia's servers refused the cloud session's downloads under their robot policy, so these cards are left out of the build (the renderer skips a card whose file is missing). If the owner saves the files above into `portraits/` (`hussein.jpg`, `dayan.jpg`, `amer.jpg`, `gur.jpg`), the cards return on the next build of those beats.
 
 **Map data.** Natural Earth (public domain): coasts, `admin_0_boundary_lines_land`, `admin_0_disputed_areas` (modern borders); OSM (ODbL,
 "© OpenStreetMap contributors"). Satellite: outside NAIP, so NASA GIBS (public domain) or Copernicus Sentinel-2 with "contains modified
