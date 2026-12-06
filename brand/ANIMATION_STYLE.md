@@ -32,6 +32,7 @@ The full recipe below (§1–§14) is the newest complete film, **"D-Day, Hour b
 | Story | Map and look | Signature techniques | Reference film |
 |---|---|---|---|
 | One day or a few days, many sectors (a landing, an offensive) | NASA satellite + Sentinel-2 close-ups, natural grade | Hour-by-hour clock; sector highlights as each lands (key one lifted); warships, landing craft, planes, gliders, shells; parachute drops; portraits anchored to places; beachhead grouping for the wide summary | `dday_1944` |
+| A short war on several fronts, day by day (days, not hours) | NASA satellite + Sentinel-2 close-ups on the city and the heights, `base_mosaic: false` | Day-by-day clock with `clock_suffix` ("Israel time") and `hide_time` on beats the sources date but do not time; a front-summary overview at 1 figure = about 10,000 (per-beat `unit_label`), then 5,000 per division, 1 brigade in a small sector; air strikes as jet salvos; `hide_losses` with ranges on a final card | `six_day_war_1967` |
 | A US Civil War battle on a small field | USGS NAIP aerial (`satellite_grade: "natural"`), dark-glass HUD | Formations on dark plates edged in army colour, figures 30% larger; squares/rout; road styles; cold-open hook | `antietam_1862` (reference), `fredericksburg_1862` |
 | An assault where terrain decides it (ridge, heights) | `satellite_grade: "slate"` with hillshade and contours | Computed dead ground (`sightlines`, `dead_ground`), ridge `profile` panel | `missionary_ridge_1863` |
 | A mountain war or small high sectors | NASA base + Sentinel-2 close-ups | Line of Control or border as a `"border"` road, portrait cards | `kargil_1999` |
@@ -193,6 +194,7 @@ or comes from real public-domain photographs.
   - `research/split_voice.py` compares the take with the script word by word (offline faster-whisper; use `small.en` for the final check, because `base.en` skips words).
   - The tool cuts `hook.wav`, `01.wav` … `30.wav` into `audio/import/`.
   - **Known problem:** AI Studio sometimes repeats a passage. On D-Day it read scene 24 twice, then scenes 23–25 again. Cut the repeats at silences rather than re-recording, and keep the raw take as `full_raw.wav`.
+  - **Known problem (Six-Day War):** the model sometimes speaks the square-bracket tone tag aloud ("Quiet, somber…"), in the owner's take and in single-scene re-records alike, and a re-take of the same text often repeats it. Check every clip by transcript and cut the spoken tag at the silence before the real first word; keep the original as `take1/NN.wav`. A re-record can also mishear a name (Whisper heard "Dion" for "Dayan"): splice in the original take's good half instead.
 - **Writing rules:**
   - Plain spoken sentences, with times said as words ("half past six").
   - Estimates prefixed with "about", ranges where sources disagree.
@@ -325,6 +327,14 @@ Each scene has:
 ---
 
 ## Change log (add an entry after every film)
+- **6 Dec 2026, `six_day_war_1967`:**
+  - **New owner rule: dynamic music, never a sound break.** The score runs from the cold open to the end card; the pre-boom dip only falls to about half, quotes soften the music but never silence it, calm scenes swell gently (`engine/sound_design.py`, now the default for every film).
+  - **New: `hide_time` beats.** The hour only orders the beat; the clock shows the date alone and markers are labelled with the date, so a film never shows an invented hour.
+  - **New: `meta.clock_suffix`** ("Israel time") when the sides kept different clocks (Egypt and Syria were an hour ahead).
+  - **New: per-beat `unit_label`.** A whole-theatre overview drawn at 1 figure = about 10,000 men, one block per front, so a phone can read it; the scale change is disclosed in `loss_note` and the description.
+  - **New: `meta.profile_elevation`** fetches a detailed elevation grid for a small ridge profile (built, then left out of this film when the profile panel crowded the Golan view).
+  - **Fixed in the engine:** a "·"-separated list on a card wraps between its items and drops the dot at the break (`TextFitter`, `_split_groups`).
+  - **Portraits:** Wikimedia refuses scripted downloads (robot policy); only Nasser's card was fetched. Missing portrait images are skipped by the renderer, so the owner can add them later and redraw those beats with `--beats`.
 - **6 Dec 2026, `dday_1944`:**
   - **New: focus-area highlight on sourced sectors.** Beach strips traced from the film's own Sentinel-2 image; the key one lifted.
   - **New: WWII symbols.** `plane`, `glider`, `landing_craft`, `shell`; parachute `drops`.
