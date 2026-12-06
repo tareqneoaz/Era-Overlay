@@ -1,17 +1,51 @@
-# Era Overlay animation style: the D-Day recipe (December 2026)
+# Era Overlay style engine
 
-**How to use this file.** At the start of a new film, tell Claude: *"Read `brand/ANIMATION_STYLE.md` and make the new
-film in the same style."* Everything below was used in **"D-Day, Hour by Hour"** (`projects/dday_1944`, 8:29,
-finished 6 Dec 2026). It is the current house style and builds on `CLAUDE.md` and `brand/FILM_LOG.md`. Those two
-files win if anything here disagrees with them.
+**What this file is.** Every animation, sound, voice and packaging style the owner has approved, with when to use it.
+Claude reads it with `brand/FILM_LOG.md` at the start of every film, **picks the best-fit style for that film** (§0)
+and says which techniques it will use and why. **After every film, Claude adds or updates it** with any new style the
+owner approved: what it is, the story keys, when to use it and when not, and the film it came from (change log at
+the end). `CLAUDE.md` and `FILM_LOG.md` win if anything here disagrees with them.
 
-The reference film can be rebuilt at any time:
+The full recipe below (§1–§14) is the newest complete film, **"D-Day, Hour by Hour"** (`projects/dday_1944`,
+8:29, December 2026). It can be rebuilt at any time:
 - Story: `projects/dday_1944/research/build_story.py`, which writes `story.json`.
 - Film: `build_full_video.py --project dday_1944`.
 - Shorts: `research/shorts.py`.
 - Thumbnails: `research/thumbnails.py`.
 
 ---
+
+## 0. Choosing the best-fit style for a new film
+**Always, in every film:**
+- running clock card and timeline;
+- code-drawn soldier figures in solid army colour with a dark outline;
+- tapered growing arrows, the locate sequence, location stamps, and a focus-area highlight (2–5, one lifted);
+- traces for named rivers, borders and fronts;
+- phone-first scenes and type sizes;
+- the Charon narrator with a tone tag per scene, the punchy sound mix at −14 LUFS;
+- cold-open hook, opening title and closing card;
+- the title trio with three thumbnails, and three Shorts;
+- no AI images, cartoons, mascots or flags.
+
+**Then pick by the kind of story:**
+
+| Story | Map and look | Signature techniques | Reference film |
+|---|---|---|---|
+| One day or a few days, many sectors (a landing, an offensive) | NASA satellite + Sentinel-2 close-ups, natural grade | Hour-by-hour clock; sector highlights as each lands (key one lifted); warships, landing craft, planes, gliders, shells; parachute drops; portraits anchored to places; beachhead grouping for the wide summary | `dday_1944` |
+| A US Civil War battle on a small field | USGS NAIP aerial (`satellite_grade: "natural"`), dark-glass HUD | Formations on dark plates edged in army colour, figures 30% larger; squares/rout; road styles; cold-open hook | `antietam_1862` (reference), `fredericksburg_1862` |
+| An assault where terrain decides it (ridge, heights) | `satellite_grade: "slate"` with hillshade and contours | Computed dead ground (`sightlines`, `dead_ground`), ridge `profile` panel | `missionary_ridge_1863` |
+| A mountain war or small high sectors | NASA base + Sentinel-2 close-ups | Line of Control or border as a `"border"` road, portrait cards | `kargil_1999` |
+| A war across a subcontinent, two fronts | NASA satellite, `base_mosaic: false`, `minimap_bbox` | Long camera jumps that fly out; `hide_losses` with ranges in captions; portrait cards | `india_pakistan_1971` |
+| A whole war, month by month | NASA satellite + daily territory shading (`meta.territory`, VIINA) | Held / retaken ground, share-held panel, "Day N" label | `russia_ukraine_war` |
+| A modern air and sea war (missiles, drones, blockades) | NASA satellite, wide regional views | Animated missiles, drones and jets in salvos; tankers, warships with wakes; country highlights | `iran_war_2026` |
+| Pre-1900 battles without good imagery, or demos | Parchment (Natural Earth relief) | Classic look; only on request now | `gettysburg_1863`, `example_waterloo_1815` |
+
+**How to choose:**
+- **Scale of the action:** a single field calls for an aerial photo; a region for NASA plus Sentinel close-ups; a country or continent for NASA wide views.
+- **What decides the story:** terrain calls for slate and dead ground; time and sequence for the hour-by-hour clock; held ground for territory shading; weapons for war symbols.
+- **What the sources can support:** never invent an area, route or position to use a technique. Leave the technique out instead.
+
+Combine freely: a landing film can borrow the slate grade for a cliff assault, and a whole-war film can use sector highlights for a key battle. Say in the plan which techniques are borrowed.
 
 ## 1. The film in one paragraph
 A satellite map of the real ground, seen from above, on which history plays out on its real clock. A running clock
@@ -286,3 +320,21 @@ Each scene has:
 7. Full build (`build_full_video.py --project <slug>`), then the Lock 3 frame check. Redraw only the scenes that need it with `--beats` (scene numbers are **0-based** there: scene 9 is `--beats 8`).
 8. Loudness check (−14 LUFS), thumbnails (`research/thumbnails.py`), Shorts (`research/shorts.py`) and the upload kit.
 9. Make a smaller 1080p copy to send; then add the film's entry to `brand/FILM_LOG.md` and `brand/film_log/<slug>/`, and commit.
+
+---
+
+## Change log (add an entry after every film)
+- **6 Dec 2026, `dday_1944`:**
+  - **New: focus-area highlight on sourced sectors.** Beach strips traced from the film's own Sentinel-2 image; the key one lifted.
+  - **New: WWII symbols.** `plane`, `glider`, `landing_craft`, `shell`; parachute `drops`.
+  - **New: solid-colour soldier figures with a dark outline** (owner: "army's colour too white").
+  - **New: OSM river traces with hand-placed names** (`label_at`, `label_side`).
+  - **New: anchored portrait cards with "(later photo)".**
+  - **New: beachhead grouping for the wide summary view.**
+  - **New: three thumbnails from clean crops of film frames**, with heavy block type on a slate panel (`research/thumbnails.py`).
+  - **New: Shorts loop lines recorded in Charon** with `gemini_tts.py loop`.
+  - **Fixed in the engine:**
+    - close-up tiles never show as boxes over the sea (a base tile covering 90% of the view counts as covering it);
+    - labels keep 8 px from the frame edge.
+  - **Voice:** cut AI Studio's repeated passages instead of re-recording.
+- **Earlier films:** see `brand/FILM_LOG.md` and `brand/STYLE_REFERENCE.md` (the parchment look, the satellite dark-glass HUD, the slate ridge grade, territory shading, war symbols, the locate sequence, country highlights, phone-first scenes, the punchy sound).
