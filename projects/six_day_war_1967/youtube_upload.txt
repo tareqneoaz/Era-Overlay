@@ -1,0 +1,67 @@
+====================================================================
+ERA OVERLAY (@EraOverlay) — YOUTUBE UPLOAD PACKAGE
+====================================================================
+
+1. TITLE (A is the main title; test all of them together in YouTube "Test & Compare")
+   A. The Six-Day War, Day by Day | Satellite Map (June 1967)   (55 characters)
+   B. 07:45, 5 June 1967: The Strike That Opened the Six-Day War   (58 characters)
+   C. Six Days That Redrew the Middle East Map (1967)   (47 characters)
+
+2. DESCRIPTION (copy everything between the lines)
+--------------------------------------------------------------------
+The Six-Day War, 5-10 June 1967, day by day on a real satellite map of the Middle East: the May crisis and the closing of the Straits of Tiran, Israel's opening air strike on Egypt's airfields, the battles for Sinai at Rafah and Um Katef, the Jordanian front and Ammunition Hill, the Old City of Jerusalem, Egypt's retreat to the Suez Canal, the USS Liberty, the assault on the Golan Heights at Tel Faher, Quneitra and the ceasefire. Told neutrally, with both sides' accounts and casualty ranges as the sources give them.
+
+CHAPTERS
+0:00 Cold open and title
+0:29 May 1967: the crisis
+1:31 5 June, 07:45: the air strike
+1:50 Into Sinai
+2:37 The Jordanian front
+3:33 Um Katef
+3:52 Ammunition Hill
+4:52 Amer's retreat order
+5:10 The Old City
+5:48 The West Bank
+6:08 The passes and the canal
+6:27 USS Liberty
+7:11 The Golan Heights
+8:15 Nasser's broadcast
+8:35 Quneitra
+9:07 Ceasefire
+9:22 After six days
+10:46 Your turn
+
+Times are Israel time (UTC+2); Egypt and Syria were an hour ahead. Where the sources date an event but give no hour, the clock shows the date only. Places are shown at their Wikipedia coordinates; arrows show directions, not exact routes, and aircraft, boats, tanks and unit blocks are placed illustratively. Soldier figures: 1 figure = about 5,000 men (in the 4 June overview about 10,000; on the Golan, 1 brigade). Casualty counts differ widely between sources, so the film shows no running counter and gives ranges; notes and sources are listed below.
+
+HOW THIS FILM IS MADE / NOTES
+Times are Israel time (UTC+2), as most sources give them; Egypt and Syria were one hour ahead (UTC+3). Where the sources date an event but give no hour, or disagree on it (the Um Katef assault, 22:00 or midnight; the Old City; Amer's retreat order; Riad's report, midday; the passes; the canal; Dayan's Golan order, 06:00 or 07:00; Tel Faher; Nasser's broadcast; Syrian radio's announcement on Quneitra, given as 08:45 on an unstated clock) the clock shows the date only. Egypt's and Syria's UTC+3 comes from the IANA time-zone database, not a period source. Displacement: 280,000-325,000 Palestinians (413,000 per UNRWA as cited by Bowen) and 80,000-110,000 Syrians (130,000 per Haaretz research), as cited by Wikipedia. War totals are ranges from Wikipedia's cited sources: Israel 776-983 killed and 4,517 wounded; Egypt 9,800-15,000 killed or missing and 4,338 captured; Jordan about 700 killed and 2,500 wounded; Syria 1,000-2,500 killed. Arab losses are estimates and differ widely; the film shows no running casualty counter. Tel Faher: 31 dead (Oren) or 34 (Mann). Soldier figures: 1 figure = about 5,000 men, rounded down; in the 4 June overview 1 figure = about 10,000 men (one block per front: Egypt in Sinai, Israel facing Egypt, Israel facing Jordan, Jordan, Syria); on the Golan 1 figure = 1 brigade. The split of each front between formations, Egypt's divisions in Sinai and the positions of the blocks are illustrative, and blocks that shrink or disappear after a battle show withdrawals and losses schematically, not counted losses; Arrows show directions, not exact routes; the jets' routes over the sea, their start points, the artillery positions and the boats are drawn illustratively, and symbols show the kind of weapon reported, not numbers or real size. Only targets the sources name are drawn: Bir Gifgafa (struck 07:45), Mafraq, Kibrit (struck in 1967, marked only) and the retreating columns at the passes, which the sources say were attacked from the air; the second wave's targets are not named. The USS Liberty was attacked by Israeli aircraft and torpedo boats on 8 June; 34 crew were killed and 171 wounded; Israel and the US government concluded it was a case of mistaken identity, while some US officials and survivors maintain it was deliberate; its position is approximate. Highlighted areas use Natural Earth's modern outlines (public domain): Gaza, the West Bank with East Jerusalem and the 1949 no-man's-land areas (which follow the 1949 armistice lines), an approximate Sinai (Egypt east of the Suez Canal and the Gulf of Suez) and an approximate Golan (today's Golan Heights and UNDOF zone; the 1967 ceasefire line differs). Places are at Wikipedia coordinates. Map: modern coastline and borders (Natural Earth); satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2025). Portraits: public-domain photographs (Israel GPO; Egypt and Jordan, expired copyright) and Mordechai Gur by Boris Carmi / Meitar Collection / National Library of Israel (CC BY 4.0), cropped; several were taken before or after 1967.
+
+SOURCES
+Wikipedia: "Six-Day War", "Operation Focus", "Battle of Abu-Ageila", "Battle of Ammunition Hill", "Battle of Tel Faher", "USS Liberty incident", "Straits of Tiran", "Origins of the Six-Day War", "Waiting period (Six-Day War)", "Quneitra", "Mordechai Gur", "Gamal Abdel Nasser", "Abdel Hakim Amer", "United Nations Security Council Resolutions 233-236" and related articles (retrieved 6 December 2026)
+Michael B. Oren, Six Days of War (Oxford University Press, 2002), as cited by Wikipedia
+Kenneth M. Pollack, Arabs at War (University of Nebraska Press, 2004), as cited by Wikipedia
+Samir A. Mutawi, Jordan in the 1967 War (Cambridge University Press, 2002), as cited by Wikipedia
+Avi Shlaim, The Iron Wall (2000) and Lion of Jordan (2007), as cited by Wikipedia
+Martin Arnold (2016), as cited by Wikipedia (about 70,000 km²); Hassan el-Gamasy (1993), Chaim Herzog (1982) and the Israel Ministry of Foreign Affairs, as cited by Wikipedia (casualties)
+Jeremy Bowen, Six Days (2003), as cited by Wikipedia (displacement)
+Satellite imagery: NASA GIBS (public domain); contains modified Copernicus Sentinel data 2025
+Map data and highlighted areas: Natural Earth (public domain), modern definitions
+Portrait: Gamal Abdel Nasser, 1968, public domain (Egypt) via Wikimedia Commons, cropped
+
+#SixDayWar #History #MiddleEast
+--------------------------------------------------------------------
+
+3. TAGS (paste into the Tags box; 279 of 500 characters)
+six-day war, six day war, 1967 war, six-day war map, six-day war day by day, operation focus, june 1967, arab-israeli war, sinai 1967, battle of ammunition hill, golan heights 1967, battle of tel faher, uss liberty, straits of tiran, satellite battle map, battle map, era overlay
+
+4. PINNED COMMENT (post and pin right after publishing)
+Events are placed on the clock the sources give, in Israel time, where they give one; where they differ or give no hour, the description says so, and casualty figures are shown as the ranges the sources give. Unit blocks, aircraft and boats are placed approximately. Which day of the war should we map hour by hour next?
+
+5. YOUTUBE STUDIO SETTINGS
+   - Thumbnails: upload thumb_A.png, then add thumb_B.png under "Test & Compare".
+   - Category: Education.  Language: English.  Audience: not made for kids.
+   - "Altered or synthetic content": Yes (the narration is a synthetic voice).
+   - Video chapters: on (automatic from the timestamps in the description).
+   - End screen: start it at 10:51. Drag the video element (best for viewer) exactly over the framed
+     UP NEXT panel on the right, and the Subscribe element just right of the red SUBSCRIBE button.
+   - Playlist: Wars day by day.
