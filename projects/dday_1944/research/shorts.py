@@ -37,17 +37,17 @@ FILM_TITLE = "D-Day, Hour by Hour"
 
 # Vertical view per beat (0-based beat index = scene number - 1): centre (x, y) and width in the 1920x1080 frame
 FOCUS = {
-    2: (960, 560, 1300),      # 5 June, 22:30: the fleet at sea
-    3: (960, 540, 900),       # 00:16 Pegasus Bridge
-    5: (960, 540, 1000),      # 01:00 the 101st jumps behind Utah
-    11: (960, 540, 1000),     # 06:30 Utah
-    12: (960, 540, 1000),     # 06:30 Omaha: everything goes wrong
-    13: (960, 540, 1000),     # 06:45 Dog Green
-    17: (960, 540, 1000),     # 07:45 Juno
-    18: (960, 540, 1000),     # 08:15 Taylor on Omaha
-    19: (960, 540, 1000),     # 09:00 up the bluffs
-    25: (960, 540, 1000),     # 16:30 the 21st Panzer counter-attack
-    28: (960, 540, 1300),     # midnight: five beachheads
+    2: (820, 500, 1100),      # 5 June, 22:30: the fleet sails (Portsmouth to the bay)
+    3: (860, 330, 800),       # 00:16 Pegasus Bridge, Howard's portrait beside it
+    5: (720, 500, 900),       # 01:00 the 101st drops behind Utah
+    11: (700, 400, 1000),     # 06:30 Utah: 4th Division ashore, the 82nd and 101st inland
+    12: (740, 560, 900),      # 06:30 Omaha: the sector, the 1st & 29th on the sand, the 352nd behind
+    13: (820, 560, 900),      # 06:45 Dog Green
+    17: (740, 250, 1200),     # 07:45 Juno, the British 3rd beside it
+    18: (820, 560, 900),      # 08:15 Taylor on Omaha
+    19: (640, 560, 900),      # 09:00 up the bluffs
+    25: (840, 470, 1100),     # 16:30 the 21st Panzer counter-attack
+    28: (620, 560, 1300),     # midnight: five beachheads
 }
 
 SHORTS = {
