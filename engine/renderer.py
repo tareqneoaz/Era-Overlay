@@ -150,7 +150,8 @@ class LabelPlacer:
             artist.set_ha(ha)
             artist.set_va(va)
             r = self._extent(artist)
-            off_frame = r[0] < 0 or r[1] < 0 or r[2] > FW or r[3] > FH
+            m = 8                                  # labels keep a small margin from the frame edge
+            off_frame = r[0] < m or r[1] < m or r[2] > FW - m or r[3] > FH - m
             cost = sum(_overlap(r, o) for o in self.occupied) + (1e6 if off_frame else 0)
             if best is None or cost < best[0]:
                 best = (cost, (x, y), ha, va, r, idx)
