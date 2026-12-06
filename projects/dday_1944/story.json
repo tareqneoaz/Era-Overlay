@@ -2485,8 +2485,8 @@
       "narration_text": "On the western end, at Dog Green, one company of the 116th Infantry was cut to pieces within fifteen minutes: about a hundred and twenty casualties. Men sheltered behind the obstacles and the sea wall.",
       "bottom_card": {
         "type": "event",
-        "header": "Dog Green",
-        "body": "Company A, 116th Infantry: about 120 casualties in 15 minutes"
+        "header": "Dog Green, the first 15 minutes",
+        "body": "Company A, 116th Infantry: about 120 casualties"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -3146,9 +3146,9 @@
       "datetime": "1944-06-06T09:32",
       "camera_bbox": [
         -4.6,
-        49.0,
+        48.75,
         2.2,
-        51.35
+        51.1
       ],
       "narration_text": "At nine thirty-two, the BBC announced that Allied armies had begun landing on the northern coast of France. Eisenhower's Order of the Day followed on the air: you are about to embark upon the Great Crusade, toward which we have striven these many months.",
       "bottom_card": {
