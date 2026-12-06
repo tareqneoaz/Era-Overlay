@@ -698,7 +698,16 @@ def cold_open_frames(backdrop, hook, dur, fps=V_FPS):
     for j, ln in enumerate(textwrap.wrap(hook.get("count_label", ""), 30)):
         d.text((VW / 2, 1090 + j * 72), ln, font=serif_i(58), fill=(226, 218, 198), anchor="mm")
     line = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
-    ImageDraw.Draw(line).text((VW / 2, 1300), hook.get("line", ""), font=serif_b(78), fill=(232, 92, 84), anchor="mm")
+    dl, f_line = ImageDraw.Draw(line), serif_b(78)
+    rows = [""]                                    # wrapped to the frame (D-Day's line ran off both sides)
+    for w in hook.get("line", "").split():
+        trial = (rows[-1] + " " + w).strip()
+        if rows[-1] and dl.textlength(trial, font=f_line) > VW * 0.84:
+            rows.append(w)
+        else:
+            rows[-1] = trial
+    for j, ln in enumerate(rows):
+        dl.text((VW / 2, 1270 + j * 88), ln, font=f_line, fill=(232, 92, 84), anchor="mm")
     ramp = lambda t, a, b: min(1.0, max(0.0, (t - a) / (b - a)))
     frames = []
     n = int(round(dur * fps))
