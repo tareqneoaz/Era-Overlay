@@ -135,11 +135,11 @@ def main():
     img = grade(crop(f, CROP["A"]))
     img = panel(img, "left", 420)
     d = ImageDraw.Draw(img)
-    words(d, 44, 150, "~100,000", 150, RED, max_w=470)
-    words(d, 44, 330, "MEN", 190, CREAM, max_w=470)
+    words(d, 44, 250, "~100,000", 140, RED, max_w=440)
+    words(d, 44, 420, "MEN", 190, CREAM, max_w=440)
     out["A"] = edge(img)
 
-    # B: the first wave in flight (scene 4, mid-move): jets out low over the sea towards Egypt's airfields; words on
+    # B: the first wave in flight (scene 4, 75%: three jets on the way to Bir Gifgafa): jets out low over the sea towards Egypt's airfields; words on
     # the left panel over the Nile delta
     f = frame_at(beat_time(story, 3, FRAC["B"]), "B")
     img = grade(crop(f, CROP["B"]))
@@ -155,6 +155,7 @@ def main():
     img = grade(crop(f, CROP["C"]))
     img = panel(img, "left", 430)
     d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 210, 100), fill=SLATE)                  # the film's clock card sits under this corner
     words(d, 44, 190, "70,000", 170, RED, max_w=480)
     words(d, 44, 390, "KM²", 170, CREAM, max_w=480)
     out["C"] = edge(img)
@@ -167,8 +168,8 @@ def main():
 
 # Moments (fraction of the beat) and crops (1920x1080 film pixels, 16:9, clear of the clock card, minimap and
 # bottom card), measured on frames of the finished film
-FRAC = {"A": 0.92, "B": 0.30, "C": 0.92}
-CROP = {"A": (300, 170, 1550, 873), "B": (300, 228, 1550, 931), "C": (230, 80, 1556, 826)}
+FRAC = {"A": 0.92, "B": 0.75, "C": 0.92}
+CROP = {"A": (560, 228, 1810, 931), "B": (330, 200, 1550, 886), "C": (230, 80, 1556, 826)}
 
 
 if __name__ == "__main__":

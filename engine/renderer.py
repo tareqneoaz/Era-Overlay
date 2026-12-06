@@ -73,6 +73,19 @@ matplotlib.rcParams["font.family"] = ["Garamond", "Palatino Linotype", "DejaVu S
 _LABEL_MEMORY = {}
 
 
+def _split_groups(groups, n_lines):
+    """Splits list items into n_lines contiguous lines, as even in length as possible."""
+    import itertools
+    best = None
+    for cuts in itertools.combinations(range(1, len(groups)), n_lines - 1):
+        bounds = (0,) + cuts + (len(groups),)
+        lines = [" · ".join(groups[a:b]) for a, b in zip(bounds, bounds[1:])]
+        score = max(len(ln) for ln in lines)
+        if best is None or score < best[0]:
+            best = (score, lines)
+    return best[1]
+
+
 class TextFitter:
     """Draws HUD text that never leaves its card: shrinks the font, or wraps onto more lines, to fit max_w px."""
 
@@ -86,12 +99,17 @@ class TextFitter:
     def text(self, x, y, s, max_w, size, min_size, max_lines=1, **kw):
         t = self.hud.text(x, y, s, fontsize=size, **kw)
         for n_lines in range(1, max_lines + 1):
-            if n_lines > 1:
+            if n_lines > 1 and len(s.split(" · ")) >= n_lines:
+                # A "·"-separated list breaks between its items and drops the dot at the break, so no line
+                # starts or ends with a stray "·" (Six-Day War casualty card, Dec 2026)
+                lines = _split_groups(s.split(" · "), n_lines)
+            elif n_lines > 1:
                 width = max(8, math.ceil(len(s) / n_lines))
                 lines = textwrap.wrap(s, width)
                 while len(lines) > n_lines:
                     width += 2
                     lines = textwrap.wrap(s, width)
+            if n_lines > 1:
                 t.set_text("\n".join(lines))
                 t.set_linespacing(1.15)
             # Wrapping is preferred to shrinking below 80% of the design size
