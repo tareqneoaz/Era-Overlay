@@ -171,9 +171,9 @@ GUR = portrait("gur.jpg", "Mordechai Gur", "Colonel, 55th Paratroopers Brigade (
 # Egypt in Sinai: about 100,000 = 20 figures, placed by division where the sources name the sector
 E7 = lambda p=[34.21, 31.24], n=4: corps("e7", "7th Infantry Div", p, n, RED)
 E20 = lambda p=[34.43, 31.47], n=2: corps("e20", "20th PLA Div", p, n, RED)
-E2 = lambda p=[34.19, 30.86], n=2: corps("e2", "2nd Infantry Div", p, n, RED)
+E2 = lambda p=[34.19, 30.86], n=1: corps("e2", "2nd Infantry Div", p, n, RED)
 E3 = lambda p=[33.80, 30.68], n=3: corps("e3", "3rd Infantry Div", p, n, RED)
-E4 = lambda p=[33.25, 30.48], n=4: corps("e4", "4th Armored Div", p, n, RED)
+E4 = lambda p=[33.25, 30.48], n=5: corps("e4", "4th Armored Div", p, n, RED)
 E6 = lambda p=[34.05, 30.18], n=5: corps("e6", "6th Mech Div & Shazli Force", p, n, RED)
 EGYPT = lambda: [E7(), E20(), E2(), E3(), E4(), E6()]
 # Israel in Sinai: about 70,000 = 14 figures (Sharon's ~14,000 = 2; Tal/Yoffe split illustrative)
@@ -183,17 +183,14 @@ SHARON = lambda p="Sharon start": corps("sharon", "Sharon: 38th Div", p, 2)
 M8 = lambda p="Mandler start": corps("m8", "8th Armored Bde", p, 1)
 ISRAEL_S = lambda: [TAL(), YOFFE(), SHARON(), M8()]
 # Jordan in the West Bank: 45,000 = 9 figures; Israel against Jordan: about 40,000 = 8 figures
-JO_JER = lambda p=[35.255, 31.80], n=2: corps("jo_jer", "Jordanian Army, Jerusalem", p, n, RED)
+JO_JER = lambda p=[35.32, 31.74], n=4: corps("jo_jer", "Jordanian Army, Jerusalem–Hebron", p, n, RED)
 JO_N = lambda p=[35.27, 32.32], n=3: corps("jo_n", "Jordanian Army, north", p, n, RED)
-JO_C = lambda p=[35.10, 31.90], n=1: corps("jo_c", "Jordanian Army, Latrun–Ramallah", p, n, RED)
-JO_S = lambda p=[35.10, 31.55], n=1: corps("jo_s", "Jordanian Army, Hebron", p, n, RED)
-JO_ARM = lambda p=[35.47, 31.98], n=2: corps("jo_arm", "Armored brigades", p, n, RED)
-JORDAN = lambda: [JO_JER(), JO_N(), JO_C(), JO_S(), JO_ARM()]
-IS_JER = lambda p=[35.195, 31.785], n=2: corps("is_jer", "Jerusalem Bde & paratroopers", p, n)
-IS_HAREL = lambda p=[35.03, 31.80], n=1: corps("is_harel", "Harel Bde", p, n)
+JO_ARM = lambda p=[35.50, 32.05], n=2: corps("jo_arm", "Armored brigades", p, n, RED)
+JORDAN = lambda: [JO_JER(), JO_N(), JO_ARM()]
+IS_JER = lambda p=[35.12, 31.79], n=2: corps("is_jer", "Jerusalem Bde & paratroopers", p, n)
 IS_PELED = lambda p=[35.22, 32.56], n=3: corps("is_peled", "Peled's division", p, n)
-IS_C = lambda p=[34.93, 32.06], n=2: corps("is_c", "Central Command", p, n)
-ISRAEL_E = lambda: [IS_JER(), IS_HAREL(), IS_PELED(), IS_C()]
+IS_C = lambda p=[34.93, 32.03], n=3: corps("is_c", "Central Command", p, n)
+ISRAEL_E = lambda: [IS_JER(), IS_PELED(), IS_C()]
 # Golan (1 figure = 1 brigade): Syria nine brigades [W1 §Golan]; Israel 4 on 9 June, 8 by dawn 10 June [W1]
 SY_N = lambda p=[35.75, 33.19], n=3: corps("sy_n", "Syrian brigades, north", p, n, RED)
 SY_C = lambda p=[35.78, 33.03], n=3: corps("sy_c", "Syrian brigades, centre", p, n, RED)
@@ -201,7 +198,7 @@ SY_S = lambda p=[35.74, 32.86], n=3: corps("sy_s", "Syrian brigades, south", p, 
 SYRIA = lambda: [SY_N(), SY_C(), SY_S()]
 IS_8 = lambda p="Kfar Szold": corps("is_8", "8th Armored Bde", p, 1)
 IS_GOL = lambda p="Golani start": corps("is_gol", "Golani Bde", p, 1)
-IS_NO = lambda p="Hula west", n=2: corps("is_no", "Northern Command", p, n)
+IS_NO = lambda p="Hula west", n=2: corps("is_no", "Other Israeli brigades", p, n)
 
 LOC = lambda wide, country=None: ({"country": country, "wide": wide} if country else {"wide": wide})
 
@@ -211,15 +208,15 @@ BEATS = [
          "In mid-May 1967, after Soviet reports, later shown to be false, that Israel was massing troops on the Syrian border, Egypt moved its army into Sinai and asked "
          "the UN peacekeepers there to leave. On the twenty-second, President Nasser announced that the Straits of "
          "Tiran would be closed to Israeli shipping.",
-         ev("22 May: the Straits of Tiran", "Egypt closes them to Israeli shipping"),
+         ev("22 May: the Straits of Tiran", "Closure announced 22 May, in force 23 May"),
          corps=EGYPT(), mood="calm", sfx=["marching_drums"],
          vectors=[vec([32.45, 30.55], [33.55, 30.55], faction=RED, curve=0.05),
                   vec([32.40, 30.92], [33.90, 31.00], faction=RED, curve=-0.05)],
          callouts=[co("Straits of Tiran", "Straits of Tiran", "closed 22–23 May")],
          locate=LOC(THEATRE, "Egypt")),
     beat("1967-05-30", LEVANT,
-         "On the twenty-sixth, Nasser said in a speech that if war came it would be a general one, and that its basic "
-         "objective would be to destroy Israel. On the thirtieth, King Hussein of Jordan flew to Cairo and signed a "
+         "On the twenty-sixth, Nasser said in a speech that if Israel attacked Syria or Egypt, the battle would be a "
+         "general one, and its basic objective would be to destroy Israel. On the thirtieth, King Hussein of Jordan flew to Cairo and signed a "
          "defence pact with Egypt. The next day, Iraqi troops began moving into Jordan.",
          quote("Nasser · public speech · 26 May 1967",
                "The battle will be a general one and our basic objective will be to destroy Israel.",
@@ -230,40 +227,38 @@ BEATS = [
          "Minister. On Sunday, the fourth of June, the cabinet decided to go to war. Its forces faced Egypt in the "
          "south, Jordan in the east and Syria in the north.",
          ev("4 June: the decision", "Israel's cabinet decides to go to war"),
-         corps=EGYPT() + ISRAEL_S() + JORDAN() + ISRAEL_E(), mood="calm", portrait=DAYAN),
+         corps=EGYPT() + ISRAEL_S() + JORDAN() + ISRAEL_E() + [corps("sy_all", "Syrian Army", [35.95, 33.05], 12, RED)],
+         mood="calm", portrait=DAYAN),
     # ---- Day 1: Monday 5 June ----
     beat("1967-06-05T07:45", AIR,
-         "At a quarter to eight on Monday, the fifth of June, Israel's air force struck. Nearly two hundred jets, all "
-         "but twelve of its operational aircraft, flew out low, most of them over the Mediterranean, under Egyptian "
-         "radar, and hit Egypt's airfields at the same moment, from Bir Gifgafa in Sinai to Kibrit by "
-         "the canal.",
+         "At a quarter to eight on Monday, the fifth of June, Israel's air force struck. All but twelve of its nearly "
+         "two hundred operational jets flew out low, most of them over the Mediterranean, under Egyptian radar, and hit "
+         "Egypt's airfields at the same moment, among them Bir Gifgafa in Sinai.",
          ev("07:45: Operation Focus", "Israeli jets strike Egypt's airfields"),
-         vectors=[vec("Hatzor", "Med near", "Med far", "Bir Gifgafa", curve=0.0, icon="jet", salvo=3),
-                  vec("Hatzor", "Med near", "Med west", "Kibrit", curve=0.0, icon="jet", salvo=3)],
+         vectors=[vec("Hatzor", "Med near", "Med far", "Bir Gifgafa", curve=0.0, icon="jet", salvo=3)],
          stamp=stamp("Bir Gifgafa", detail="air base, Sinai"), locate=LOC(THEATRE, "Egypt"),
-         markers=mk("Bir Gifgafa", "Kibrit"), corps=EGYPT() + ISRAEL_S(), climax=True, sfx=["cannon_salvo"]),
+         markers=mk("Bir Gifgafa"), climax=True, sfx=["cannon_salvo"]),
     beat("1967-06-05T07:50", NORTH_SINAI,
          "Five minutes later, Israel's tanks crossed into Gaza and Sinai. In the north, Israel Tal's division, led by "
          "the 7th Armored Brigade, attacked Rafah and Khan Yunis. Avraham Yoffe's two reserve brigades advanced in the "
          "centre, and to the south, Ariel Sharon's division moved on the fortified position at Um Katef.",
          ev("07:50: into Sinai", "Egypt: about 100,000 men in Sinai"),
-         vectors=[vec("Kissufim area", "Rafah", curve=0.1, label="Tal", route=True, icon="tank"),
-                  vec("Yoffe start", [34.20, 31.02], curve=-0.08, label="Yoffe"),
-                  vec("Sharon start", [34.30, 30.85], curve=0.06, label="Sharon")],
+         vectors=[vec("Kissufim area", "Rafah", curve=0.1, route=True, icon="tank"),
+                  vec("Yoffe start", [34.20, 31.02], curve=-0.08),
+                  vec("Sharon start", [34.30, 30.85], curve=0.06)],
          corps=EGYPT() + ISRAEL_S(), callouts=[co("Khan Yunis", "Khan Yunis")]),
     beat("1967-06-05T09:30", AIR,
          "At half past nine a second wave went in. Most of Egypt's air force was destroyed on the ground, its runways "
-         "cratered. Israel later called its first strike pre-emptive; the Arab states saw it as unjustified "
-         "aggression, and historians still disagree.",
+         "cratered. Israel later acknowledged it had struck first and called it a pre-emptive move; the Arab view was "
+         "that it was unjustified. Historians still disagree: some call it a preventive war, others a war of "
+         "aggression.",
          ev("09:30: the second wave", "Egypt's air force destroyed, most of it on the ground"),
-         vectors=[vec("Hatzor", "Med near", "Med far", "Bir Gifgafa", curve=0.0, icon="jet", salvo=2),
-                  vec("Hatzor", "Med near", "Med west", "Kibrit", curve=0.0, icon="jet", salvo=2)],
-         markers=mk("Bir Gifgafa", "Kibrit"),
-         corps=[E7(), E20(), E2(), E3(), E4(), E6(), TAL([34.27, 31.29]), YOFFE([34.30, 31.03]), SHARON([34.36, 30.86]), M8()]),
+         markers=mk("Bir Gifgafa", "Kibrit"), callouts=[co("Kibrit", "Kibrit", "air base, struck in 1967")]),
     beat("1967-06-05T11:15", WEST_BANK,
-         "On the Jordanian front, Cairo told Jordan's Egyptian commander, General Abdul Munim Riad, that the battle "
-         "was going well. At ten, Jordanian guns opened fire on the suburbs of Tel Aviv and an Israeli air base. Israel "
-         "asked King Hussein, through the UN, to stay out. His reply: the die was cast. At a quarter past eleven, about six thousand shells fell on West Jerusalem, across the armistice line of 1949.",
+         "On the Jordanian front, shortly before nine, Field Marshal Amer cabled Jordan's Egyptian commander, General "
+         "Abdul Munim Riad, claiming success and ordering him to attack. At ten, Jordanian guns opened fire on the "
+         "suburbs of Tel Aviv and an Israeli air base. Israel's prime minister sent King Hussein a message through the "
+         "UN. His reply: the die was cast. At a quarter past eleven, about six thousand shells fell on West Jerusalem, across the armistice line of 1949.",
          ev("11:15: Jerusalem shelled", "About 6,000 shells on West Jerusalem"),
          vectors=[vec("Jenin guns", "Ramat David", faction=RED, curve=0.2, icon="shell", salvo=3),
                   vec("Qalqilya guns", "Tel Aviv suburbs", faction=RED, curve=-0.2, icon="shell", salvo=3),
@@ -273,20 +268,20 @@ BEATS = [
          callouts=[co("Jerusalem", "Jerusalem", "about 6,000 shells")],
          corps=JORDAN() + ISRAEL_E(), portrait=HUSSEIN, sfx=["cannon_salvo"]),
     beat("1967-06-05T12:30", LEVANT,
-         "Shortly before half past twelve, Israeli jets struck Jordan's air bases and destroyed all twenty-one of its "
-         "Hunter fighters. That evening they struck Syria's airfields. By the end of the first day, the air forces of "
+         "Shortly before half past twelve, Israeli jets struck Jordan's air bases and destroyed its Hunter fighters, "
+         "most of them on the ground. That evening they struck Syria's airfields. By the end of the first day, the air forces of "
          "Egypt and Jordan, and much of Syria's, had been destroyed, most of their planes on the ground.",
-         ev("Day 1: the air war", "Jordan loses all 21 Hunters; Syria about two-thirds of its air force"),
+         ev("Day 1: the air war", "Jordan's Hunters destroyed; Syria loses about two-thirds of its air force"),
          vectors=[vec("Ramat David", "Mafraq", curve=0.1, icon="jet", salvo=2)],
          markers=mk("Mafraq"), callouts=[co("Mafraq", "Mafraq", "air base")],
          corps=JORDAN() + ISRAEL_E(), sfx=["cannon_salvo"]),
-    beat("1967-06-05T22:00", NORTH_SINAI,
+    beat("1967-06-05T23:00", NORTH_SINAI,
          "In northern Sinai, Tal's tanks broke through at Rafah after heavy fighting, and pushed on through the Jiradi "
          "pass toward El Arish. That night Sharon attacked Um Katef: some six thousand shells in under twenty minutes, "
          "infantry into the trenches, and paratroopers flown in by helicopter.",
          ev("Night of 5–6 June: Um Katef", "Sharon's night assault"),
-         vectors=[vec("Rafah", "Sheikh Zuweid", "Tal El Arish", curve=0.05, label="Tal", route=True, icon="tank"),
-                  vec([34.36, 30.80], "Um Katef", curve=0.1, label="Sharon"),
+         vectors=[vec("Rafah", "Sheikh Zuweid", "Tal El Arish", curve=0.05, route=True, icon="tank"),
+                  vec([34.36, 30.80], "Um Katef", curve=0.1),
                   vec([34.30, 30.96], [34.24, 30.87], curve=0.0, label="Paratroopers (helicopters)")],
          stamp=stamp("Um Katef", detail="Egyptian fortified position", approx=True), locate=LOC(SINAI),
          markers=mk("Um Katef"), hide_time=True, climax=True,
@@ -300,25 +295,25 @@ BEATS = [
          ev("06:30: Ammunition Hill", "36 Israeli and 71 Jordanian soldiers killed"),
          vectors=[vec("Para start", "Ammunition Hill", curve=0.15, label="55th Paratroopers")],
          stamp=stamp("Ammunition Hill", approx=True), locate=LOC(WEST_BANK), markers=mk("Ammunition Hill"),
-         corps=[IS_JER(), JO_JER()], callouts=[co("Old City", "Old City")], climax=True),
+         corps=[IS_JER([35.200, 31.788]), JO_JER([35.255, 31.80], 2)], callouts=[co("Old City", "Old City")], climax=True),
     beat("1967-06-06T12:00", NORTH_SINAI,
          "In Sinai, Tal's tanks took El Arish airfield at ten to eight and entered the town at eight. Around noon, "
-         "Sharon's division held the road junction at Abu Ageila, on the central road across Sinai. The Gaza Strip was "
-         "taken the same day.",
-         ev("6 June: El Arish and Abu Ageila", "The Gaza Strip taken the same day"),
+         "Sharon's division held the road junction at Abu Ageila, on the central road across Sinai. The Gaza Strip fell "
+         "in the course of the day.",
+         ev("6 June: El Arish and Abu Ageila", "The Gaza Strip taken during the day"),
          markers=mk("El Arish", "Abu Ageila"), highlight=area("gaza", "Gaza Strip", persist=True),
-         vectors=[vec("Um Katef", "Abu Ageila", curve=0.0, label="Sharon")],
+         vectors=[vec("Um Katef", "Abu Ageila", curve=0.0)],
          corps=[E7([33.70, 31.05], 2), E20([34.40, 31.44], 1), E2([34.02, 30.80], 1), TAL("El Arish"),
-                YOFFE("Yoffe Lahfan"), SHARON("Abu Ageila")]),
+                YOFFE([34.08, 30.99]), SHARON("Abu Ageila"), M8("Kuntilla")]),
     beat("1967-06-06T12:30", WEST_BANK,
          "At midday, General Riad reported to Nasser that the situation on the West Bank was rapidly deteriorating. "
-         "The choices: a ceasefire imposed from outside, leaving the West Bank that night, or one more day of fighting "
+         "After consulting King Hussein, he set out the choices: a ceasefire imposed from outside, leaving the West Bank that night, or one more day of fighting "
          "and the loss of the whole Jordanian army.",
          quote("Gen. Abdul Munim Riad · report to Nasser · 6 June 1967",
-               "The situation on the West Bank is rapidly deteriorating. A concentrated attack has been launched on all axes.",
+               "The situation on the West Bank is rapidly deteriorating. A concentrated attack has been launched on all axes, together with heavy fire, day and night.",
                "Mutawi 2002 p. 138, as cited by Wikipedia"),
-         corps=[IS_JER([35.215, 31.80]), IS_HAREL([35.17, 31.86]), IS_PELED("Jenin"), IS_C("Latrun"),
-                JO_JER([35.27, 31.79]), JO_N([35.28, 32.25], 3), JO_C([35.25, 31.92]), JO_S(), JO_ARM()],
+         corps=[IS_JER([35.17, 31.84]), IS_PELED("Jenin"), IS_C("Latrun"),
+                JO_JER([35.33, 31.72]), JO_N([35.30, 32.25], 3), JO_ARM()],
          hide_time=True, tts_pause_before=0.4, mood="calm"),
     beat("1967-06-06T20:00", SINAI,
          "That day, hearing that Abu Ageila had fallen, Field Marshal Abdel Hakim Amer, Egypt's commander-in-chief, "
@@ -328,22 +323,22 @@ BEATS = [
          vectors=[vec([33.80, 30.62], "Gidi Pass", faction=RED, curve=0.1),
                   vec([34.00, 30.15], "Mitla Pass", faction=RED, curve=-0.1),
                   vec([33.25, 30.48], [32.55, 30.55], faction=RED, curve=0.05)],
-         corps=[E3(), E4(), E6(), E2([34.00, 30.78], 1), TAL("El Arish"), YOFFE("Yoffe Lahfan"), SHARON("Abu Ageila"), M8()],
+         corps=[E3(), E4(), E6(), E2([34.00, 30.78], 1), TAL("El Arish"), YOFFE("Yoffe Lahfan"), SHARON("Abu Ageila"), M8("Kuntilla")],
          portrait=AMER, hide_time=True),
     # ---- Day 3: Wednesday 7 June ----
     beat("1967-06-07T10:00", JER,
          "On the seventh, told that a UN ceasefire was near, Moshe Dayan decided, without the cabinet's approval, to "
          "take the Old City. Paratroopers took the Augusta Victoria ridge and broke into the walled city, meeting "
-         "little resistance. Over the army radio, their commander, Colonel Motta Gur, reported: The Temple Mount is in "
+         "little resistance. Over the army radio network, their commander, Colonel Motta Gur, reported: The Temple Mount is in "
          "our hands.",
-         quote("Col. Mordechai Gur · over the army radio · 7 June 1967",
+         quote("Col. Mordechai Gur · over the army radio network · 7 June 1967",
                "The Temple Mount is in our hands!", "Recorded on the army radio network; Wikipedia, \"Mordechai Gur\""),
          vectors=[vec("Mount Scopus", "Augusta Victoria", "Old City", curve=0.1, label="55th Paratroopers")],
          stamp=stamp("Old City", detail="Jerusalem"), locate=LOC(WEST_BANK),
          highlight=area("east_jerusalem", "East Jerusalem", lift=True),
          corps=[IS_JER([35.228, 31.795]), JO_JER([35.29, 31.80], 1)], portrait=GUR, hide_time=True, climax=True),
     beat("1967-06-07T12:15", SHARM,
-         "Far to the south, Israeli missile boats fired on Sharm el-Sheikh before dawn; the town, largely abandoned the "
+         "Far to the south, Israeli missile boats fired on Sharm el-Sheikh at dawn; the town, largely abandoned the "
          "day before, was taken that morning. At a quarter past twelve, Dayan declared the Straits of Tiran open to all "
          "ships.",
          ev("12:15: the Straits of Tiran", "Declared open to all ships"),
@@ -351,18 +346,18 @@ BEATS = [
          stamp=stamp("Sharm el-Sheikh"), locate=LOC(SINAI, "Egypt"),
          callouts=[co("Straits of Tiran", "Straits of Tiran")], mood="calm"),
     beat("1967-06-07T15:00", WEST_BANK,
-         "On the West Bank, Israeli forces took Bethlehem and Hebron, and by three in the afternoon, Nablus. Israeli "
-         "sappers blew up the bridges over the Jordan River. By evening Israel held almost all of the West Bank, and "
+         "On the West Bank, Israeli forces took Bethlehem, Nablus by three in the afternoon, and Hebron. Israeli "
+         "sappers blew up the Abdullah and Allenby bridges over the Jordan River. By evening Israel held almost all of the West Bank, and "
          "Jordan's army had withdrawn across the river.",
          ev("7 June: the West Bank", "Jordan's army withdraws across the river"),
-         vectors=[vec("Jenin", "Nablus", curve=0.05, label="Peled"),
+         vectors=[vec("Jenin", "Nablus", curve=0.05),
                   vec("Bethlehem", "Hebron", curve=-0.05),
-                  vec([35.40, 32.05], [35.72, 32.02], faction=RED, curve=0.05),
-                  vec([35.40, 31.80], [35.72, 31.88], faction=RED, curve=-0.05)],
+                  vec([35.36, 32.10], "Damia Bridge", [35.72, 32.08], faction=RED, curve=0.0),
+                  vec([35.36, 31.84], "Allenby Bridge", [35.72, 31.89], faction=RED, curve=0.0)],
          highlight=area("west_bank", "West Bank", persist=True),
          trace={"river": "Jordan", "label": "Jordan River", "kind": "river", "start": 1.5},
          markers=mk("Nablus", "Allenby Bridge"),
-         corps=[IS_JER("Bethlehem"), IS_HAREL([35.25, 31.92]), IS_PELED("Nablus"), IS_C([35.10, 31.56]),
+         corps=[IS_JER("Bethlehem"), IS_PELED("Nablus"), IS_C([35.10, 31.56]),
                 JO_N([35.78, 32.10], 4), JO_ARM([35.80, 31.90], 4)]),
     # ---- Day 4: Thursday 8 June ----
     beat("1967-06-08T09:00", SINAI,
@@ -371,18 +366,18 @@ BEATS = [
          "retreating Egyptian units were driven into an ambush laid by Sharon's division.",
          ev("7–8 June: the passes", "Retreating columns attacked from the air"),
          vectors=[vec("IAF Sinai", "Mitla Pass", curve=0.1, icon="jet", salvo=2),
-                  vec("Bir Gifgafa", "Gidi Pass", curve=0.05, label="Tal & Yoffe"),
-                  vec("Abu Ageila", "Nakhl", "Mitla Pass", curve=0.05, label="Sharon", route=True),
+                  vec("Bir Gifgafa", "Gidi Pass", curve=0.05),
+                  vec("Abu Ageila", "Nakhl", "Mitla Pass", curve=0.05, route=True),
                   vec([33.90, 30.40], [33.05, 30.15], faction=RED, curve=0.05)],
          callouts=[co("Mitla Pass", "Mitla Pass"), co("Gidi Pass", "Gidi Pass")], markers=mk("Nakhl"),
          corps=[E4([33.00, 30.20], 3), E6([33.55, 29.98], 3), TAL("Bir Gifgafa"), YOFFE([33.30, 30.30]),
                 SHARON("Nakhl"), M8([33.90, 29.95])], hide_time=True),
     beat("1967-06-08T14:35", LIB,
-         "At twenty-five to three that afternoon, off the coast of Sinai, Israeli jets and torpedo boats attacked the "
-         "USS Liberty, an American intelligence ship. Thirty-four of its crew were killed and a hundred and "
-         "seventy-one wounded. Israel called it a case of mistaken identity, and the US government accepted that; some "
-         "American officials and survivors have always maintained it was deliberate.",
-         ev("14:35: USS Liberty", "34 crew killed, 171 wounded"),
+         "Shortly after two that afternoon, off the coast of Sinai, Israeli jets attacked the USS Liberty, an American "
+         "intelligence ship; at twenty-five to three, a torpedo from an Israeli boat hit it. Thirty-four of its crew "
+         "were killed and a hundred and seventy-one wounded. Israel and the US government concluded it was a case of "
+         "mistaken identity; some American officials and survivors maintain it was deliberate.",
+         ev("14:35: torpedo hits USS Liberty", "34 crew killed, 171 wounded"),
          vectors=[vec([34.15, 31.55], "USS Liberty", curve=0.1, icon="jet", salvo=2),
                   vec([33.85, 31.22], [33.48, 31.36], curve=0.05, icon="warship")],
          icons=icons("warship", [("USS Liberty", 285)], NEUTRAL, drift=4, hit=True),
@@ -393,12 +388,12 @@ BEATS = [
          "at Ras Sudar on the Gulf of Suez. Israel had taken the whole Sinai Peninsula. That day, Egypt accepted the "
          "ceasefire.",
          ev("8 June: the Suez Canal", "All of Sinai in Israeli hands"),
-         vectors=[vec("El Arish", "Qantara", curve=0.05, label="Tal", route=True),
+         vectors=[vec("El Arish", [33.20, 30.95], [32.34, 30.86], curve=0.0, route=True),
                   vec("Gidi Pass", [32.42, 30.45], curve=0.05),
                   vec("Mitla Pass", "Ras Sudar", curve=-0.05)],
          highlight=area("sinai", "Sinai Peninsula", persist=True),
          trace={"river": "Suez Canal", "label": "Suez Canal", "kind": "river", "start": 1.0, "label_side": "left"},
-         corps=[TAL([32.45, 30.85]), YOFFE([32.48, 30.50]), SHARON([32.95, 30.02]), M8("Ras Sudar")],
+         corps=[TAL([32.58, 30.95]), YOFFE([32.66, 30.47]), SHARON([33.02, 30.02])],
          hide_time=True, callouts=[co("Qantara", "Qantara")]),
     # ---- Day 5: Friday 9 June ----
     beat("1967-06-09T06:00", GOLAN,
@@ -407,7 +402,7 @@ BEATS = [
          "ceasefire. Early that morning, Dayan called the northern commander, David Elazar: "
          "Can you attack? Then attack.",
          quote("Moshe Dayan · by telephone to Gen. David Elazar · 9 June 1967", "Can you attack? Then attack.",
-               "Wikipedia, \"Battle of Tel Faher\" (the call is timed 06:00 or 07:00)"),
+               "Wikipedia, \"Battle of Tel Faher\" (06:00); \"Six-Day War\" times the order 07:00"),
          vectors=[vec("Golan guns N", "She'ar Yashuv", faction=RED, curve=0.25, icon="shell", salvo=3),
                   vec("Golan guns S", [35.62, 33.06], faction=RED, curve=-0.25, icon="shell", salvo=3)],
          corps=SYRIA() + [IS_8(), IS_GOL(), IS_NO()], unit_label=BRIGADE, portrait=DAYAN,
@@ -415,19 +410,19 @@ BEATS = [
     beat("1967-06-09T12:00", GOLAN_N,
          "After hours of air strikes, the 8th Armored Brigade began to climb the escarpment from Givat HaEm, with "
          "bulldozers clearing the way under fire; five of the eight were hit. Behind them, the Golani Brigade attacked "
-         "Tel Faher, one of Syria's most fortified positions.",
+         "Tel Faher, a position a Syrian officer later called one of their most fortified.",
          ev("9 June: up the escarpment", "8th Armored and Golani Brigades attack"),
-         vectors=[vec("Givat HaEm", "Za'ura", curve=0.15, label="8th Armored Bde", icon="tank", route=True),
-                  vec("Golani start", "Tel Faher", curve=-0.1, label="Golani Bde")],
-         stamp=stamp("Tel Faher", detail="Syrian fortified position", approx=True), locate=LOC(GOLAN),
+         vectors=[vec("Givat HaEm", "Za'ura", curve=0.15, icon="tank", route=True),
+                  vec("Golani start", "Tel Faher", curve=-0.1)],
+         locate=LOC(GOLAN), callouts=[co("Givat HaEm", "Givat HaEm")],
          corps=[SY_N(), IS_8([35.67, 33.212]), IS_GOL()], unit_label=BRIGADE, hide_time=True, climax=True),
     beat("1967-06-09T16:00", GOLAN_N,
          "The fight for Tel Faher lasted hours, much of it hand to hand: between thirty-one and thirty-four Israelis and "
-         "sixty-two Syrians were killed. Albert Mandler, the Israeli tank commander, said later: the "
+         "sixty-two Syrians were killed. Albert Mandler, whose 8th Armored Brigade fought nearby, said later: the "
          "Syrians fought well and bloodied us.",
          quote("Col. Albert Mandler · 8th Armored Brigade · later recollection",
                "The Syrians fought well and bloodied us.", "Oren 2002 pp. 281–282, as cited by Wikipedia"),
-         markers=mk("Tel Faher"), callouts=[co("Tel Faher", "Tel Faher", "Israeli dead 31–34; Syrian dead 62")],
+         markers=mk("Tel Faher"), stamp=stamp("Tel Faher", detail="Syrian fortified position", approx=True),
          corps=[SY_N([35.76, 33.18], 2), IS_8("Za'ura"), IS_GOL("Tel Faher")], unit_label=BRIGADE,
          hide_time=True, tts_pause_before=0.3),
     beat("1967-06-09T20:00", CAIRO,
@@ -441,20 +436,20 @@ BEATS = [
     # ---- Day 6: Saturday 10 June ----
     beat("1967-06-10T08:45", GOLAN,
          "Overnight, more Israeli brigades climbed onto the plateau; by dawn there were eight. Syrian units began "
-         "blowing up their bunkers and pulling back. At a quarter to nine, Syrian radio announced that Quneitra had "
+         "blowing up their bunkers and pulling back. That morning, Syrian radio announced that Quneitra had "
          "fallen. It had not. A Syrian brigade commander recalled: I retreated before I ever saw an enemy soldier.",
          quote("Ibrahim Isma'il Khahya · Syrian 8th Brigade · later account",
                "I retreated before I ever saw an enemy soldier.", "Oren 2002 p. 301, as cited by Wikipedia, \"Quneitra\""),
          vectors=[vec([35.80, 33.10], [36.05, 33.20], faction=RED, curve=0.1),
                   vec([35.78, 32.90], [36.02, 32.95], faction=RED, curve=-0.1)],
          corps=[SY_N([35.85, 33.17], 2), SY_C([35.86, 33.00], 2), SY_S([35.82, 32.85], 2), IS_8("Za'ura"),
-                IS_GOL("Tel Faher"), IS_NO([35.66, 33.00], 6)], unit_label=BRIGADE),
+                IS_GOL("Tel Faher"), IS_NO([35.66, 33.00], 6)], unit_label=BRIGADE, hide_time=True),
     beat("1967-06-10T14:30", GOLAN,
          "At half past two, Mandler's armoured brigade drove into Quneitra and found it deserted. The Golani Brigade "
          "took Banias, in the north.",
          ev("14:30: Quneitra", "Found deserted"),
-         vectors=[vec("Za'ura", "Quneitra", curve=0.1, label="8th Armored Bde", route=True, icon="tank"),
-                  vec("Tel Faher", "Banias", curve=0.1, label="Golani Bde")],
+         vectors=[vec("Za'ura", "Quneitra", curve=0.1, route=True, icon="tank"),
+                  vec("Tel Faher", "Banias", curve=0.1)],
          stamp=stamp("Quneitra"), locate=LOC(LEVANT, "Syria"),
          corps=[SY_N([36.02, 33.18], 2), SY_C([36.00, 33.00], 2), SY_S([35.95, 32.84], 2), IS_8("Quneitra"),
                 IS_GOL("Banias"), IS_NO([35.76, 32.95], 6)], unit_label=BRIGADE),
@@ -467,21 +462,23 @@ BEATS = [
                 IS_GOL("Banias"), IS_NO([35.76, 32.95], 6)], unit_label=BRIGADE, mood="calm", troop_opacity=0.6),
     # ---- Afterwards ----
     beat("1967-06-11", THEATRE,
-         "In six days, Israel had taken the Sinai Peninsula and the Gaza Strip from Egypt, the West Bank and East "
-         "Jerusalem from Jordan, and the Golan Heights from Syria: about seventy thousand square kilometres.",
+         "In six days, Israel had taken the Sinai Peninsula from Egypt and the Gaza Strip, which Egypt held; the West "
+         "Bank and East Jerusalem, held by Jordan; and the Golan Heights from Syria: about seventy thousand square "
+         "kilometres.",
          ev("11 June: ceasefire signed", "About 70,000 km² under Israeli control"),
          mood="calm", tts_pause_before=0.5),
     beat("1967-06-11", THEATRE,
          "The cost, as the sources give it: between seven hundred and seventy-six and nine hundred and eighty-three "
          "Israelis killed. Egypt, between nine thousand eight hundred and fifteen thousand killed or missing. Jordan, "
          "about seven hundred killed; Syria, between one thousand and two and a half thousand. Between two hundred and "
-         "eighty and three hundred and twenty-five thousand Palestinians were displaced, and between eighty and a "
-         "hundred and ten thousand Syrians fled the Golan.",
+         "eighty thousand and four hundred and thirteen thousand Palestinians were displaced, by different counts, and "
+         "between eighty and a hundred and thirty thousand Syrians fled the Golan.",
          ev("Killed, as the sources give it", "Israel 776–983 · Jordan ~700 · Syria 1,000–2,500 · Egypt 9,800–15,000 killed or missing"),
          mood="calm", sfx=["bell_toll"], tts_pause_before=0.6),
     beat("1967-11-22", THEATRE,
          "On the nineteenth of June, Israel's cabinet voted to offer Sinai and the Golan back in return for peace "
-         "agreements. In September, the Arab summit at Khartoum answered: no peace, no recognition, no negotiation. In "
+         "agreements. In September, the Arab summit at Khartoum adopted its resolution: no peace, no recognition, no "
+         "negotiation. In "
          "November, the UN's Resolution 242 called for withdrawal from territories occupied in the war. The lines "
          "drawn in those six days still shape the region today.",
          ev("22 November 1967: Resolution 242", "Withdrawal from territories occupied in the conflict"),
@@ -520,12 +517,12 @@ def main():
             "intro_zoom": 1.1,
             "sound_style": "punchy",
             "voice": "import",
-            "loss_label": "KILLED",
+            "loss_label": "KILLED OR MISSING",
             "extra_credit": "Areas and 1949 lines: Natural Earth (public domain), modern definitions",
             "hook": {
                 "kicker": "5–10 June 1967 · Middle East",
                 "count_to": 70000,
-                "count_label": "square kilometres taken by Israel in six days",
+                "count_label": "square kilometres, approximately, taken by Israel in six days",
                 "line": "It began at 07:45 on a Monday morning.",
                 "narration": "About seventy thousand square kilometres. That is how much ground Israel took control of in "
                              "six days in June 1967: Sinai and Gaza, the West Bank and East Jerusalem, and the Golan "
@@ -546,19 +543,24 @@ def main():
                                "Khahya": "Kah-ya", "Nakhl": "Nakh-el"},
             "loss_note": (
                 "Times are Israel time (UTC+2), as most sources give them; Egypt and Syria were one hour ahead (UTC+3). "
-                "Where the sources date an event but give no hour (the Um Katef assault, 22:00 or midnight; the Old "
+                "Where the sources date an event but give no hour, or disagree on it (the Um Katef assault, 22:00 or midnight; the Old "
                 "City; Amer's retreat order; Riad's report, midday; the passes; the canal; Dayan's Golan order, 06:00 or "
-                "07:00; Tel Faher; Nasser's broadcast) the clock shows the date only. Syrian radio's 08:45 announcement "
-                "on Quneitra may be on Syrian time. War totals are ranges from Wikipedia's cited sources: Israel 776-983 "
+                "07:00; Tel Faher; Nasser's broadcast; Syrian radio's announcement on Quneitra, given as 08:45 on an "
+                "unstated clock) the clock shows the date only. Egypt's and Syria's UTC+3 comes from the IANA time-zone "
+                "database, not a period source. Displacement: 280,000-325,000 Palestinians (413,000 per UNRWA as cited by "
+                "Bowen) and 80,000-110,000 Syrians (130,000 per Haaretz research), as cited by Wikipedia. War totals are ranges from Wikipedia's cited sources: Israel 776-983 "
                 "killed and 4,517 wounded; Egypt 9,800-15,000 killed or missing and 4,338 captured; Jordan about 700 "
                 "killed and 2,500 wounded; Syria 1,000-2,500 killed. Arab losses are estimates and differ widely; the "
                 "film shows no running casualty counter. Tel Faher: 31 dead (Oren) or 34 (Mann). Soldier figures: 1 "
                 "figure = about 5,000 men, rounded down; on the Golan 1 figure = 1 brigade. The split of each front "
-                "between formations, Egypt's divisions in Sinai and the positions of the blocks are illustrative; "
-                "Sharon's division is about 14,000 (sources give 14,000). Arrows show directions, not exact routes; the "
+                "between formations, Egypt's divisions in Sinai and the positions of the blocks are illustrative, and blocks "
+                "that shrink or disappear after a battle show withdrawals and losses schematically, not counted losses; "
+                "Arrows show directions, not exact routes; the "
                 "jets' routes over the sea, their start points, the artillery positions and the boats are drawn "
-                "illustratively, and symbols show the kind of weapon reported, not numbers or real size. Only airfields "
-                "the sources name as struck are drawn as targets (Bir Gifgafa, Kibrit, Mafraq). The USS Liberty was "
+                "illustratively, and symbols show the kind of weapon reported, not numbers or real size. Only targets the "
+                "sources name are drawn: Bir Gifgafa (struck 07:45), Mafraq, Kibrit (struck in 1967, marked only) and the "
+                "retreating columns at the passes, which the sources say were attacked from the air; the second wave's "
+                "targets are not named. The USS Liberty was "
                 "attacked by Israeli aircraft and torpedo boats on 8 June; 34 crew were killed and 171 wounded; Israel "
                 "and the US government concluded it was a case of mistaken identity, while some US officials and "
                 "survivors maintain it was deliberate; its position is approximate. Highlighted areas use Natural "

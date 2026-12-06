@@ -77,12 +77,12 @@
     "intro_zoom": 1.1,
     "sound_style": "punchy",
     "voice": "import",
-    "loss_label": "KILLED",
+    "loss_label": "KILLED OR MISSING",
     "extra_credit": "Areas and 1949 lines: Natural Earth (public domain), modern definitions",
     "hook": {
       "kicker": "5–10 June 1967 · Middle East",
       "count_to": 70000,
-      "count_label": "square kilometres taken by Israel in six days",
+      "count_label": "square kilometres, approximately, taken by Israel in six days",
       "line": "It began at 07:45 on a Monday morning.",
       "narration": "About seventy thousand square kilometres. That is how much ground Israel took control of in six days in June 1967: Sinai and Gaza, the West Bank and East Jerusalem, and the Golan Heights. This is how the Six-Day War unfolded, day by day, on three fronts."
     },
@@ -109,7 +109,7 @@
       "Khahya": "Kah-ya",
       "Nakhl": "Nakh-el"
     },
-    "loss_note": "Times are Israel time (UTC+2), as most sources give them; Egypt and Syria were one hour ahead (UTC+3). Where the sources date an event but give no hour (the Um Katef assault, 22:00 or midnight; the Old City; Amer's retreat order; Riad's report, midday; the passes; the canal; Dayan's Golan order, 06:00 or 07:00; Tel Faher; Nasser's broadcast) the clock shows the date only. Syrian radio's 08:45 announcement on Quneitra may be on Syrian time. War totals are ranges from Wikipedia's cited sources: Israel 776-983 killed and 4,517 wounded; Egypt 9,800-15,000 killed or missing and 4,338 captured; Jordan about 700 killed and 2,500 wounded; Syria 1,000-2,500 killed. Arab losses are estimates and differ widely; the film shows no running casualty counter. Tel Faher: 31 dead (Oren) or 34 (Mann). Soldier figures: 1 figure = about 5,000 men, rounded down; on the Golan 1 figure = 1 brigade. The split of each front between formations, Egypt's divisions in Sinai and the positions of the blocks are illustrative; Sharon's division is about 14,000 (sources give 14,000). Arrows show directions, not exact routes; the jets' routes over the sea, their start points, the artillery positions and the boats are drawn illustratively, and symbols show the kind of weapon reported, not numbers or real size. Only airfields the sources name as struck are drawn as targets (Bir Gifgafa, Kibrit, Mafraq). The USS Liberty was attacked by Israeli aircraft and torpedo boats on 8 June; 34 crew were killed and 171 wounded; Israel and the US government concluded it was a case of mistaken identity, while some US officials and survivors maintain it was deliberate; its position is approximate. Highlighted areas use Natural Earth's modern outlines (public domain): Gaza, the West Bank with East Jerusalem and the 1949 no-man's-land areas (which follow the 1949 armistice lines), an approximate Sinai (Egypt east of the Suez Canal and the Gulf of Suez) and an approximate Golan (today's Golan Heights and UNDOF zone; the 1967 ceasefire line differs). Places are at Wikipedia coordinates. Map: modern coastline and borders (Natural Earth); satellite imagery shows the modern landscape (NASA GIBS, public domain). Portraits: public-domain photographs (Israel GPO; Egypt and Jordan, expired copyright) and Mordechai Gur by Boris Carmi / Meitar Collection / National Library of Israel (CC BY 4.0), cropped; several were taken before or after 1967.",
+    "loss_note": "Times are Israel time (UTC+2), as most sources give them; Egypt and Syria were one hour ahead (UTC+3). Where the sources date an event but give no hour, or disagree on it (the Um Katef assault, 22:00 or midnight; the Old City; Amer's retreat order; Riad's report, midday; the passes; the canal; Dayan's Golan order, 06:00 or 07:00; Tel Faher; Nasser's broadcast; Syrian radio's announcement on Quneitra, given as 08:45 on an unstated clock) the clock shows the date only. Egypt's and Syria's UTC+3 comes from the IANA time-zone database, not a period source. Displacement: 280,000-325,000 Palestinians (413,000 per UNRWA as cited by Bowen) and 80,000-110,000 Syrians (130,000 per Haaretz research), as cited by Wikipedia. War totals are ranges from Wikipedia's cited sources: Israel 776-983 killed and 4,517 wounded; Egypt 9,800-15,000 killed or missing and 4,338 captured; Jordan about 700 killed and 2,500 wounded; Syria 1,000-2,500 killed. Arab losses are estimates and differ widely; the film shows no running casualty counter. Tel Faher: 31 dead (Oren) or 34 (Mann). Soldier figures: 1 figure = about 5,000 men, rounded down; on the Golan 1 figure = 1 brigade. The split of each front between formations, Egypt's divisions in Sinai and the positions of the blocks are illustrative, and blocks that shrink or disappear after a battle show withdrawals and losses schematically, not counted losses; Arrows show directions, not exact routes; the jets' routes over the sea, their start points, the artillery positions and the boats are drawn illustratively, and symbols show the kind of weapon reported, not numbers or real size. Only targets the sources name are drawn: Bir Gifgafa (struck 07:45), Mafraq, Kibrit (struck in 1967, marked only) and the retreating columns at the passes, which the sources say were attacked from the air; the second wave's targets are not named. The USS Liberty was attacked by Israeli aircraft and torpedo boats on 8 June; 34 crew were killed and 171 wounded; Israel and the US government concluded it was a case of mistaken identity, while some US officials and survivors maintain it was deliberate; its position is approximate. Highlighted areas use Natural Earth's modern outlines (public domain): Gaza, the West Bank with East Jerusalem and the 1949 no-man's-land areas (which follow the 1949 armistice lines), an approximate Sinai (Egypt east of the Suez Canal and the Gulf of Suez) and an approximate Golan (today's Golan Heights and UNDOF zone; the 1967 ceasefire line differs). Places are at Wikipedia coordinates. Map: modern coastline and borders (Natural Earth); satellite imagery shows the modern landscape (NASA GIBS, public domain). Portraits: public-domain photographs (Israel GPO; Egypt and Jordan, expired copyright) and Mordechai Gur by Boris Carmi / Meitar Collection / National Library of Israel (CC BY 4.0), cropped; several were taken before or after 1967.",
     "youtube": {
       "titles": [
         "The Six-Day War, Day by Day | Satellite Map (June 1967)",
@@ -192,7 +192,8 @@
         "Kenneth M. Pollack, Arabs at War (University of Nebraska Press, 2004), as cited by Wikipedia",
         "Samir A. Mutawi, Jordan in the 1967 War (Cambridge University Press, 2002), as cited by Wikipedia",
         "Avi Shlaim, The Iron Wall (2000) and Lion of Jordan (2007), as cited by Wikipedia",
-        "George W. Gawrych, The Albatross of Decisive Victory (2000), as cited by Wikipedia",
+        "Martin Arnold (2016), as cited by Wikipedia (about 70,000 km²); Hassan el-Gamasy (1993), Chaim Herzog (1982) and the Israel Ministry of Foreign Affairs, as cited by Wikipedia (casualties)",
+        "Jeremy Bowen, Six Days (2003), as cited by Wikipedia (displacement)",
         "Satellite imagery: NASA GIBS (public domain)",
         "Map data and highlighted areas: Natural Earth (public domain), modern definitions",
         "Portraits: public-domain photographs via Wikimedia Commons (Israel Government Press Office; Egypt and Jordan, expired copyright); Mordechai Gur: Boris Carmi / Meitar Collection / National Library of Israel, CC BY 4.0, cropped"
@@ -221,7 +222,7 @@
         "battle map",
         "era overlay"
       ],
-      "pinned_comment": "Every event sits on the clock the sources give, in Israel time; where they differ, the description says so, and casualty figures are shown as the ranges the sources give. Unit blocks, aircraft and boats are placed approximately. Which day of the war should we map hour by hour next?",
+      "pinned_comment": "Events are placed on the clock the sources give, in Israel time, where they give one; where they differ or give no hour, the description says so, and casualty figures are shown as the ranges the sources give. Unit blocks, aircraft and boats are placed approximately. Which day of the war should we map hour by hour next?",
       "category": "Education",
       "playlist": "Wars day by day"
     }
@@ -476,7 +477,7 @@
       "bottom_card": {
         "type": "event",
         "header": "22 May: the Straits of Tiran",
-        "body": "Egypt closes them to Israeli shipping"
+        "body": "Closure announced 22 May, in force 23 May"
       },
       "sfx_cues": [
         "marching_drums"
@@ -519,7 +520,7 @@
             34.19,
             30.86
           ],
-          "active_squares": 2,
+          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -545,7 +546,7 @@
             33.25,
             30.48
           ],
-          "active_squares": 4,
+          "active_squares": 5,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -624,7 +625,7 @@
         38.0,
         33.7
       ],
-      "narration_text": "On the twenty-sixth, Nasser said in a speech that if war came it would be a general one, and that its basic objective would be to destroy Israel. On the thirtieth, King Hussein of Jordan flew to Cairo and signed a defence pact with Egypt. The next day, Iraqi troops began moving into Jordan.",
+      "narration_text": "On the twenty-sixth, Nasser said in a speech that if Israel attacked Syria or Egypt, the battle would be a general one, and its basic objective would be to destroy Israel. On the thirtieth, King Hussein of Jordan flew to Cairo and signed a defence pact with Egypt. The next day, Iraqi troops began moving into Jordan.",
       "bottom_card": {
         "type": "quote",
         "header": "Nasser · public speech · 26 May 1967",
@@ -638,13 +639,13 @@
       "corps": [
         {
           "id": "jo_jer",
-          "label": "Jordanian Army, Jerusalem",
+          "label": "Jordanian Army, Jerusalem–Hebron",
           "faction": "tertiary",
           "coordinates": [
-            35.255,
-            31.8
+            35.32,
+            31.74
           ],
-          "active_squares": 2,
+          "active_squares": 4,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -663,38 +664,12 @@
           "lost_sickness_squares": 0
         },
         {
-          "id": "jo_c",
-          "label": "Jordanian Army, Latrun–Ramallah",
-          "faction": "tertiary",
-          "coordinates": [
-            35.1,
-            31.9
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "jo_s",
-          "label": "Jordanian Army, Hebron",
-          "faction": "tertiary",
-          "coordinates": [
-            35.1,
-            31.55
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
           "id": "jo_arm",
           "label": "Armored brigades",
           "faction": "tertiary",
           "coordinates": [
-            35.47,
-            31.98
+            35.5,
+            32.05
           ],
           "active_squares": 2,
           "garrison_squares": 0,
@@ -766,7 +741,7 @@
             34.19,
             30.86
           ],
-          "active_squares": 2,
+          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -792,7 +767,7 @@
             33.25,
             30.48
           ],
-          "active_squares": 4,
+          "active_squares": 5,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -864,13 +839,13 @@
         },
         {
           "id": "jo_jer",
-          "label": "Jordanian Army, Jerusalem",
+          "label": "Jordanian Army, Jerusalem–Hebron",
           "faction": "tertiary",
           "coordinates": [
-            35.255,
-            31.8
+            35.32,
+            31.74
           ],
-          "active_squares": 2,
+          "active_squares": 4,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -889,38 +864,12 @@
           "lost_sickness_squares": 0
         },
         {
-          "id": "jo_c",
-          "label": "Jordanian Army, Latrun–Ramallah",
-          "faction": "tertiary",
-          "coordinates": [
-            35.1,
-            31.9
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "jo_s",
-          "label": "Jordanian Army, Hebron",
-          "faction": "tertiary",
-          "coordinates": [
-            35.1,
-            31.55
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
           "id": "jo_arm",
           "label": "Armored brigades",
           "faction": "tertiary",
           "coordinates": [
-            35.47,
-            31.98
+            35.5,
+            32.05
           ],
           "active_squares": 2,
           "garrison_squares": 0,
@@ -932,23 +881,10 @@
           "label": "Jerusalem Bde & paratroopers",
           "faction": "primary",
           "coordinates": [
-            35.195,
-            31.785
+            35.12,
+            31.79
           ],
           "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "is_harel",
-          "label": "Harel Bde",
-          "faction": "primary",
-          "coordinates": [
-            35.03,
-            31.8
-          ],
-          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -972,9 +908,22 @@
           "faction": "primary",
           "coordinates": [
             34.93,
-            32.06
+            32.03
           ],
-          "active_squares": 2,
+          "active_squares": 3,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
+        },
+        {
+          "id": "sy_all",
+          "label": "Syrian Army",
+          "faction": "tertiary",
+          "coordinates": [
+            35.95,
+            33.05
+          ],
+          "active_squares": 12,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -998,7 +947,7 @@
         35.8,
         32.4
       ],
-      "narration_text": "At a quarter to eight on Monday, the fifth of June, Israel's air force struck. Nearly two hundred jets, all but twelve of its operational aircraft, flew out low, most of them over the Mediterranean, under Egyptian radar, and hit Egypt's airfields at the same moment, from Bir Gifgafa in Sinai to Kibrit by the canal.",
+      "narration_text": "At a quarter to eight on Monday, the fifth of June, Israel's air force struck. All but twelve of its nearly two hundred operational jets flew out low, most of them over the Mediterranean, under Egyptian radar, and hit Egypt's airfields at the same moment, among them Bir Gifgafa in Sinai.",
       "bottom_card": {
         "type": "event",
         "header": "07:45: Operation Focus",
@@ -1010,138 +959,7 @@
       "mood": "battle",
       "hide_losses": true,
       "factions": [],
-      "corps": [
-        {
-          "id": "e7",
-          "label": "7th Infantry Div",
-          "faction": "tertiary",
-          "coordinates": [
-            34.21,
-            31.24
-          ],
-          "active_squares": 4,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "e20",
-          "label": "20th PLA Div",
-          "faction": "tertiary",
-          "coordinates": [
-            34.43,
-            31.47
-          ],
-          "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "e2",
-          "label": "2nd Infantry Div",
-          "faction": "tertiary",
-          "coordinates": [
-            34.19,
-            30.86
-          ],
-          "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "e3",
-          "label": "3rd Infantry Div",
-          "faction": "tertiary",
-          "coordinates": [
-            33.8,
-            30.68
-          ],
-          "active_squares": 3,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "e4",
-          "label": "4th Armored Div",
-          "faction": "tertiary",
-          "coordinates": [
-            33.25,
-            30.48
-          ],
-          "active_squares": 4,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "e6",
-          "label": "6th Mech Div & Shazli Force",
-          "faction": "tertiary",
-          "coordinates": [
-            34.05,
-            30.18
-          ],
-          "active_squares": 5,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "tal",
-          "label": "Tal: 84th Armored Div",
-          "faction": "primary",
-          "coordinates": [
-            34.4,
-            31.36
-          ],
-          "active_squares": 6,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "yoffe",
-          "label": "Yoffe: 31st Div",
-          "faction": "primary",
-          "coordinates": [
-            34.47,
-            31.05
-          ],
-          "active_squares": 5,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "sharon",
-          "label": "Sharon: 38th Div",
-          "faction": "primary",
-          "coordinates": [
-            34.5,
-            30.88
-          ],
-          "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "m8",
-          "label": "8th Armored Bde",
-          "faction": "primary",
-          "coordinates": [
-            34.56,
-            30.24
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        }
-      ],
+      "corps": [],
       "vectors": [
         {
           "faction": "primary",
@@ -1166,30 +984,6 @@
           "curve": 0.0,
           "icon": "jet",
           "salvo": 3
-        },
-        {
-          "faction": "primary",
-          "coordinates": [
-            [
-              34.7272,
-              31.7625
-            ],
-            [
-              34.15,
-              32.0
-            ],
-            [
-              32.85,
-              31.7
-            ],
-            [
-              32.49,
-              30.2458
-            ]
-          ],
-          "curve": 0.0,
-          "icon": "jet",
-          "salvo": 3
         }
       ],
       "markers": [
@@ -1197,12 +991,6 @@
           "coordinates": [
             33.1542,
             30.4072
-          ]
-        },
-        {
-          "coordinates": [
-            32.49,
-            30.2458
           ]
         }
       ],
@@ -1280,7 +1068,7 @@
             34.19,
             30.86
           ],
-          "active_squares": 2,
+          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -1306,7 +1094,7 @@
             33.25,
             30.48
           ],
-          "active_squares": 4,
+          "active_squares": 5,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -1392,7 +1180,6 @@
           ],
           "curve": 0.1,
           "icon": "tank",
-          "label": "Tal",
           "route": true
         },
         {
@@ -1407,8 +1194,7 @@
               31.02
             ]
           ],
-          "curve": -0.08,
-          "label": "Yoffe"
+          "curve": -0.08
         },
         {
           "faction": "primary",
@@ -1422,8 +1208,7 @@
               30.85
             ]
           ],
-          "curve": 0.06,
-          "label": "Sharon"
+          "curve": 0.06
         }
       ],
       "markers": [],
@@ -1446,7 +1231,7 @@
         35.8,
         32.4
       ],
-      "narration_text": "At half past nine a second wave went in. Most of Egypt's air force was destroyed on the ground, its runways cratered. Israel later called its first strike pre-emptive; the Arab states saw it as unjustified aggression, and historians still disagree.",
+      "narration_text": "At half past nine a second wave went in. Most of Egypt's air force was destroyed on the ground, its runways cratered. Israel later acknowledged it had struck first and called it a pre-emptive move; the Arab view was that it was unjustified. Historians still disagree: some call it a preventive war, others a war of aggression.",
       "bottom_card": {
         "type": "event",
         "header": "09:30: the second wave",
@@ -1456,188 +1241,8 @@
       "mood": "battle",
       "hide_losses": true,
       "factions": [],
-      "corps": [
-        {
-          "id": "e7",
-          "label": "7th Infantry Div",
-          "faction": "tertiary",
-          "coordinates": [
-            34.21,
-            31.24
-          ],
-          "active_squares": 4,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "e20",
-          "label": "20th PLA Div",
-          "faction": "tertiary",
-          "coordinates": [
-            34.43,
-            31.47
-          ],
-          "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "e2",
-          "label": "2nd Infantry Div",
-          "faction": "tertiary",
-          "coordinates": [
-            34.19,
-            30.86
-          ],
-          "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "e3",
-          "label": "3rd Infantry Div",
-          "faction": "tertiary",
-          "coordinates": [
-            33.8,
-            30.68
-          ],
-          "active_squares": 3,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "e4",
-          "label": "4th Armored Div",
-          "faction": "tertiary",
-          "coordinates": [
-            33.25,
-            30.48
-          ],
-          "active_squares": 4,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "e6",
-          "label": "6th Mech Div & Shazli Force",
-          "faction": "tertiary",
-          "coordinates": [
-            34.05,
-            30.18
-          ],
-          "active_squares": 5,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "tal",
-          "label": "Tal: 84th Armored Div",
-          "faction": "primary",
-          "coordinates": [
-            34.27,
-            31.29
-          ],
-          "active_squares": 6,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "yoffe",
-          "label": "Yoffe: 31st Div",
-          "faction": "primary",
-          "coordinates": [
-            34.3,
-            31.03
-          ],
-          "active_squares": 5,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "sharon",
-          "label": "Sharon: 38th Div",
-          "faction": "primary",
-          "coordinates": [
-            34.36,
-            30.86
-          ],
-          "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "m8",
-          "label": "8th Armored Bde",
-          "faction": "primary",
-          "coordinates": [
-            34.56,
-            30.24
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        }
-      ],
-      "vectors": [
-        {
-          "faction": "primary",
-          "coordinates": [
-            [
-              34.7272,
-              31.7625
-            ],
-            [
-              34.15,
-              32.0
-            ],
-            [
-              33.2,
-              31.62
-            ],
-            [
-              33.1542,
-              30.4072
-            ]
-          ],
-          "curve": 0.0,
-          "icon": "jet",
-          "salvo": 2
-        },
-        {
-          "faction": "primary",
-          "coordinates": [
-            [
-              34.7272,
-              31.7625
-            ],
-            [
-              34.15,
-              32.0
-            ],
-            [
-              32.85,
-              31.7
-            ],
-            [
-              32.49,
-              30.2458
-            ]
-          ],
-          "curve": 0.0,
-          "icon": "jet",
-          "salvo": 2
-        }
-      ],
+      "corps": [],
+      "vectors": [],
       "markers": [
         {
           "coordinates": [
@@ -1652,7 +1257,16 @@
           ]
         }
       ],
-      "callouts": [],
+      "callouts": [
+        {
+          "text": "Kibrit",
+          "coordinates": [
+            32.49,
+            30.2458
+          ],
+          "detail": "air base, struck in 1967"
+        }
+      ],
       "beat_id": 6
     },
     {
@@ -1663,7 +1277,7 @@
         36.75,
         32.75
       ],
-      "narration_text": "On the Jordanian front, Cairo told Jordan's Egyptian commander, General Abdul Munim Riad, that the battle was going well. At ten, Jordanian guns opened fire on the suburbs of Tel Aviv and an Israeli air base. Israel asked King Hussein, through the UN, to stay out. His reply: the die was cast. At a quarter past eleven, about six thousand shells fell on West Jerusalem, across the armistice line of 1949.",
+      "narration_text": "On the Jordanian front, shortly before nine, Field Marshal Amer cabled Jordan's Egyptian commander, General Abdul Munim Riad, claiming success and ordering him to attack. At ten, Jordanian guns opened fire on the suburbs of Tel Aviv and an Israeli air base. Israel's prime minister sent King Hussein a message through the UN. His reply: the die was cast. At a quarter past eleven, about six thousand shells fell on West Jerusalem, across the armistice line of 1949.",
       "bottom_card": {
         "type": "event",
         "header": "11:15: Jerusalem shelled",
@@ -1678,13 +1292,13 @@
       "corps": [
         {
           "id": "jo_jer",
-          "label": "Jordanian Army, Jerusalem",
+          "label": "Jordanian Army, Jerusalem–Hebron",
           "faction": "tertiary",
           "coordinates": [
-            35.255,
-            31.8
+            35.32,
+            31.74
           ],
-          "active_squares": 2,
+          "active_squares": 4,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -1703,38 +1317,12 @@
           "lost_sickness_squares": 0
         },
         {
-          "id": "jo_c",
-          "label": "Jordanian Army, Latrun–Ramallah",
-          "faction": "tertiary",
-          "coordinates": [
-            35.1,
-            31.9
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "jo_s",
-          "label": "Jordanian Army, Hebron",
-          "faction": "tertiary",
-          "coordinates": [
-            35.1,
-            31.55
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
           "id": "jo_arm",
           "label": "Armored brigades",
           "faction": "tertiary",
           "coordinates": [
-            35.47,
-            31.98
+            35.5,
+            32.05
           ],
           "active_squares": 2,
           "garrison_squares": 0,
@@ -1746,23 +1334,10 @@
           "label": "Jerusalem Bde & paratroopers",
           "faction": "primary",
           "coordinates": [
-            35.195,
-            31.785
+            35.12,
+            31.79
           ],
           "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "is_harel",
-          "label": "Harel Bde",
-          "faction": "primary",
-          "coordinates": [
-            35.03,
-            31.8
-          ],
-          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -1786,9 +1361,9 @@
           "faction": "primary",
           "coordinates": [
             34.93,
-            32.06
+            32.03
           ],
-          "active_squares": 2,
+          "active_squares": 3,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -4046,11 +3621,11 @@
         38.0,
         33.7
       ],
-      "narration_text": "Shortly before half past twelve, Israeli jets struck Jordan's air bases and destroyed all twenty-one of its Hunter fighters. That evening they struck Syria's airfields. By the end of the first day, the air forces of Egypt and Jordan, and much of Syria's, had been destroyed, most of their planes on the ground.",
+      "narration_text": "Shortly before half past twelve, Israeli jets struck Jordan's air bases and destroyed its Hunter fighters, most of them on the ground. That evening they struck Syria's airfields. By the end of the first day, the air forces of Egypt and Jordan, and much of Syria's, had been destroyed, most of their planes on the ground.",
       "bottom_card": {
         "type": "event",
         "header": "Day 1: the air war",
-        "body": "Jordan loses all 21 Hunters; Syria about two-thirds of its air force"
+        "body": "Jordan's Hunters destroyed; Syria loses about two-thirds of its air force"
       },
       "sfx_cues": [
         "cannon_salvo"
@@ -4061,13 +3636,13 @@
       "corps": [
         {
           "id": "jo_jer",
-          "label": "Jordanian Army, Jerusalem",
+          "label": "Jordanian Army, Jerusalem–Hebron",
           "faction": "tertiary",
           "coordinates": [
-            35.255,
-            31.8
+            35.32,
+            31.74
           ],
-          "active_squares": 2,
+          "active_squares": 4,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -4086,38 +3661,12 @@
           "lost_sickness_squares": 0
         },
         {
-          "id": "jo_c",
-          "label": "Jordanian Army, Latrun–Ramallah",
-          "faction": "tertiary",
-          "coordinates": [
-            35.1,
-            31.9
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "jo_s",
-          "label": "Jordanian Army, Hebron",
-          "faction": "tertiary",
-          "coordinates": [
-            35.1,
-            31.55
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
           "id": "jo_arm",
           "label": "Armored brigades",
           "faction": "tertiary",
           "coordinates": [
-            35.47,
-            31.98
+            35.5,
+            32.05
           ],
           "active_squares": 2,
           "garrison_squares": 0,
@@ -4129,23 +3678,10 @@
           "label": "Jerusalem Bde & paratroopers",
           "faction": "primary",
           "coordinates": [
-            35.195,
-            31.785
+            35.12,
+            31.79
           ],
           "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "is_harel",
-          "label": "Harel Bde",
-          "faction": "primary",
-          "coordinates": [
-            35.03,
-            31.8
-          ],
-          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -4169,9 +3705,9 @@
           "faction": "primary",
           "coordinates": [
             34.93,
-            32.06
+            32.03
           ],
-          "active_squares": 2,
+          "active_squares": 3,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -4216,7 +3752,7 @@
       "beat_id": 8
     },
     {
-      "datetime": "1967-06-05T22:00",
+      "datetime": "1967-06-05T23:00",
       "camera_bbox": [
         33.1,
         30.55,
@@ -4270,7 +3806,7 @@
             34.19,
             30.86
           ],
-          "active_squares": 2,
+          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -4334,7 +3870,6 @@
           ],
           "curve": 0.05,
           "icon": "tank",
-          "label": "Tal",
           "route": true
         },
         {
@@ -4349,8 +3884,7 @@
               30.8389
             ]
           ],
-          "curve": 0.1,
-          "label": "Sharon"
+          "curve": 0.1
         },
         {
           "faction": "primary",
@@ -4422,8 +3956,8 @@
           "label": "Jerusalem Bde & paratroopers",
           "faction": "primary",
           "coordinates": [
-            35.195,
-            31.785
+            35.2,
+            31.788
           ],
           "active_squares": 2,
           "garrison_squares": 0,
@@ -4432,7 +3966,7 @@
         },
         {
           "id": "jo_jer",
-          "label": "Jordanian Army, Jerusalem",
+          "label": "Jordanian Army, Jerusalem–Hebron",
           "faction": "tertiary",
           "coordinates": [
             35.255,
@@ -4505,11 +4039,11 @@
         35.1,
         31.65
       ],
-      "narration_text": "In Sinai, Tal's tanks took El Arish airfield at ten to eight and entered the town at eight. Around noon, Sharon's division held the road junction at Abu Ageila, on the central road across Sinai. The Gaza Strip was taken the same day.",
+      "narration_text": "In Sinai, Tal's tanks took El Arish airfield at ten to eight and entered the town at eight. Around noon, Sharon's division held the road junction at Abu Ageila, on the central road across Sinai. The Gaza Strip fell in the course of the day.",
       "bottom_card": {
         "type": "event",
         "header": "6 June: El Arish and Abu Ageila",
-        "body": "The Gaza Strip taken the same day"
+        "body": "The Gaza Strip taken during the day"
       },
       "sfx_cues": [],
       "mood": "battle",
@@ -4573,8 +4107,8 @@
           "label": "Yoffe: 31st Div",
           "faction": "primary",
           "coordinates": [
-            33.95,
-            30.98
+            34.08,
+            30.99
           ],
           "active_squares": 5,
           "garrison_squares": 0,
@@ -4593,6 +4127,19 @@
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
+        },
+        {
+          "id": "m8",
+          "label": "8th Armored Bde",
+          "faction": "primary",
+          "coordinates": [
+            34.4281,
+            30.1861
+          ],
+          "active_squares": 1,
+          "garrison_squares": 0,
+          "lost_battle_squares": 0,
+          "lost_sickness_squares": 0
         }
       ],
       "vectors": [
@@ -4608,8 +4155,7 @@
               30.8431
             ]
           ],
-          "curve": 0.0,
-          "label": "Sharon"
+          "curve": 0.0
         }
       ],
       "markers": [
@@ -4752,11 +4298,11 @@
         36.75,
         32.75
       ],
-      "narration_text": "At midday, General Riad reported to Nasser that the situation on the West Bank was rapidly deteriorating. The choices: a ceasefire imposed from outside, leaving the West Bank that night, or one more day of fighting and the loss of the whole Jordanian army.",
+      "narration_text": "At midday, General Riad reported to Nasser that the situation on the West Bank was rapidly deteriorating. After consulting King Hussein, he set out the choices: a ceasefire imposed from outside, leaving the West Bank that night, or one more day of fighting and the loss of the whole Jordanian army.",
       "bottom_card": {
         "type": "quote",
         "header": "Gen. Abdul Munim Riad · report to Nasser · 6 June 1967",
-        "body": "The situation on the West Bank is rapidly deteriorating. A concentrated attack has been launched on all axes.",
+        "body": "The situation on the West Bank is rapidly deteriorating. A concentrated attack has been launched on all axes, together with heavy fire, day and night.",
         "citation": "Mutawi 2002 p. 138, as cited by Wikipedia"
       },
       "sfx_cues": [],
@@ -4769,23 +4315,10 @@
           "label": "Jerusalem Bde & paratroopers",
           "faction": "primary",
           "coordinates": [
-            35.215,
-            31.8
+            35.17,
+            31.84
           ],
           "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "is_harel",
-          "label": "Harel Bde",
-          "faction": "primary",
-          "coordinates": [
-            35.17,
-            31.86
-          ],
-          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -4811,20 +4344,20 @@
             34.9814,
             31.8319
           ],
-          "active_squares": 2,
+          "active_squares": 3,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
         },
         {
           "id": "jo_jer",
-          "label": "Jordanian Army, Jerusalem",
+          "label": "Jordanian Army, Jerusalem–Hebron",
           "faction": "tertiary",
           "coordinates": [
-            35.27,
-            31.79
+            35.33,
+            31.72
           ],
-          "active_squares": 2,
+          "active_squares": 4,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -4834,36 +4367,10 @@
           "label": "Jordanian Army, north",
           "faction": "tertiary",
           "coordinates": [
-            35.28,
+            35.3,
             32.25
           ],
           "active_squares": 3,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "jo_c",
-          "label": "Jordanian Army, Latrun–Ramallah",
-          "faction": "tertiary",
-          "coordinates": [
-            35.25,
-            31.92
-          ],
-          "active_squares": 1,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "jo_s",
-          "label": "Jordanian Army, Hebron",
-          "faction": "tertiary",
-          "coordinates": [
-            35.1,
-            31.55
-          ],
-          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -4873,8 +4380,8 @@
           "label": "Armored brigades",
           "faction": "tertiary",
           "coordinates": [
-            35.47,
-            31.98
+            35.5,
+            32.05
           ],
           "active_squares": 2,
           "garrison_squares": 0,
@@ -4929,7 +4436,7 @@
             33.25,
             30.48
           ],
-          "active_squares": 4,
+          "active_squares": 5,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -5004,8 +4511,8 @@
           "label": "8th Armored Bde",
           "faction": "primary",
           "coordinates": [
-            34.56,
-            30.24
+            34.4281,
+            30.1861
           ],
           "active_squares": 1,
           "garrison_squares": 0,
@@ -5075,10 +4582,10 @@
         35.33,
         31.83
       ],
-      "narration_text": "On the seventh, told that a UN ceasefire was near, Moshe Dayan decided, without the cabinet's approval, to take the Old City. Paratroopers took the Augusta Victoria ridge and broke into the walled city, meeting little resistance. Over the army radio, their commander, Colonel Motta Gur, reported: The Temple Mount is in our hands.",
+      "narration_text": "On the seventh, told that a UN ceasefire was near, Moshe Dayan decided, without the cabinet's approval, to take the Old City. Paratroopers took the Augusta Victoria ridge and broke into the walled city, meeting little resistance. Over the army radio network, their commander, Colonel Motta Gur, reported: The Temple Mount is in our hands.",
       "bottom_card": {
         "type": "quote",
-        "header": "Col. Mordechai Gur · over the army radio · 7 June 1967",
+        "header": "Col. Mordechai Gur · over the army radio network · 7 June 1967",
         "body": "The Temple Mount is in our hands!",
         "citation": "Recorded on the army radio network; Wikipedia, \"Mordechai Gur\""
       },
@@ -5102,7 +4609,7 @@
         },
         {
           "id": "jo_jer",
-          "label": "Jordanian Army, Jerusalem",
+          "label": "Jordanian Army, Jerusalem–Hebron",
           "faction": "tertiary",
           "coordinates": [
             35.29,
@@ -5485,7 +4992,7 @@
         35.2,
         28.45
       ],
-      "narration_text": "Far to the south, Israeli missile boats fired on Sharm el-Sheikh before dawn; the town, largely abandoned the day before, was taken that morning. At a quarter past twelve, Dayan declared the Straits of Tiran open to all ships.",
+      "narration_text": "Far to the south, Israeli missile boats fired on Sharm el-Sheikh at dawn; the town, largely abandoned the day before, was taken that morning. At a quarter past twelve, Dayan declared the Straits of Tiran open to all ships.",
       "bottom_card": {
         "type": "event",
         "header": "12:15: the Straits of Tiran",
@@ -5565,7 +5072,7 @@
         36.75,
         32.75
       ],
-      "narration_text": "On the West Bank, Israeli forces took Bethlehem and Hebron, and by three in the afternoon, Nablus. Israeli sappers blew up the bridges over the Jordan River. By evening Israel held almost all of the West Bank, and Jordan's army had withdrawn across the river.",
+      "narration_text": "On the West Bank, Israeli forces took Bethlehem, Nablus by three in the afternoon, and Hebron. Israeli sappers blew up the Abdullah and Allenby bridges over the Jordan River. By evening Israel held almost all of the West Bank, and Jordan's army had withdrawn across the river.",
       "bottom_card": {
         "type": "event",
         "header": "7 June: the West Bank",
@@ -5585,19 +5092,6 @@
             31.7044
           ],
           "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "is_harel",
-          "label": "Harel Bde",
-          "faction": "primary",
-          "coordinates": [
-            35.25,
-            31.92
-          ],
-          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -5623,7 +5117,7 @@
             35.1,
             31.56
           ],
-          "active_squares": 2,
+          "active_squares": 3,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -5668,8 +5162,7 @@
               32.2211
             ]
           ],
-          "curve": 0.05,
-          "label": "Peled"
+          "curve": 0.05
         },
         {
           "faction": "primary",
@@ -5689,29 +5182,37 @@
           "faction": "tertiary",
           "coordinates": [
             [
-              35.4,
-              32.05
+              35.36,
+              32.1
+            ],
+            [
+              35.5353,
+              32.1028
             ],
             [
               35.72,
-              32.02
+              32.08
             ]
           ],
-          "curve": 0.05
+          "curve": 0.0
         },
         {
           "faction": "tertiary",
           "coordinates": [
             [
-              35.4,
-              31.8
+              35.36,
+              31.84
+            ],
+            [
+              35.5408,
+              31.8742
             ],
             [
               35.72,
-              31.88
+              31.89
             ]
           ],
-          "curve": -0.05
+          "curve": 0.0
         }
       ],
       "markers": [
@@ -9067,8 +8568,7 @@
               30.2167
             ]
           ],
-          "curve": 0.05,
-          "label": "Tal & Yoffe"
+          "curve": 0.05
         },
         {
           "faction": "primary",
@@ -9087,7 +8587,6 @@
             ]
           ],
           "curve": 0.05,
-          "label": "Sharon",
           "route": true
         },
         {
@@ -9140,10 +8639,10 @@
         34.3,
         31.75
       ],
-      "narration_text": "At twenty-five to three that afternoon, off the coast of Sinai, Israeli jets and torpedo boats attacked the USS Liberty, an American intelligence ship. Thirty-four of its crew were killed and a hundred and seventy-one wounded. Israel called it a case of mistaken identity, and the US government accepted that; some American officials and survivors have always maintained it was deliberate.",
+      "narration_text": "Shortly after two that afternoon, off the coast of Sinai, Israeli jets attacked the USS Liberty, an American intelligence ship; at twenty-five to three, a torpedo from an Israeli boat hit it. Thirty-four of its crew were killed and a hundred and seventy-one wounded. Israel and the US government concluded it was a case of mistaken identity; some American officials and survivors maintain it was deliberate.",
       "bottom_card": {
         "type": "event",
-        "header": "14:35: USS Liberty",
+        "header": "14:35: torpedo hits USS Liberty",
         "body": "34 crew killed, 171 wounded"
       },
       "sfx_cues": [],
@@ -9243,8 +8742,8 @@
           "label": "Tal: 84th Armored Div",
           "faction": "primary",
           "coordinates": [
-            32.45,
-            30.85
+            32.58,
+            30.95
           ],
           "active_squares": 6,
           "garrison_squares": 0,
@@ -9256,8 +8755,8 @@
           "label": "Yoffe: 31st Div",
           "faction": "primary",
           "coordinates": [
-            32.48,
-            30.5
+            32.66,
+            30.47
           ],
           "active_squares": 5,
           "garrison_squares": 0,
@@ -9269,23 +8768,10 @@
           "label": "Sharon: 38th Div",
           "faction": "primary",
           "coordinates": [
-            32.95,
+            33.02,
             30.02
           ],
           "active_squares": 2,
-          "garrison_squares": 0,
-          "lost_battle_squares": 0,
-          "lost_sickness_squares": 0
-        },
-        {
-          "id": "m8",
-          "label": "8th Armored Bde",
-          "faction": "primary",
-          "coordinates": [
-            32.7056,
-            29.5917
-          ],
-          "active_squares": 1,
           "garrison_squares": 0,
           "lost_battle_squares": 0,
           "lost_sickness_squares": 0
@@ -9300,12 +8786,15 @@
               31.1321
             ],
             [
-              32.3125,
-              30.8556
+              33.2,
+              30.95
+            ],
+            [
+              32.34,
+              30.86
             ]
           ],
-          "curve": 0.05,
-          "label": "Tal",
+          "curve": 0.0,
           "route": true
         },
         {
@@ -11577,7 +11066,7 @@
         "type": "quote",
         "header": "Moshe Dayan · by telephone to Gen. David Elazar · 9 June 1967",
         "body": "Can you attack? Then attack.",
-        "citation": "Wikipedia, \"Battle of Tel Faher\" (the call is timed 06:00 or 07:00)"
+        "citation": "Wikipedia, \"Battle of Tel Faher\" (06:00); \"Six-Day War\" times the order 07:00"
       },
       "sfx_cues": [],
       "mood": "battle",
@@ -11651,7 +11140,7 @@
         },
         {
           "id": "is_no",
-          "label": "Northern Command",
+          "label": "Other Israeli brigades",
           "faction": "primary",
           "coordinates": [
             35.61,
@@ -11726,7 +11215,7 @@
         35.95,
         33.29
       ],
-      "narration_text": "After hours of air strikes, the 8th Armored Brigade began to climb the escarpment from Givat HaEm, with bulldozers clearing the way under fire; five of the eight were hit. Behind them, the Golani Brigade attacked Tel Faher, one of Syria's most fortified positions.",
+      "narration_text": "After hours of air strikes, the 8th Armored Brigade began to climb the escarpment from Givat HaEm, with bulldozers clearing the way under fire; five of the eight were hit. Behind them, the Golani Brigade attacked Tel Faher, a position a Syrian officer later called one of their most fortified.",
       "bottom_card": {
         "type": "event",
         "header": "9 June: up the escarpment",
@@ -11792,7 +11281,6 @@
           ],
           "curve": 0.15,
           "icon": "tank",
-          "label": "8th Armored Bde",
           "route": true
         },
         {
@@ -11807,21 +11295,19 @@
               33.2244
             ]
           ],
-          "curve": -0.1,
-          "label": "Golani Bde"
+          "curve": -0.1
         }
       ],
       "markers": [],
-      "callouts": [],
-      "stamp": {
-        "name": "Tel Faher",
-        "coordinates": [
-          35.6922,
-          33.2244
-        ],
-        "detail": "Syrian fortified position",
-        "approx": true
-      },
+      "callouts": [
+        {
+          "text": "Givat HaEm",
+          "coordinates": [
+            35.6586,
+            33.2117
+          ]
+        }
+      ],
       "locate": {
         "wide": [
           34.9,
@@ -11843,7 +11329,7 @@
         35.95,
         33.29
       ],
-      "narration_text": "The fight for Tel Faher lasted hours, much of it hand to hand: between thirty-one and thirty-four Israelis and sixty-two Syrians were killed. Albert Mandler, the Israeli tank commander, said later: the Syrians fought well and bloodied us.",
+      "narration_text": "The fight for Tel Faher lasted hours, much of it hand to hand: between thirty-one and thirty-four Israelis and sixty-two Syrians were killed. Albert Mandler, whose 8th Armored Brigade fought nearby, said later: the Syrians fought well and bloodied us.",
       "bottom_card": {
         "type": "quote",
         "header": "Col. Albert Mandler · 8th Armored Brigade · later recollection",
@@ -11904,16 +11390,16 @@
           ]
         }
       ],
-      "callouts": [
-        {
-          "text": "Tel Faher",
-          "coordinates": [
-            35.6922,
-            33.2244
-          ],
-          "detail": "Israeli dead 31–34; Syrian dead 62"
-        }
-      ],
+      "callouts": [],
+      "stamp": {
+        "name": "Tel Faher",
+        "coordinates": [
+          35.6922,
+          33.2244
+        ],
+        "detail": "Syrian fortified position",
+        "approx": true
+      },
       "unit_label": "1 figure = 1 brigade",
       "hide_time": true,
       "tts_pause_before": 0.3,
@@ -11967,7 +11453,7 @@
         36.65,
         33.58
       ],
-      "narration_text": "Overnight, more Israeli brigades climbed onto the plateau; by dawn there were eight. Syrian units began blowing up their bunkers and pulling back. At a quarter to nine, Syrian radio announced that Quneitra had fallen. It had not. A Syrian brigade commander recalled: I retreated before I ever saw an enemy soldier.",
+      "narration_text": "Overnight, more Israeli brigades climbed onto the plateau; by dawn there were eight. Syrian units began blowing up their bunkers and pulling back. That morning, Syrian radio announced that Quneitra had fallen. It had not. A Syrian brigade commander recalled: I retreated before I ever saw an enemy soldier.",
       "bottom_card": {
         "type": "quote",
         "header": "Ibrahim Isma'il Khahya · Syrian 8th Brigade · later account",
@@ -12046,7 +11532,7 @@
         },
         {
           "id": "is_no",
-          "label": "Northern Command",
+          "label": "Other Israeli brigades",
           "faction": "primary",
           "coordinates": [
             35.66,
@@ -12091,6 +11577,7 @@
       "markers": [],
       "callouts": [],
       "unit_label": "1 figure = 1 brigade",
+      "hide_time": true,
       "beat_id": 24
     },
     {
@@ -12179,7 +11666,7 @@
         },
         {
           "id": "is_no",
-          "label": "Northern Command",
+          "label": "Other Israeli brigades",
           "faction": "primary",
           "coordinates": [
             35.76,
@@ -12206,7 +11693,6 @@
           ],
           "curve": 0.1,
           "icon": "tank",
-          "label": "8th Armored Bde",
           "route": true
         },
         {
@@ -12221,8 +11707,7 @@
               33.2486
             ]
           ],
-          "curve": 0.1,
-          "label": "Golani Bde"
+          "curve": 0.1
         }
       ],
       "markers": [],
@@ -12332,7 +11817,7 @@
         },
         {
           "id": "is_no",
-          "label": "Northern Command",
+          "label": "Other Israeli brigades",
           "faction": "primary",
           "coordinates": [
             35.76,
@@ -14742,7 +14227,7 @@
         39.6,
         34.0
       ],
-      "narration_text": "In six days, Israel had taken the Sinai Peninsula and the Gaza Strip from Egypt, the West Bank and East Jerusalem from Jordan, and the Golan Heights from Syria: about seventy thousand square kilometres.",
+      "narration_text": "In six days, Israel had taken the Sinai Peninsula from Egypt and the Gaza Strip, which Egypt held; the West Bank and East Jerusalem, held by Jordan; and the Golan Heights from Syria: about seventy thousand square kilometres.",
       "bottom_card": {
         "type": "event",
         "header": "11 June: ceasefire signed",
@@ -14767,7 +14252,7 @@
         39.6,
         34.0
       ],
-      "narration_text": "The cost, as the sources give it: between seven hundred and seventy-six and nine hundred and eighty-three Israelis killed. Egypt, between nine thousand eight hundred and fifteen thousand killed or missing. Jordan, about seven hundred killed; Syria, between one thousand and two and a half thousand. Between two hundred and eighty and three hundred and twenty-five thousand Palestinians were displaced, and between eighty and a hundred and ten thousand Syrians fled the Golan.",
+      "narration_text": "The cost, as the sources give it: between seven hundred and seventy-six and nine hundred and eighty-three Israelis killed. Egypt, between nine thousand eight hundred and fifteen thousand killed or missing. Jordan, about seven hundred killed; Syria, between one thousand and two and a half thousand. Between two hundred and eighty thousand and four hundred and thirteen thousand Palestinians were displaced, by different counts, and between eighty and a hundred and thirty thousand Syrians fled the Golan.",
       "bottom_card": {
         "type": "event",
         "header": "Killed, as the sources give it",
@@ -14794,7 +14279,7 @@
         39.6,
         34.0
       ],
-      "narration_text": "On the nineteenth of June, Israel's cabinet voted to offer Sinai and the Golan back in return for peace agreements. In September, the Arab summit at Khartoum answered: no peace, no recognition, no negotiation. In November, the UN's Resolution 242 called for withdrawal from territories occupied in the war. The lines drawn in those six days still shape the region today.",
+      "narration_text": "On the nineteenth of June, Israel's cabinet voted to offer Sinai and the Golan back in return for peace agreements. In September, the Arab summit at Khartoum adopted its resolution: no peace, no recognition, no negotiation. In November, the UN's Resolution 242 called for withdrawal from territories occupied in the war. The lines drawn in those six days still shape the region today.",
       "bottom_card": {
         "type": "event",
         "header": "22 November 1967: Resolution 242",

@@ -35,7 +35,7 @@ def main():
             continue
         for attempt in range(5):
             r = requests.get(API, params={"action": "query", "titles": title, "prop": "imageinfo", "format": "json",
-                                          "iiprop": "url|extmetadata|size", "iiurlwidth": 960}, headers=HEADERS, timeout=60)
+                                          "iiprop": "url|extmetadata|size", "iiurlwidth": 500}, headers=HEADERS, timeout=60)
             if r.status_code == 200 and r.text.startswith("{"):
                 break
             time.sleep(30 * (attempt + 1))
@@ -62,7 +62,7 @@ def main():
         print(f"{key}: {lic} {ii['width']}x{ii['height']} -> {path}")
         with open(lp, "w", encoding="utf-8") as f:
             json.dump(info, f, indent=1, ensure_ascii=False)
-        time.sleep(10)
+        time.sleep(60)
 
 
 if __name__ == "__main__":
