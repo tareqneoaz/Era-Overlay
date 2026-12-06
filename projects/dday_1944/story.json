@@ -71,7 +71,7 @@
         }
       ]
     },
-    "region_label": "NORMANDY · MODERN BORDERS",
+    "region_label": "NORMANDY \u00b7 MODERN BORDERS",
     "minimap_bbox": [
       -6.0,
       47.5,
@@ -87,16 +87,16 @@
     "sound_style": "punchy",
     "voice": "import",
     "loss_label": "KILLED, WOUNDED, MISSING OR CAPTURED",
-    "extra_credit": "Orne, Caen Canal, Merderet © OpenStreetMap contributors (ODbL)",
+    "extra_credit": "Orne, Caen Canal, Merderet \u00a9 OpenStreetMap contributors (ODbL)",
     "hook": {
-      "kicker": "6 June 1944 · Normandy",
+      "kicker": "6 June 1944 \u00b7 Normandy",
       "count_to": 156000,
       "count_label": "Allied soldiers landed by sea and air in one day",
       "line": "By midnight, Caen was still in German hands.",
       "narration": "More than a hundred and fifty-six thousand. That is how many Allied soldiers reached Normandy, by sea and by air, on a single day: the sixth of June, 1944. This is how that day unfolded, hour by hour."
     },
     "opening": {
-      "kicker": "6 June 1944 · Normandy",
+      "kicker": "6 June 1944 \u00b7 Normandy",
       "title": "D-DAY",
       "subtitle": "Hour by hour, from the decision to midnight"
     },
@@ -109,18 +109,18 @@
       "tagline": "History mapped on its real clock, layer by layer."
     },
     "pronunciations": {
-      "Sainte-Mère-Église": "Sant Mair Ay-gleez",
+      "Sainte-M\u00e8re-\u00c9glise": "Sant Mair Ay-gleez",
       "Ouistreham": "Wee-streh-am",
       "Caen": "Kahn",
       "Bayeux": "Bye-yuh",
       "Arromanches": "Arro-monsh",
       "Courseulles": "Coor-sull",
-      "Bernières": "Bair-nyair",
+      "Berni\u00e8res": "Bair-nyair",
       "Merville": "Mair-veel",
       "Pointe du Hoc": "Pwant doo Ock",
-      "Bény-sur-Mer": "Bay-nee soor Mair"
+      "B\u00e9ny-sur-Mer": "Bay-nee soor Mair"
     },
-    "loss_note": "Times are British Double Summer Time (UTC+2), as the sources give them; several are approximate and sources differ by 5-60 minutes (e.g. Sainte-Mère-Église 04:30 or 05:00; the 21st Panzer attack 16:00 or 17:00; the commandos at the bridges between 12:00 and 13:53). Allied casualties on 6 June: at least 10,000 killed, wounded, missing or captured, of whom 4,414 confirmed dead (Wikipedia, citing Whitmarsh 2009); German casualties 4,000-9,000 (estimate); French civilians on 6-7 June about 3,000 (estimate). Beach figures differ by source (Omaha from about 2,000 to over 6,000; Gold 1,000-1,100), so the film shows no running casualty counter. Soldier figures: 1 figure = about 2,000 men, rounded; the Juno strength is the division's, not a landed total. Arrows show directions, not exact routes; the transport areas offshore, the fleet's assembly point, the ships, aircraft, landing craft and tanks are placed illustratively, and the parachute drops show the scattering schematically. Symbols show the kind of craft, not numbers or real size. Map: modern coastline and borders (Natural Earth); satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2025). The clock times of the 4 June meeting (evening) and the 5 June note (afternoon) are approximate. US airborne drop times follow the USAF official history as summarised by Wikipedia (101st from 00:48, 82nd from 01:51); other accounts give about 01:30 and 02:30. Sources also differ on the bombardment start (05:30-06:00), Sword H-hour (07:25 or 07:30), Juno H-hour (07:35-07:55), the fleet (6,939 or 7,016 vessels), the Merville force (150 or 160), the men on the Omaha bluffs by mid-morning (about 600), the Mallard gliders (220 or 250) and whether the 21st Panzer reached the coast. Each beach's figures show the total landed by midnight from the moment it lands, not the numbers ashore at that hour; at midnight the formations are grouped by beachhead. Unit blocks are placed approximately; places are at Wikipedia coordinates. The Orne, the Caen Canal and the Merderet are traced from OpenStreetMap (© OpenStreetMap contributors, ODbL), modern courses. Portraits: public-domain photographs via Wikimedia Commons (US Army; Imperial War Museum / Crown copyright expired), cropped; the photos of Rudder and Taylor were taken after 1944.",
+    "loss_note": "Times are British Double Summer Time (UTC+2), as the sources give them; several are approximate and sources differ by 5-60 minutes (e.g. Sainte-M\u00e8re-\u00c9glise 04:30 or 05:00; the 21st Panzer attack 16:00 or 17:00; the commandos at the bridges between 12:00 and 13:53). Allied casualties on 6 June: at least 10,000 killed, wounded, missing or captured, of whom 4,414 confirmed dead (Wikipedia, citing Whitmarsh 2009); German casualties 4,000-9,000 (estimate); French civilians on 6-7 June about 3,000 (estimate). Beach figures differ by source (Omaha from about 2,000 to over 6,000; Gold 1,000-1,100), so the film shows no running casualty counter. Soldier figures: 1 figure = about 2,000 men, rounded; the Juno strength is the division's, not a landed total. Arrows show directions, not exact routes; the transport areas offshore, the fleet's assembly point, the ships, aircraft, landing craft and tanks are placed illustratively, and the parachute drops show the scattering schematically. Symbols show the kind of craft, not numbers or real size. Map: modern coastline and borders (Natural Earth); satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2025). The clock times of the 4 June meeting (evening) and the 5 June note (afternoon) are approximate. US airborne drop times follow the USAF official history as summarised by Wikipedia (101st from 00:48, 82nd from 01:51); other accounts give about 01:30 and 02:30. Sources also differ on the bombardment start (05:30-06:00), Sword H-hour (07:25 or 07:30), Juno H-hour (07:35-07:55), the fleet (6,939 or 7,016 vessels), the Merville force (150 or 160), the men on the Omaha bluffs by mid-morning (about 600), the Mallard gliders (220 or 250) and whether the 21st Panzer reached the coast. Each beach's figures show the total landed by midnight from the moment it lands, not the numbers ashore at that hour; at midnight the formations are grouped by beachhead. Unit blocks are placed approximately; places are at Wikipedia coordinates. The Orne, the Caen Canal and the Merderet are traced from OpenStreetMap (\u00a9 OpenStreetMap contributors, ODbL), modern courses. Portraits: public-domain photographs via Wikimedia Commons (US Army; Imperial War Museum / Crown copyright expired), cropped; the photos of Rudder and Taylor were taken after 1944.",
     "youtube": {
       "titles": [
         "D-Day, Hour by Hour | Satellite Battle Map (6 June 1944)",
@@ -178,14 +178,14 @@
       "chapter_outro": "Your turn",
       "description_body": "Places are shown at their Wikipedia coordinates; arrows show directions, not exact routes, and ships, aircraft, landing craft and tanks are placed illustratively. Soldier figures: 1 figure = about 2,000 men. Casualty counts differ between sources, so the film shows no running casualty counter and gives ranges where sources disagree; notes and sources are listed below.",
       "sources": [
-        "Wikipedia: \"Normandy landings\", \"Utah Beach\", \"Omaha Beach\", \"Gold Beach\", \"Juno Beach\", \"Sword Beach\", \"Operation Tonga\", \"American airborne landings in Normandy\", \"Capture of the Caen Canal and Orne River bridges\", \"Pointe du Hoc\", \"Merville Gun Battery\", \"Sainte-Mère-Église\", \"Operation Overlord\", \"June 6, 1944, order of the day\", \"Dwight D. Eisenhower\", \"James Stagg\", \"Southwick House\" and related articles (retrieved 5 December 2026)",
+        "Wikipedia: \"Normandy landings\", \"Utah Beach\", \"Omaha Beach\", \"Gold Beach\", \"Juno Beach\", \"Sword Beach\", \"Operation Tonga\", \"American airborne landings in Normandy\", \"Capture of the Caen Canal and Orne River bridges\", \"Pointe du Hoc\", \"Merville Gun Battery\", \"Sainte-M\u00e8re-\u00c9glise\", \"Operation Overlord\", \"June 6, 1944, order of the day\", \"Dwight D. Eisenhower\", \"James Stagg\", \"Southwick House\" and related articles (retrieved 5 December 2026)",
         "L. F. Ellis, Victory in the West, Vol. I (HMSO, 1962), as cited by Wikipedia",
         "Andrew Whitmarsh, D-Day in Photographs (2009), as cited by Wikipedia (4,414 Allied dead)",
         "Antony Beevor, D-Day (2009), as cited by Wikipedia (Juno casualties)",
         "Satellite imagery: NASA GIBS (public domain); contains modified Copernicus Sentinel data 2025",
         "Map data: Natural Earth",
         "Portraits: public-domain photographs via Wikimedia Commons (US Army; Imperial War Museum, Crown copyright expired)",
-        "Orne, Caen Canal and Merderet: © OpenStreetMap contributors (ODbL)"
+        "Orne, Caen Canal and Merderet: \u00a9 OpenStreetMap contributors (ODbL)"
       ],
       "hashtags": [
         "#DDay",
@@ -216,7 +216,9 @@
       "pinned_comment": "Every event sits on the clock the sources give; where they differ, the description says so. Ships, aircraft and unit blocks are placed approximately. Which moment of D-Day matters most to you: Pegasus Bridge, the bluffs at Omaha, or the Canadians' push toward Caen?",
       "category": "Education",
       "playlist": "Battles hour by hour"
-    }
+    },
+    "hook_vo": "projects/dday_1944/audio/vo/hook.mp3",
+    "hook_sec": 16.93
   },
   "settlements": [
     {
@@ -261,7 +263,7 @@
       "max_view": 1.6
     },
     {
-      "name": "Saint-Lô",
+      "name": "Saint-L\u00f4",
       "coordinates": [
         -1.09,
         49.12
@@ -435,7 +437,10 @@
         "name": "James Stagg",
         "role": "Group Captain, chief meteorologist, SHAEF"
       },
-      "beat_id": 1
+      "beat_id": 1,
+      "tts_input": "On the evening of the fourth of June, at Southwick House near Portsmouth, the chief weather officer, Group Captain James Stagg, told General Eisenhower that a short break in the storm would come. The next suitable tides were two weeks away. After much discussion, Eisenhower chose the sixth of June; he gave the final order the next morning.",
+      "duration_sec": 21.3,
+      "vo_file": "projects/dday_1944/audio/vo/beat_001.mp3"
     },
     {
       "datetime": "1944-06-05T16:00",
@@ -448,7 +453,7 @@
       "narration_text": "On the fifth, an Order of the Day went out to one hundred and seventy-five thousand men. That afternoon, Eisenhower also wrote a note in pencil, in case the landings failed. It was never needed. It ended: if any blame or fault attaches to the attempt, it is mine alone.",
       "bottom_card": {
         "type": "quote",
-        "header": "Eisenhower · note written in pencil · 5 June 1944",
+        "header": "Eisenhower \u00b7 note written in pencil \u00b7 5 June 1944",
         "body": "If any blame or fault attaches to the attempt, it is mine alone.",
         "citation": "\"In case of failure\" note, never issued; Eisenhower Presidential Library"
       },
@@ -464,9 +469,12 @@
       "portrait": {
         "img": "projects/dday_1944/portraits/eisenhower.jpg",
         "name": "Dwight D. Eisenhower",
-        "role": "General · with the 101st Airborne, 5 June 1944"
+        "role": "General \u00b7 with the 101st Airborne, 5 June 1944"
       },
-      "beat_id": 2
+      "beat_id": 2,
+      "tts_input": "On the fifth, an Order of the Day went out to one hundred and seventy-five thousand men. That afternoon, Eisenhower also wrote a note in pencil, in case the landings failed. It was never needed. It ended: if any blame or fault attaches to the attempt, it is mine alone.",
+      "duration_sec": 20.02,
+      "vo_file": "projects/dday_1944/audio/vo/beat_002.mp3"
     },
     {
       "datetime": "1944-06-05T22:30",
@@ -580,7 +588,10 @@
           "drift": 25
         }
       ],
-      "beat_id": 3
+      "beat_id": 3,
+      "tts_input": "By that night the fleet was at sea: nearly seven thousand vessels, from warships to landing craft, gathering south-east of the Isle of Wight before turning south for Normandy. At half past ten, the first American troop carriers took off.",
+      "duration_sec": 16.39,
+      "vo_file": "projects/dday_1944/audio/vo/beat_003.mp3"
     },
     {
       "datetime": "1944-06-06T00:16",
@@ -956,7 +967,10 @@
           49.2422
         ]
       },
-      "beat_id": 4
+      "beat_id": 4,
+      "tts_input": "Sixteen minutes after midnight, the first glider landed beside the bridge over the Kahn Canal. Major John Howard's men took it, and the bridge over the Orne, within fifteen minutes. It was the first Allied action of D-Day.",
+      "duration_sec": 15.08,
+      "vo_file": "projects/dday_1944/audio/vo/beat_004.mp3"
     },
     {
       "datetime": "1944-06-06T00:50",
@@ -1035,7 +1049,10 @@
           "count": 40
         }
       ],
-      "beat_id": 5
+      "beat_id": 5,
+      "tts_input": "Behind them, the main body of the British Sixth Airborne Division jumped east of the Orne, to hold the invasion's left flank. By the next day, about eight and a half thousand men of the division had come in.",
+      "duration_sec": 13.28,
+      "vo_file": "projects/dday_1944/audio/vo/beat_005.mp3"
     },
     {
       "datetime": "1944-06-06T01:00",
@@ -1135,7 +1152,10 @@
           49.66
         ]
       },
-      "beat_id": 6
+      "beat_id": 6,
+      "tts_input": "Seventy kilometres to the west, American paratroopers of the hundred-and-first Airborne were jumping behind Utah Beach: almost seven thousand men from over four hundred transport planes. Cloud and anti-aircraft fire scattered them across the countryside.",
+      "duration_sec": 17.04,
+      "vo_file": "projects/dday_1944/audio/vo/beat_006.mp3"
     },
     {
       "datetime": "1944-06-06T01:51",
@@ -1145,7 +1165,7 @@
         -1.1,
         49.5
       ],
-      "narration_text": "Then the eighty-second Airborne, around Sainte-Mère-Église and the Merderet river. During the night, paratroopers killed the commander of the German 91st Division, returning to his headquarters.",
+      "narration_text": "Then the eighty-second Airborne, around Sainte-M\u00e8re-\u00c9glise and the Merderet river. During the night, paratroopers killed the commander of the German 91st Division, returning to his headquarters.",
       "bottom_card": {
         "type": "event",
         "header": "82nd Airborne drops",
@@ -1708,7 +1728,10 @@
         "kind": "river",
         "start": 1.5
       },
-      "beat_id": 7
+      "beat_id": 7,
+      "tts_input": "Then the eighty-second Airborne, around Sant Mair Ay-gleez and the Merderet river. During the night, paratroopers killed the commander of the German 91st Division, returning to his headquarters.",
+      "duration_sec": 12.1,
+      "vo_file": "projects/dday_1944/audio/vo/beat_007.mp3"
     },
     {
       "datetime": "1944-06-06T04:30",
@@ -1781,7 +1804,10 @@
           49.42
         ]
       },
-      "beat_id": 8
+      "beat_id": 8,
+      "tts_input": "At half past four, Lieutenant-Colonel Terence Otway's 9th Parachute Battalion stormed the Mair-veel battery, whose guns covered Sword Beach. Of the hundred and fifty to hundred and sixty men who reached it, seventy-five were killed or wounded. The guns were put out of action.",
+      "duration_sec": 17.46,
+      "vo_file": "projects/dday_1944/audio/vo/beat_008.mp3"
     },
     {
       "datetime": "1944-06-06T04:45",
@@ -1791,10 +1817,10 @@
         -1.1,
         49.5
       ],
-      "narration_text": "Around the same time, men of the eighty-second took Sainte-Mère-Église, by some accounts at half past four, by others at five. It was one of the first French towns freed that day.",
+      "narration_text": "Around the same time, men of the eighty-second took Sainte-M\u00e8re-\u00c9glise, by some accounts at half past four, by others at five. It was one of the first French towns freed that day.",
       "bottom_card": {
         "type": "event",
-        "header": "Sainte-Mère-Église",
+        "header": "Sainte-M\u00e8re-\u00c9glise",
         "body": "Taken before dawn by the 505th Parachute Infantry"
       },
       "sfx_cues": [],
@@ -1866,7 +1892,7 @@
       ],
       "callouts": [],
       "stamp": {
-        "name": "Sainte-Mère-Église",
+        "name": "Sainte-M\u00e8re-\u00c9glise",
         "coordinates": [
           -1.3181,
           49.4089
@@ -1880,7 +1906,10 @@
           49.66
         ]
       },
-      "beat_id": 9
+      "beat_id": 9,
+      "tts_input": "Around the same time, men of the eighty-second took Sant Mair Ay-gleez, by some accounts at half past four, by others at five. It was one of the first French towns freed that day.",
+      "duration_sec": 12.18,
+      "vo_file": "projects/dday_1944/audio/vo/beat_009.mp3"
     },
     {
       "datetime": "1944-06-06T05:30",
@@ -2089,7 +2118,10 @@
           "drift": 6
         }
       ],
-      "beat_id": 10
+      "beat_id": 10,
+      "tts_input": "From half past five, the warships opened fire: five battleships, twenty cruisers and sixty-five destroyers along eighty kilometres of coast. The Allies had more than nine thousand aircraft; the Luftwaffe had fewer than a thousand over Normandy.",
+      "duration_sec": 17.2,
+      "vo_file": "projects/dday_1944/audio/vo/beat_010.mp3"
     },
     {
       "datetime": "1944-06-06T06:15",
@@ -2185,7 +2217,10 @@
       ],
       "markers": [],
       "callouts": [],
-      "beat_id": 11
+      "beat_id": 11,
+      "tts_input": "Just after six, about three hundred American medium bombers struck the beach defences at Utah from below the cloud, and hit them hard. Over Omaha, the heavy bombers overshot: only three bombs fell near the beach.",
+      "duration_sec": 15.06,
+      "vo_file": "projects/dday_1944/audio/vo/beat_011.mp3"
     },
     {
       "datetime": "1944-06-06T06:30",
@@ -2198,8 +2233,8 @@
       "narration_text": "H-hour, half past six. At Utah, the current carried the first wave about two thousand yards south of its target, to a stretch with only one, badly bombed, strongpoint. Brigadier General Theodore Roosevelt Junior decided to start the war from right there.",
       "bottom_card": {
         "type": "quote",
-        "header": "Brig. Gen. Theodore Roosevelt Jr. · his decision, as reported",
-        "body": "…start the war from right here.",
+        "header": "Brig. Gen. Theodore Roosevelt Jr. \u00b7 his decision, as reported",
+        "body": "\u2026start the war from right here.",
         "citation": "As reported; Wikipedia, \"Utah Beach\""
       },
       "sfx_cues": [],
@@ -2328,7 +2363,10 @@
         ]
       },
       "climax": true,
-      "beat_id": 12
+      "beat_id": 12,
+      "tts_input": "H-hour, half past six. At Utah, the current carried the first wave about two thousand yards south of its target, to a stretch with only one, badly bombed, strongpoint. Brigadier General Theodore Roosevelt Junior decided to start the war from right there.",
+      "duration_sec": 19.86,
+      "vo_file": "projects/dday_1944/audio/vo/beat_012.mp3"
     },
     {
       "datetime": "1944-06-06T06:30",
@@ -2431,7 +2469,10 @@
         ]
       },
       "climax": true,
-      "beat_id": 13
+      "beat_id": 13,
+      "tts_input": "At Omaha, everything went wrong at once. The bombs had missed. Most of the swimming tanks launched offshore sank in the heavy sea: twenty-seven of them. The German 352nd Division held the bluffs above the beach.",
+      "duration_sec": 17.54,
+      "vo_file": "projects/dday_1944/audio/vo/beat_013.mp3"
     },
     {
       "datetime": "1944-06-06T06:45",
@@ -2498,7 +2539,10 @@
           "detail": "Dog Green"
         }
       ],
-      "beat_id": 14
+      "beat_id": 14,
+      "tts_input": "On the western end, at Dog Green, one company of the 116th Infantry was cut to pieces within fifteen minutes: about a hundred and twenty casualties. Men sheltered behind the obstacles and the sea wall.",
+      "duration_sec": 15.29,
+      "vo_file": "projects/dday_1944/audio/vo/beat_014.mp3"
     },
     {
       "datetime": "1944-06-06T07:10",
@@ -2597,7 +2641,10 @@
           49.3958
         ]
       },
-      "beat_id": 15
+      "beat_id": 15,
+      "tts_input": "At ten past seven, forty minutes late, Rangers under Lieutenant-Colonel James Rudder reached the foot of Pwant doo Ock and climbed the cliff. At the top, the gun positions were empty. They found the guns inland later that morning, and destroyed them.",
+      "duration_sec": 16.21,
+      "vo_file": "projects/dday_1944/audio/vo/beat_015.mp3"
     },
     {
       "datetime": "1944-06-06T07:25",
@@ -2607,7 +2654,7 @@
         -0.48,
         49.38
       ],
-      "narration_text": "About an hour later on the British beaches, because of the tide. At Gold, at twenty-five past seven, the 50th Northumbrian Division landed between Le Hamel and La Rivière.",
+      "narration_text": "About an hour later on the British beaches, because of the tide. At Gold, at twenty-five past seven, the 50th Northumbrian Division landed between Le Hamel and La Rivi\u00e8re.",
       "bottom_card": {
         "type": "event",
         "header": "07:25: Gold Beach",
@@ -2718,7 +2765,10 @@
           49.42
         ]
       },
-      "beat_id": 16
+      "beat_id": 16,
+      "tts_input": "About an hour later on the British beaches, because of the tide. At Gold, at twenty-five past seven, the 50th Northumbrian Division landed between Le Hamel and La Rivi\u00e8re.",
+      "duration_sec": 12.37,
+      "vo_file": "projects/dday_1944/audio/vo/beat_016.mp3"
     },
     {
       "datetime": "1944-06-06T07:25",
@@ -2835,7 +2885,10 @@
           49.42
         ]
       },
-      "beat_id": 17
+      "beat_id": 17,
+      "tts_input": "At Sword, at about the same time, the British 3rd Division came ashore with swimming tanks, twenty-one of twenty-five reaching the beach, and commandos, among them a hundred and seventy-six Frenchmen under Philippe Kieffer, who fought their way into Wee-streh-am.",
+      "duration_sec": 16.18,
+      "vo_file": "projects/dday_1944/audio/vo/beat_017.mp3"
     },
     {
       "datetime": "1944-06-06T07:45",
@@ -2845,7 +2898,7 @@
         -0.28,
         49.36
       ],
-      "narration_text": "Rough seas delayed Juno by ten minutes. The 3rd Canadian Division landed in front of the strongpoints at Courseulles, Bernières and Saint-Aubin. At Bernières, ten of the first eleven men off one Queen's Own Rifles craft were hit.",
+      "narration_text": "Rough seas delayed Juno by ten minutes. The 3rd Canadian Division landed in front of the strongpoints at Courseulles, Berni\u00e8res and Saint-Aubin. At Berni\u00e8res, ten of the first eleven men off one Queen's Own Rifles craft were hit.",
       "bottom_card": {
         "type": "event",
         "header": "About 07:45: Juno Beach",
@@ -2950,7 +3003,10 @@
           49.42
         ]
       },
-      "beat_id": 18
+      "beat_id": 18,
+      "tts_input": "Rough seas delayed Juno by ten minutes. The 3rd Canadian Division landed in front of the strongpoints at Coor-sull, Bair-nyair and Saint-Aubin. At Bair-nyair, ten of the first eleven men off one Queen's Own Rifles craft were hit.",
+      "duration_sec": 16.55,
+      "vo_file": "projects/dday_1944/audio/vo/beat_018.mp3"
     },
     {
       "datetime": "1944-06-06T08:15",
@@ -2963,8 +3019,8 @@
       "narration_text": "Back at Omaha, Colonel George Taylor of the 16th Infantry landed at a quarter past eight, into men pinned on the sand. He told them: two kinds of people are staying on this beach, the dead and those who are going to die. Now let's get the hell out of here.",
       "bottom_card": {
         "type": "quote",
-        "header": "Col. George Taylor · 16th Infantry · said to his men",
-        "body": "Two kinds of people are staying on this beach, the dead and those who are going to die – now let's get the hell out of here!",
+        "header": "Col. George Taylor \u00b7 16th Infantry \u00b7 said to his men",
+        "body": "Two kinds of people are staying on this beach, the dead and those who are going to die \u2013 now let's get the hell out of here!",
         "citation": "As quoted in Wikipedia, \"Omaha Beach\""
       },
       "sfx_cues": [],
@@ -3012,7 +3068,10 @@
           49.3689
         ]
       },
-      "beat_id": 19
+      "beat_id": 19,
+      "tts_input": "Back at Omaha, Colonel George Taylor of the 16th Infantry landed at a quarter past eight, into men pinned on the sand. He told them: two kinds of people are staying on this beach, the dead and those who are going to die. Now let's get the hell out of here.",
+      "duration_sec": 18.43,
+      "vo_file": "projects/dday_1944/audio/vo/beat_019.mp3"
     },
     {
       "datetime": "1944-06-06T09:00",
@@ -3078,7 +3137,10 @@
           ]
         }
       ],
-      "beat_id": 20
+      "beat_id": 20,
+      "tts_input": "Small groups began to climb the bluffs between the defended draws. Brigadier General Norman Cota led men off the western end. By mid-morning, about six hundred men were on the high ground. General Bradley at one stage considered evacuating Omaha.",
+      "duration_sec": 17.22,
+      "vo_file": "projects/dday_1944/audio/vo/beat_020.mp3"
     },
     {
       "datetime": "1944-06-06T09:32",
@@ -3091,7 +3153,7 @@
       "narration_text": "At nine thirty-two, the BBC announced that Allied armies had begun landing on the northern coast of France. Eisenhower's Order of the Day followed on the air: you are about to embark upon the Great Crusade, toward which we have striven these many months.",
       "bottom_card": {
         "type": "quote",
-        "header": "Eisenhower · Order of the Day · broadcast 6 June 1944",
+        "header": "Eisenhower \u00b7 Order of the Day \u00b7 broadcast 6 June 1944",
         "body": "You are about to embark upon the Great Crusade, toward which we have striven these many months.",
         "citation": "Printed leaflet, 5 June; broadcast after the BBC announcement, 6 June"
       },
@@ -3103,7 +3165,10 @@
       "vectors": [],
       "markers": [],
       "callouts": [],
-      "beat_id": 21
+      "beat_id": 21,
+      "tts_input": "At nine thirty-two, the BBC announced that Allied armies had begun landing on the northern coast of France. Eisenhower's Order of the Day followed on the air: you are about to embark upon the Great Crusade, toward which we have striven these many months.",
+      "duration_sec": 17.02,
+      "vo_file": "projects/dday_1944/audio/vo/beat_021.mp3"
     },
     {
       "datetime": "1944-06-06T12:00",
@@ -3193,7 +3258,10 @@
       "vectors": [],
       "markers": [],
       "callouts": [],
-      "beat_id": 22
+      "beat_id": 22,
+      "tts_input": "By noon, Utah's landing area was secure. The 4th Division pushed inland along the causeways across the flooded fields and met the paratroopers near Pouppeville. The 4th Division lost one hundred and ninety-seven men; about seven hundred more were lost in attached units and sunk vessels.",
+      "duration_sec": 19.84,
+      "vo_file": "projects/dday_1944/audio/vo/beat_022.mp3"
     },
     {
       "datetime": "1944-06-06T13:00",
@@ -3543,7 +3611,10 @@
           ]
         }
       ],
-      "beat_id": 23
+      "beat_id": 23,
+      "tts_input": "In the early afternoon, Lord Lovat's commandos, with the piper Bill Millin playing, reached the paratroopers holding the bridges.",
+      "duration_sec": 9.1,
+      "vo_file": "projects/dday_1944/audio/vo/beat_023.mp3"
     },
     {
       "datetime": "1944-06-06T14:00",
@@ -3553,7 +3624,7 @@
         -0.28,
         49.36
       ],
-      "narration_text": "The Canadians reached Bény-sur-Mer. Juno's casualties that day: nine hundred and sixty-one, of them three hundred and forty killed.",
+      "narration_text": "The Canadians reached B\u00e9ny-sur-Mer. Juno's casualties that day: nine hundred and sixty-one, of them three hundred and forty killed.",
       "bottom_card": {
         "type": "event",
         "header": "Juno: inland",
@@ -3621,14 +3692,17 @@
       "markers": [],
       "callouts": [
         {
-          "text": "Bény-sur-Mer",
+          "text": "B\u00e9ny-sur-Mer",
           "coordinates": [
             -0.4342,
             49.29
           ]
         }
       ],
-      "beat_id": 24
+      "beat_id": 24,
+      "tts_input": "The Canadians reached Bay-nee soor Mair. Juno's casualties that day: nine hundred and sixty-one, of them three hundred and forty killed.",
+      "duration_sec": 9.94,
+      "vo_file": "projects/dday_1944/audio/vo/beat_024.mp3"
     },
     {
       "datetime": "1944-06-06T16:00",
@@ -3688,7 +3762,10 @@
           "detail": "taken late afternoon"
         }
       ],
-      "beat_id": 25
+      "beat_id": 25,
+      "tts_input": "At Gold, the gun at Le Hamel was finally silenced at four, and in the late afternoon the Hampshires and Dorsets took Arro-monsh. Gold's casualties: about a thousand.",
+      "duration_sec": 11.79,
+      "vo_file": "projects/dday_1944/audio/vo/beat_025.mp3"
     },
     {
       "datetime": "1944-06-06T16:30",
@@ -3827,7 +3904,10 @@
         }
       ],
       "climax": true,
-      "beat_id": 26
+      "beat_id": 26,
+      "tts_input": "In the late afternoon came the only major German counter-attack of the day. The 21st Panzer Division drove north from Kahn into the gap between Sword and Juno.",
+      "duration_sec": 11.82,
+      "vo_file": "projects/dday_1944/audio/vo/beat_026.mp3"
     },
     {
       "datetime": "1944-06-06T20:00",
@@ -3942,7 +4022,10 @@
           49.42
         ]
       },
-      "beat_id": 27
+      "beat_id": 27,
+      "tts_input": "At eight in the evening, panzergrenadiers reached the coast at Lion-sur-Mer, by one account; others say they came close. The gap between Sword and Juno was still open.",
+      "duration_sec": 12.71,
+      "vo_file": "projects/dday_1944/audio/vo/beat_027.mp3"
     },
     {
       "datetime": "1944-06-06T21:00",
@@ -4037,7 +4120,10 @@
       ],
       "markers": [],
       "callouts": [],
-      "beat_id": 28
+      "beat_id": 28,
+      "tts_input": "At nine, more than two hundred gliders brought the 6th Airlanding Brigade in over their heads, east of the Orne, and the Germans pulled back.",
+      "duration_sec": 9.99,
+      "vo_file": "projects/dday_1944/audio/vo/beat_028.mp3"
     },
     {
       "datetime": "1944-06-07T00:00",
@@ -4158,7 +4244,10 @@
         }
       ],
       "tts_pause_before": 0.5,
-      "beat_id": 29
+      "beat_id": 29,
+      "tts_input": "By midnight, all five beachheads were held. Only Gold and Juno had joined up. Omaha was two thin footholds. Kahn, the British objective for the first day, was still in German hands; the nearest Canadians were about five kilometres away.",
+      "duration_sec": 18.48,
+      "vo_file": "projects/dday_1944/audio/vo/beat_029.mp3"
     },
     {
       "datetime": "1944-06-07T00:00",
@@ -4264,7 +4353,10 @@
       "markers": [],
       "callouts": [],
       "tts_pause_before": 0.6,
-      "beat_id": 30
+      "beat_id": 30,
+      "tts_input": "In one day, about a hundred and fifty-six thousand men had landed by sea and by air. The Allies lost at least ten thousand killed, wounded, missing or captured, four thousand four hundred and fourteen of them confirmed dead. German losses are estimated at four to nine thousand. About three thousand French civilians died on D-Day and the day after.",
+      "duration_sec": 24.2,
+      "vo_file": "projects/dday_1944/audio/vo/beat_030.mp3"
     }
   ]
 }
