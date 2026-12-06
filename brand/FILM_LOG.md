@@ -52,6 +52,7 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 
 | Film (slug) | Length | Style | Final titles (A / B / C) | Thumbnails | Shorts |
 |---|---|---|---|---|---|
+| D-Day, hour by hour (`dday_1944`) | 8:29 | NASA satellite + Sentinel-2 close-ups, beach-sector highlights (Omaha lifted), locate sequences, landing craft, ships and aircraft as war symbols, portrait cards, owner's AI Studio voice (Charon) | A "D-Day, Hour by Hour \| Satellite Battle Map (6 June 1944)" / B "At Omaha Beach, Everything Went Wrong at Once (D-Day 1944)" / C "156,000 Men Landed on D-Day, and Caen Still Held" (title trio) | A "5 BEACHES 1 DAY" (all five beachheads at midnight) · B "27 TANKS SANK" (Dog Green, Omaha) · C "5 KM SHORT" (Caen still German at midnight) | hook HOOK_S, moment 36 s, loop 39 s |
 | Russia-Ukraine war, month by month (`russia_ukraine_war`) | 10:35 | NASA satellite, VIINA territory shading, owner's AI Studio voice | A "How Russia Came to Hold One Fifth of Ukraine" / B "Russia Held a Quarter of Ukraine Within One Month" / C "Ukraine Won Back Kherson Yet Russia Holds More Now" (title trio) | A "DAY 1" (Putin on a side panel, arrows on Kyiv) · B "NOW 20%" (Zelensky west of Ukraine, Putin over Russia) · C "STILL MOVING" (Zelensky on a side panel, ground taken since Kherson glowing) | hook 32 s, moment 30 s, loop 29 s |
 | Missionary Ridge 1863 (`missionary_ridge_1863`) | 5:40 | slate satellite, computed dead ground, ridge profile | "23,000 Men Disobeyed Orders and Charged a Ridge" (live) / alternatives "Bragg's Guns Couldn't See the Men Climbing Toward Them", "Battle of Missionary Ridge, the Charge Nobody Ordered" | thumbnail test: three thumbnails under title A | hook 35 s, moment 45 s, loop 33 s |
 | Kargil 1999 (`kargil_1999`) | 5:31 | NASA + Sentinel-2 close-ups, Line of Control, portrait cards | "How India Took Back Peaks 5,000 m High (Kargil 1999)" / "Kargil 1999 Began While Both Sides Signed for Peace" / "Kargil War and the Guns Above India's Only Road" (title trio) | thumb_A/B/C, one per title | none |
@@ -60,6 +61,33 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 | Fredericksburg 1862 (`fredericksburg_1862`) | 5:50 | natural satellite | "Battle of Fredericksburg, Hour by Hour \| Satellite Battle Map (1862)" / "Fredericksburg: 14 Charges at Marye's Heights, Hour by Hour" / "Battle of Fredericksburg Explained on a Real Satellite Map (1862)" | A/B | none |
 | Gettysburg 1863 (`gettysburg_1863`) | 8:59 | parchment | "Battle of Gettysburg, Hour by Hour \| Animated Map (All 3 Days)" / "Gettysburg Day 1, 2 and 3 on an Animated Map, Hour by Hour" / "Pickett's Charge and All 3 Days of Gettysburg \| Animated Map" | A/B | none |
 | Waterloo 1815 demo (`example_waterloo_1815`) | 1:42 | parchment demo | "Battle of Waterloo, Hour by Hour \| Animated Map (18 June 1815)" / "Waterloo in Under 2 Minutes: The Whole Day on an Animated Map" / "How Napoleon Lost Waterloo, Hour by Hour \| Animated Map" | A/B | none |
+
+### D-Day 1944 (finished 6 Dec 2026)
+- Scope: 4 June (Eisenhower's decision) to midnight on 6/7 June, in 30 scenes. Hook: "Over 156,000" Allied
+  soldiers landed by sea and air (British official history, via Wikipedia). Closing: the same number, then the
+  question for the comments.
+- Master: 1080p, 8:29 (cold open 16.9 s, opening 7 s, closing 13 s), -14.0 LUFS, true peak -0.5 dBTP (AAC
+  overshoot, as on Russia-Ukraine; accepted).
+- Style chosen from `brand/ANIMATION_STYLE.md` (the D-Day recipe there is this film): NASA GIBS base with Sentinel-2
+  close-ups on the beaches and bridges, locate pull-outs on stamped places, the four sourced beach sectors drawn on
+  in gold (Omaha lifted), drops and gliders, ships, landing craft and aircraft as animated war symbols, portrait
+  cards (Stagg, Eisenhower, Howard, Rudder, Taylor), traces of the Orne, the Caen Canal and the Merderet, punchy sound.
+- Voice: the owner's AI Studio take (Charon). The take repeated two passages (at 367.15-375.48 s and 385.80-411.82 s
+  of the raw file); both repeats were cut, then the take was checked against the script with faster-whisper small.en
+  (base.en skipped words) and split into hook + 30 scenes.
+- Thumbnails: `research/thumbnails.py`, frames of the finished film, one per title. Shorts: `research/shorts.py`
+  (hook = Omaha at 06:30 with the cold open; moment = Taylor's "two kinds of people"; loop = the day in 39 s with
+  new lines in the owner's voice, recorded with `research/gemini_tts.py loop`).
+- Lessons: (1) a build stopped mid-encode left scene 11 at 3.7 s instead of 15.1 s, so the picture ran 11 s short of
+  the soundtrack; after any stopped build, compare every `clips/clip_NNN.mp4` with its beat's `duration_sec` and the
+  master's video and audio lengths before sending. (2) `--beats` takes 0-based beat indices; the workers' "Completed
+  Beat NNN" and the clip names are 1-based scene numbers. (3) Films with `meta.base_mosaic: false` now also draw their
+  Shorts per frame (`engine/shorts.py`); one vertical mosaic could not cover the locate pull-outs.
+- Built in a cloud session with stand-in fonts (EB Garamond for Garamond, DejaVu Sans for Segoe UI, Inter Display
+  Black for the thumbnails); a rebuild on the PC uses the real fonts and will look slightly different.
+- Not verified: portrait licences were checked from Commons metadata only. The beach sectors are drawn along the
+  modern shore traced from the 2025 Sentinel-2 image, between the places the sources name as their limits. Many
+  clock times differ between sources by 5-60 minutes (listed in `meta.loss_note`).
 
 ### Russia-Ukraine war (finished 29 Nov 2026)
 - Scope: the whole war from the eve of 24 Feb 2022 to 16 Nov 2026, in 41 scenes. Hook: 1,727 days. Closing

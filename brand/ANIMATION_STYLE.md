@@ -335,6 +335,9 @@ Each scene has:
   - **New: Shorts loop lines recorded in Charon** with `gemini_tts.py loop`.
   - **Fixed in the engine:**
     - close-up tiles never show as boxes over the sea (a base tile covering 90% of the view counts as covering it);
-    - labels keep 8 px from the frame edge.
+    - labels keep 8 px from the frame edge;
+    - Shorts follow `meta.base_mosaic: false` and draw the map per frame, so locate pull-outs stay inside the map;
+    - the Shorts cold open wraps its red closing line to the vertical frame;
+    - Shorts vertical views (`FOCUS`) are set from the beats' measured unit, stamp and arrow pixels, not by eye.
   - **Voice:** cut AI Studio's repeated passages instead of re-recording.
 - **Earlier films:** see `brand/FILM_LOG.md` and `brand/STYLE_REFERENCE.md` (the parchment look, the satellite dark-glass HUD, the slate ridge grade, territory shading, war symbols, the locate sequence, country highlights, phone-first scenes, the punchy sound).

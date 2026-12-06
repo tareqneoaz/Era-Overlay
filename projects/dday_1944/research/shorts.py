@@ -47,7 +47,7 @@ FOCUS = {   # centres measured from the beats' unit, stamp and arrow positions (
     18: (1045, 590, 800),     # 08:15 Taylor on Omaha, portrait at (1129, 424)
     19: (1070, 620, 800),     # 09:00 up the bluffs
     25: (1020, 480, 1000),    # 16:30 the 21st Panzer counter-attack (748-1289 across)
-    28: (910, 620, 1500),     # midnight: five beachheads (278-1549 across)
+    28: (960, 620, 1640),     # midnight: five beachheads (278-1549 across, plus the Sword grid east of its centre)
 }
 
 SHORTS = {
