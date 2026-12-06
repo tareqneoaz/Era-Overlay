@@ -1,0 +1,239 @@
+# Era Overlay animation style: the D-Day recipe (December 2026)
+
+**How to use this file.** At the start of a new film, tell Claude: *"Read `brand/ANIMATION_STYLE.md` and make the new
+film in the same style."* Everything below was used in **"D-Day, Hour by Hour"** (`projects/dday_1944`, 8:29,
+finished 6 Dec 2026). It is the current house style and builds on `CLAUDE.md` and `brand/FILM_LOG.md`. Those two
+files win if anything here disagrees with them.
+
+The reference film can be rebuilt at any time:
+- Story: `projects/dday_1944/research/build_story.py`, which writes `story.json`.
+- Film: `build_full_video.py --project dday_1944`.
+- Shorts: `research/shorts.py`.
+- Thumbnails: `research/thumbnails.py`.
+
+---
+
+## 1. The film in one paragraph
+A satellite map of the real ground, seen from above, on which history plays out on its real clock. A running clock
+card (top left) ticks through the day. Armies are formations of small code-drawn soldier figures in solid army
+colour. Movement arrows grow while the troops march. Places are pinned with location stamps as the clock reaches
+them. Rivers and borders draw themselves on as the narrator names them. Warships, landing craft, planes, gliders
+and shells move in real seconds. A calm documentary narrator (voice **Charon**) tells it scene by scene.
+
+There are no AI images, stock footage, cartoons, mascots or flags. Everything is drawn by code from sourced data,
+or comes from real public-domain photographs.
+
+## 2. Structure and pacing
+| Part | Length | What happens |
+|---|---|---|
+| Cold-open hook (`meta.hook`) | about 17 s | The battlefield dark and soft. A big serif counter rolls up to the sourced number ("156,000"), with a one-line label under it. One red closing line ("By midnight, Caen was still in German hands."). The narrator reads the hook sentence. |
+| Opening title (`meta.opening`) | 7 s | Letterbox and soft-focus map. Kicker "6 June 1944 · Normandy", title "D-DAY", subtitle "Hour by hour, from the decision to midnight". It ends exactly on the first frame of the film. |
+| Scenes (beats) | 30 scenes, 9–24 s each, average about 16 s | One idea per scene, one narration paragraph per scene (about 25–60 words). 1,163 words in all, at about 145 words a minute. |
+| Closing card (`meta.closing`) | 13 s | The sourced summary stat ("Over 156,000", with its source), then a "Your turn" question with a comment icon, a red Subscribe button and an "Up next" frame on the right for YouTube's end-screen element. |
+
+- **Total:** 8:29 at 1080p, 60 fps.
+- **Arc of the film:**
+  - the decision (2 scenes);
+  - the fleet sails (1);
+  - the night: glider coup, airborne drops, battery (6);
+  - the bombardment (2);
+  - H-hour on each beach, with the worst beach told in detail (10);
+  - midday link-ups (4);
+  - the one counter-attack (3);
+  - midnight balance and cost (2).
+- **Story rule:** every scene answers "what happened at this hour, where?", and the clock only moves forward.
+
+## 3. The frame and the HUD (dark-glass look)
+- **Clock card, top left:**
+  - Date in Garamond serif ("6 June 1944").
+  - Below it: weekday and exact time ("Tuesday · 6:30 a.m."), from `meta.clock: "hours"`.
+  - Unit legend: "1 figure = about 2,000 men" (`meta.unit_label`).
+- **Minimap, top right:** a slate minimap with the red view box as its only accent, and capitals named. It is labelled with `meta.region_label` ("NORMANDY · MODERN BORDERS"), so it says modern borders. Its extent is `meta.minimap_bbox`.
+- **Bottom card, centre:** at least 4.5 s on screen. There are two kinds:
+  - **Event cards:** a Garamond headline ("06:30: Omaha Beach") over a sans line ("27 swimming tanks sink; the bombs missed").
+  - **Quote cards:** a small red header (who, how and where: "Col. George Taylor · 16th Infantry · said to his men"), the quote in Garamond italic, and a citation line.
+- **Timeline, bottom right:** a slim bar from the first to the last moment of the film.
+- **No running casualty counter here** (`hide_losses: true` on every beat): sources disagree by beach, so numbers go in cards and narration with who reports them.
+- **Credits line:** at the very bottom in fine print, naming every data source. It includes the Copernicus Sentinel credit and `meta.extra_credit` for OpenStreetMap.
+- **Card style:**
+  - Charcoal glass at about 66–80%, hairline white edges at 16%, 10 px corners.
+  - Garamond serif only for dates, card headlines and quotes.
+  - Sans (Segoe UI on the PC) for every data row and map label.
+- **Keep-out zones:** labels are placed automatically and never cover the HUD cards. They also keep 8 px from the frame edge.
+
+## 4. The map (Layer 1)
+- **Imagery:** `meta.map_style: "satellite"`, `satellite_source: "nasa"`, `satellite_grade: "natural"`.
+  - **Wide views:** NASA GIBS imagery (Blue Marble colour, Landsat WELD detail; public domain).
+  - **Sharper base tiles:** `meta.satellite_tiles`, for example the south coast of England at 5,000 px and Normandy at 6,000 px.
+  - **Close views:** 10 m Copernicus Sentinel-2 true colour (`meta.sentinel`: one cloud-free June scene, two tiles around the beaches). It fades in only as the camera zooms close.
+    - A base tile counts as covering the view when it holds 90% of it, so close-up tiles never show as boxes over the sea.
+    - Ask the owner before downloading a Sentinel scene (about 370 MB).
+- **Rivers:** thin translucent traces over the real water. Named rivers from OpenStreetMap (Orne, Caen Canal, Merderet) are credited as ODbL.
+- **Place labels:**
+  - Off-white `#F5F3EE` with a soft dark shadow, never coloured glows.
+  - Key towns in semibold capitals ("BAYEUX", "CAEN"); minor towns in regular weight.
+  - A minor town with no clear spot is simply left out (the `[Layout QA]` lines in the log are expected).
+- **Disclose in `loss_note`:** the imagery shows the modern landscape.
+
+## 5. The armies (Layer 3)
+- **Soldier figures:** code-drawn, in **solid army colour with a thin dark outline** (`unit_edge` `#0A0F18`, width 1.1; owner rule of 5 Dec 2026, after "army's colour too white").
+  - Allies blue `#4D8DFF`; Germans red `#F0473E` (`meta.palette`).
+- **Scale:** 1 figure = 2,000 men (`meta.unit_scale`). Numbers are rounded down and labelled "about".
+- **Formation labels:**
+  - Unit names in bold capitals beside the grid ("1ST & 29TH INFANTRY DIV").
+  - A formation that fades out or routs loses its label.
+- **Phone-first grouping:** at most 4–6 formations per scene. In the wide midnight view, the formations are grouped by beachhead ("Utah & US airborne", "Omaha", "Gold & Juno", "Sword & 6th Airborne") with summed figures, so the five beachheads read on a phone.
+- **Positions:** each beach force sits on its landing point, never half in the water.
+  - Illustrative positions (exact locations not published) are kept in a separate `X` table in `build_story.py` and disclosed in `loss_note`.
+
+## 6. Motion (Layers 2 and 4)
+- **Camera:**
+  - The film opens on a wide establishing shot that glides into scene 1 while the armies fade in.
+  - Each scene opens with an eased move from the previous one (camera, troops, arrows), with a whoosh.
+  - During the hold, the map drifts 3.5% inward, so nothing is ever frozen.
+  - A jump of more than 1.5 view-widths flies like a map app: it pulls out, crosses and settles.
+- **Arrows:**
+  - Tapered, gently curved arrows (`curve` 0.12) that grow while the troops move.
+  - An optional italic caption fades in ("192nd Panzergrenadiers").
+  - `route: true` on the main moves only (the fleet's crossing) leaves a glowing white dashed trail that stays for the rest of the film.
+- **Locate sequence** (`locate: {country, wide}`), used on 12 scenes whenever the film points to a place:
+  1. The camera pulls out to the wide view.
+  2. The country's border draws itself on in gold with a glow and a moving head, then fills with a soft red tint.
+  3. The camera zooms in on the place, and the tint fades as it closes in.
+  4. Only then does the location stamp pop in.
+- **Location stamps** (`stamp: {name, coordinates, detail}`), used on 11 scenes:
+  - A pin with an opening ring and a small overshoot.
+  - The name in bold capitals over a red rule ("PEGASUS BRIDGE").
+  - Latitude and longitude to two decimals, plus a detail line ("Caen Canal").
+- **Battle markers** (`markers`): crossed swords that stay for the rest of the film, labelled with the scene's time ("7:25 a.m.").
+- **Callouts** (`callouts: {text, detail, coordinates}`): short captions lettered on the map with a pointer line and no frame ("CAEN / not taken until July").
+- **River traces** (`trace`): when the narrator names a river or canal, it draws itself on in 1.8 s (1.2 s on a repeat) with a glow and a moving head, then its name pops in. Use `label_at` / `label_side` to place a name by hand when two lines are close (the Orne and the Caen Canal).
+- **Portrait cards** (`portrait: {img, name, role, anchor}`), 5 in the film (Stagg, Eisenhower, Howard, Rudder, Taylor):
+  - Real public-domain photographs, greyscale, cropped to the face, in a round frame.
+  - The name in Garamond, the role underneath; "(later photo)" when the photo is not from 1944.
+  - `anchor` puts the card beside the place with a connector line.
+- **War symbols** (`engine/war_icons.py`): flat top-view silhouettes in army colour with white outlines, animated in real seconds.
+  - **Kinds used here:**
+    - `warship` (13 placed ships steaming offshore with a wake, `drift` 12);
+    - `landing_craft` (6 runs to the beach, 4.5 s each, with a wake);
+    - `plane` (4 troop-carrier streams, 3.0 s);
+    - `glider` (3, 3.0 s);
+    - `shell` (4 naval bombardment salvos, 1.2 s each, with impact bursts);
+    - `tank` (3, rolling with dust).
+  - `salvo: n` sends several one after another, each landing with a burst and an expanding ring.
+  - Symbols stand for the kind of weapon reported, not for numbers or real size (say so in `loss_note`).
+- **Parachute drops** (`drops: {coordinates, radius_km, count}`): canopies open over scattered spots and leave small dots where sticks landed. Used for the 6th, 101st and 82nd Airborne.
+- **Climax scenes** (`climax: true`): 4 in the film (Pegasus Bridge, Utah, Omaha, the Panzer counter-attack). The music lifts with a rising sweep and an impact.
+
+## 7. Type sizes (phone-first; most viewers watch on a phone)
+| Level | Size at 1080p | Used for |
+|---|---|---|
+| Headline | 44–48 px | Date, bottom-card headline |
+| Primary | 34–40 px | Quote body, stamp name, card body |
+| Map labels | at least 26 px | Unit names, key places, arrow captions, portrait name |
+| Secondary | at least 22 px | Minor towns, coordinates, roles, legend rows |
+
+- Neighbouring levels differ by about 1.2–1.33.
+- When text is too small, cut what is on screen before enlarging anything.
+- Check every scene at 640x360 and 390x219 (`renderer.py --preview` writes `previews/phone_check.png`, including mid-motion frames).
+- No more than about 6 map labels and 3–4 moving symbol groups at once. The action fills at least a third of the frame and stays clear of the HUD corners and the bottom 15%.
+
+## 8. Narration and voice
+- **Voice:** the owner's own recording in Google AI Studio, model `gemini-3.8-flash-tts`, **voice Charon**, the whole script in one take.
+- **Style field** (`research/voice/style.txt`), with the tone fitted to the story:
+  > A calm, grounded documentary narrator with a warm, low voice, telling the story of a single day in 1944. A natural documentary pace of about 145 words per minute, clear diction, no theatrical flourishes. Quiet and measured in the planning scenes; hushed and suspenseful through the night drops; taut and slightly faster as the landings begin; grave and slower where men die, above all at Omaha; steady and sober through the afternoon; reflective at midnight. Quotes are spoken plainly, as a narrator reading someone's words, never acted. Numbers are spoken plainly and carefully. Never triumphant. End the final scene slowly, leaving silence after the last line.
+- **Text box:**
+  - Each scene starts with a square-bracket tone tag (`[calm, warm documentary narrator, hushed, suspenseful]`), which the model does not speak.
+  - Heavy scenes end with `<short pause>`; `<long pause>` separates scenes.
+  - Written by `research/voice_script.py`, which produces `full_script.txt`, `scenes.json` and `style.txt`.
+- **Checking the take:**
+  - `research/split_voice.py` compares the take with the script word by word (offline faster-whisper; use `small.en` for the final check, because `base.en` skips words).
+  - The tool cuts `hook.wav`, `01.wav` … `30.wav` into `audio/import/`.
+  - **Known problem:** AI Studio sometimes repeats a passage. On D-Day it read scene 24 twice, then scenes 23–25 again. Cut the repeats at silences rather than re-recording, and keep the raw take as `full_raw.wav`.
+- **Writing rules:**
+  - Plain spoken sentences, with times said as words ("half past six").
+  - Estimates prefixed with "about", ranges where sources disagree.
+  - Quotes attributed exactly (said vs. wrote, to whom), and say "by one account; others say …" where needed.
+- **Pronunciation:** `meta.pronunciations` holds respellings for the voice only (Caen "Kahn", Ouistreham "Wee-streh-am", Pointe du Hoc "Pwant doo Ock"). On-screen text keeps the real spelling.
+
+## 9. Sound
+- **Mix:** `meta.sound_style: "punchy"` (`engine/sound_design.py`).
+  - **Narration:** goes through a broadcast chain.
+  - **Music:** a minor-key bed by mood, about 26 dB under the voice. `mood: "calm"` for the decision, the BBC broadcast, Pointe du Hoc's empty casemates and midnight; `"battle"` elsewhere.
+  - **Scene changes:** a trailer boom, with a sweep and half a second of silence before it on climax scenes.
+  - **Pulse:** a soft clock-tick pulse under the narration.
+  - **Battle bed:** a living battle bed under battle scenes.
+  - **Effects:** panned to the action.
+- **Scene sound cues used:**
+  - `winter_wind` on the storm forecast;
+  - `cannon_salvo` on the bombardment;
+  - `bell_toll` on the final balance.
+- **Loudness:** −14 LUFS integrated, true peak at most −1 dBTP. AAC overshoot to about −0.5 dBTP has been accepted twice.
+
+## 10. Accuracy (the 3 locks, as run on D-Day)
+1. **`research/FACTS.md`:** every fact tagged with its source. It includes a coordinate table of every place, snapped where possible, and a section listing each portrait's file, licence and source.
+2. **Lock 2 audit:** the fact-checker agent compares the story with FACTS before recording, and the corrections go back into `build_story.py`. Rules:
+   - "about" on estimates;
+   - ranges where sources disagree;
+   - casualty labels say what they count ("killed, wounded, missing or captured");
+   - "modern borders" on the minimap;
+   - every illustrative or approximate thing listed in `meta.loss_note`, which goes into the video description.
+3. **Lock 3 visual check:** preview frames and the phone check before the build; frames from every scene of the finished film after it. Fix things by changing a scene's camera view or caption, never by moving a historical position.
+   - D-Day examples: Normandy view shifted south so Bayeux cleared the quote card; a caption shortened so it cleared the timeline.
+
+## 11. Packaging
+- **Titles:** a trio for YouTube Test & Compare, each 70 characters or fewer, the main search phrase first in A:
+  - A: "D-Day, Hour by Hour | Satellite Battle Map (6 June 1944)" (search)
+  - B: "At Omaha Beach, Everything Went Wrong at Once (D-Day 1944)" (story)
+  - C: "156,000 Men Landed on D-Day, and Caen Still Held" (paradox)
+- **Thumbnails** (`research/thumbnails.py`): one per title, each completing its title without repeating its words.
+  - A frame of the finished film, cropped clear of the HUD.
+  - 1–3 concrete words in heavy block type with a black stroke, at 15–25% of the height.
+  - One focal colour (channel red) for the number.
+  - A mid-tone slate panel behind the words, never near-black.
+  - A hairline light edge, and the bottom-right 15% left empty for YouTube's time stamp.
+  - Check every thumbnail at 168 px wide.
+  - D-Day words: A "5 BEACHES / 1 DAY", B "27 TANKS SANK", C "5 KM SHORT".
+- **Shorts:** three native vertical 1080x1920 Shorts (`research/shorts.py`), each linking to the full film. The map is redrawn vertically, 25% larger, with a gold kicker, a 2–4 word headline and word-timed captions.
+  - **hook:** the cold open, into Omaha at H-hour, ending on a cliffhanger.
+  - **moment:** Taylor's "two kinds of people", then the climb up the bluffs.
+  - **loop:** the whole day in about 36 s, with eight new lines recorded in Charon via `research/gemini_tts.py loop`. The last line ("It all began the night before.") runs into the first, so it repeats without a seam.
+- **Upload kit:** `research/youtube.json`, containing:
+  - the titles, description and chapters (11 chapters, by scene);
+  - the sources, the three hashtags and tags (500 characters or fewer);
+  - the pinned comment and playlist.
+- **Disclose:** a synthetic narrator voice, the Copernicus Sentinel and OpenStreetMap credits, and the illustrative positions.
+
+## 12. A typical scene in `build_story.py`
+```python
+beat("1944-06-06T00:16", SWORD_ORNE,
+     "Sixteen minutes after midnight, the first glider landed beside the bridge over the Caen Canal. Major John "
+     "Howard's men took it, and the bridge over the Orne, within fifteen minutes. It was the first Allied action of "
+     "D-Day.",
+     ev("00:16: Pegasus Bridge", "The first Allied action of D-Day"),
+     vectors=[vec("Channel north", "Pegasus Bridge", curve=0.08, icon="glider", salvo=3, impact=False),
+              vec([-0.24, 49.70], "Horsa Bridge", curve=-0.05, icon="glider", salvo=2, impact=False)],
+     stamp=stamp("Pegasus Bridge", detail="Caen Canal"), locate={"country": "France", "wide": NORMANDY},
+     markers=mk("Pegasus Bridge"), corps=[G716()], climax=True,
+     trace=[dict(river("Canal de Caen à la Mer", "Caen Canal"), start=1.0, label_at=[-0.307, 49.222], label_side="left"),
+            dict(river("L'Orne", "Orne"), start=2.2, label_at=[-0.234, 49.272])],
+     portrait=portrait("howard.jpg", "Major John Howard", "Glider force at the bridges", anchor="Pegasus Bridge")),
+```
+Each scene has:
+- a `datetime`, so the clock runs continuously between scenes;
+- a named camera view (`[lon0, lat0, lon1, lat1]`), close for action and wide only for establishing shots, locate pull-outs and the midnight balance;
+- the narration paragraph;
+- one bottom card;
+- at most 4–6 formations;
+- the features from §6 that this moment needs, and no more.
+
+## 13. Checklist for the next film in this style
+1. Read `brand/FILM_LOG.md`, `CLAUDE.md` and this file. Pick the topic, the narrator (Charon) and who writes the script.
+2. Research: `research/FACTS.md` with source tags, a coordinate table and a portrait licence list.
+3. `research/build_story.py`: places table (`P`), illustrative points (`X`), camera views, formation helpers and scenes.
+4. Lock 2: the fact-checker agent, then corrections.
+5. Previews and the phone check (`renderer.py --preview`); fix the layout by changing views and captions.
+6. Voice: `voice_script.py` → the owner records the whole script in AI Studio (Charon) → `split_voice.py` checks it and cuts the scenes.
+7. Full build (`build_full_video.py --project <slug>`), then the Lock 3 frame check. Redraw only the scenes that need it with `--beats` (scene numbers are **0-based** there: scene 9 is `--beats 8`).
+8. Loudness check (−14 LUFS), thumbnails (`research/thumbnails.py`), Shorts (`research/shorts.py`) and the upload kit.
+9. Make a smaller 1080p copy to send; then add the film's entry to `brand/FILM_LOG.md` and `brand/film_log/<slug>/`, and commit.
