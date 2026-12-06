@@ -18,8 +18,8 @@ import numpy as np
 M_PER_DEG = 111320.0
 
 
-def _load(gis_dir):
-    d = np.load(os.path.join(gis_dir, "elevation.npz"))
+def _load(gis_dir, name="elevation.npz"):
+    d = np.load(os.path.join(gis_dir, name))
     elev, lons, lats = d["elevation"].astype(np.float32), d["lons"].astype(np.float64), d["lats"].astype(np.float64)
     if lats[0] > lats[-1]:                      # keep rows south -> north
         elev, lats = elev[::-1], lats[::-1]
@@ -104,6 +104,11 @@ def load_dead_ground(gis_dir):
 def profile(gis_dir, a, b, n=360, eye=1.5):
     """Heights along a -> b (a on the attackers' side, b beyond the crest) and the sight analysis."""
     elev, lons, lats = _load(gis_dir)
+    fine = os.path.join(gis_dir, "elevation_profile.npz")     # detailed grid of a small area (meta.profile_elevation)
+    if os.path.exists(fine):
+        e2, lo2, la2 = _load(gis_dir, "elevation_profile.npz")
+        if all(lo2[0] <= p[0] <= lo2[-1] and la2[0] <= p[1] <= la2[-1] for p in (a, b)):
+            elev, lons, lats = e2, lo2, la2
     t = np.linspace(0, 1, n)
     pts = np.stack([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], axis=1)
     mid = math.radians(a[1])

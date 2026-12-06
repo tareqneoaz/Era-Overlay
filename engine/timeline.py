@@ -51,7 +51,9 @@ def clock_labels(story, dt, show_time):
         n = (dt.date() - one.date()).days + 1
         return main, story["meta"]["day_label"].format(n=f"{n:,}")
     if story["_hourly"]:
-        sub = f"{WEEKDAYS[dt.weekday()]} · {_fmt_time(dt)}" if show_time else WEEKDAYS[dt.weekday()]
+        # meta "clock_suffix" (Six-Day War, Dec 2026: "Israel time") names the clock when the sides kept different ones
+        suffix = f" {story['meta']['clock_suffix']}" if story["meta"].get("clock_suffix") else ""
+        sub = f"{WEEKDAYS[dt.weekday()]} · {_fmt_time(dt)}{suffix}" if show_time else WEEKDAYS[dt.weekday()]
     else:
         sub = f"Day {(dt.date() - start.date()).days + 1}"
     return main, sub

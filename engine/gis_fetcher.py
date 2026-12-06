@@ -205,12 +205,22 @@ def _tile_y_to_lat(y, z):
 
 
 def fetch_elevation(story, gis_dir):
-    """Stitches Terrarium elevation tiles over the film's extent, resampled to an even lon/lat grid."""
+    """Stitches Terrarium elevation tiles over the film's extent, resampled to an even lon/lat grid.
+    meta "profile_elevation": {"bbox": [lon0, lat0, lon1, lat1]} also fetches a detailed grid of a small area into
+    gis/elevation_profile.npz, which the ridge-profile panel uses when it covers the slice (Six-Day War, Dec 2026:
+    a film spanning a whole region has a coarse main grid, too coarse for a 3 km escarpment)."""
     out_path = os.path.join(gis_dir, "elevation.npz")
-    if os.path.exists(out_path):
-        return
+    if not os.path.exists(out_path):
+        _elevation_grid(project_extent(story), out_path)
+    pe_cfg = story["meta"].get("profile_elevation")
+    pe_path = os.path.join(gis_dir, "elevation_profile.npz")
+    if pe_cfg and not os.path.exists(pe_path):
+        _elevation_grid(pe_cfg["bbox"], pe_path)
+
+
+def _elevation_grid(bbox, out_path):
     from PIL import Image
-    min_lon, min_lat, max_lon, max_lat = project_extent(story)
+    min_lon, min_lat, max_lon, max_lat = bbox
 
     # Pick the most detailed zoom keeping the extent under about 3,600 px wide and 120 tiles
     z = 14
