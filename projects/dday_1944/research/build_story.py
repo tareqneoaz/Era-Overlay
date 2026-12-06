@@ -149,6 +149,17 @@ def river(osm_name, label):
     return {"line": OSM[osm_name], "label": label, "kind": "river"}
 
 
+# Beach sectors (research/beach_sectors.py: the sector limits Wikipedia gives, along the shore traced from the
+# film's Sentinel-2 image): each lands as a highlight when the story reaches that beach; Omaha, the scene the film
+# dwells on, lifts off the map
+with open(os.path.join(HERE, "osm", "beach_sectors.json"), encoding="utf-8") as _f:
+    SECTORS = json.load(_f)
+
+
+def sector(name, **kw):
+    return dict({"area": SECTORS[name], "name": f"{name} Beach", "draw_sec": 2.2}, **kw)
+
+
 # Portrait cards: public-domain photographs from Wikimedia Commons (sources and licences in FACTS §8), cropped
 def portrait(img, name, role, anchor=None):
     pc = {"img": f"projects/dday_1944/portraits/{img}", "name": name, "role": role}
@@ -297,6 +308,7 @@ BEATS = [
          vectors=[vec("Omaha offshore", "Omaha Beach", curve=0.0, icon="landing_craft", salvo=3)],
          icons=ships("warship", [([-0.93, 49.405], 0)], drift=12),
          stamp=stamp("Omaha Beach"), locate=LOC(NORMANDY), markers=mk("Omaha Beach"),
+         highlight=sector("Omaha", lift=True),
          corps=[G352(), OM()], climax=True),
     beat("1944-06-06T06:45", OMAHA,
          "On the western end, at Dog Green, one company of the 116th Infantry was cut to pieces within fifteen "
@@ -320,7 +332,7 @@ BEATS = [
          ev("07:25: Gold Beach", "British 50th Division"),
          vectors=[vec("Gold offshore", "Gold Beach", curve=0.0, icon="landing_craft", salvo=3)],
          icons=ships("warship", [([-0.64, 49.37], 0)], drift=12),
-         stamp=stamp("Gold Beach"), locate=LOC(EAST), markers=mk("Le Hamel", "La Rivière"),
+         stamp=stamp("Gold Beach"), locate=LOC(EAST), markers=mk("Le Hamel", "La Rivière"), highlight=sector("Gold"),
          corps=[G352(), G716(), GO()]),
     beat("1944-06-06T07:25", SWORD,
          "At Sword, at about the same time, the British 3rd Division came ashore with swimming tanks, twenty-one of "
@@ -329,7 +341,7 @@ BEATS = [
          ev("About 07:25: Sword Beach", "British 3rd Division and commandos"),
          vectors=[vec("Sword offshore", "Sword Beach", curve=0.0, icon="landing_craft", salvo=3)],
          icons=ships("warship", [([-0.37, 49.325], 0)], drift=12),
-         stamp=stamp("Sword Beach"), locate=LOC(EAST), callouts=[co("Ouistreham", "Ouistreham", "French commandos")],
+         stamp=stamp("Sword Beach"), locate=LOC(EAST), highlight=sector("Sword"), callouts=[co("Ouistreham", "Ouistreham", "French commandos")],
          corps=[G716(), AB6(), SW()]),
     beat("1944-06-06T07:45", JUNO,
          "Rough seas delayed Juno by ten minutes. The 3rd Canadian Division landed in front of the strongpoints at "
@@ -337,7 +349,7 @@ BEATS = [
          ev("About 07:45: Juno Beach", "3rd Canadian Division"),
          vectors=[vec("Juno offshore", "Juno Beach", curve=0.0, icon="landing_craft", salvo=3)],
          icons=ships("warship", [([-0.46, 49.35], 0)], drift=12),
-         stamp=stamp("Juno Beach"), locate=LOC(EAST), markers=mk("Courseulles-sur-Mer"),
+         stamp=stamp("Juno Beach"), locate=LOC(EAST), markers=mk("Courseulles-sur-Mer"), highlight=sector("Juno"),
          corps=[G716(), SW(), JU()]),
     # ---- Morning: Omaha holds by a thread ----
     beat("1944-06-06T08:15", OMAHA,
@@ -512,7 +524,10 @@ def main():
                 "beach's figures show the total landed by midnight from the moment it lands, not the numbers ashore at "
                 "that hour; at midnight the formations are grouped by beachhead. Unit blocks are placed approximately; "
                 "places are at Wikipedia coordinates. The Orne, the Caen Canal and the Merderet are traced from OpenStreetMap "
-                "(© OpenStreetMap contributors, ODbL), modern courses. Portraits: public-domain photographs via Wikimedia "
+                "(© OpenStreetMap contributors, ODbL), modern courses. The highlighted beach sectors follow the limits the "
+                "sources give (Omaha: Vierville to Sainte-Honorine-des-Pertes; Gold landings: Le Hamel to La Rivière; Juno: "
+                "La Rivière to Saint-Aubin; Sword: Saint-Aubin to Ouistreham), drawn approximately along the modern shore "
+                "traced from the satellite image. Portraits: public-domain photographs via Wikimedia "
                 "Commons (US Army; Imperial War Museum / Crown copyright expired), cropped; the photos of Rudder and Taylor "
                 "were taken after 1944."),
             "youtube": youtube,

@@ -549,3 +549,20 @@ Decisions from the audit (48 findings, applied in `build_story.py` and `youtube.
 - Still open before upload: Britannica (§10.1), primary pages (§10.2), who compiled 4,414 (§10.3; kept as "Wikipedia, citing
   Whitmarsh 2009"), OpenStreetMap snapping of the coarse points (Arromanches, Ouistreham, Bény-sur-Mer, Le Hamel, La Rivière,
   Utah; §10.15); the comma in Eisenhower's note against the library facsimile.
+
+## 12. Beach sectors highlighted in the film (added 6 Dec 2026)
+Limits as the sources give them; the outline follows the modern shore traced from the film's Sentinel-2 image
+(`research/beach_sectors.py` → `research/osm/beach_sectors.json`, a strip 350 m to each side of the top of the beach).
+Disclosed in `meta.loss_note` as approximate.
+- **Omaha:** "an 8-kilometer (5 mi) section of the coast … from west of Sainte-Honorine-des-Pertes to east of Vierville-sur-Mer" `[W3 lead]`. Traced 7.7 km. Lifted (`lift: true`) as the beach the film dwells on.
+- **Gold:** "the landings took place on the flat section between Le Hamel and La Rivière, in the sectors code-named Jig and King" `[W4 lead]`. The strip covers the landing stretch, not the whole sector (which ran west to Port-en-Bessin).
+- **Juno:** the "stretch of shoreline between La Rivière to the west and Saint-Aubin to the east" `[W5 §Planning]`. Traced 10.5 km.
+- **Sword:** "Stretching 8 kilometres (5.0 mi) from Ouistreham to Saint-Aubin-sur-Mer" `[W6 lead]`. Traced 11.1 km along the shore (the straight line is about 9.7 km); end points at the Wikipedia coordinates of the two towns.
+- **Utah:** no extent stated in the sources used, so no highlight.
+- End points [lon, lat] (Wikipedia, coarse):
+  - Vierville-sur-Mer -0.9039, 49.3750
+  - Sainte-Honorine-des-Pertes -0.8133, 49.3481
+  - Le Hamel -0.5828, 49.3383
+  - La Rivière -0.5283, 49.3319
+  - Saint-Aubin-sur-Mer -0.3911, 49.3289
+  - Ouistreham -0.2600, 49.2800

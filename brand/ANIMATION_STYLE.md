@@ -101,6 +101,15 @@ or comes from real public-domain photographs.
   2. The country's border draws itself on in gold with a glow and a moving head, then fills with a soft red tint.
   3. The camera zooms in on the place, and the tint fades as it closes in.
   4. Only then does the location stamp pop in.
+- **Focus-area highlight** (`highlight: {area | country, name, lift}`; owner rule: highlight the area the story is pointing at):
+  - When the story reaches an area, its outline draws itself on in brand gold with a glow and a moving head (2.2–2.6 s), flashes, then fills with a soft channel-red tint (1 s). It fades out over the next scene's first second, or stays faintly with `persist: true`.
+  - `lift: true` makes the area rise off the map (soft shadow, brighter fill, thin white rim). Use it for **the one area the film dwells on**; on D-Day that is the Omaha sector.
+  - D-Day used four beach sectors, each lit as its landing starts: Omaha (Vierville to Sainte-Honorine-des-Pertes, lifted), Gold (the landings between Le Hamel and La Rivière), Juno (La Rivière to Saint-Aubin) and Sword (Saint-Aubin to Ouistreham).
+  - The limits come from the sources. The outline follows the real shore, traced from the film's own Sentinel-2 image (`research/beach_sectors.py`: the northernmost beach sand in each column, then a strip 350 m to each side).
+  - **Never draw an area the sources don't bound.** Utah has no stated extent, so it got no highlight.
+  - Use it 2–5 times per film (a country entering the story, a beach, a front, an occupied zone, the gap an attack drives into), never on every scene.
+  - Write the limits into `loss_note` ("drawn approximately along the modern shore").
+  - A highlight starts once the camera has landed, so it can share a scene with `locate`.
 - **Location stamps** (`stamp: {name, coordinates, detail}`), used on 11 scenes:
   - A pin with an opening ring and a small overshoot.
   - The name in bold capitals over a red rule ("PEGASUS BRIDGE").
@@ -204,7 +213,47 @@ or comes from real public-domain photographs.
   - the pinned comment and playlist.
 - **Disclose:** a synthetic narrator voice, the Copernicus Sentinel and OpenStreetMap credits, and the illustrative positions.
 
-## 12. A typical scene in `build_story.py`
+## 12. Best practices that make an Era Overlay film stand out
+These come from the reference films studied (`brand/STYLE_REFERENCE.md`), the owner's feedback and the lessons of
+eight films.
+
+**Hook and retention**
+1. **Open on a number, not a date.** The cold open counts up to one sourced, surprising number ("156,000") and closes on a single red line that sets the question the film answers ("By midnight, Caen was still in German hands."). The first frame is already moving.
+2. **Promise the clock.** The opening subtitle says exactly what the viewer will get ("Hour by hour, from the decision to midnight"). The running clock card then keeps that promise in every frame.
+3. **Something changes every 3–5 seconds.** A camera move, an arrow growing, a stamp landing, a border drawing on, a symbol launching. The hold drift (3.5%) means the picture is never still, even during a long sentence.
+4. **Re-hook at the turns.** Each new phase opens with a change of view, sound (a boom, a sweep on climax scenes) and tone. Chapters follow the same turns, so YouTube's chapter bar reads as a story ("05:30: the bombardment", "06:30: Utah and Omaha").
+5. **Give the worst moment time.** Spend 4–5 scenes where the stakes peak (Omaha: the bombs missed, the tanks sank, Dog Green, "two kinds of people", up the bluffs). Lower the music under quotes almost to silence.
+
+**Clarity on a phone**
+6. **One idea per scene.** One place, at most 4–6 formations, about 6 labels and 3–4 moving symbol groups. If a moment is busy, split it over two scenes.
+7. **Always show where we are.** Every new place gets the locate pull-out and a location stamp. The area the story is about gets a highlight (lifted for the key one). Every river, canal, ridge or border the narrator names draws itself on as it is named.
+8. **Frame close.** The action fills at least a third of the frame. Use wide views only for establishing shots, locate pull-outs, long camera jumps and the final balance.
+9. **Group for the wide shot.** In wide summary views, merge formations by sector with summed figures ("Gold & Juno") instead of crowding many small grids.
+10. **Colour carries meaning, nothing else.** Army colour only in figures, arrows and symbols. Gold for borders and named features, red for the focus fill, white for labels. No decorative colour.
+
+**Trust (the channel's edge)**
+11. **Every number has a source; every estimate says "about"; disputed numbers become ranges.** Cards say what they count ("killed, wounded, missing or captured").
+12. **Real people, real words.** Portrait cards from licensed real photographs, and quotes attributed exactly ("said to his men", "as reported", "by one account"). A cut-down quote shows its cut ("…start the war from right here.").
+13. **Say what is approximate.** Illustrative positions, symbol counts, traced shorelines and modern imagery all go into `loss_note`. It goes into the description, where viewers who check will find it.
+14. **Real ground.** Satellite imagery of the actual place (Sentinel-2 close-ups) with the real rivers and coast. Viewers recognise it, and it is what sets the channel apart from cartoon maps.
+
+**Sound and voice**
+15. **One narrator for the channel** (Charon), calm and never triumphant, with a tone tag per scene (hushed at night, taut at the landings, grave where men die, reflective at the end).
+16. **Sound follows the picture.** A boom on each scene change, effects panned to where the action is, a battle bed only under fighting, a bell on the final toll, silence under quotes. Loudness −14 LUFS.
+
+**Ending and packaging**
+17. **End on the cost and a question.** The final scene states the sourced toll. The end card asks the viewer a specific, answerable question ("Which beach should we map minute by minute next?"), which drives comments.
+18. **Three titles, three thumbnails.** Each thumbnail completes its title with 1–3 concrete words (a number, a command, a verdict) over a real frame that shows the clash. Run all three in Test & Compare.
+19. **Shorts that point home.** Three per film (hook, moment, seamless loop), each linking to the full film. The loop's last line runs into its first.
+
+**Still to try** (backlog in `brand/STYLE_REFERENCE.md`, item numbers as there):
+- a count-up number with a split bar for comparisons (strengths, losses) (3);
+- one-word concept cards in large Garamond capitals (5);
+- big serif lettering for the 2–3 places that matter (6);
+- a slight 3D tilt on establishing shots (8);
+- Part 1 / Part 2 Shorts series (10).
+
+## 13. A typical scene in `build_story.py`
 ```python
 beat("1944-06-06T00:16", SWORD_ORNE,
      "Sixteen minutes after midnight, the first glider landed beside the bridge over the Caen Canal. Major John "
@@ -225,12 +274,12 @@ Each scene has:
 - the narration paragraph;
 - one bottom card;
 - at most 4–6 formations;
-- the features from §6 that this moment needs, and no more.
+- the features from §6 that this moment needs (a highlight where the scene is about an area), and no more.
 
-## 13. Checklist for the next film in this style
+## 14. Checklist for the next film in this style
 1. Read `brand/FILM_LOG.md`, `CLAUDE.md` and this file. Pick the topic, the narrator (Charon) and who writes the script.
 2. Research: `research/FACTS.md` with source tags, a coordinate table and a portrait licence list.
-3. `research/build_story.py`: places table (`P`), illustrative points (`X`), camera views, formation helpers and scenes.
+3. `research/build_story.py`: places table (`P`), illustrative points (`X`), camera views, formation helpers and scenes. Plan where the locate, highlight (2–5, one lifted), trace, stamp and portrait moments go, and source every highlighted area's limits.
 4. Lock 2: the fact-checker agent, then corrections.
 5. Previews and the phone check (`renderer.py --preview`); fix the layout by changing views and captions.
 6. Voice: `voice_script.py` → the owner records the whole script in AI Studio (Charon) → `split_voice.py` checks it and cuts the scenes.
