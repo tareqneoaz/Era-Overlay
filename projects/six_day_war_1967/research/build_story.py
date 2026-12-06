@@ -212,7 +212,7 @@ BEATS = [
          "the UN peacekeepers there to leave. On the twenty-second, President Nasser announced that the Straits of "
          "Tiran would be closed to Israeli shipping.",
          ev("22 May: the Straits of Tiran", "Closure announced 22 May, in force 23 May"),
-         corps=EGYPT(), mood="calm", sfx=["marching_drums"],
+         corps=[corps("eg_all", "Egyptian Army, Sinai", [33.75, 30.55], 20, RED)], mood="calm", sfx=["marching_drums"],
          vectors=[vec([32.45, 30.55], [33.55, 30.55], faction=RED, curve=0.05),
                   vec([32.40, 30.92], [33.90, 31.00], faction=RED, curve=-0.05)],
          callouts=[co("Straits of Tiran", "Straits of Tiran", "closed 22–23 May")],
@@ -567,7 +567,9 @@ def main():
                 "killed and 4,517 wounded; Egypt 9,800-15,000 killed or missing and 4,338 captured; Jordan about 700 "
                 "killed and 2,500 wounded; Syria 1,000-2,500 killed. Arab losses are estimates and differ widely; the "
                 "film shows no running casualty counter. Tel Faher: 31 dead (Oren) or 34 (Mann). Soldier figures: 1 "
-                "figure = about 5,000 men, rounded down; on the Golan 1 figure = 1 brigade. The split of each front "
+                "figure = about 5,000 men, rounded down; in the 4 June overview 1 figure = about 10,000 men (one block per "
+                "front: Egypt in Sinai, Israel facing Egypt, Israel facing Jordan, Jordan, Syria); on the Golan 1 figure = "
+                "1 brigade. The split of each front "
                 "between formations, Egypt's divisions in Sinai and the positions of the blocks are illustrative, and blocks "
                 "that shrink or disappear after a battle show withdrawals and losses schematically, not counted losses; "
                 "Arrows show directions, not exact routes; the "
