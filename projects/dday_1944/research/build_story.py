@@ -300,7 +300,7 @@ BEATS = [
     beat("1944-06-06T06:45", OMAHA,
          "On the western end, at Dog Green, one company of the 116th Infantry was cut to pieces within fifteen "
          "minutes: about a hundred and twenty casualties. Men sheltered behind the obstacles and the sea wall.",
-         ev("Dog Green", "Company A, 116th Infantry: about 120 casualties in 15 minutes"),
+         ev("Dog Green, the first 15 minutes", "Company A, 116th Infantry: about 120 casualties"),
          callouts=[co("Vierville", "Vierville-sur-Mer", "Dog Green")], markers=mk("Vierville-sur-Mer"),
          corps=[G352(), OM()], mood="calm"),
     beat("1944-06-06T07:10", HOC,

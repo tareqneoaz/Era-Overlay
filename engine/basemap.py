@@ -372,7 +372,11 @@ def _draw_satellite(ax, view, palette, gis, style_view):
                 sub = sub.resize((tw, th), resample=Image.LANCZOS, reducing_gap=2.0)
             sub = np.asarray(sub)
             ppd = w / (e2 - e0)
-            covers = e0 <= min_lon and e2 >= max_lon and e1 <= min_lat and e3 >= max_lat
+            # a tile "covers" the view when it holds nearly all of it (a view reaching a sliver past its edge, e.g.
+            # D-Day's Normandy view 0.02 deg south of the sharp base tile, must not let close-up tiles show as boxes)
+            ov_w = max(0.0, min(e2, max_lon) - max(e0, min_lon))
+            ov_h = max(0.0, min(e3, max_lat) - max(e1, min_lat))
+            covers = ov_w * ov_h >= 0.9 * (max_lon - min_lon) * (max_lat - min_lat)
             if n == 0:
                 base_ppd = ppd                            # pixels per degree of the coarse base tile
             else:
