@@ -59,17 +59,19 @@ SHORTS = {
                "title": "\"Can You Attack? Then Attack.\" The Golan, 9 June 1967 #shorts"},
 }
 
-# Loop: one picture per line; the last picture is the moment just before the first line's (seamless repeat)
+# Loop: one picture per line; the last picture is the moment just before the first line's (seamless repeat).
+# "settled": the line follows a long camera jump between fronts, so its picture is the end of the scene, after the
+# camera has landed (in motion it would show open sea or the previous front)
 LOOP = {
     "kicker": "5-10 JUNE 1967", "headline": "SIX DAYS IN 40 SECONDS", "accent": ["40"],
     "title": "The Six-Day War in 40 Seconds, on a Map #shorts",
     "lines": [
         (3, "At a quarter to eight on the fifth of June, Israel's jets struck Egypt's airfields."),
         (4, "Minutes later, its tanks crossed into Gaza and Sinai."),
-        (9, "In Jerusalem, paratroopers fought for Ammunition Hill."),
-        (12, "Egypt's commander ordered every unit in Sinai to retreat."),
-        (13, "On the third day, Israeli troops entered the Old City."),
-        (18, "On the fourth, they reached the Suez Canal."),
+        (9, "In Jerusalem, paratroopers fought for Ammunition Hill.", "settled"),
+        (12, "Egypt's commander ordered every unit in Sinai to retreat.", "settled"),
+        (13, "On the third day, Israeli troops entered the Old City.", "settled"),
+        (18, "On the fourth, they reached the Suez Canal.", "settled"),
         (20, "On the fifth, they climbed the Golan Heights."),
         (25, "On the sixth evening, the ceasefire took hold."),
         (2, "The day before, Israel's cabinet had decided to go to war."),
@@ -180,11 +182,11 @@ def plan_hook_or_moment(story, name):
 
 def plan_loop(story):
     lines = []
-    for k, (bi, text) in enumerate(LOOP["lines"], 1):
+    for k, (bi, text, *opt) in enumerate(LOOP["lines"], 1):
         wav = os.path.join(PROJ, "audio", "shorts", f"loop_{k:02d}.wav")
         if not os.path.exists(wav):
             raise SystemExit(f"[Shorts] Missing loop line {k}: record it first (research/gemini_tts.py loop)")
-        lines.append({"mp3": wav, "beat": bi, "text": text})
+        lines.append({"mp3": wav, "beat": bi, "text": text, "settled": "settled" in opt})
     gap = 0.35
     os.makedirs(os.path.join(OUT, "_tmp"), exist_ok=True)
     audio, offsets, total = SH.loop_mix(lines, gap, os.path.join(PROJ, "audio", "sfx"), os.path.join(OUT, "_tmp"))
@@ -195,6 +197,8 @@ def plan_loop(story):
     for ln, s, e in zip(lines, offsets, ends):
         b = story["beats"][ln["beat"]]
         t0 = min(LEAD_IN, max(0.0, float(b["duration_sec"]) - (e - s)))   # in motion, after the clock arrives
+        if ln["settled"]:
+            t0 = max(0.0, float(b["duration_sec"]) - (e - s) - 0.2)          # the end of the scene, camera landed
         picks += picks_for(ln["beat"], t0, e - s)
     return LOOP, audio, words, picks, total
 

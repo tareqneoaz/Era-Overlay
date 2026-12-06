@@ -53,6 +53,7 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 
 | Film (slug) | Length | Style | Final titles (A / B / C) | Thumbnails | Shorts |
 |---|---|---|---|---|---|
+| The Six-Day War, day by day (`six_day_war_1967`) | 11:00 | NASA satellite + Sentinel-2 close-ups (Jerusalem, the Golan), locate sequences, country and area highlights, jet salvos, torpedo boats and ships as war symbols, front-summary overview at 1 figure = 10,000, Nasser portrait card, owner's AI Studio voice (Charon) | A "The Six-Day War, Day by Day \| Satellite Map (June 1967)" / B "07:45, 5 June 1967: The Strike That Opened the Six-Day War" / C "Six Days That Redrew the Middle East Map (1967)" (title trio) | A "~100,000 MEN" (into Sinai at 07:50) · B "ALL BUT 12 JETS" (the first wave over the sea) · C "70,000 KM²" (every area taken, 11 June) | hook 65 s, moment 46 s, loop 39 s |
 | D-Day, hour by hour (`dday_1944`) | 8:29 | NASA satellite + Sentinel-2 close-ups, beach-sector highlights (Omaha lifted), locate sequences, landing craft, ships and aircraft as war symbols, portrait cards, owner's AI Studio voice (Charon) | A "D-Day, Hour by Hour \| Satellite Battle Map (6 June 1944)" / B "At Omaha Beach, Everything Went Wrong at Once (D-Day 1944)" / C "156,000 Men Landed on D-Day, and Caen Still Held" (title trio) | A "5 BEACHES 1 DAY" (all five beachheads at midnight) · B "27 TANKS SANK" (Dog Green, Omaha) · C "5 KM SHORT" (Caen still German at midnight) | hook 50 s, moment 36 s, loop 39 s |
 | Russia-Ukraine war, month by month (`russia_ukraine_war`) | 10:35 | NASA satellite, VIINA territory shading, owner's AI Studio voice | A "How Russia Came to Hold One Fifth of Ukraine" / B "Russia Held a Quarter of Ukraine Within One Month" / C "Ukraine Won Back Kherson Yet Russia Holds More Now" (title trio) | A "DAY 1" (Putin on a side panel, arrows on Kyiv) · B "NOW 20%" (Zelensky west of Ukraine, Putin over Russia) · C "STILL MOVING" (Zelensky on a side panel, ground taken since Kherson glowing) | hook 32 s, moment 30 s, loop 29 s |
 | Missionary Ridge 1863 (`missionary_ridge_1863`) | 5:40 | slate satellite, computed dead ground, ridge profile | "23,000 Men Disobeyed Orders and Charged a Ridge" (live) / alternatives "Bragg's Guns Couldn't See the Men Climbing Toward Them", "Battle of Missionary Ridge, the Charge Nobody Ordered" | thumbnail test: three thumbnails under title A | hook 35 s, moment 45 s, loop 33 s |
@@ -62,6 +63,41 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 | Fredericksburg 1862 (`fredericksburg_1862`) | 5:50 | natural satellite | "Battle of Fredericksburg, Hour by Hour \| Satellite Battle Map (1862)" / "Fredericksburg: 14 Charges at Marye's Heights, Hour by Hour" / "Battle of Fredericksburg Explained on a Real Satellite Map (1862)" | A/B | none |
 | Gettysburg 1863 (`gettysburg_1863`) | 8:59 | parchment | "Battle of Gettysburg, Hour by Hour \| Animated Map (All 3 Days)" / "Gettysburg Day 1, 2 and 3 on an Animated Map, Hour by Hour" / "Pickett's Charge and All 3 Days of Gettysburg \| Animated Map" | A/B | none |
 | Waterloo 1815 demo (`example_waterloo_1815`) | 1:42 | parchment demo | "Battle of Waterloo, Hour by Hour \| Animated Map (18 June 1815)" / "Waterloo in Under 2 Minutes: The Whole Day on an Animated Map" / "How Napoleon Lost Waterloo, Hour by Hour \| Animated Map" | A/B | none |
+
+### The Six-Day War 1967 (finished 6 Dec 2026)
+- Scope: the May crisis (22 May, the Straits of Tiran) to the ceasefire on 10/11 June and Resolution 242 (22 Nov),
+  in 29 scenes. Hook and closing: about 70,000 km² taken by Israel in six days (Arnold 2016, via Wikipedia).
+  Told neutrally: both sides' accounts, casualty ranges on one card ("Killed, as the sources give it"), no running
+  counter.
+- Master: 1080p, 11:00 (cold open 22.4 s, opening 7 s, closing 13 s), -14.0 LUFS, true peak -0.7 dBTP (AAC
+  overshoot, accepted as before). Music checked for breaks: no half-second outside the fades is more than about
+  15 dB under the average.
+- Style chosen from `brand/ANIMATION_STYLE.md` (new recipe row "a short war on several fronts, day by day"): NASA
+  GIBS base, Sentinel-2 close-ups of Jerusalem and the Golan, `clock_suffix` "Israel time", `hide_time` for events
+  the sources date but do not time, a 4 June front overview at 1 figure = about 10,000 (one block per front),
+  divisions at 5,000, Golan brigades at 1 brigade, jet salvos for the air strikes, torpedo boats and jets on the
+  USS Liberty, highlights of Sinai, Gaza, the West Bank with East Jerusalem and the Golan, punchy sound.
+- New owner rule during this film: dynamic music, never a sound break (now the engine default; see the standing
+  decisions).
+- Voice: the owner's AI Studio take (Charon), checked word by word with faster-whisper small.en. The model spoke a
+  tone tag aloud in scene 23 (cut) and garbled scenes 08 and 20; 08 was re-recorded with `gemini_tts.py scene`, 20
+  spliced from the new take's first half and the original's second half. Shorts loop lines: two spoke their tone
+  tag and were trimmed at the silence.
+- Thumbnails: `research/thumbnails.py`, frames of the finished film, one per title (`research/title_audit.md`).
+  Shorts: `research/shorts.py` (hook = the cold open into 07:45 and the tanks crossing into Sinai; moment = Dayan's
+  "Can you attack? Then attack." and the climb up the Golan escarpment; loop = the war in 39 s; lines after a long
+  camera jump take the end of their scene, `"settled"`, so the picture is never open sea).
+- Engine fix: a "·"-separated list on a card wraps between its items (the casualty card had a line starting "·").
+- A build stopped at the 2-hour background limit after 25 scenes; `--resume --beats 25` finished it, and every clip
+  was checked against its beat's length before sending.
+- Built in a cloud session with stand-in fonts (EB Garamond, DejaVu Sans, Inter Display Black); a rebuild on the PC
+  uses the real fonts and will look slightly different.
+- Not verified / open: only Nasser's portrait card is in the film; Hussein, Dayan, Amer and Gur were not downloaded
+  (Wikimedia's robot policy refused scripted downloads). If the owner saves `hussein.jpg`, `dayan.jpg`, `amer.jpg`
+  and `gur.jpg` into `projects/six_day_war_1967/portraits/`, rerun `build_story.py` (the credit follows the files)
+  and redraw those beats with `--beats`. Places are at Wikipedia coordinates: no place was snapped to
+  OpenStreetMap, because Overpass, Nominatim and Photon were unreachable from the cloud session;
+  `research/snap_osm.py` is ready to run on the PC. Britannica was not read; facts rest on Wikipedia and the books it cites.
 
 ### D-Day 1944 (finished 6 Dec 2026)
 - Scope: 4 June (Eisenhower's decision) to midnight on 6/7 June, in 30 scenes. Hook: "Over 156,000" Allied

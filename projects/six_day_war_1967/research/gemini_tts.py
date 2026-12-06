@@ -87,7 +87,7 @@ def main():
         spec = importlib.util.spec_from_file_location("film_shorts", os.path.join(HERE, "shorts.py"))
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        for k, (_, line) in enumerate(mod.LOOP["lines"], 1):
+        for k, (_, line, *_opt) in enumerate(mod.LOOP["lines"], 1):
             out = os.path.join(PROJ, "audio", "shorts", f"loop_{k:02d}.wav")
             if not os.path.exists(out):
                 synth("[calm, warm documentary narrator, grave, measured, brisk] " + line, a.voice, out, a.model)
