@@ -28,6 +28,7 @@ from engine.thumbnail_gen import build_thumbnails
 from engine.geo import scale_bbox, INTRO_ZOOM, fit_aspect
 from engine.timeline import prepare_story, state_at, opening_state, FIGURE_KEYS, LEAD_IN
 from engine import titles
+from engine import signature as sig
 
 
 def get_audio_duration(file_path):
@@ -278,6 +279,37 @@ CHUNK_FRAMES = 40   # frames per parallel render task, so every worker stays bus
 _STORY_CACHE = {}
 
 
+def signature_title_frames(slug, fps, proj_dir):
+    """Map-only pictures for the signature titles: the film's first and last views without the HUD, and the
+    wide view that holds the whole story (None when the first view already does)."""
+    import copy
+    out = os.path.join(proj_dir, "clips", "titles")
+    os.makedirs(out, exist_ok=True)
+    first = beat_plan(slug, 0, fps, with_base=True)
+    story = first["story"]
+    n = len(story["beats"])
+    last = beat_plan(slug, n - 1, fps, with_base=True) if n > 1 else first
+    st0 = state_at(story, 0, first["beat_prev"], 0.0, 0.0, since=0.0)
+    st1 = state_at(story, n - 1, last["beat_prev"], 1.0, 1.0)
+    res = {"story": story, "gis_dir": first["gis_dir"], "first_camera": first["beat_prev"]["camera_bbox"],
+           "last_camera": story["beats"][-1]["camera_bbox"], "wide_camera": None, "wide_map": None}
+    for key, st, pl, prog in (("first_map", st0, first, 0.0), ("last_map", st1, last, 1.0)):
+        png = os.path.join(out, key + ".png")
+        render_beat_frame(story, st, pl["palette"], png, progress=prog, gis_dir=pl["gis_dir"],
+                          hud_png=os.path.join(out, key + "_hud.png"), base=pl["base"])
+        res[key] = Image.open(png).convert("RGB")
+    wide = sig.story_camera(story, res["first_camera"], first["gis_dir"])
+    if wide:
+        wide = [float(v) for v in wide]
+        sw = copy.deepcopy(st0)
+        sw["camera_bbox"] = wide
+        png = os.path.join(out, "wide_map.png")
+        render_beat_frame(story, sw, first["palette"], png, progress=0.0, gis_dir=first["gis_dir"],
+                          hud_png=os.path.join(out, "wide_hud.png"), base=first["base"])
+        res["wide_camera"], res["wide_map"] = list(wide), Image.open(png).convert("RGB")
+    return res
+
+
 def beat_plan(project_slug, beat_idx, fps, with_base=False):
     """Everything a worker needs to draw or encode one beat (story is loaded once per worker process)."""
     proj_dir = os.path.join("projects", project_slug)
@@ -407,6 +439,17 @@ def _fmt_time(sec):
     return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}" if sec >= 3600 else f"{sec // 60}:{sec % 60:02d}"
 
 
+def up_next_side(story, proj_dir):
+    """Which side of the end card holds the framed UP NEXT panel (YouTube's end-screen video goes over it)."""
+    if story["meta"].get("title_style", "signature") == "classic":
+        return "right"
+    try:
+        cta = sig.closing_side(story, os.path.join(proj_dir, "gis"), story["beats"][-1]["camera_bbox"], HOLD_DRIFT)
+    except Exception:
+        return "right"
+    return "right" if cta == "left" else "left"
+
+
 def _write_curated_upload_package(proj_dir, story):
     """Upload kit from hand-written metadata in story meta "youtube": titles, description, chapters
     ([beat index, label] pairs, timed from the locked beat durations), tags, hashtags and pinned comment."""
@@ -459,7 +502,7 @@ ERA OVERLAY (@EraOverlay) — YOUTUBE UPLOAD PACKAGE
    - "Altered or synthetic content": Yes (the narration is a synthetic voice).
    - Video chapters: on (automatic from the timestamps in the description).
    - End screen: start it at {_fmt_time(es)}. Drag the video element (best for viewer) exactly over the framed
-     UP NEXT panel on the right, and the Subscribe element just right of the red SUBSCRIBE button.
+     UP NEXT panel on the {up_next_side(story, proj_dir)}, and the Subscribe element just right of the red SUBSCRIBE button.
    - Playlist: {yt.get("playlist", "Battles hour by hour")}.
 """
     out_txt = os.path.join(proj_dir, "youtube_upload.txt")
@@ -496,7 +539,7 @@ def write_youtube_upload_package(project_slug):
     if story["meta"].get("closing"):
         es = t_accum + titles.END_SCREEN_FROM
         end_note = (f"   - End screen: start it at {int(es // 60)}:{int(es % 60):02d}. Drag the video element (best for viewer) "
-                    "exactly over the framed UP NEXT panel on the right, and the Subscribe element just right of the red SUBSCRIBE button.\n")
+                    f"exactly over the framed UP NEXT panel on the {up_next_side(story, proj_dir)}, and the Subscribe element just right of the red SUBSCRIBE button.\n")
 
     upload_txt = f"""====================================================================
 ERA OVERLAY (@EraOverlay) — YOUTUBE UPLOAD PACKAGE
@@ -667,25 +710,49 @@ def main():
     print(f"[Render] Frames drawn and beats encoded in {time.time() - t_start:.0f} s")
     clip_paths = [done.get(i, all_clips[i]) for i in range(total_beats)]
 
-    # Cinematic title opening (ends exactly on the film's first frame) and closing with the call to action
+    # Title opening (ends exactly on the film's first frame) and closing with the call to action.
+    # Default: signature titles drawn from this film's own story (engine/signature.py; owner rule, 7 Dec 2026:
+    # "the intro and outro look like a template"); meta.title_style "classic" keeps the older fixed layout.
     intro_sec = outro_sec = 0.0
-    if story["meta"].get("opening"):
+    meta = story["meta"]
+    signature = meta.get("title_style", "signature") != "classic"
+    film_first = titles.grab_frame(clip_paths[0])
+    hook_bg = film_first
+    if signature and (meta.get("opening") or meta.get("closing")):
+        frames = signature_title_frames(args.project, args.fps, proj_dir)
+    if meta.get("opening"):
         intro_clip = os.path.join(proj_dir, "clips", "clip_000_opening.mp4")
-        titles.render_opening(titles.grab_frame(clip_paths[0]), story["meta"]["opening"], intro_clip, fps=args.fps)
+        if signature:
+            f = frames
+            spot = sig.render_opening(f["story"], film_first, f["first_map"], meta["opening"], intro_clip, fps=args.fps,
+                                      gis_dir=f["gis_dir"], first_camera=f["first_camera"],
+                                      wide_map=f["wide_map"], wide_camera=f["wide_camera"])
+            print(f"[Titles] Signature opening: title block {spot}, "
+                  f"{'wide story view' if f['wide_camera'] else 'first view'}")
+            if f["wide_map"] is not None:
+                hook_bg = f["wide_map"]
+        else:
+            titles.render_opening(film_first, meta["opening"], intro_clip, fps=args.fps)
+            hook_bg = titles.grab_frame(intro_clip)
         clip_paths.insert(0, intro_clip)
         intro_sec = titles.INTRO_SEC
-    if story["meta"].get("closing"):
+    if meta.get("closing"):
         outro_clip = os.path.join(proj_dir, "clips", "clip_999_closing.mp4")
-        titles.render_closing(titles.grab_frame(clip_paths[-1], last=True), story["meta"]["closing"], outro_clip, fps=args.fps)
+        film_last = titles.grab_frame(clip_paths[-1], last=True)
+        if signature:
+            f = frames
+            side = sig.render_closing(f["story"], film_last, f["last_map"], meta["closing"], outro_clip, fps=args.fps,
+                                      gis_dir=f["gis_dir"], last_camera=f["last_camera"], hold=HOLD_DRIFT)
+            print(f"[Titles] Signature closing: call to action on the {side}")
+        else:
+            titles.render_closing(film_last, meta["closing"], outro_clip, fps=args.fps)
         clip_paths.append(outro_clip)
         outro_sec = titles.OUTRO_SEC
     hook_info = None
-    meta = story["meta"]
     if meta.get("hook") and meta.get("hook_sec"):
         hook_sec = float(meta["hook_sec"])
         hook_clip = os.path.join(proj_dir, "clips", "clip_000_hook.mp4")
-        first = titles.grab_frame(clip_paths[1] if meta.get("opening") else clip_paths[0])
-        titles.render_hook(first, meta["hook"], hook_clip, fps=args.fps, dur=hook_sec)
+        titles.render_hook(hook_bg, meta["hook"], hook_clip, fps=args.fps, dur=hook_sec)
         clip_paths.insert(0, hook_clip)
         intro_sec += hook_sec
         hook_info = {"vo": meta.get("hook_vo"), "start": 0.6, "sec": hook_sec,

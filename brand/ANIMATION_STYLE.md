@@ -62,9 +62,9 @@ or comes from real public-domain photographs.
 | Part | Length | What happens |
 |---|---|---|
 | Cold-open hook (`meta.hook`) | about 17 s | The battlefield dark and soft. A big serif counter rolls up to the sourced number ("156,000"), with a one-line label under it. One red closing line ("By midnight, Caen was still in German hands."). The narrator reads the hook sentence. |
-| Opening title (`meta.opening`) | 7 s | Letterbox and soft-focus map. Kicker "6 June 1944 · Normandy", title "D-DAY", subtitle "Hour by hour, from the decision to midnight". It ends exactly on the first frame of the film. |
+| Opening title (`meta.opening`) | 7 s | **Signature opening (default from 7 Dec 2026, `engine/signature.py`):** a wide view of the whole story; the film's own routes, battle markers and stamps draw on in story order while a date line runs through the beats' dates; the title block (kicker, red rule, title, italic subtitle) sits in the map's quiet quarter; then the camera glides into scene 1 and the HUD fades in, ending exactly on the film's first frame. (Older films: letterbox, soft-focus map, fixed centred title; `meta.title_style: "classic"`.) |
 | Scenes (beats) | 30 scenes, 9–24 s each, average about 16 s | One idea per scene, one narration paragraph per scene (about 25–60 words). 1,163 words in all, at about 145 words a minute. |
-| Closing card (`meta.closing`) | 13 s | The sourced summary stat ("Over 156,000", with its source), then a "Your turn" question with a comment icon, a red Subscribe button and an "Up next" frame on the right for YouTube's end-screen element. |
+| Closing card (`meta.closing`) | 13 s | **Signature closing (default from 7 Dec 2026):** the HUD falls away from the last scene; the sourced areas draw on and every route and pin replays as a recap; the sourced summary stat is pinned to its place as a callout with a leader line (`closing.anchor`, else the areas' centre); then the "Your turn" question, comment icon and red Subscribe button on the emptier half and the framed "Up next" panel on the other (the upload kit says which side). (Older films: fixed card, "Up next" on the right.) |
 
 - **Total:** 8:29 at 1080p, 60 fps.
 - **Arc of the film:**
@@ -327,6 +327,11 @@ Each scene has:
 ---
 
 ## Change log (add an entry after every film)
+- **7 Dec 2026, owner rule: no template titles.** "The intro and outro look like a template." From the next film on, openings and closings are drawn from the film's own data (`engine/signature.py`, default in `build_full_video.py`):
+  - **Opening:** the wide story view (`story_camera`), the film's routes, markers and stamps drawn on in beat order, a running date line, the title block placed in the map's quiet quarter (`pick_spot`), a glide into scene 1 ending on the film's first frame. The cold-open hook plays over the same wide view.
+  - **Closing:** HUD falls away, areas draw on, routes and pins replay, the stat pinned to its place (`closing.anchor`), the call to action on the emptier half and "Up next" on the other (`closing_side`, named in the upload kit).
+  - **When not:** `meta.title_style: "classic"` only to rebuild an older film exactly as published.
+  - **Check:** at 2.5 s and 4.3 s of the opening (names clear of town labels, the title block clear of routes) and at 3 s and 7 s of the closing (stat callout and leader, "Up next" frame) before the full build.
 - **6 Dec 2026, `six_day_war_1967`:**
   - **New owner rule: dynamic music, never a sound break.** The score runs from the cold open to the end card; the pre-boom dip only falls to about half, quotes soften the music but never silence it, calm scenes swell gently (`engine/sound_design.py`, now the default for every film).
   - **New: `hide_time` beats.** The hour only orders the beat; the clock shows the date alone and markers are labelled with the date, so a film never shows an invented hour.
