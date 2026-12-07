@@ -637,6 +637,10 @@ def _cta_layers(closing, side):
             x, y = (x - 10 * sx) * S, (y - 10 * sy) * S
             d.line((x, y, x + L * sx * S, y), fill=CREAM, width=4 * S)
             d.line((x, y, x, y + L * sy * S), fill=CREAM, width=4 * S)
+        # a dark tag behind the header, so town names baked into the map never show through it
+        tw = sum(d.textlength(ch, font=T.SERIF_BOLD(28 * S)) for ch in "UP NEXT") + 6 * S * 6
+        d.rounded_rectangle(((fx0 - 18) * S, (fy0 - 74) * S, fx0 * S + tw + 92 * S, (fy0 - 18) * S),
+                            radius=10 * S, fill=(10, 8, 6, 215))
         w = T._spaced(d, (fx0 * S, (fy0 - 46) * S), "UP NEXT", T.SERIF_BOLD(28 * S), CREAM, 6 * S, anchor="left")
         d.line(((fx0 + 14) * S + w, (fy0 - 46) * S, (fx0 + 74) * S + w, (fy0 - 46) * S), fill=ACCENT, width=2 * S)
         if tagline:
