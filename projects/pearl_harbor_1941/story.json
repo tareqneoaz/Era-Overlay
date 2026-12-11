@@ -105,7 +105,7 @@
       "kicker": "7 December 1941 · Oahu, Hawaii",
       "count_to": 2403,
       "count_label": "Americans killed",
-      "line": "It began at 7:48 on a Sunday morning.",
+      "line": "The air attack began at 7:48 on a Sunday morning.",
       "narration": "On December 7, 1941, the United States suffered a devastating military surprise. At Pearl Harbor, Hawaii, American battleships were burning. Aircraft lay destroyed across military airfields. Sailors fought to escape damaged vessels while rescue crews searched for survivors. In total, the attack killed 2,403 Americans."
     },
     "opening": {
@@ -131,12 +131,12 @@
       "Sakamaki": "Sah-kah-mah-kee",
       "Yamamoto": "Yah-mah-moh-toh"
     },
-    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. No attack routes or tactical movements are drawn: places and damage only. Damage markers sit at the ships' berths and the airfields; berth positions are approximate. Carrier positions on 7 December and the Japanese carrier force north of Oahu are approximate; ship symbols show the kind of ship, not number or size. The film is told out of date order: background (1937-1941), the attack, a flash-forward to the salvage (1942-1944) and back to December 1941; the clock card says so. Highlighted areas and the minimap use modern borders (Natural Earth, public domain): French Indochina is shown as today's Vietnam, Laos and Cambodia, the Dutch East Indies as today's Indonesia. Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). Photographs: public domain, from the US National Archives, the Naval History and Heritage Command and the Library of Congress via Wikimedia Commons.",
+    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. No attack routes or tactical movements are drawn: places and damage only. Damage markers sit at the ships' berths and the airfields; berth positions are approximate. Carrier positions on 7 December and the Japanese carrier force north of Oahu are approximate; ship symbols show the kind of ship, not number or size. The film is told out of date order: background (1937-1941), the attack, a flash-forward to the salvage (1942-1944) and back to December 1941; the clock card says so. Highlighted areas and the minimap use modern borders (Natural Earth, public domain): French Indochina is shown as today's Vietnam, Laos and Cambodia, the Dutch East Indies as today's Indonesia. Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). Photographs: public domain, from the US National Archives, the Naval History and Heritage Command and the Library of Congress via Wikimedia Commons; the portraits of Yamamoto and Nagumo and the torpedo-attack photograph taken from a Japanese aircraft are Japanese photographs in the public domain. Hospital Point, Fort Shafter, the Navy Yard, the submarine base, the tank farms and the Japanese carriers are placed approximately. The clock shows Hawaii time; the attacks west of the date line fell on 8 December local time, the same morning as Pearl Harbor. The film also jumps ahead to January 1942 (the Dutch East Indies) and back. 'More than four million barrels' rounds the roughly 4.5 million barrels in the tank farms.",
     "youtube": {
       "titles": [
         "Pearl Harbor 1941: Why Japan Struck, and Why the Gamble Failed",
         "Pearl Harbor on the Map: What Japan Missed on 7 December 1941",
-        "Why Pearl Harbor Failed: The Carriers, the Fuel and the Salvage"
+        "Why Japan's Pearl Harbor Gamble Failed: Carriers, Fuel and Salvage"
       ],
       "description_top": "Pearl Harbor, 7 December 1941, explained on a real satellite map of the Pacific: why Japan struck (the war in China, the oil embargo, Yamamoto's plan), the warnings that were missed (the Opana radar), what the attack destroyed on Battleship Row and Oahu's airfields, and why the gamble failed: the carriers that were not in harbor, the fuel and shipyards left intact, and the salvage that returned six of the eight battleships to service.",
       "chapter_intro": "Cold open and title",
@@ -627,6 +627,7 @@
         "side": "right",
         "width": 600
       },
+      "hide_time": true,
       "beat_id": 1
     },
     {
@@ -666,6 +667,7 @@
           ]
         }
       ],
+      "hide_time": true,
       "beat_id": 2
     },
     {
@@ -808,6 +810,14 @@
             12.6
           ],
           "detail": "occupied 24–28 July"
+        },
+        {
+          "text": "NORTHERN INDOCHINA",
+          "coordinates": [
+            105.8,
+            21.0
+          ],
+          "detail": "occupied Sept 1940"
         }
       ],
       "highlight": [
@@ -821,6 +831,7 @@
           "country": "Cambodia"
         }
       ],
+      "hide_time": true,
       "beat_id": 5
     },
     {
@@ -861,6 +872,7 @@
           ]
         }
       ],
+      "hide_time": true,
       "beat_id": 6
     },
     {
@@ -934,11 +946,7 @@
       "portrait": {
         "img": "projects/pearl_harbor_1941/photos/raw/yamamoto.jpg",
         "name": "Isoroku Yamamoto",
-        "role": "Commander-in-chief, Combined Fleet",
-        "anchor": [
-          139.6917,
-          35.6895
-        ]
+        "role": "Commander-in-chief, Combined Fleet"
       },
       "beat_id": 8
     },
@@ -1130,6 +1138,7 @@
         }
       ],
       "clock_cut": true,
+      "hide_time": true,
       "beat_id": 12
     },
     {
@@ -1144,7 +1153,7 @@
       "bottom_card": {
         "type": "event",
         "header": "THE INTERCEPTS",
-        "body": "Diplomatic messages; Pearl Harbor not named"
+        "body": "Diplomatic traffic; nothing pointed directly to Pearl Harbor"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -1162,6 +1171,7 @@
           ]
         }
       ],
+      "hide_time": true,
       "beat_id": 13
     },
     {
@@ -1198,13 +1208,6 @@
           "coordinates": [
             202.0506,
             21.3353
-          ]
-        },
-        {
-          "text": "KANEOHE",
-          "coordinates": [
-            202.232,
-            21.4505
           ]
         }
       ],
@@ -1294,8 +1297,8 @@
       "narration_text": "The radar operators had done their job. The failure came in interpreting and responding to the information. The danger had been discussed. The warning signs existed. But the American forces at Pearl Harbor were not prepared for what was about to happen.",
       "bottom_card": {
         "type": "event",
-        "header": "7:45 A.M.",
-        "body": "The warning was not acted on"
+        "header": "ABOUT 7:45 A.M.",
+        "body": "The radar report went no further"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -1850,6 +1853,7 @@
         }
       ],
       "callouts": [],
+      "hide_time": true,
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/oklahoma.jpg",
         "caption": "USS Oklahoma capsized, beside USS Maryland",
@@ -2107,7 +2111,7 @@
       "bottom_card": {
         "type": "event",
         "header": "AIRCRAFT AND SHIPS",
-        "body": "Only the 7 December status"
+        "body": "Ship status on 7 December"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -2169,7 +2173,7 @@
             "name": "EQUIPMENT",
             "rows": [
               {
-                "label": "Aircraft destroyed",
+                "label": "Aircraft destroyed or lost",
                 "cells": [
                   {
                     "v": 188,
@@ -2229,7 +2233,7 @@
       "bottom_card": {
         "type": "event",
         "header": "JAPAN'S LOSSES",
-        "body": "64 killed: 55 airmen, 9 submariners"
+        "body": "64 killed (55 airmen, 9 submariners); other counts about 130"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -2299,7 +2303,7 @@
             "name": "EQUIPMENT",
             "rows": [
               {
-                "label": "Aircraft destroyed",
+                "label": "Aircraft destroyed or lost",
                 "cells": [
                   {
                     "v": 188,
@@ -2437,7 +2441,7 @@
             "name": "EQUIPMENT",
             "rows": [
               {
-                "label": "Aircraft destroyed",
+                "label": "Aircraft destroyed or lost",
                 "cells": [
                   {
                     "v": 188,
@@ -2521,15 +2525,22 @@
             199.0,
             21.1833
           ],
-          "detail": "about 200 miles west"
+          "detail": "about 200 miles west (approx.)"
         },
         {
           "text": "USS LEXINGTON",
           "coordinates": [
-            187.5,
-            24.0
+            188.2,
+            23.0
           ],
-          "detail": "south-east of Midway"
+          "detail": "bound for Midway (approx.)"
+        },
+        {
+          "text": "MIDWAY",
+          "coordinates": [
+            182.6372,
+            28.2072
+          ]
         },
         {
           "text": "USS SARATOGA",
@@ -2560,15 +2571,15 @@
             199.0,
             21.1833
           ],
-          "heading": 90,
+          "heading": 0,
           "faction": "primary",
           "drift": 0.0
         },
         {
           "type": "warship",
           "coordinates": [
-            187.5,
-            24.0
+            188.2,
+            23.0
           ],
           "heading": 135,
           "faction": "primary",
@@ -2617,15 +2628,15 @@
             199.0,
             21.1833
           ],
-          "heading": 90,
+          "heading": 0,
           "faction": "primary",
           "drift": 0.0
         },
         {
           "type": "warship",
           "coordinates": [
-            187.5,
-            24.0
+            188.2,
+            23.0
           ],
           "heading": 135,
           "faction": "primary",
@@ -2731,9 +2742,9 @@
           "text": "JAPANESE CARRIERS",
           "coordinates": [
             202.0,
-            26.0
+            24.7
           ],
-          "detail": "about 230 miles north (approx.)"
+          "detail": "north of Oahu (position approx.)"
         },
         {
           "text": "OAHU",
@@ -2754,9 +2765,9 @@
           "type": "warship",
           "coordinates": [
             202.0,
-            26.0
+            24.7
           ],
-          "heading": 0,
+          "heading": 135,
           "faction": "tertiary",
           "drift": 0.0
         }
@@ -2791,9 +2802,9 @@
           "type": "warship",
           "coordinates": [
             202.0,
-            26.0
+            24.7
           ],
-          "heading": 0,
+          "heading": 135,
           "faction": "tertiary",
           "drift": 14.0
         }
@@ -3086,7 +3097,9 @@
         }
       ],
       "clock_cut": true,
-      "clock_note": "Back to December 1941",
+      "hide_time": true,
+      "clock_main": "7–8 December 1941",
+      "clock_note": "Local dates · back to 1941",
       "beat_id": 41
     },
     {
@@ -3111,6 +3124,9 @@
       "vectors": [],
       "markers": [],
       "callouts": [],
+      "clock_cut": true,
+      "hide_time": true,
+      "clock_note": "Ahead to January 1942",
       "highlight": {
         "country": "Indonesia",
         "lift": true
@@ -3158,6 +3174,7 @@
       ],
       "clock_cut": true,
       "hide_time": true,
+      "clock_note": "Back to December 1941",
       "beat_id": 43
     },
     {
@@ -3172,7 +3189,7 @@
       "bottom_card": {
         "type": "event",
         "header": "8 DECEMBER 1941",
-        "body": "Congress declares war on Japan"
+        "body": "War on Japan; Germany and Italy follow on 11 December"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -3204,8 +3221,8 @@
       "narration_text": "Japan had achieved a devastating opening victory. But its strategy depended on preventing American power from becoming decisive. That was the gamble's fatal weakness.",
       "bottom_card": {
         "type": "event",
-        "header": "11 DECEMBER 1941",
-        "body": "Germany and Italy declare war on the US"
+        "header": "THE FATAL WEAKNESS",
+        "body": "American power could still become decisive"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -3230,6 +3247,9 @@
           ]
         }
       ],
+      "hide_time": true,
+      "clock_main": "December 1941",
+      "clock_note": "The gamble's weakness",
       "beat_id": 45
     },
     {
@@ -3269,6 +3289,9 @@
           ]
         }
       ],
+      "hide_time": true,
+      "clock_main": "December 1941",
+      "clock_note": "What America kept",
       "beat_id": 46
     },
     {
@@ -3308,6 +3331,9 @@
           ]
         }
       ],
+      "hide_time": true,
+      "clock_main": "1941 – 1945",
+      "clock_note": "The long war",
       "beat_id": 47
     }
   ]

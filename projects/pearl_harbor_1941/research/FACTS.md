@@ -59,13 +59,13 @@ Wikipedia articles were read as plain-text extracts through the MediaWiki API on
 | 26 Jul 1941 | US freezes Japanese assets; Britain follows (effective about 25–26 Jul) | `[W2]` |
 | 1 Aug 1941 | US oil embargo on Japan | `[W2]` |
 | 28–29 Jul 1941 | Netherlands government-in-exile / NEI freezes assets, permits for oil | `[W2]` |
-| late Nov 1941 | War warnings sent to Pacific commanders (27 Nov) | `[W1]` |
+| late Nov 1941 | War warnings sent to Pacific commanders (27 Nov) | `[W1]` `[W4]` |
 | 26 Nov 1941 | Strike force (six carriers) leaves Hitokappu Bay | `[W1]` |
 | 7 Dec 07:02 | Opana radar (Lockard, Elliott) detects a large formation about 132 miles north | `[W4]` |
-| 7 Dec ~07:20 | Lt Kermit Tyler, Fort Shafter Information Center: "Don't worry about it" (expected B-17s from California) | `[W4]` |
+| 7 Dec ~07:20 | Lt Kermit Tyler, Fort Shafter Information Center: "Don't worry about it" (expected B-17s from California) | `[W4]` `[P2]` |
 | 7 Dec 07:48 | First wave (183 aircraft) attacks | `[W1]` |
 | 7 Dec ~08:06–08:10 | Arizona's forward magazines explode; 1,177 of 1,512 aboard killed | `[W5]` |
-| 7 Dec ~08:00–08:15 | Oklahoma capsizes after torpedo hits; 429 killed | `[W6]` |
+| 7 Dec ~07:50–08:05 (hit) | Oklahoma hit by several torpedoes and capsizes within minutes; 429 killed; the film shows no clock time on this scene | `[W6]` |
 | 7 Dec ~08:40 | Nevada gets underway (only battleship to do so) | `[W1]` |
 | 7 Dec ~08:50–08:54 | Second wave (167 aircraft) attacks | `[W1]` |
 | 7 Dec ~09:10–09:25 | Nevada beached at Hospital Point (NHHC photo 80-G-19940 timed 9:25 a.m.) | `[W1]` `[NHHC]` |
@@ -100,10 +100,11 @@ Wikipedia articles were read as plain-text extracts through the MediaWiki API on
 | Carrier | Where | Source |
 |---|---|---|
 | Enterprise | returning from Wake (aircraft ferry), about 200 miles west of Oahu (Task Force 8) | `[W1]` |
-| Lexington | Task Force 12, ferrying aircraft to Midway, about 500 miles south-east of Midway | `[W1]` |
+| Lexington | Task Force 12, ferrying aircraft to Midway, about 500 miles south-east of Midway | `[W1]` `[P2]` |
 | Saratoga | San Diego (West Coast), after refit | `[W1]` |
 
-Positions on the map are **approximate** (stamped "approx."), drawn as carrier symbols with no routes.
+Positions on the map are **approximate** (callouts say "approx."), drawn as carrier symbols with no routes. Lexington is
+placed on her way from Pearl Harbor towards Midway ("bound for Midway (approx.)"); Enterprise heads north (back towards Oahu).
 
 ## 5. Quotes
 
@@ -129,6 +130,7 @@ None on screen as quotes; the narration is the owner's own script. Tyler's "Don'
 | Opana radar site | 201.9900, 21.6856 | −158.0100 | `[W4]` |
 | Fort Shafter | 202.1210, 21.3470 | −157.8790 | approx. |
 | Honolulu | 202.1417, 21.3069 | −157.8583 | approx. |
+| Pearl Harbor (wide-view label) | 202.0500, 21.3600 | −157.9500 | harbour entrance area |
 | Tokyo | 139.6917, 35.6895 | | |
 | Manila | 120.9842, 14.5995 | | |
 | Hong Kong | 114.1694, 22.3193 | | |
@@ -138,8 +140,10 @@ None on screen as quotes; the narration is the owner's own script. Tyler's "Don'
 | Wake Island | 166.6406, 19.2833 | | |
 | Midway | 182.6372, 28.2072 | −177.3628 | |
 | Tarakan | 117.5800, 3.3000 | | `[W9]` approx. |
+| Southern / northern Indochina labels | 106.2, 12.6 / 105.8, 21.0 | | caption points only |
 | Enterprise (7 Dec) | 199.0000, 21.1833 | −161.00 | TF 8 at about 21°11′N 161°00′W, approx. |
-| Lexington (7 Dec) | 187.5000, 24.0000 | −172.5 | about 500 mi SE of Midway, approx. |
+| Lexington (7 Dec) | 188.2000, 23.0000 | −171.8 | about 500 mi SE of Midway, approx. |
+| Japanese carriers (Kido Butai, at launch) | 202.0000, 24.7000 | −158.0 | north of Oahu, approx. (about 230 mi north at launch per `[W1]`; the film gives no distance) |
 | San Diego (Saratoga) | 242.8350, 32.7157 | −117.165 | |
 
 Oahu places marked approx. are traced on the Copernicus Sentinel-2 image of the harbour (Lock 3) and kept where the
@@ -168,8 +172,29 @@ photographs out of copyright), recorded with licence, date and credit in `photos
 - Maps: Natural Earth (public domain) with modern borders; NASA GIBS imagery (public domain); close views contain modified
   Copernicus Sentinel data 2023, i.e. the modern harbour and island.
 - Photographs: public domain, from the US National Archives, the Naval History and Heritage Command and the Library of
-  Congress via Wikimedia Commons.
+  Congress via Wikimedia Commons; the Yamamoto and Nagumo portraits and the torpedo-attack photograph taken from a Japanese
+  aircraft are Japanese photographs in the public domain.
+- Hospital Point, Fort Shafter, the Navy Yard, the submarine base, the tank farms and the Japanese carriers are placed
+  approximately.
+- The clock shows Hawaii time; attacks west of the date line fell on 8 December local time, the same morning.
+- The film jumps ahead to January 1942 (Dutch East Indies) and back; the clock card says so.
+- "More than four million barrels" rounds Nimitz's 4.5 million `[P3]`.
 
 ## 10. Lock 2 record
 
-(Filled after the fact-check.)
+Fact-check of `story.json` against this file, 11 Dec 2026: 26 findings (5 must-fix, 15 should-fix, 6 notes); none needed
+a new voice recording. Applied in `build_story.py`:
+- No invented clock minutes: `hide_time` on the date-only and undated scenes (why, answers, Indochina, embargo, warnings,
+  intercepts, Oklahoma, offensive, DEI, opinion, weakness, retained, failed).
+- Clock card for the out-of-order scenes: offensive "7–8 December 1941 / Local dates · back to 1941", DEI "Ahead to
+  January 1942", opinion "Back to December 1941", weakness/retained "December 1941", failed "1941 – 1945 / The long war".
+- Japanese carriers moved to an approximate point north of Oahu, "230 miles" dropped; ship headings fixed (Enterprise
+  north, Kido Butai south-east); Lexington moved and captioned "bound for Midway (approx.)", MIDWAY labelled.
+- Card wording: intercepts ("nothing pointed directly to Pearl Harbor"), 7:45 ("ABOUT 7:45 A.M. / The radar report went
+  no further"), hook line ("The air attack began at 7:48"), losses card "Ship status on 7 December", tally row "Aircraft
+  destroyed or lost", Japan's dead shown with the other count (about 130), Congress card carries the 11 December
+  declarations (as the narration does) and the weakness card the strategic point.
+- Removed: Kaneohe callout on the sabotage scene (not in the narration), Yamamoto's portrait anchor, unused Saigon/Nanjing
+  points; added the northern Indochina callout (Sept 1940).
+- `loss_note` additions (Japanese PD photographs, approximate placements, date line, January 1942 jump, 4.5 million barrels).
+- Title C → "Why Japan's Pearl Harbor Gamble Failed: Carriers, Fuel and Salvage". Kept: 2,403 (with 68 civilians, noted).

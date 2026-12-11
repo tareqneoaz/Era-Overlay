@@ -41,14 +41,13 @@ P = {
     "Tokyo": [139.6917, 35.6895], "Manila": [120.9842, 14.5995], "Hong Kong": [114.1694, 22.3193],
     "Kota Bharu": [102.2386, 6.1254], "Singapore": [103.8198, 1.3521], "Guam": [144.7937, 13.4443],
     "Wake": [166.6406, 19.2833], "Midway": [182.6372, 28.2072], "Tarakan": [117.5800, 3.3000],
-    "Enterprise": [199.0000, 21.1833], "Lexington": [187.5000, 24.0000], "San Diego": [242.8350, 32.7157],
-    "Saigon": [106.7000, 10.7800], "Nanjing": [118.7969, 32.0603],
+    "Enterprise": [199.0000, 21.1833], "Lexington": [188.2000, 23.0000], "San Diego": [242.8350, 32.7157],
 }
 # Approximate label points (regions, not places; FACTS §7)
 X = {
     "China label": [111.0, 33.0], "Japan label": [138.5, 37.6], "Malaya label": [101.6, 4.4],
-    "DEI label": [114.0, -2.0], "Philippines label": [122.0, 12.2], "S Indochina": [106.2, 12.6],
-    "Kido Butai": [202.0, 26.0],          # the carriers north of Oahu, about 230 miles: approx. [W1]
+    "DEI label": [114.0, -2.0], "Philippines label": [122.0, 12.2], "S Indochina": [106.2, 12.6], "N Indochina": [105.8, 21.0],
+    "Kido Butai": [202.0, 24.7],          # the Japanese carriers north of Oahu: position approximate [W1]
 }
 P.update(X)
 
@@ -182,7 +181,7 @@ def tally(stage):
     groups = [{"name": "PEOPLE", "rows": rows_people}]
     if stage >= 2:
         groups.append({"name": "EQUIPMENT", "rows": [
-            {"label": "Aircraft destroyed", "cells": [{"v": 188, "new": new(2)}, {"v": 29, "new": new(3)} if jp else {}]},
+            {"label": "Aircraft destroyed or lost", "cells": [{"v": 188, "new": new(2)}, {"v": 29, "new": new(3)} if jp else {}]},
             {"label": "Aircraft damaged", "cells": [{"v": 159, "new": new(2)}, {"v": None} if jp else {}]},
             {"label": "Midget submarines lost", "cells": [{"v": None}, {"v": 5, "new": new(3)} if jp else {}]},
         ]})
@@ -201,9 +200,9 @@ BEATS = [
     beat("1941-12-07T07:55", "why", HAWAII,
          ev("7 DECEMBER 1941", "Pearl Harbor, Oahu, Territory of Hawaii"),
          highlight=HL_OAHU, stamp=stamp("PEARL HARBOR", "Pearl Harbor", "US Pacific Fleet base"),
-         photo=photo("west_virginia", "USS West Virginia burning, 7 December 1941"), mood="calm"),
+         photo=photo("west_virginia", "USS West Virginia burning, 7 December 1941"), mood="calm", hide_time=True),
     beat("1941-12-07T08:00", "answers", PACIFIC,
-         ev("THREE ANSWERS", "Resources · readiness · a miscalculation"),
+         ev("THREE ANSWERS", "Resources · readiness · a miscalculation"), hide_time=True,
          callouts=[co("JAPAN", "Japan label"), co("PEARL HARBOR", "Pearl Harbor")]),
 
     # ---------------- SCENE 2: JAPAN'S STRATEGIC GAMBLE ----------------
@@ -218,9 +217,10 @@ BEATS = [
                    co("PHILIPPINES", "Philippines label", "US territory"),
                    co("HONG KONG", "Hong Kong", "British")]),
     beat("1941-07-28", "indochina", INDOCHINA, ev("JULY 1941", "Japan occupies southern French Indochina"),
-         highlight=HL_INDOCHINA,
-         callouts=[co("SOUTHERN INDOCHINA", "S Indochina", "occupied 24–28 July")]),
-    beat("1941-08-01", "embargo", ASIA, ev("26 JULY – 1 AUGUST 1941", "Assets frozen; US oil embargo"),
+         highlight=HL_INDOCHINA, hide_time=True,
+         callouts=[co("SOUTHERN INDOCHINA", "S Indochina", "occupied 24–28 July"),
+                   co("NORTHERN INDOCHINA", "N Indochina", "occupied Sept 1940")]),
+    beat("1941-08-01", "embargo", ASIA, ev("26 JULY – 1 AUGUST 1941", "Assets frozen; US oil embargo"), hide_time=True,
          callouts=[co("JAPAN", "Japan label", "cut off from oil"), co("DUTCH EAST INDIES", "DEI label")]),
     beat("1941-08-01T12:00", "reserves", ASIA, ev("OIL IN RESERVE", "Perhaps 18 months to two years"),
          hide_time=True, clock_note="August 1941",
@@ -228,7 +228,7 @@ BEATS = [
     beat("1941-11-01", "yamamoto", JAPAN_HAWAII,
          ev("ADMIRAL ISOROKU YAMAMOTO", "Commander-in-chief, Combined Fleet"),
          clock_cut=True, clock_main="1941", clock_note="The plan",
-         portrait=portrait("yamamoto", "Isoroku Yamamoto", "Commander-in-chief, Combined Fleet", anchor="Tokyo"),
+         portrait=portrait("yamamoto", "Isoroku Yamamoto", "Commander-in-chief, Combined Fleet"),
          callouts=[co("TOKYO", "Tokyo")]),
     beat("1941-11-05", "strategy", PACIFIC, ev("THE PLAN", "Take the resource areas; weaken the fleet that could stop it"),
          clock_main="1941", clock_note="The plan",
@@ -244,19 +244,20 @@ BEATS = [
 
     # ---------------- SCENE 3: WARNINGS AND VULNERABILITIES ----------------
     beat("1941-11-27", "warnings", OAHU, ev("27 NOVEMBER 1941", "War warning sent to Pacific commanders"),
-         clock_cut=True,
+         clock_cut=True, hide_time=True,
          callouts=[co("PEARL HARBOR", "Pearl Harbor"), co("HONOLULU", "Honolulu")]),
-    beat("1941-12-06", "intercepts", OAHU, ev("THE INTERCEPTS", "Diplomatic messages; Pearl Harbor not named"),
+    beat("1941-12-06", "intercepts", OAHU, ev("THE INTERCEPTS", "Diplomatic traffic; nothing pointed directly to Pearl Harbor"),
+         hide_time=True,
          callouts=[co("PEARL HARBOR", "Pearl Harbor")]),
     beat("1941-12-06T18:00", "sabotage", OAHU, ev("AGAINST SABOTAGE", "Aircraft parked close together, easy to guard"),
          hide_time=True,
-         callouts=[co("WHEELER FIELD", "Wheeler"), co("HICKAM FIELD", "Hickam"), co("KANEOHE", "Kaneohe")]),
+         callouts=[co("WHEELER FIELD", "Wheeler"), co("HICKAM FIELD", "Hickam")]),
     beat("1941-12-07T07:02", "radar", OAHU_N, ev("7:02 A.M.", "Opana radar: a large formation, about 132 miles north"),
          stamp=stamp("OPANA RADAR SITE", "Opana", "SCR-270 mobile radar"),
          photo=photo("radar_plot", "The Opana radar plot of 7 December 1941", side="right")),
     beat("1941-12-07T07:20", "tyler", OAHU_N, ev("ABOUT 7:20 A.M.", "Lt Kermit Tyler expects B-17s from California"),
          stamp=stamp("FORT SHAFTER", "Fort Shafter", "Information Center", approx=True)),
-    beat("1941-12-07T07:45", "unprepared", HARBOR, ev("7:45 A.M.", "The warning was not acted on"),
+    beat("1941-12-07T07:45", "unprepared", HARBOR, ev("ABOUT 7:45 A.M.", "The radar report went no further"),
          callouts=[co("BATTLESHIP ROW", "Battleship Row"), co("FORD ISLAND", "Ford Island")]),
 
     # ---------------- SCENE 4: THE ATTACK ----------------
@@ -275,7 +276,7 @@ BEATS = [
          stamp=stamp("USS ARIZONA", "Arizona", "forward magazines explode"),
          photo=photo("arizona", "USS Arizona burning, 7 December 1941", side="left")),
     beat("1941-12-07T08:10", "oklahoma", ROW, ev("USS OKLAHOMA", "Capsized; 429 sailors and Marines killed"),
-         mood="battle", markers=hit("Oklahoma"),
+         mood="battle", hide_time=True, markers=hit("Oklahoma"),
          photo=photo("oklahoma", "USS Oklahoma capsized, beside USS Maryland", side="left")),
     beat("1941-12-07T09:10", "nevada", HARBOR, ev("USS NEVADA", "Underway, then beached at Hospital Point"),
          hide_time=True, mood="battle", markers=hit("Hospital Point"),
@@ -292,9 +293,9 @@ BEATS = [
 
     # ---------------- SCENE 5: THE TOLL ----------------
     beat("1941-12-07T12:00", "toll", OAHU, ev("THE TOLL", TOLL_NOTE), hide_time=True, tally=tally(1)),
-    beat("1941-12-07T12:01", "losses", OAHU, ev("AIRCRAFT AND SHIPS", "Only the 7 December status"),
+    beat("1941-12-07T12:01", "losses", OAHU, ev("AIRCRAFT AND SHIPS", "Ship status on 7 December"),
          hide_time=True, tally=tally(2)),
-    beat("1941-12-07T12:02", "japan_losses", OAHU, ev("JAPAN'S LOSSES", "64 killed: 55 airmen, 9 submariners"),
+    beat("1941-12-07T12:02", "japan_losses", OAHU, ev("JAPAN'S LOSSES", "64 killed (55 airmen, 9 submariners); other counts about 130"),
          hide_time=True, tally=tally(3)),
     beat("1941-12-07T12:03", "balance", OAHU, ev("THE BALANCE", "Far greater American losses"),
          hide_time=True, tally=tally(4)),
@@ -302,13 +303,13 @@ BEATS = [
     # ---------------- SCENE 6a: WHAT SURVIVED ----------------
     beat("1941-12-07T12:04", "carriers", CENTRAL, ev("NOT IN HARBOR", "Enterprise, Lexington, Saratoga"),
          hide_time=True, climax=True, chapter={"kicker": "PART SIX", "title": "WHAT SURVIVED"},
-         icons=icons("warship", [("Enterprise", 90), ("Lexington", 135), ("San Diego", 200)]),
-         callouts=[co("USS ENTERPRISE", "Enterprise", "about 200 miles west"),
-                   co("USS LEXINGTON", "Lexington", "south-east of Midway"),
+         icons=icons("warship", [("Enterprise", 0), ("Lexington", 135), ("San Diego", 200)]),
+         callouts=[co("USS ENTERPRISE", "Enterprise", "about 200 miles west (approx.)"),
+                   co("USS LEXINGTON", "Lexington", "bound for Midway (approx.)"), co("MIDWAY", "Midway"),
                    co("USS SARATOGA", "San Diego", "San Diego"), co("PEARL HARBOR", "Pearl Harbor")]),
     beat("1941-12-07T12:05", "carrier_age", CENTRAL, ev("THE CARRIERS", "Air power across ocean distances"),
          hide_time=True,
-         icons=icons("warship", [("Enterprise", 90), ("Lexington", 135), ("San Diego", 200)]),
+         icons=icons("warship", [("Enterprise", 0), ("Lexington", 135), ("San Diego", 200)]),
          photo=photo("enterprise", "USS Enterprise, June 1941")),
     beat("1941-12-07T12:06", "infrastructure", HARBOR,
          ev("LEFT INTACT", "Shipyard, submarine base, fuel: more than 4 million barrels"),
@@ -317,10 +318,10 @@ BEATS = [
          photo=photo("tank_farm", "Submarine base and fuel tank farms, October 1941", side="left")),
     beat("1941-12-07T13:00", "nagumo", NORTH, ev("VICE ADMIRAL CHUICHI NAGUMO", "Strike-force commander"),
          hide_time=True, portrait=portrait("nagumo", "Chuichi Nagumo", "Vice Admiral, strike-force commander"),
-         icons=icons("warship", [("Kido Butai", 0)], faction=JP),
-         callouts=[co("JAPANESE CARRIERS", "Kido Butai", "about 230 miles north (approx.)"), co("OAHU", "Pearl Harbor")]),
+         icons=icons("warship", [("Kido Butai", 135)], faction=JP),
+         callouts=[co("JAPANESE CARRIERS", "Kido Butai", "north of Oahu (position approx.)"), co("OAHU", "Pearl Harbor")]),
     beat("1941-12-07T13:30", "withdrew", NORTH, ev("NAGUMO WITHDRAWS", "No further strike"),
-         hide_time=True, icons=icons("warship", [("Kido Butai", 0)], faction=JP, drift=14.0)),
+         hide_time=True, icons=icons("warship", [("Kido Butai", 135)], faction=JP, drift=14.0)),
 
     # ---------------- SCENE 6b: THE FLEET RECOVERED (flash-forward) ----------------
     beat("1942-01-09", "recovered", HARBOR, ev("SIX OF EIGHT", "battleships later returned to service"),
@@ -343,23 +344,27 @@ BEATS = [
     # ---------------- SCENE 7: THE GAMBLE THAT FAILED ----------------
     beat("1941-12-08", "offensive", PACIFIC,
          ev("7–8 DECEMBER 1941", "American and British positions struck"),
-         clock_cut=True, clock_note="Back to December 1941",
+         clock_cut=True, hide_time=True, clock_main="7–8 December 1941", clock_note="Local dates · back to 1941",
          markers=hit("Kota Bharu", "Singapore", "Hong Kong", "Manila", "Guam", "Wake", "Midway"),
          callouts=[co("MALAYA", "Kota Bharu"), co("HONG KONG", "Hong Kong"), co("PHILIPPINES", "Manila"),
                    co("GUAM", "Guam"), co("WAKE", "Wake"), co("MIDWAY", "Midway")]),
     beat("1942-01-11", "dei", DEI, ev("11 JANUARY 1942", "First landings in the Dutch East Indies"),
+         clock_cut=True, hide_time=True, clock_note="Ahead to January 1942",
          highlight=HL_DEI, stamp=stamp("TARAKAN", "Tarakan", "first landing", approx=True)),
     beat("1941-12-08T09:00", "opinion", PACIFIC, ev("AMERICAN OPINION", "Divided before; transformed after"),
-         clock_cut=True, hide_time=True,
+         clock_cut=True, hide_time=True, clock_note="Back to December 1941",
          callouts=[co("PEARL HARBOR", "Pearl Harbor")]),
     beat("1941-12-08T12:30", "congress", PACIFIC,
-         ev("8 DECEMBER 1941", "Congress declares war on Japan"), hide_time=True, climax=True,
+         ev("8 DECEMBER 1941", "War on Japan; Germany and Italy follow on 11 December"), hide_time=True, climax=True,
          photo=photo("fdr_signing", "Roosevelt signs the declaration of war, 8 December 1941")),
-    beat("1941-12-11", "weakness", PACIFIC, ev("11 DECEMBER 1941", "Germany and Italy declare war on the US"),
+    beat("1941-12-11", "weakness", PACIFIC, ev("THE FATAL WEAKNESS", "American power could still become decisive"),
+         hide_time=True, clock_main="December 1941", clock_note="The gamble's weakness",
          callouts=[co("JAPAN", "Japan label"), co("PEARL HARBOR", "Pearl Harbor")]),
     beat("1941-12-12", "retained", HARBOR, ev("WHAT AMERICA KEPT", "Industry, bases, carriers, a fleet to salvage"),
+         hide_time=True, clock_main="December 1941", clock_note="What America kept",
          callouts=[co("TANK FARMS", "Tank farms"), co("NAVY YARD", "Navy Yard")]),
     beat("1941-12-13", "failed", PACIFIC, ev("THE GAMBLE", "Time bought; the power that would confront Japan intact"),
+         hide_time=True, clock_main="1941 – 1945", clock_note="The long war",
          callouts=[co("JAPAN", "Japan label"), co("PEARL HARBOR", "Pearl Harbor")]),
 ]
 
@@ -411,7 +416,7 @@ def main():
                 "kicker": "7 December 1941 · Oahu, Hawaii",
                 "count_to": 2403,
                 "count_label": "Americans killed",
-                "line": "It began at 7:48 on a Sunday morning.",
+                "line": "The air attack began at 7:48 on a Sunday morning.",
                 "narration": narration.HOOK,
             },
             "opening": {"kicker": "7 December 1941", "title": "PEARL HARBOR",
@@ -440,7 +445,13 @@ def main():
                 "Vietnam, Laos and Cambodia, the Dutch East Indies as today's Indonesia. Satellite imagery shows the "
                 "modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). "
                 "Photographs: public domain, from the US National Archives, the Naval History and Heritage Command "
-                "and the Library of Congress via Wikimedia Commons."),
+                "and the Library of Congress via Wikimedia Commons; the portraits of Yamamoto and Nagumo and the "
+                "torpedo-attack photograph taken from a Japanese aircraft are Japanese photographs in the public domain. "
+                "Hospital Point, Fort Shafter, the Navy Yard, the submarine base, the tank farms and the Japanese "
+                "carriers are placed approximately. The clock shows Hawaii time; the attacks west of the date line "
+                "fell on 8 December local time, the same morning as Pearl Harbor. The film also jumps ahead to January "
+                "1942 (the Dutch East Indies) and back. 'More than four million barrels' rounds the roughly 4.5 million "
+                "barrels in the tank farms."),
             "youtube": youtube,
         },
         "settlements": [
