@@ -47,11 +47,13 @@ OK = ("public domain", "pd", "cc0")
 
 
 def get(url, **kw):
-    for attempt in range(6):          # Commons asks for gentle use: pauses on 429
+    for attempt in range(8):          # Commons asks for gentle use: wait as long as it says on 429
         r = requests.get(url, headers=HEADERS, timeout=120, **kw)
         if r.status_code != 429 and (not kw.get("params") or r.text.startswith("{")):
             return r
-        time.sleep(60 * (attempt + 1))
+        wait = int(r.headers.get("retry-after") or 0) + 15 * (attempt + 1)
+        print(f"  (rate-limited, waiting {wait} s)", flush=True)
+        time.sleep(wait)
     r.raise_for_status()
     return r
 
@@ -69,14 +71,20 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     lp = os.path.join(OUT, "licences.json")
     info = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}
-    for key, title in FILES.items():
-        if key in info and os.path.exists(os.path.join(OUT, info[key].get("file", "-"))):
-            continue
-        r = get(API, params={"action": "query", "titles": title, "prop": "imageinfo", "format": "json",
-                             "iiprop": "url|extmetadata|size", "iiurlwidth": WIDTH})
-        page = next(iter(r.json()["query"]["pages"].values()))
-        if "imageinfo" not in page:
-            print(f"{key}: not found ({title})")
+    todo = {k: t for k, t in FILES.items()
+            if not (k in info and os.path.exists(os.path.join(OUT, info[k].get("file", "-"))))}
+    if not todo:
+        return
+    # one batched API request for every file (the API rate-limits scripts per request)
+    r = get(API, params={"action": "query", "titles": "|".join(todo.values()), "prop": "imageinfo", "format": "json",
+                         "iiprop": "url|extmetadata|size", "iiurlwidth": WIDTH})
+    q = r.json()["query"]
+    norm = {n["to"]: n["from"] for n in q.get("normalized", [])}
+    pages = {norm.get(p["title"], p["title"]): p for p in q["pages"].values()}
+    for key, title in todo.items():
+        page = pages.get(title) or pages.get(title.replace("_", " "))
+        if not page or "imageinfo" not in page:
+            print(f"{key}: not found ({title})", flush=True)
             continue
         ii = page["imageinfo"][0]
         md = ii.get("extmetadata", {})
@@ -87,7 +95,7 @@ def main():
                "date": md.get("DateTimeOriginal", {}).get("value", "")[:80],
                "description": md.get("ImageDescription", {}).get("value", "")[:500]}
         if not any(lic.lower().startswith(p) for p in OK):
-            print(f"{key}: SKIPPED, licence {lic!r}")
+            print(f"{key}: SKIPPED, licence {lic!r}", flush=True)
             info[key] = rec
         else:
             # a standard thumbnail step (Wikimedia asks scripts to use those sizes, not originals)
@@ -97,9 +105,8 @@ def main():
                 img.raise_for_status()
             except requests.RequestException as e:
                 print(f"{key}: download failed ({str(e)[:80]}); run again later", flush=True)
-                time.sleep(180)
                 continue
-            path = os.path.join(OUT, key + os.path.splitext(url.split("?")[0])[1].lower())
+            path = os.path.join(OUT, key + os.path.splitext(url)[1].lower())
             with open(path, "wb") as f:
                 f.write(img.content)
             _shrink(path)
@@ -108,7 +115,7 @@ def main():
             print(f"{key}: {lic} {ii['width']}x{ii['height']} -> {path}", flush=True)
         with open(lp, "w", encoding="utf-8") as f:
             json.dump(info, f, indent=1, ensure_ascii=False)
-        time.sleep(15)
+        time.sleep(6)
 
 
 if __name__ == "__main__":
