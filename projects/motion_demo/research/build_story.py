@@ -87,8 +87,9 @@ beats = [
     {"datetime": "1941-12-07T10:00", "camera_bbox": [201.66, 21.2, 202.42, 21.76], "duration_sec": 8,
      "bottom_card": card(7, "FIRES STAY", "Fires set earlier keep burning wherever the camera goes (persist)")},
 ]
-for b in beats:
+for i, b in enumerate(beats):
     b["hide_losses"] = True
+    b["beat_id"] = i                              # clip names (build_full_video.encode_beat_clip)
 story = {"meta": meta, "settlements": PH.get("settlements", []), "roads": [], "beats": beats}
 json.dump(story, open(os.path.join(HERE, "..", "story.json"), "w", encoding="utf-8"), indent=1)
 print(f"[Story] {len(beats)} scenes, {sum(b['duration_sec'] for b in beats)} s")

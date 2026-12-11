@@ -108,7 +108,7 @@ def main():
     soundtrack(story, wav)
     out = os.path.join(proj, "motion_demo_reel.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a",
-                    "-af", "loudnorm=I=-14:TP=-1.0:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=false", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-ar", "44100", "-shortest", out], check=True)
     print(f"[Reel] {out}", flush=True)
 
