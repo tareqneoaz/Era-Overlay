@@ -262,7 +262,7 @@ BEATS = [
 
     # ---------------- SCENE 4: THE ATTACK ----------------
     beat("1941-12-07T07:48", "assault", OAHU, ev("7:48 A.M.", "About 353 carrier aircraft, in two waves"),
-         mood="battle", climax=True, sfx=["cannon_salvo"], highlight=dict(HL_OAHU, lift=False),
+         mood="battle", climax=True, sfx=["cannon_salvo"], highlight=dict(HL_OAHU, lift=False, fill_alpha=0.08),   # light tint: real clouds over the ranges turn pink
          markers=hit("Wheeler", "Hickam", "Kaneohe"),
          photo=photo("torpedo_run", "Battleship Row under torpedo attack, photographed from a Japanese aircraft")),
     beat("1941-12-07T07:53", "waves", OAHU, ev("TWO WAVES", "The second came about an hour after the first"),
@@ -388,6 +388,7 @@ def main():
             "map_style": "satellite",
             "satellite_source": "nasa",
             "satellite_grade": "ocean",
+            "sentinel_prefer": True,          # cloud-free Sentinel-2 over Oahu on the wider views too
             "base_mosaic": False,
             "satellite_tiles": [
                 {"bbox": [197.0, 17.5, 207.5, 23.8], "px": 4000},       # the Hawaiian islands
@@ -421,6 +422,7 @@ def main():
                 "narration": narration.HOOK,
             },
             "opening": {"kicker": "7 December 1941", "title": "PEARL HARBOR",
+                        "spot": [960, 580, 1810, 1000, "right"],   # open sea below Hawaii: the pins and markers stay clear
                         "subtitle": "Why Japan struck, and why the gamble failed"},
             "closing": {
                 "stat": "6 of 8",

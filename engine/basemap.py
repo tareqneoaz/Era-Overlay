@@ -438,6 +438,12 @@ def _draw_satellite(ax, view, palette, gis, style_view):
                 # under the whole view holds, so wide shots never show its edge and zooming in never pops
                 need_ppd = ax.figure.bbox.width / (max_lon - min_lon)
                 zoom_a = float(np.clip((need_ppd / base_ppd - 0.9) / 0.6, 0, 1)) if base_ppd else 1.0
+                if (gis.get("sentinel_prefer") and gis.get("sat_grade") == "ocean"
+                        and os.path.basename(tile["path"]).startswith("satellite_s")):
+                    # cloud-free Sentinel-2 over land whenever the tile is a fair size on screen (Pearl Harbor: the
+                    # NASA Oahu tile has clouds); the land mask keeps its edges out at sea, so no box shows
+                    on_screen = (e2 - e0) / (max_lon - min_lon)
+                    zoom_a = max(zoom_a, float(np.clip((on_screen - 0.08) / 0.12, 0, 1)))
                 if covers and base_ppd:
                     base_ppd = max(base_ppd, base_ppd + (ppd - base_ppd) * zoom_a)   # detail now under the whole view
                 if zoom_a <= 0.01:

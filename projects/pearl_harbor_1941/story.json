@@ -111,7 +111,14 @@
     "opening": {
       "kicker": "7 December 1941",
       "title": "PEARL HARBOR",
-      "subtitle": "Why Japan struck, and why the gamble failed"
+      "subtitle": "Why Japan struck, and why the gamble failed",
+      "spot": [
+        960,
+        580,
+        1810,
+        1000,
+        "right"
+      ]
     },
     "closing": {
       "stat": "6 of 8",
@@ -236,7 +243,8 @@
       "playlist": "Wars explained on the map"
     },
     "hook_vo": "projects/pearl_harbor_1941/audio/vo/hook.mp3",
-    "hook_sec": 24.4
+    "hook_sec": 24.4,
+    "sentinel_prefer": true
   },
   "settlements": [
     {
@@ -1726,7 +1734,8 @@
         ],
         "name": "Oahu",
         "lift": false,
-        "draw_sec": 2.4
+        "draw_sec": 2.4,
+        "fill_alpha": 0.08
       },
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/torpedo_run.jpg",

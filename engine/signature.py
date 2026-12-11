@@ -199,7 +199,19 @@ class StoryLayer:
         return m
 
     def date_at(self, t):
-        """The film's date at time t of the drawing: the date of the last element that has started."""
+        """The film's date at time t of the drawing: the date of the last element that has started. A film told
+        out of date order (flash-forwards, background) runs through its years in order instead and settles on
+        the span ("1937 – 1944"), so the line never jumps back and forth."""
+        dates = [(i, w, tm) for i, (w, tm) in enumerate(self.shape["dates"]) if w is not None]
+        if any(b[1] < a[1] for a, b in zip(dates, dates[1:])):
+            years = sorted({w.year for _, w, _ in dates})
+            started = [i for i, _, _ in dates if self.start(i) <= t]
+            if not started:
+                return ""
+            k = len(started) * len(years) // len(dates)
+            if len(started) == len(dates) and len(years) > 1:
+                return f"{years[0]} – {years[-1]}"
+            return str(years[min(len(years) - 1, k)])
         best = None
         for i, (when, timed) in enumerate(self.shape["dates"]):
             if when is not None and self.start(i) <= t:
@@ -380,6 +392,11 @@ def render_opening(story, first_frame, map_only, opening, out_mp4, fps=60, dur=T
     story_l = StoryLayer(shape, proj, 0.7, 4.4, grow=0.75)
     smask = story_l.mask()
     (spot, (box, align)) = pick_spot(smask, _busy(base_img))
+    forced = opening.get("spot")       # story override: a TITLE_SPOTS name or [x0, y0, x1, y1, align]
+    if isinstance(forced, str) and forced in TITLE_SPOTS:
+        spot, (box, align) = forced, TITLE_SPOTS[forced]
+    elif isinstance(forced, (list, tuple)) and len(forced) == 5:
+        spot, box, align = "custom", tuple(int(v) for v in forced[:4]), forced[4]
     x0, y0, x1, y1 = box
     ax = {"left": x0 + 30, "right": x1 - 30, "center": (x0 + x1) / 2}[align]
     # Where the first view sits inside the wide one (both 16:9): the glide ends on it

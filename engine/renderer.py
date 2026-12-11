@@ -811,6 +811,7 @@ def build_base_mosaic(story, palette, gis_dir, out_png, views, max_px=9000):
     ax.axis("off")
     gis = load_gis(gis_dir)
     gis["sat_grade"] = story["meta"].get("satellite_grade", "dark")
+    gis["sentinel_prefer"] = bool(story["meta"].get("sentinel_prefer"))
     draw_base_geometry(ax, extent, palette, gis, style_view=smallest)
     draw_roads(ax, story, palette)
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
@@ -909,6 +910,7 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
     gis = load_gis(gis_dir)
     if gis.get("sat_path"):
         gis["sat_grade"] = story["meta"].get("satellite_grade", "dark")
+        gis["sentinel_prefer"] = bool(story["meta"].get("sentinel_prefer"))
         palette = satellite_palette(palette)
         palette.update(story["meta"].get("palette", {}))       # per-film colour overrides (e.g. army colours)
         if story["meta"].get("fig_scale"):
