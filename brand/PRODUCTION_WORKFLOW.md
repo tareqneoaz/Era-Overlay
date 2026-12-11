@@ -49,7 +49,30 @@ one place across time (the map is the character) · one object or person followe
 4. If the owner provides an ElevenLabs key and chooses a voice, the same rule holds: only the voice the owner
    picked, only lines the owner approved, settings saved in `brand/voice.json` so every film sounds the same.
 
-### Gate 3: Look, sound and motion samples (before the full build)
+### Gate 3: Music sample, then segment-by-segment approval (owner rule, 11 Dec 2026)
+**3a. Music sample first.** Before anything is animated, the owner hears a sample of the film's background music
+(about 60 seconds, under the real narration) and approves it, or asks for another. No segment is animated on a
+score the owner has not approved.
+
+**3b. Segment by segment.** The film is split into segments (normally its chapters). For each segment, in order:
+1. Claude shows the segment plan: every scene, what moves (war symbols, coloured and border-marked areas, lines,
+   photos, numbers), where it comes from, and the sound effects in it.
+2. The owner approves the plan or changes it.
+3. Claude animates that segment only and sends a short clip of it with its own sound (voice, music, effects).
+4. The owner approves the clip or asks for changes. Only then does Claude start the next segment.
+
+**Every segment plan must answer:** which animated war elements appear (aircraft, ships, missiles, tanks, fire,
+smoke, impacts: `engine/war_icons.py`), which areas are coloured and border-marked (`highlight`, `trace`), and which
+realistic sound effects play where. A segment with none of these needs a reason the owner accepts.
+
+**Sound effects must be realistic and loud enough to hear properly.** Synthesised effects are replaced by realistic
+recorded or generated effects (ElevenLabs sound effects with the owner's key, or licensed recordings the owner
+supplies). Each effect is placed on the action it belongs to. Key effects sit clearly audible under the voice (about
+6-8 dB below the narration, not the old 14 dB), and the owner judges the level in each segment clip.
+
+The segments approved here are the film's picture; Gate 4 joins them.
+
+### Gate 3 (also): Look and motion samples
 - **Five style frames** at full size and at phone size (640x360): the opening, two key scenes, a data card, the end.
 - **A 60-second music sample** from the film's own score, under the real narration.
 - **A motion plan**: one line per scene saying what moves, why, and its source (see the motion rules below).

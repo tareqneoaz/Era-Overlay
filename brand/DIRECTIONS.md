@@ -12,6 +12,10 @@ with the date and the owner's words. Never delete a line; mark it "replaced by" 
 | 4 | 11 Dec 2026 | "Same boring piano background music": a score per film | Workflow section 2 | Gate 1 brief, Gate 3 sample, Gate 4 music audit |
 | 5 | 11 Dec 2026 | "Flat animation": every scene moves, with sourced motion | Workflow section 3 | Gate 3 motion plan, Gate 4 motion audit |
 | 6 | 11 Dec 2026 | "Forgetting which I directed earlier": this ledger, checked at every gate | This file | Every gate |
+| 27 | 11 Dec 2026 | "Before animating you should take approval segment by segment" | Gate 3b: plan, then clip, per segment | Gate 3 |
+| 28 | 11 Dec 2026 | Animated war elements and coloured, boundary-marked areas in every film (Pearl Harbor had no aircraft at all and ships in only 4 of 47 scenes) | Segment plan must list them | Gate 3 |
+| 29 | 11 Dec 2026 | "The sound effect should be realistic and loud enough to hear properly" | Realistic effects, about 6-8 dB under the voice | Gate 3 clips, Gate 4 |
+| 30 | 11 Dec 2026 | "You should take approval a sample of background music" | Gate 3a, before any animation | Gate 3 |
 | 7 | Pearl Harbor script | "Do not animate reconstructed attack routes or tactical movements" (applies when the owner's script says so) | Story choice | Gate 1, Gate 3 |
 | 8 | 7 Dec 2026 | "The intro and extro looks like template": openings and endings drawn from the film's own story | `engine/signature.py` + treatment | Gate 1, Gate 3 |
 | 9 | 6 Dec 2026 | "Background music should be dynamic. Should not have a sound break" | Score runs continuously and changes with the story | Gate 4 music audit |
