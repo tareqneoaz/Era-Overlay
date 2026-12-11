@@ -227,6 +227,17 @@ def draw_beat_icons(ax, icons, faction_colors, palette):
         speed = float(ic.get("drift", 0.0)) / 10.0                    # px per second
         bob = 1.5 * math.sin(since * 2.1 + px * 0.01) if kind in ("tanker", "warship") else 0.0
         pos = np.array([px, py]) + fwd * speed * since + side * bob
+        if ic.get("path"):                                            # under way along a route (motion_fx.path_pos)
+            from engine.motion_fx import path_pos
+            ll, dv, u = path_pos(ic, float(ic.get("since", 1e9)))
+            p0 = ax.transData.transform(ll)
+            d = ax.transData.transform(ll + dv * 1e-3) - p0
+            if np.hypot(*d) > 1e-6:
+                h = math.atan2(d[1], d[0])
+            fwd = np.array([math.cos(h), math.sin(h)])
+            side = np.array([-fwd[1], fwd[0]])
+            pos = p0 + side * bob
+            speed = 1.0 if 0.0 < u < 1.0 else 0.0                     # wake only while she is moving
         color = ic.get("color") or ("#B9B2A3" if ic.get("faction") == "neutral" else
                                     faction_colors.get(ic.get("faction", "primary"), "#283868"))
         L = SIZE_PX.get(kind, 40) * float(ic.get("scale", 1.0)) * palette.get("arrow_scale", 1.0)

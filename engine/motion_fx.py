@@ -25,6 +25,10 @@ Beat keys (timed from the moment the clock arrives at the beat; "start" delays a
              starts a capsize from the listing angle of an earlier scene): a placed ship
       heels over, settles and slides under (oil slick, bubbles, rings), rolls keel-up, or blows up (fireball,
       shock ring, debris), then burns.
+  icons[*].path: [[lon, lat], ...] with "path_at" (or explainer "path_cue") and "path_sec" (or "path_end_cue"):
+             a placed ship steams along the route (eased start and stop, wake while moving) and keeps its last
+             position; a fate then plays where she stopped. icons[*].hit_at (or "hit_cue"): a bomb flash and smoke.
+  flights[*].track_icon: "<icon name>": each plane's target is where that moving ship is when its bomb lands.
 They show the kind of action the sources report, at map scale; numbers of aircraft, exact paths and moments are
 illustrative unless sourced: say so in meta.loss_note.
 """
@@ -344,6 +348,24 @@ def draw_guns(ax, guns, faction_colors, palette):
                 _bomb_burst(ax, hit, age - F, palette, big=1.0, water=gn.get("water", False))
 
 
+# ---------------------------------------------------------------- ships under way (icons[*].path)
+def path_pos(ic, t):
+    """Where a placed ship on a `path` is at beat second `t`: (lon/lat, direction of travel in lon/lat, progress
+    0-1). Smooth start and stop; before path_at she is at the first point, afterwards at the last."""
+    pts = np.asarray(ic["path"], float)
+    at, dur = float(ic.get("path_at", 0.0)), max(0.5, float(ic.get("path_sec", 8.0)))
+    v = min(1.0, max(0.0, (t - at) / dur))
+    u = v * v * (3 - 2 * v)
+    k = math.cos(math.radians(float(pts[:, 1].mean())))
+    seg = np.diff(pts, axis=0)
+    L = np.hypot(seg[:, 0] * k, seg[:, 1])
+    cum = np.concatenate([[0.0], np.cumsum(L)])
+    d = u * cum[-1]
+    j = int(min(max(np.searchsorted(cum, d, "right") - 1, 0), len(L) - 1))
+    f = (d - cum[j]) / max(L[j], 1e-12)
+    return pts[j] + seg[j] * f, seg[j], u
+
+
 # ---------------------------------------------------------------- ship fates (icons[*].fate)
 def draw_ship_fate(ax, ic, pos, h, color, palette, alpha):
     """Draws a placed ship through its fate (`age` = seconds since fate_at); returns False before it begins."""
@@ -475,6 +497,10 @@ def sound_events(beat, lead):
         ev.append(("naval_gun_salvo" if gn.get("naval") else "artillery_salvo", s, 0.9, pan(gn["from"][0])))
         ev.append(("artillery_salvo", s + 5.5, 0.8, pan(gn["from"][0])))
     for ic in beat.get("icons", []):
+        if ic.get("path"):
+            ev.append(("warship_underway", float(ic.get("path_at", 0.0)), 0.8, pan(ic["path"][0])))
+        if ic.get("hit_at") is not None:
+            ev.append(("bomb_impact", float(ic["hit_at"]), 0.9, pan(ic["coordinates"])))
         if ic.get("fate"):
             at = float(ic.get("fate_at", 2.0))                      # icons run on seconds into the beat
             cue = {"explode": "ship_magazine_explosion", "capsize": "ship_alarm"}.get(ic["fate"], "torpedo_hit")

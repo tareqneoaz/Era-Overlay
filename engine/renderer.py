@@ -926,6 +926,16 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         # Terrain, water and roads come from the pre-drawn base map; only river names are drawn per frame
         river_labels = draw_river_labels(ax, view, palette, gis, obstacles_px, style_view=base.style_view)
 
+    # Scene grade (beat key "grade" = {"warm": 0-1, "dark": 0-1}, eased between scenes): a low-sun warm wash
+    # and a darkening as smoke builds, over the base map only; fires, ships, aircraft and labels stay bright
+    gr = beat.get("_grade") or beat.get("grade") or {}
+    if float(gr.get("warm", 0.0)) > 0.005:
+        ax.add_patch(Rectangle((min_lon, min_lat), dx, dy, facecolor="#FFA347", edgecolor="none",
+                               alpha=0.16 * float(gr["warm"]), zorder=0.92))
+    if float(gr.get("dark", 0.0)) > 0.005:
+        ax.add_patch(Rectangle((min_lon, min_lat), dx, dy, facecolor="#0B0907", edgecolor="none",
+                               alpha=0.55 * float(gr["dark"]), zorder=0.93))
+
     # Collision-free label placement: HUD cards, scale bar/credits and river names are already taken
     profile_on = beat.get("profile") and beat.get("profile_alpha", 1.0) > 0.05
     # Clean explainer look (meta.hud "clean", engine/explainer.py; owner direction 11 Dec 2026): no permanent

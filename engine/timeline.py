@@ -258,6 +258,9 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     s["camera_bbox"] = camera_path(prev["camera_bbox"], cur["camera_bbox"], move, story["_cam_limits"])
     # 3D tilt (beat key "tilt", 0..1, engine/renderer.tilt_image): leans in and out with the move
     s["_tilt"] = lerp(float(prev.get("tilt", 0.0) or 0.0), float(cur.get("tilt", 0.0) or 0.0), move)
+    # colour grade (warm morning, darkening under smoke) eases from the previous scene's with the camera
+    g0, g1 = prev.get("grade") or {}, cur.get("grade") or {}
+    s["_grade"] = {k: lerp(float(g0.get(k, 0.0)), float(g1.get(k, 0.0)), move) for k in ("warm", "dark")}
     # "Locate" (beat key "locate": {"country": name or list, "wide": bbox}; owner request, 1 Dec 2026): the camera
     # pulls out to a wide view of the country, its border draws itself on with the glow, then the camera zooms in
     # on the place, where the stamp and captions pop in once it has landed.

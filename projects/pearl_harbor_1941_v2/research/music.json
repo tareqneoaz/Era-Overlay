@@ -284,6 +284,85 @@
    ],
    "source": "ElevenLabs Music (music_v1), paid plan",
    "verdict": "approved by the owner, 11 Dec 2026: \"approved\""
+  },
+  {
+   "when": "2026-12-11",
+   "what": "sample_3",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_3.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_3_part1.mp3",
+     "song_id": "RQYfoKE3XkEwbzKjSeM3",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "4 The attack (1/2)",
+        "positive_local_styles": [
+         "full orchestral percussion and low brass",
+         "the pizzicato ostinato at double pace",
+         "urgent and violent but controlled",
+         "a short dip to low strings in the middle, then the full weight returns",
+         "falls away in the last fifteen seconds"
+        ],
+        "negative_local_styles": [
+         "heroic fanfare"
+        ],
+        "duration_ms": 64325,
+        "lines": []
+       },
+       {
+        "section_name": "4 The attack (2/2)",
+        "positive_local_styles": [
+         "full orchestral percussion and low brass",
+         "the pizzicato ostinato at double pace",
+         "urgent and violent but controlled",
+         "a short dip to low strings in the middle, then the full weight returns",
+         "falls away in the last fifteen seconds"
+        ],
+        "negative_local_styles": [
+         "heroic fanfare"
+        ],
+        "duration_ms": 64325,
+        "lines": []
+       },
+       {
+        "section_name": "5 The losses (start)",
+        "positive_local_styles": [
+         "a solo cello, slow and mournful",
+         "soft low string pad under it"
+        ],
+        "negative_local_styles": [
+         "percussion",
+         "brass"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "segment 4 for the pilot: one pause in the take (4.2-5.2 s, -50 to -57 dB) cut out with an 80 ms crossfade -> audio/music/segment4_score.mp3 (owner rule: no sound break); checked every 0.5 s, softest point a -37 dB reverb tail at 2 s"
   }
  ],
  "approved": {

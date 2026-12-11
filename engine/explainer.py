@@ -218,15 +218,30 @@ def resolve(story, proj_dir):
 def _resolve_motion(b, when, lead):
     """Hybrid look: living-motion elements (engine/motion_fx.py) on the owner's spoken words.
     flights/flak/guns/fires `cue`: the element starts on the word; flights `hit_cue`: the first bomb or torpedo
-    lands on the word; icons `fate_cue`: the ship's fate (explode, capsize, sink, list) begins on the word.
+    lands on the word; icons `fate_cue`: the ship's fate (explode, capsize, sink, list) begins on the word;
+    icons `path_cue` / `path_end_cue`: a ship gets under way on one word and stops on another; icons `hit_cue`:
+    a bomb flash on the ship; flights `track_icon`: the bombs fall where that moving ship is.
     They become the library's own `start` / `fate_at`, so the pictures and motion_fx.sound_events agree."""
-    from engine.motion_fx import first_hit
+    from engine.motion_fx import first_hit, path_pos
     t0 = lead - 0.4                                   # motion elements are timed from the clock's arrival
+    for ic in b.get("icons", []):                     # ships first: bombers may aim at where a ship will be
+        if "path_cue" in ic:
+            ic["path_at"] = ic["_at"] = when(ic["path_cue"], "path")
+            if "path_end_cue" in ic:
+                ic["path_sec"] = max(1.0, when(ic["path_end_cue"], "path end") - ic["path_at"])
+        if "hit_cue" in ic:
+            ic["hit_at"] = when(ic["hit_cue"], "hit")
+    named = {ic["name"]: ic for ic in b.get("icons", []) if ic.get("name")}
     for key in ("flights", "flak", "guns", "fires"):
         for el in b.get(key, []):
             if "hit_cue" in el and key == "flights":
                 el["_at"] = when(el["hit_cue"], "hit")
                 el["start"] = round(el["_at"] - t0 - first_hit(el), 3)
+                ship = named.get(el.get("track_icon"))
+                if ship and ship.get("path"):        # each bomb lands where the moving ship is at that moment
+                    gap = float(el.get("peel_gap", 0.7))
+                    el["targets"] = [[round(float(c), 5) for c in path_pos(ship, el["_at"] + k * gap)[0]]
+                                     for k in range(int(el.get("count", 6)))]
             elif "cue" in el:
                 el["_at"] = when(el["cue"], key)
                 el["start"] = round(el["_at"] - t0, 3)
@@ -292,7 +307,7 @@ def apply_state(story, s, cur, prev, since, leave):
 
 def is_live(beat):
     return bool(beat.get("cues")) or any("cue" in v for v in beat.get("vectors", [])) or any(
-        "cue" in el or "hit_cue" in el or "fate_cue" in el
+        "cue" in el or "hit_cue" in el or "fate_cue" in el or "path_cue" in el
         for k in ("flights", "flak", "guns", "fires", "icons") for el in beat.get(k, []))
 
 
