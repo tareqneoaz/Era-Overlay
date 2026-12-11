@@ -15,7 +15,10 @@ import requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "photos", "raw")
 API = "https://commons.wikimedia.org/w/api.php"
-HEADERS = {"User-Agent": "EraOverlayStudio/1.0 (historical map films)"}
+# Wikimedia's robot policy asks for a contact in the user-agent; it is read from the environment (ERA_CONTACT),
+# never stored in this file
+HEADERS = {"User-Agent": "EraOverlayStudio/1.0 (historical map films" +
+           (f"; {os.environ['ERA_CONTACT']}" if os.environ.get("ERA_CONTACT") else "") + ")"}
 WIDTH = 960                       # a standard Commons thumbnail step (cached; cards are at most ~700 px wide)
 FILES = {
     # 7 December 1941
@@ -115,7 +118,7 @@ def main():
             print(f"{key}: {lic} {ii['width']}x{ii['height']} -> {path}", flush=True)
         with open(lp, "w", encoding="utf-8") as f:
             json.dump(info, f, indent=1, ensure_ascii=False)
-        time.sleep(6)
+        time.sleep(45)                # gentle pacing: Commons throttles shared cloud addresses
 
 
 if __name__ == "__main__":
