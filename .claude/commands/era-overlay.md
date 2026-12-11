@@ -17,6 +17,11 @@ showed the owner at the end. That is no longer allowed.
 3. Check the Gate 0 libraries exist and are approved (effects library, motion demo reel, music approach). If not,
    building and showing them comes first.
 
+## What the owner gives you
+For each film the owner provides the **raw script, the title and the thumbnail text**. Use them as given. Suggest
+changes only as a marked list (with sources for any fact problem); the owner decides. Do not write your own title
+options or thumbnail words unless the owner asks.
+
 ## Hard rules (never break, whatever else says)
 - **Voice lock.** The owner's recordings are never edited, spliced, re-timed or replaced. No narration is generated
   in any voice unless the owner asked for that exact line in that voice (`research/voice_approval.json`, written
@@ -72,10 +77,10 @@ Use the `historian-researcher` agent or do it directly, into `research/FACTS.md`
   are reused. Loop lines are the owner's recordings in `audio/import/`.
 
 ### Packaging (Gate 5)
-- Titles: the owner's 4-stage title audit (10 candidates in 5 archetypes, 12-point matrix, kill below 11/12, a
-  trio from 3 different archetypes), recorded in `research/title_audit.md`.
-- Thumbnails: the 16-point rules in `CLAUDE.md` §4; real people only as licensed cut-out photos, never covering the
-  map; shown to the owner at full size and at 168 px before anything is installed.
+- Title: the owner's, exactly as given (the old title audit runs only if the owner asks for options).
+- Thumbnails: the owner's words exactly; design 2-3 picture and layout options following the 16-point rules in
+  `CLAUDE.md` §4 (real people only as licensed cut-out photos, never covering the map), shown at full size and at
+  168 px before anything is installed.
 - Upload text: chapters from 0:00, tags under 500 characters, end-screen time and side.
 - After the owner's choices: `FILM_LOG.md` row and section, and `brand/film_log/<slug>/` (snippet at the end of
   `FILM_LOG.md`).

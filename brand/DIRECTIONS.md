@@ -17,6 +17,7 @@ with the date and the owner's words. Never delete a line; mark it "replaced by" 
 | 29 | 11 Dec 2026 | "The sound effect should be realistic and loud enough to hear properly" | Effects library; `meta.fx_gain` (default 0.55, about 6-8 dB under the voice) | Gate 3 clips, Gate 4 |
 | 30 | 11 Dec 2026 | "You should take approval a sample of background music" | Gate 3a, before any animation | Gate 3 |
 | 31 | 11 Dec 2026 | Adopted: three-column script, pilot segment, fast previews, shared effects/motion libraries, viewer review after each upload | `brand/PRODUCTION_WORKFLOW.md` Gates 0, 2, 3, 6 | Every gate |
+| 32 | 11 Dec 2026 | "I want to provide a raw script, title for the film, and thumbnail text": the owner's words are used as given; Claude suggests changes as a list, the owner decides | Workflow "What the owner provides" | Gate 1, Gate 5 |
 | 7 | Pearl Harbor script | "Do not animate reconstructed attack routes or tactical movements" (applies when the owner's script says so) | Story choice | Gate 1, Gate 3 |
 | 8 | 7 Dec 2026 | "The intro and extro looks like template": openings and endings drawn from the film's own story | `engine/signature.py` + treatment | Gate 1, Gate 3 |
 | 9 | 6 Dec 2026 | "Background music should be dynamic. Should not have a sound break" | Score runs continuously and changes with the story | Gate 4 music audit |

@@ -22,6 +22,15 @@ The failures and the rule that answers each one:
 Each gate ends with something the owner can look at or listen to, and a plain question. Claude does not start the
 next gate until the owner says yes. Silence is not a yes.
 
+## What the owner provides for each film (owner rule, 11 Dec 2026)
+The owner starts every film by giving Claude three things:
+1. **The raw script**: the owner's words. Claude may suggest changes (facts that do not hold up in the sources,
+   unclear lines, timing), always as a marked list; the owner decides each one. Nothing is reworded silently.
+2. **The film's title**: used exactly as given. Claude may point out a problem (length over 70 characters, a
+   fact), but does not replace it or run its own title audit unless the owner asks.
+3. **The thumbnail text**: the words on the thumbnail, used exactly as given. Claude designs the thumbnail around
+   them (picture, layout, colour) and shows the owner options of the design, not of the words.
+
 ## Gate 0: Shared libraries (built once, approved once, reused by every film)
 Built before the next film, then extended only with the owner's approval.
 - **Effects library** (`assets/sfx/`): realistic effects sorted by kind (aircraft engines and dives, bombs and
@@ -36,7 +45,9 @@ Built before the next film, then extended only with the owner's approval.
 - **Music approach**: which source the channel uses (section 2), approved once. Each film still gets its own score.
 
 ## Gate 1: Treatment (before any research script or code)
-A one-page plan, shown to the owner:
+A one-page plan built from the owner's raw script, title and thumbnail text, shown to the owner. It starts with
+the fact check of the raw script (claims that the sources do not support, with the source) and Claude's suggested
+script changes as a marked list. Then:
 - **The question the film answers**, in one sentence.
 - **Structure**, chosen for this story from the menu below, and why.
 - **The opening**: the first 15 seconds, written for this film (not the counter hook by default).
@@ -56,10 +67,10 @@ one place across time (the map is the character) · one object or person followe
 "what if it had gone the other way" (with only sourced facts) · myth against record · day by day / hour by hour.
 
 ## Gate 2: Three-column script, then the owner's recording
-1. **The script is written in three columns**, scene by scene: what the narrator says | what moves on screen (war
-   elements, coloured and border-marked areas, lines, photos, numbers, camera) | what is heard (effects from the
-   library, music section). Kept in `projects/<slug>/research/script_av.md`. The words are the owner's, or Claude's
-   draft that the owner approves word for word. The owner approves all three columns together; this is the plan
+1. **The owner's script is laid out in three columns**, scene by scene: what the narrator says (the owner's
+   words, with only the changes the owner accepted at Gate 1) | what moves on screen (war elements, coloured and
+   border-marked areas, lines, photos, numbers, camera) | what is heard (effects from the library, music section).
+   Kept in `projects/<slug>/research/script_av.md`. The owner approves all three columns together; this is the plan
    every segment is checked against later.
 2. The owner records the narration (AI Studio, Charon) **including the Shorts lines**, so every line in every
    video is the owner's take.
@@ -108,7 +119,11 @@ sends it:
 - Phone check and loudness (-14 LUFS), as before.
 
 ## Gate 5: Packaging
-Titles, thumbnails, Shorts and upload text, shown as options. Nothing is called final until the owner picks.
+- **Title:** the owner's, exactly as given.
+- **Thumbnail:** the owner's text, exactly as given; Claude designs 2-3 picture and layout options around it
+  (shown at full size and at phone size) and the owner picks.
+- **Shorts and upload text** (description, chapters, tags), shown as drafts; the owner approves or edits.
+Nothing is called final until the owner picks.
 Then the `FILM_LOG.md` entry, written with the owner's choices.
 
 ## Gate 6: Viewer review (about 7 days after upload)
