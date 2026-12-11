@@ -61,6 +61,9 @@ def draw_vertical_clock(story, beat, fit, card_box, palette, ink, muted, sans_b)
     x, top = 40 * VS, FH - 330 * VS
     fit.text(x + 20 * VS, top - 14 * VS, beat["clock_main_label"], 440 * VS, 30 * VS, 20 * VS, fontweight="bold", color=ink, va="top")
     fit.text(x + 20 * VS, top - 60 * VS, beat["clock_sub_label"], 440 * VS, 21 * VS, 14 * VS, color=muted, va="top")
+    if not story["meta"].get("unit_legend", True):      # explainer films without troops: no figure-scale row
+        card_box(x, top - 100 * VS, x + 480 * VS, top)
+        return
     unit = beat.get("unit_label") or story["meta"].get("unit_label", f"1 figure = {story['meta'].get('unit_scale', 2000):,} men")
     fit.text(x + 20 * VS, top - 98 * VS, unit, 440 * VS, 16 * VS, 12 * VS, color=ink, va="top", **sans_b)
     card_box(x, top - 134 * VS, x + 480 * VS, top)
@@ -1282,7 +1285,7 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
     since_now = beat.get("_since")
     if beat.get("tally"):
         _cards.draw_tally(hud, fit, beat["tally"], float(beat.get("card_alpha", 1.0)), since_now, FW, FH, palette, SANS, SANS_B)
-    if beat.get("chapter"):
+    if beat.get("chapter") and not VERTICAL:       # a Short has its own headline instead
         _cards.draw_chapter(hud, beat["chapter"], since_now, FW, FH, palette)
 
     if gis_dir and beat.get("profile") and beat.get("profile_alpha", 1.0) > 0.01:
