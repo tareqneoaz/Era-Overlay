@@ -948,6 +948,11 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
                 continue
             pp = dict(pp)
             rect = _cards.photo_rect(pp, FW, FH)
+            if VERTICAL:        # Shorts: a half-width card just above the captions, clear of the clock and buttons
+                pp["width"] = 540 * VS * 1920.0 / FW
+                w_, h_ = _cards.photo_size(pp, FW)
+                x0_ = 40 * VS if pp.get("side") == "left" else 930 * VS - w_
+                rect = (x0_, 500 * VS, x0_ + w_, 500 * VS + h_)
             if pp.get("anchor"):
                 axx, axy = ax.transData.transform(pp["anchor"])
                 if 40 <= axx <= FW - 40 and 40 <= axy <= FH - 40:

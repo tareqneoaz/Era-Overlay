@@ -50,7 +50,7 @@ FOCUS = {
     30: (620, 580, 1000),     # not in harbor: Midway, Lexington, Enterprise, Pearl Harbor (170-1000 across)
     32: (960, 540, 900),      # the tank farms, Navy Yard and submarine base
     35: (960, 540, 900),      # six of eight: the harbour
-    46: (1000, 480, 1500),    # the gamble: Japan and Pearl Harbor across the Pacific
+    46: (980, 480, 1100),     # the gamble: Tokyo to Pearl Harbor; wider runs off the NASA tile (-27.6..67.6 N)
 }
 
 SHORTS = {
