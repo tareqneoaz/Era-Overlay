@@ -3007,49 +3007,56 @@
             102.2386,
             6.1254
           ],
-          "style": "damage"
+          "style": "damage",
+          "label": "8 Dec"
         },
         {
           "coordinates": [
             103.8198,
             1.3521
           ],
-          "style": "damage"
+          "style": "damage",
+          "label": "8 Dec"
         },
         {
           "coordinates": [
             114.1694,
             22.3193
           ],
-          "style": "damage"
+          "style": "damage",
+          "label": "8 Dec"
         },
         {
           "coordinates": [
             120.9842,
             14.5995
           ],
-          "style": "damage"
+          "style": "damage",
+          "label": "8 Dec"
         },
         {
           "coordinates": [
             144.7937,
             13.4443
           ],
-          "style": "damage"
+          "style": "damage",
+          "label": "8 Dec"
         },
         {
           "coordinates": [
             166.6406,
             19.2833
           ],
-          "style": "damage"
+          "style": "damage",
+          "label": "8 Dec"
         },
         {
           "coordinates": [
             182.6372,
             28.2072
           ],
-          "style": "damage"
+          "style": "damage",
+          "label": "7 Dec"
         }
       ],
       "callouts": [

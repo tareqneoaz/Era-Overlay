@@ -71,6 +71,7 @@ Wikipedia articles were read as plain-text extracts through the MediaWiki API on
 | 7 Dec ~09:10–09:25 | Nevada beached at Hospital Point (NHHC photo 80-G-19940 timed 9:25 a.m.) | `[W1]` `[NHHC]` |
 | 7 Dec ~09:45–10:00 | Attackers withdraw; Nagumo declines a third strike | `[W1]` |
 | 8 Dec 1941 | Japan attacks Malaya (Kota Bharu), Hong Kong, Guam, Wake, the Philippines (same morning across the dateline) | `[W1]` `[W2]` |
+| 7 Dec 1941 (evening, local) | Japanese destroyers shell Midway (east of the date line, so still 7 Dec there); the marker says "7 Dec" | `[W1]` |
 | 8 Dec 1941 | Roosevelt addresses Congress; declaration of war approved the same day | `[W1]` |
 | 11 Dec 1941 | Germany and Italy declare war on the US | `[W1]` |
 | 9 Jan 1942 | Wallin takes charge of the Salvage Division | `[P1]` via `[W8]` |
@@ -104,7 +105,7 @@ Wikipedia articles were read as plain-text extracts through the MediaWiki API on
 | Saratoga | San Diego (West Coast), after refit | `[W1]` |
 
 Positions on the map are **approximate** (callouts say "approx."), drawn as carrier symbols with no routes. Lexington is
-placed on her way from Pearl Harbor towards Midway ("bound for Midway (approx.)"); Enterprise heads north (back towards Oahu).
+placed on her way from Pearl Harbor towards Midway ("bound for Midway (approx.)"); Enterprise heads east (back towards Oahu).
 
 ## 5. Quotes
 
@@ -189,7 +190,7 @@ a new voice recording. Applied in `build_story.py`:
 - Clock card for the out-of-order scenes: offensive "7–8 December 1941 / Local dates · back to 1941", DEI "Ahead to
   January 1942", opinion "Back to December 1941", weakness/retained "December 1941", failed "1941 – 1945 / The long war".
 - Japanese carriers moved to an approximate point north of Oahu, "230 miles" dropped; ship headings fixed (Enterprise
-  north, Kido Butai south-east); Lexington moved and captioned "bound for Midway (approx.)", MIDWAY labelled.
+  east, back towards Oahu; Kido Butai north-west, the way it withdrew); Lexington moved and captioned "bound for Midway (approx.)", MIDWAY labelled.
 - Card wording: intercepts ("nothing pointed directly to Pearl Harbor"), 7:45 ("ABOUT 7:45 A.M. / The radar report went
   no further"), hook line ("The air attack began at 7:48"), losses card "Ship status on 7 December", tally row "Aircraft
   destroyed or lost", Japan's dead shown with the other count (about 130), Congress card carries the 11 December

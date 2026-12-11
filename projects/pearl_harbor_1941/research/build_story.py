@@ -103,9 +103,9 @@ def stamp(name, place, detail=None, approx=False):
     return s
 
 
-def hit(*places):
+def hit(*places, label=None):
     """Restrained damage markers (owner's brief): a red dot in a soft ring at a ship's berth or an airfield."""
-    return [{"coordinates": pt(p), "style": "damage"} for p in places]
+    return [dict({"coordinates": pt(p), "style": "damage"}, **({"label": label} if label else {})) for p in places]
 
 
 def icons(kind, spots, faction=US, drift=0.0, **kw):
@@ -345,7 +345,8 @@ BEATS = [
     beat("1941-12-08", "offensive", PACIFIC,
          ev("7–8 DECEMBER 1941", "American and British positions struck"),
          clock_cut=True, hide_time=True, clock_main="7–8 December 1941", clock_note="Local dates · back to 1941",
-         markers=hit("Kota Bharu", "Singapore", "Hong Kong", "Manila", "Guam", "Wake", "Midway"),
+         markers=hit("Kota Bharu", "Singapore", "Hong Kong", "Manila", "Guam", "Wake", label="8 Dec")
+         + hit("Midway", label="7 Dec"),   # Midway lies east of the date line: shelled on the evening of 7 Dec local
          callouts=[co("MALAYA", "Kota Bharu"), co("HONG KONG", "Hong Kong"), co("PHILIPPINES", "Manila"),
                    co("GUAM", "Guam"), co("WAKE", "Wake"), co("MIDWAY", "Midway")]),
     beat("1942-01-11", "dei", DEI, ev("11 JANUARY 1942", "First landings in the Dutch East Indies"),
