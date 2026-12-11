@@ -51,7 +51,7 @@ pearl harbor, pearl harbor 1941, attack on pearl harbor, pearl harbor explained,
 Every number on screen is sourced, and where the sources differ (Japanese dead, civilian dead, oil reserves) the description gives the range. No attack routes are drawn: only the places hit and the damage recorded. Was Pearl Harbor a blunder, or Japan's only gamble left?
 
 5. YOUTUBE STUDIO SETTINGS
-   - Thumbnails: upload thumb_A.png, then add thumb_B.png under "Test & Compare".
+   - Thumbnails: upload thumb_A.png, then add thumb_B.png and thumb_C.png under "Test & Compare" (title A goes with thumb_A, B with thumb_B, C with thumb_C).
    - Category: Education.  Language: English.  Audience: not made for kids.
    - "Altered or synthetic content": Yes (the narration is a synthetic voice).
    - Video chapters: on (automatic from the timestamps in the description).

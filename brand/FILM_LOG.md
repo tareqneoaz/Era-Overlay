@@ -54,6 +54,7 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 
 | Film (slug) | Length | Style | Final titles (A / B / C) | Thumbnails | Shorts |
 |---|---|---|---|---|---|
+| Pearl Harbor 1941: why Japan struck and why the gamble failed (`pearl_harbor_1941`) | 11:48 | documentary explainer on NASA satellite in the new `ocean` grade + a Sentinel-2 pass over Pearl Harbor (`sentinel_prefer`), archival photo cards, chapter cards ("WHAT SURVIVED", "THE FLEET RECOVERED"), loss tally panel, damage markers instead of attack routes, clock that jumps for background and flash-forward, owner's script and AI Studio voice (Charon) | A "Pearl Harbor 1941: Why Japan Struck, and Why the Gamble Failed" / B "Pearl Harbor on the Map: What Japan Missed on 7 December 1941" / C "Why Japan's Pearl Harbor Gamble Failed: Carriers, Fuel and Salvage" (title trio) | A "2,403 KILLED" (Arizona photo + Battleship Row) · B "0 CARRIERS" (the empty carrier berths) · C "6 OF 8 BACK" (West Virginia photo + the salvaged battleships ringed) | SHORTS_TBD |
 | The Six-Day War, day by day (`six_day_war_1967`) | 11:00 | NASA satellite + Sentinel-2 close-ups (Jerusalem, the Golan), locate sequences, country and area highlights, jet salvos, torpedo boats and ships as war symbols, front-summary overview at 1 figure = 10,000, Nasser portrait card, owner's AI Studio voice (Charon) | A "The Six-Day War, Day by Day \| Satellite Map (June 1967)" / B "07:45, 5 June 1967: The Strike That Opened the Six-Day War" / C "Six Days That Redrew the Middle East Map (1967)" (title trio) | A "~100,000 MEN" (into Sinai at 07:50) · B "ALL BUT 12 JETS" (the first wave over the sea) · C "70,000 KM²" (every area taken, 11 June) | hook 65 s, moment 46 s, loop 39 s |
 | D-Day, hour by hour (`dday_1944`) | 8:29 | NASA satellite + Sentinel-2 close-ups, beach-sector highlights (Omaha lifted), locate sequences, landing craft, ships and aircraft as war symbols, portrait cards, owner's AI Studio voice (Charon) | A "D-Day, Hour by Hour \| Satellite Battle Map (6 June 1944)" / B "At Omaha Beach, Everything Went Wrong at Once (D-Day 1944)" / C "156,000 Men Landed on D-Day, and Caen Still Held" (title trio) | A "5 BEACHES 1 DAY" (all five beachheads at midnight) · B "27 TANKS SANK" (Dog Green, Omaha) · C "5 KM SHORT" (Caen still German at midnight) | hook 50 s, moment 36 s, loop 39 s |
 | Russia-Ukraine war, month by month (`russia_ukraine_war`) | 10:35 | NASA satellite, VIINA territory shading, owner's AI Studio voice | A "How Russia Came to Hold One Fifth of Ukraine" / B "Russia Held a Quarter of Ukraine Within One Month" / C "Ukraine Won Back Kherson Yet Russia Holds More Now" (title trio) | A "DAY 1" (Putin on a side panel, arrows on Kyiv) · B "NOW 20%" (Zelensky west of Ukraine, Putin over Russia) · C "STILL MOVING" (Zelensky on a side panel, ground taken since Kherson glowing) | hook 32 s, moment 30 s, loop 29 s |
@@ -64,6 +65,41 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 | Fredericksburg 1862 (`fredericksburg_1862`) | 5:50 | natural satellite | "Battle of Fredericksburg, Hour by Hour \| Satellite Battle Map (1862)" / "Fredericksburg: 14 Charges at Marye's Heights, Hour by Hour" / "Battle of Fredericksburg Explained on a Real Satellite Map (1862)" | A/B | none |
 | Gettysburg 1863 (`gettysburg_1863`) | 8:59 | parchment | "Battle of Gettysburg, Hour by Hour \| Animated Map (All 3 Days)" / "Gettysburg Day 1, 2 and 3 on an Animated Map, Hour by Hour" / "Pickett's Charge and All 3 Days of Gettysburg \| Animated Map" | A/B | none |
 | Waterloo 1815 demo (`example_waterloo_1815`) | 1:42 | parchment demo | "Battle of Waterloo, Hour by Hour \| Animated Map (18 June 1815)" / "Waterloo in Under 2 Minutes: The Whole Day on an Animated Map" / "How Napoleon Lost Waterloo, Hour by Hour \| Animated Map" | A/B | none |
+
+### Pearl Harbor 1941 (finished 11 Dec 2026)
+- The owner's own script, "Pearl Harbor 1941: Why Japan Struck, and Why the Gamble Failed", in 7 parts (the
+  shock, Japan's gamble, warnings, the attack, what survived, the fleet recovered, why the gamble failed), 48
+  scenes. Owner's direction: a historical documentary with maps, archival photographs and restrained data
+  graphics; **no reconstructed attack routes or tactical movements**, so the film shows only the places hit
+  (damage markers at the berths and airfields) and the damage recorded. The Dutch East Indies is a separate
+  January 1942 scene.
+- Master: 1080p, 11:48 (708.2 s), -14.1 LUFS. Signature opening with a hand-placed title block (`opening.spot`)
+  and a date line that counts 1937 to 1944 in order; closing on 2,403 killed.
+- Lock 2: 26 findings (5 must-fix, 15 should, 6 notes), all fixed in `build_story.py`; none needed a new
+  recording. Disputed numbers are given as the script has them, with the range in the description: Japanese dead
+  64 (some counts about 129-130), civilian dead 49 to 68, oil reserves "perhaps 18 months to two years".
+- New styles (recorded in `brand/ANIMATION_STYLE.md`): archival photo cards, chapter cards, the loss tally panel,
+  damage markers, the `ocean` satellite grade, Sentinel-2 windows read from the COGs, `sentinel_prefer` (the NASA
+  Oahu tile has clouds), a light highlight tint over real clouds (`fill_alpha` 0.08), the chronological date run
+  and `opening.spot`.
+- Voice: the owner's AI Studio take (Charon), checked by transcript and cut into scenes. Shorts loop lines
+  recorded with `research/gemini_tts.py`; loop line 2 needed two retakes (garbled, then the tone tag read aloud)
+  and was finally read from plain text.
+- Thumbnails: `research/thumbnails.py`, a real photograph beside the film's own map for A and C, the film frame
+  with the empty carrier berths for B (`research/title_audit.md`). Shorts: `research/shorts.py` (hook = the
+  Opana radar warning into the first wave; moment = what Japan missed, the carriers and the fuel; loop = the
+  whole story in about 40 s).
+- Built in a cloud session with stand-in fonts (EB Garamond, DejaVu Sans, Inter Black); a rebuild on the PC uses
+  the real fonts and will look slightly different.
+- **Not verified / open:** only 2 of the 17 photographs are in the film (Arizona burning, West Virginia).
+  Wikimedia refused the cloud session's downloads (robot policy, then "Too Many Requests"). The owner runs
+  `.venv\Scripts\python.exe projects/pearl_harbor_1941/research/fetch_photos.py` on the PC (it waits 45 s
+  between files) and pushes the `photos/` folder; then check `photos/licences.json` (all public domain), set the
+  credits for Wheeler and Hickam, preview the photo scenes (1, 15, 18, 19, 21-24, 32, 33, 36-38, 44) and the
+  portrait scenes (8, 34, 39), and redraw only those with `--beats`. Until then those scenes play without their
+  photo card, and the description's photo credits name sources not yet on screen. Berth, carrier and Kido Butai
+  positions are approximate (said in the description). Places are at Wikipedia coordinates (OpenStreetMap was
+  unreachable from the cloud session).
 
 ### The Six-Day War 1967 (finished 6 Dec 2026)
 - Scope: the May crisis (22 May, the Straits of Tiran) to the ceasefire on 10/11 June and Resolution 242 (22 Nov),
