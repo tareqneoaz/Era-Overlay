@@ -116,6 +116,15 @@ def synthesize_voiceovers(project_slug, voice_mode="edge"):
     # respelled phonetically for the voice only, from the story's `meta.pronunciations` table, longest names first
     pronounce = sorted(story.get("meta", {}).get("pronunciations", {}).items(), key=lambda kv: -len(kv[0]))
     import_dir = os.path.join(proj_dir, "audio", "import")
+    # Voice lock (owner rule, 11 Dec 2026): the owner's take is never changed, and nothing is generated unasked
+    from engine import voice_lock
+    voice_lock.snapshot_owner_take(proj_dir)
+    voice_lock.check_owner_take(proj_dir)
+    if voice_mode in ("edge", "elevenlabs"):
+        voice_lock.require_generation(
+            proj_dir, voice_mode,
+            [f"{b['beat_id']:02d}" for b in story.get("beats", []) if b.get("narration_text", "").strip()]
+            + (["hook"] if (story.get("meta", {}).get("hook") or {}).get("narration") else []))
     if voice_mode == "import":
         missing = [b["beat_id"] for b in story.get("beats", []) if b.get("narration_text", "").strip() and not
                    find_import_clip(import_dir, [f"{b['beat_id']:02d}", f"{b['beat_id']:03d}", f"beat_{b['beat_id']:03d}"])]
@@ -611,8 +620,9 @@ def remix_sound_only(args, story, proj_dir):
 def main():
     parser = argparse.ArgumentParser(description="Era Overlay One-Click Local PC Video Builder")
     parser.add_argument("--project", required=True, help="Project folder name inside projects/")
-    parser.add_argument("--voice", choices=["edge", "elevenlabs", "none", "import"], default="edge",
-                        help="Voiceover engine: 'edge' (free Microsoft Andrew), 'elevenlabs' (API key), or 'none' (pure archival mode)")
+    parser.add_argument("--voice", choices=["edge", "elevenlabs", "none", "import"], default="import",
+                        help="Voiceover: 'import' (the owner's own recordings, the default), 'none' (no narrator); "
+                             "'edge' or 'elevenlabs' only with the owner's approval in research/voice_approval.json")
     parser.add_argument("--workers", type=int, default=0, help="Parallel rendering workers (default: CPU cores minus 2)")
     parser.add_argument("--fps", type=int, default=60, help="Output video frame rate")
     parser.add_argument("--beats", default="",
@@ -635,8 +645,8 @@ def main():
         print("[GIS] Dead ground computed from the elevation data")
     generate_all_sfx(args.project)
     # story meta "voice": "import" makes the owner's own recordings the default for this film
-    if _story_meta.get("voice") == "import" and args.voice == "edge":
-        args.voice = "import"
+    if _story_meta.get("voice") in ("edge", "elevenlabs", "none") and args.voice == "import":
+        args.voice = _story_meta["voice"]      # a generated voice still needs the owner's approval (voice lock)
     synthesize_voiceovers(args.project, voice_mode=args.voice)
 
     proj_dir = os.path.join("projects", args.project)

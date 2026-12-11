@@ -29,6 +29,10 @@ URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateC
 
 
 def synth(text, voice, out_wav, model=MODEL):
+    import sys as _sys
+    _sys.path.insert(0, os.path.dirname(os.path.dirname(PROJ)))
+    from engine import voice_lock     # owner rule, 11 Dec 2026: no narration generated unasked
+    voice_lock.require_generation(PROJ, "gemini", [os.path.splitext(os.path.basename(out_wav))[0]])
     # Direction rides in the text as leading [square-bracket] tone tags (voice_script.py): a "Say in ...:" prefix,
     # a separate text part or a system instruction is read aloud or refused by the TTS model
     body = {

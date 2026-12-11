@@ -373,6 +373,8 @@ def loop_mix(lines, gap, sfx_dir, tmp_dir, sfx=()):
     """New narration lines one after another (line k starts at its offset) over a music bed cut to exactly one
     pass of the progression, so the end runs straight back into the start. Returns (stereo audio, offsets)."""
     from engine.sound_design import _process_voice
+    from engine import voice_lock          # the loop's lines must be the owner's takes (owner rule, 11 Dec 2026)
+    voice_lock.check_loop_lines(os.path.dirname(os.path.dirname(os.path.abspath(sfx_dir))), [l["mp3"] for l in lines])
     clips = [_decode(l["mp3"]) for l in lines]
     lens = [len(c) / SR for c in clips]
     total = sum(lens) + gap * len(lines)
@@ -383,7 +385,11 @@ def loop_mix(lines, gap, sfx_dir, tmp_dir, sfx=()):
         i0 = int(o * SR)
         voice[i0:i0 + len(c)] += c[:n - i0]
     voice = _process_voice(voice / (np.max(np.abs(voice)) + 1e-9) * 0.89, tmp_dir)
-    bed = music_loop(chord_seconds=total / len(PROGRESSION), mood="battle")
+    from engine.sound_design import approved_music
+    proj = os.path.dirname(os.path.dirname(os.path.abspath(sfx_dir)))
+    with open(os.path.join(proj, "story.json"), encoding="utf-8") as f:
+        kind, score = approved_music(json.load(f).get("meta", {}))
+    bed = score if kind == "file" else music_loop(chord_seconds=total / len(PROGRESSION), mood="battle")
     bed = bed[:n] if len(bed) >= n else np.pad(bed, ((0, n - len(bed)), (0, 0)), mode="wrap")
     env = np.convolve(np.abs(voice), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
     duck = 1.0 - 0.55 * np.clip(env / (env.max() + 1e-9) * 3, 0, 1)

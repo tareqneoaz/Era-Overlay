@@ -251,6 +251,27 @@ def _bands(x):
 
 
 # ---------------------------------------------------------------- the mix
+
+def approved_music(meta, total_sec=None):
+    """The film's score, as the owner approved it (owner rule, 11 Dec 2026: "same boring piano background music").
+    story meta "music" = {"source": "file", "path": "projects/<slug>/audio/music/score.wav", "owner_words": "..."}
+    for the film's own approved score, or {"source": "builtin", "owner_words": "..."} only when the owner chose
+    the old built-in score for this film. Returns ("file", stereo array) or ("builtin", None); stops otherwise."""
+    m = meta.get("music") or {}
+    if not m.get("owner_words"):
+        raise SystemExit("[Music] This film's music has not been approved by the owner. Play the owner a sample "
+                         "first (brand/PRODUCTION_WORKFLOW.md, Gate 3a), then record the approval in story meta "
+                         "\"music\" with the owner's words.")
+    if m.get("source") == "builtin":
+        return "builtin", None
+    if m.get("source") == "file" and m.get("path") and os.path.exists(m["path"]):
+        score = _decode(m["path"])
+        if score.ndim == 1:
+            score = np.stack([score, score], axis=1)
+        return "file", score
+    raise SystemExit(f"[Music] The approved score file is missing: {m.get('path')}")
+
+
 def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.0, intro_sec=0.0, outro_sec=0.0,
                      hook=None, title_sec=0.0, style=None):
     """`intro_sec` covers everything before beat 1 (cold-open hook + title); `hook` = {"vo", "start", "sec",
@@ -286,8 +307,9 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
     # ---- music: mood beds + intensity curve
     moods = [b.get("mood") or ("battle" if GUNFIRE_CUES & set(b.get("sfx_cues", [])) else "calm") for b in beats]
     beds = {m: None for m in set(moods) | {"calm"}}
+    kind, score = approved_music(story.get("meta", {}))
     for m in beds:
-        loop = music_loop(mood=m)
+        loop = score if kind == "file" else music_loop(mood=m)     # the built-in score only when the owner chose it
         beds[m] = np.tile(loop, (int(np.ceil(total / len(loop))), 1))[:total]
     weight = {m: np.zeros(total) for m in beds}
     level = np.zeros(total)
@@ -401,8 +423,9 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
     if os.path.exists(bell) and outro_sec:
         _place(fx, load_wav(bell), starts[-1] + 1.5, 0.6)
 
-    # ---- sum: voice on top; music ~22-26 dB under speech, effects ~20 dB under, all lift in the gaps
-    # effects ~14 dB under speech (they used to sit ~20 dB under and were too quiet); battle bed lifts in the gaps
+    # ---- sum: voice on top; key effects about 6-8 dB under speech (owner rule, 11 Dec 2026: "the sound effect should
+    # be realistic and loud enough to hear properly"; they sat ~14 dB under before); meta "fx_gain" tunes it per film
+    # after the owner hears the segment previews; battle bed lifts in the gaps
     duck_fx = _duck_envelope(voice, 0.3)[:, None]
     duck_bed = _duck_envelope(voice, 0.5)[:, None]
     pulse = np.zeros((total, 2))
@@ -415,7 +438,7 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
            + music * (0.25 if punch else 0.22)
            + amb * 0.09 * duck_fx
            + bed * 0.20 * duck_bed
-           + fx * 0.30 * duck_fx)
+           + fx * float(story.get("meta", {}).get("fx_gain", 0.55)) * duck_fx)
     mix /= max(1.0, np.max(np.abs(mix)) / 0.97)
     save_wav(out_wav, mix)
     print(f"[Audio] Sound design: processed narration, dynamic score, panned effects and accents -> {out_wav}")
