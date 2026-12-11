@@ -1,0 +1,288 @@
+{
+ "note": "Cue sheet from the approved treatment's music brief (TREATMENT.md section 3). One continuous score, no breaks (owner rule, 6 Dec 2026). Section beats are 0-based story beat indices: segment 1 is the opening line (hook.wav) plus scenes 1-2.",
+ "global": [
+  "cinematic documentary underscore",
+  "live orchestral strings and low brass",
+  "instrumental",
+  "grave, restrained and respectful",
+  "D minor",
+  "continuous, never stops"
+ ],
+ "avoid": [
+  "vocals",
+  "choir",
+  "piano",
+  "synth pads",
+  "electronic beats",
+  "trailer braams",
+  "rock guitar",
+  "sudden silence",
+  "happy or heroic fanfare"
+ ],
+ "sections": [
+  {
+   "name": "1 The shock",
+   "beats": [
+    "intro",
+    0,
+    1
+   ],
+   "styles": [
+    "low sustained cellos and double basses",
+    "a distant timpani roll",
+    "70 bpm",
+    "dark and stunned, like the morning after a disaster",
+    "rising steadily in the last fifteen seconds, never pausing"
+   ],
+   "avoid": [
+    "busy melody",
+    "drum loop",
+    "pauses or breaks"
+   ]
+  },
+  {
+   "name": "2 Japan's gamble",
+   "beats": [
+    2,
+    10
+   ],
+   "styles": [
+    "ticking pizzicato string ostinato like a clock",
+    "a long cello line over it",
+    "tense and deliberate",
+    "slowly tightening"
+   ],
+   "avoid": [
+    "big percussion"
+   ]
+  },
+  {
+   "name": "3 The warnings",
+   "beats": [
+    11,
+    16
+   ],
+   "styles": [
+    "a held low string drone that slowly rises in pitch and volume",
+    "uneasy",
+    "sparse high violin harmonics"
+   ],
+   "avoid": [
+    "melody",
+    "percussion"
+   ]
+  },
+  {
+   "name": "4 The attack",
+   "beats": [
+    17,
+    25
+   ],
+   "styles": [
+    "full orchestral percussion and low brass",
+    "the pizzicato ostinato at double pace",
+    "urgent and violent but controlled",
+    "a short dip to low strings in the middle, then the full weight returns",
+    "falls away in the last fifteen seconds"
+   ],
+   "avoid": [
+    "heroic fanfare"
+   ]
+  },
+  {
+   "name": "5 The losses",
+   "beats": [
+    26,
+    29
+   ],
+   "styles": [
+    "a solo cello, slow and mournful",
+    "soft low string pad under it"
+   ],
+   "avoid": [
+    "percussion",
+    "brass"
+   ]
+  },
+  {
+   "name": "6 What survived",
+   "beats": [
+    30,
+    34
+   ],
+   "styles": [
+    "strings lift from D minor to F major",
+    "quiet hope",
+    "warm violas and cellos",
+    "gentle forward motion"
+   ],
+   "avoid": [
+    "triumphant brass"
+   ]
+  },
+  {
+   "name": "7 The fleet recovered",
+   "beats": [
+    35,
+    39
+   ],
+   "styles": [
+    "a steady, building string ostinato",
+    "determined work rhythm",
+    "low brass enters late",
+    "F major turning back to D minor"
+   ],
+   "avoid": [
+    "fanfare"
+   ]
+  },
+  {
+   "name": "8 Why the gamble failed",
+   "beats": [
+    40,
+    46
+   ],
+   "styles": [
+    "broad orchestral resolution",
+    "full strings and low brass",
+    "weighty and final",
+    "resolves and thins in the last twenty seconds to one low sustained note"
+   ],
+   "avoid": [
+    "triumphant ending",
+    "cymbal crash at the end"
+   ]
+  },
+  {
+   "name": "End card",
+   "beats": "outro",
+   "styles": [
+    "one low string note fading slowly to silence"
+   ],
+   "avoid": [
+    "melody",
+    "percussion"
+   ]
+  }
+ ],
+ "generated": [
+  {
+   "when": "2026-12-11",
+   "what": "sample_0",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_0.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_0_part1.mp3",
+     "song_id": "L7IOthKHJajOnATFF2HH",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "1 The shock",
+        "positive_local_styles": [
+         "low sustained cellos and double basses",
+         "a distant timpani roll",
+         "70 bpm",
+         "dark and stunned, like the morning after a disaster",
+         "slow swell in the last ten seconds"
+        ],
+        "negative_local_styles": [
+         "busy melody",
+         "drum loop"
+        ],
+        "duration_ms": 51105,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "not sent: near-silent dip at 41 s and the piece ended itself at 49 s; generated again with --run-on"
+  },
+  {
+   "when": "2026-12-11",
+   "what": "sample_0",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_0.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_0_part1.mp3",
+     "song_id": "DdPrnmqxVNMky4gbAXev",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "1 The shock",
+        "positive_local_styles": [
+         "low sustained cellos and double basses",
+         "a distant timpani roll",
+         "70 bpm",
+         "dark and stunned, like the morning after a disaster",
+         "rising steadily in the last fifteen seconds, never pausing"
+        ],
+        "negative_local_styles": [
+         "busy melody",
+         "drum loop",
+         "pauses or breaks"
+        ],
+        "duration_ms": 51105,
+        "lines": []
+       },
+       {
+        "section_name": "2 Japan's gamble (start)",
+        "positive_local_styles": [
+         "ticking pizzicato string ostinato like a clock",
+         "a long cello line over it",
+         "tense and deliberate",
+         "slowly tightening"
+        ],
+        "negative_local_styles": [
+         "big percussion"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  }
+ ]
+}

@@ -31,7 +31,7 @@ options or thumbnail words unless the owner asks.
   only with the owner's own words). `engine/voice_lock.py` enforces it; never work around it.
 - **Music.** Each film has its own score from ElevenLabs Music (`engine/music_gen.py`, cue sheet
   `research/music.json` written from the treatment, one section per chapter), and the owner approves a sample
-  (`--sample <section>`, under their own voice) before any animation (`meta.music` with the owner's words). The old built-in score is used only when the owner chooses it for that film.
+  (`--sample <section> --run-on 14`, laid under their own lines; checked for dips first) before any animation (`meta.music` with the owner's words). The old built-in score is used only when the owner chooses it for that film.
 - **Approval.** Each gate ends with something the owner can see or hear and a plain question. Do not start the
   next gate until the owner says yes. Silence is not a yes.
 - **Every new owner direction** goes into `brand/DIRECTIONS.md` the same session, with the date and the owner's words.

@@ -146,8 +146,12 @@ Then the `FILM_LOG.md` entry, written with the owner's choices.
 **Channel decision (owner, 11 Dec 2026): "use ElevenLabs Music for the score".** Every film gets its own score
 from ElevenLabs Music, made with `engine/music_gen.py` from the film's cue sheet `research/music.json` (written at
 Gate 1 from the treatment: global style, what to avoid, one section per chapter with its own instruments, tempo and
-intensity; section lengths come from the owner's recording). Gate 3a: `--sample <section>` makes one section, played
-to the owner under their own voice; only after the owner's yes is the whole score made (crossfaded into one
+intensity; section lengths come from the owner's recording). Gate 3a: `--sample <section> --run-on 14` makes one section and
+carries on 14 s into the next (as the score will: one request holds several sections, so a lone section would end on
+a fade of its own and could not be judged), and lays it under the owner's own lines (`sample_<n>_with_voice.mp3`,
+the owner's files only read, -14 LUFS). Before the story exists the sections are timed from the owner's recording
+with the build's spacing. Claude checks every sample second by second for dips and breaks before sending it (the
+first Pearl Harbor v2 take dropped almost to silence for a second and was not sent). Only after the owner's yes is the whole score made (crossfaded into one
 continuous track of exactly the film's length) and `meta.music` set to it with the owner's words. Needs a paid
 ElevenLabs plan: the Music API refuses free accounts, and paid plans carry the commercial licence.
 
@@ -188,7 +192,7 @@ audit can compare films.
 | Motion library demo reel (Gate 0) | Built 11 Dec 2026: `engine/motion_fx.py` (aircraft formations, dive and torpedo attacks, flak, fire and smoke, artillery, ships listing/sinking/capsizing/exploding), 3D `tilt`, photo `pan`; reel `projects/motion_demo/motion_demo_reel.mp4`; **approved by the owner 11 Dec 2026 as part of the hybrid look** |
 | Explainer look (Gate 0) | Built 11 Dec 2026 from the owner's two reference Shorts: `engine/explainer.py` (clean look with no permanent cards, hero date, word-cued tags, notes, numbers, fills, morphs, captions with the current word lit); before/after demo `projects/explainer_demo/explainer_before_after.mp4` on three Six-Day War scenes with the owner's own lines; **approved by the owner 11 Dec 2026 as part of the hybrid look** |
 | Hybrid look (Gate 0) | Built 11 Dec 2026 on the owner's direction to combine the explainer look with the motion library: motion elements start, hit and sink on spoken words (`cue`, `hit_cue`, `fate_cue`), tags pinned to the tilted map, one hero at a time; before/after demo `projects/hybrid_demo/hybrid_before_after.mp4` on five Pearl Harbor attack scenes with the owner's own lines; **approved by the owner 11 Dec 2026; the look of the next film** |
-| ElevenLabs music and effects client | Effects: built (`engine/sfx_library.py generate`; key saved as a network secret in the cloud, `ELEVENLABS_API_KEY` on the PC). Music: built (`engine/music_gen.py`, cue sheet `research/music.json`, sample per section, seamless joins), tested offline; **needs a paid ElevenLabs plan** (the key's account is on the free plan) |
+| ElevenLabs music and effects client | Effects: built (`engine/sfx_library.py generate`; key saved as a network secret in the cloud, `ELEVENLABS_API_KEY` on the PC). Music: built and working (`engine/music_gen.py`, cue sheet `research/music.json`, sample per section with run-on, under the owner's voice, seamless joins); paid plan since 11 Dec 2026, first sample made for Pearl Harbor v2 |
 | Fast preview render (480p, 12 fps, per segment) | To build |
 | Motion, voice, effects and music audits (Gate 4) | To build |
 | Viewer review (Gate 6) | Needs the owner's YouTube data (shared, or through vidIQ) |

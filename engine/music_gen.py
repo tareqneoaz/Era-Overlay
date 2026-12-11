@@ -10,10 +10,19 @@ per chapter: its own instruments, tempo and intensity) and timed from the owner'
                   {"name": "Closing", "beats": "outro", "styles": ["..."]}]}
 
 "beats": [first, last] (story beat indices, inclusive; lengths from each beat's duration_sec, which the build sets
-from the narration), "intro" (cold open + opening titles) or "outro" (closing titles).
+from the narration), "intro" (cold open + opening titles), "outro" (closing titles) or ["intro", first, last]
+(a film that opens straight into its scenes: the opening and those beats as one section).
 
-    python engine/music_gen.py --project <slug> --sample 1      # Gate 3a: one section, played under the owner's voice
+Before the film has a story.json (Gate 3a comes before any animation), the beats are timed from the owner's
+recording in audio/import (hook.wav, 01.wav, ...) with the build's own spacing (LEAD_IN before each line, 0.5 s
+after it); the full score is generated again from the real story once the scenes exist.
+
+    python engine/music_gen.py --project <slug> --sample 1 --run-on 14   # Gate 3a: one section and the start of
+                                                                          # the next, under the owner's voice
     python engine/music_gen.py --project <slug>                 # the whole score, after the sample is approved
+
+Every sample is also laid under the owner's own lines for that section (read only, ducked, -14 LUFS):
+audio/music/sample_<n>_with_voice.mp3 is what the owner judges at Gate 3a.
 
 Writes projects/<slug>/audio/music/score.mp3 (exactly the film's length) and records every request in music.json.
 Needs a paid ElevenLabs plan (the Music API refuses free accounts; paid plans include the commercial licence).
@@ -47,7 +56,9 @@ def _durations(story, sections, intro_sec, outro_sec):
         elif b == "outro":
             sec = outro_sec
         else:
-            sec = sum(float(beats[i].get("duration_sec", 5.0)) for i in range(b[0], b[1] + 1))
+            pre = intro_sec if b[0] == "intro" else 0.0
+            b = b[1:] if b[0] == "intro" else b
+            sec = pre + sum(float(beats[i].get("duration_sec", 5.0)) for i in range(b[0], b[1] + 1))
         out.append(max(3.0, sec))
     return out
 
@@ -116,9 +127,88 @@ def _join(parts, out, total_sec):
                     "-ar", "44100", "-ac", "2", "-b:a", "192k", out], check=True)
 
 
-def make_score(slug, sample=None, intro_sec=None, outro_sec=None):
+def _clip_sec(path):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                          "csv=p=0", path]))
+
+
+HOOK_LEAD = 1.5     # music alone before the first line when the film opens straight on the narration
+
+
+def _story_from_recording(proj):
+    """A timing-only story from the owner's recording, for the Gate 3a sample before story.json exists. Each beat
+    is spaced as the build spaces it (build_full_video.py: LEAD_IN + line + 0.5 s); the opening is HOOK_LEAD +
+    hook.wav + 1.0 s. Returns (story, intro_sec, voice) where voice lists (file, start second) for every line."""
+    from engine.timeline import LEAD_IN
+    imp = os.path.join(proj, "audio", "import")
+    beats, voice, t = [], [], 0.0
+    hook = os.path.join(imp, "hook.wav")
+    intro = 0.0
+    if os.path.exists(hook):
+        voice.append((hook, HOOK_LEAD))
+        intro = HOOK_LEAD + _clip_sec(hook) + 1.0
+    t = intro
+    k = 1
+    while os.path.exists(os.path.join(imp, f"{k:02d}.wav")):
+        f = os.path.join(imp, f"{k:02d}.wav")
+        d = round(max(4.5, LEAD_IN + _clip_sec(f) + 0.5), 2)
+        voice.append((f, t + LEAD_IN))
+        beats.append({"beat_id": k, "duration_sec": d})
+        t += d
+        k += 1
+    if not beats:
+        raise SystemExit("[Music] no story.json and no recording in audio/import to time the score from.")
+    return {"meta": {}, "beats": beats}, intro, voice
+
+
+def _voice_from_story(proj, story, intro_sec):
+    from engine.timeline import LEAD_IN
+    imp = os.path.join(proj, "audio", "import")
+    out, t = [], intro_sec
+    for b in story["beats"]:
+        f = os.path.join(imp, f"{int(b.get('beat_id', 0)):02d}.wav")
+        lead = (LEAD_IN if "datetime" in b else 0.0) + float(b.get("tts_pause_before", 0.0))
+        if os.path.exists(f):
+            out.append((f, t + lead))
+        t += float(b.get("duration_sec", 5.0))
+    return out
+
+
+def _section_window(sections, durations, k):
+    t0 = sum(durations[:k])
+    return t0, t0 + durations[k]
+
+
+def voice_mix(music, voice, t0, t1, out):
+    """The sample under the owner's own lines (files only read): voice placed at its film time, the music ducked
+    under it (sidechain), the whole normalised to -14 LUFS. Nothing in audio/import is written."""
+    lines = [(f, at - t0) for f, at in voice if t0 - 0.5 <= at < t1]
+    if not lines:
+        return None
+    inputs = ["-i", music] + sum((["-i", f] for f, _ in lines), [])
+    chain = "".join(f"[{j + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={int(max(0, at) * 1000)}:all=1[v{j}];"
+                    for j, (_, at) in enumerate(lines))
+    chain += "".join(f"[v{j}]" for j in range(len(lines))) + f"amix=inputs={len(lines)}:normalize=0,apad[vo];"
+    chain += "[vo]asplit=2[vo1][vo2];"
+    chain += "[0:a]aresample=44100,volume=0.55[mu];[mu][vo1]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=600[md];"
+    chain += f"[md][vo2]amix=inputs=2:normalize=0:duration=first,atrim=0:{t1 - t0:.2f},loudnorm=I=-14:TP=-1.5:LRA=11[o]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", chain, "-map", "[o]",
+                    "-ar", "44100", "-ac", "2", "-b:a", "192k", out], check=True)
+    return out
+
+
+def make_score(slug, sample=None, intro_sec=None, outro_sec=None, run_on=0.0):
     proj = os.path.join(ROOT, "projects", slug)
-    story = json.load(open(os.path.join(proj, "story.json"), encoding="utf-8"))
+    story_path = os.path.join(proj, "story.json")
+    voice = None
+    if os.path.exists(story_path):
+        story = json.load(open(story_path, encoding="utf-8"))
+    else:
+        if sample is None:
+            raise SystemExit("[Music] the whole score is timed from the film's story.json; build the story first.")
+        story, rec_intro, voice = _story_from_recording(proj)
+        intro_sec = rec_intro if intro_sec is None else intro_sec
+        outro_sec = 0.0 if outro_sec is None else outro_sec
     sheet_path = os.path.join(proj, "research", "music.json")
     sheet = json.load(open(sheet_path, encoding="utf-8"))
     meta = story.get("meta", {})
@@ -131,6 +221,14 @@ def make_score(slug, sample=None, intro_sec=None, outro_sec=None):
         outro_sec = titles.OUTRO_SEC if meta.get("closing") else 0.0
     durations = _durations(story, sheet["sections"], intro_sec, outro_sec)
     reqs = _requests(sheet, durations, only=sample)
+    run_on = float(run_on or 0.0) if sample is not None and sample + 1 < len(sheet["sections"]) else 0.0
+    if run_on:
+        # A sample carries on into the next section, as it will in the score (one request holds several sections),
+        # so it is judged with its hand-off and not with an ending of its own.
+        nxt = sheet["sections"][sample + 1]
+        reqs[-1].append({"section_name": nxt["name"] + " (start)", "positive_local_styles": nxt["styles"],
+                         "negative_local_styles": nxt.get("avoid", []), "duration_ms": int(run_on * 1000),
+                         "lines": []})
     music_dir = os.path.join(proj, "audio", "music")
     os.makedirs(music_dir, exist_ok=True)
     tag = f"sample_{sample}" if sample is not None else "score"
@@ -144,7 +242,7 @@ def make_score(slug, sample=None, intro_sec=None, outro_sec=None):
         song_id = _call(plan, part)
         parts.append(part)
         log.append({"file": os.path.relpath(part, ROOT), "song_id": song_id, "plan": plan})
-    total = sum(durations[sample:sample + 1] if sample is not None else durations)
+    total = sum(durations[sample:sample + 1] if sample is not None else durations) + run_on
     out = os.path.join(music_dir, f"{tag}.mp3")
     _join(parts, out, total)
     sheet.setdefault("generated", []).append({"when": datetime.date.today().isoformat(), "what": tag,
@@ -152,6 +250,14 @@ def make_score(slug, sample=None, intro_sec=None, outro_sec=None):
                                               "source": "ElevenLabs Music (music_v1), paid plan"})
     json.dump(sheet, open(sheet_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"[Music] {out}")
+    if sample is not None:
+        if voice is None:
+            voice = _voice_from_story(proj, story, intro_sec)
+        t0, t1 = _section_window(sheet["sections"], durations, sample)
+        t1 += run_on
+        mixed = voice_mix(out, voice, t0, t1, os.path.join(music_dir, f"{tag}_with_voice.mp3"))
+        if mixed:
+            print(f"[Music] under the owner's voice: {mixed}")
     return out
 
 
@@ -161,5 +267,7 @@ if __name__ == "__main__":
     ap.add_argument("--sample", type=int, help="generate only this section of the cue sheet (Gate 3a sample)")
     ap.add_argument("--intro", type=float)
     ap.add_argument("--outro", type=float)
+    ap.add_argument("--run-on", type=float, default=0.0,
+                    help="with --sample: seconds of the next section to carry on into (judge the hand-off, no ending)")
     a = ap.parse_args()
-    make_score(a.project, a.sample, a.intro, a.outro)
+    make_score(a.project, a.sample, a.intro, a.outro, a.run_on)

@@ -103,7 +103,7 @@ the time around it. (The first film used the `ocean` grade throughout.)
 | 7 The fleet recovered | a building, steady ostinato |
 | 8 Why the gamble failed | a broad resolution that ends on one low note under "That calculation failed." |
 
-**Blocked:** ElevenLabs Music needs the paid plan (the account is on the free plan).
+**Unblocked 11 Dec 2026:** the owner upgraded ElevenLabs; cue sheet in `research/music.json`, Gate 3a sample of segment 1 made.
 
 **Lessons from viewers:** no Gate 6 review yet (no video reviewed since the workflow began). The owner's critique of
 the first Pearl Harbor film is the lesson. It was called "AI slop", "flat animation" and "same template", with
