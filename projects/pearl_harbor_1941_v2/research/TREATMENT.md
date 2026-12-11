@@ -1,5 +1,7 @@
 # Treatment: Pearl Harbor 1941 (hybrid look), Gate 1
 
+**Approved by the owner, 11 Dec 2026:** "keep all five fixes, hybrid replaces the rule, approved".
+
 **Title (owner's, used as given):** Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed (63 characters, fine)
 **Thumbnail text (owner's, used as given):** What Japan Missed
 **Script:** the owner's raw script of 11 Dec 2026 (`raw_script.txt`), about 1,400 words. It is the same text as the
@@ -25,10 +27,11 @@ fixes for the first film, and the recorded take already says the fixed wording.
 Unchanged on purpose: 64 Japanese dead (some counts give about 129-130; the range goes in the description, as the
 owner chose last time).
 
-**Recording.** If the owner keeps all five fixes, the existing take (`projects/pearl_harbor_1941/audio/import/`:
-hook, 47 scenes, Shorts loop lines) already says this exact text. It would be reused **read only**, so no new
-recording is needed. If any fix is refused (for example "roughly 18 months"), only that scene is re-recorded, by
-the owner.
+**Recording (corrected at Gate 2).** The existing take is reused read only for the hook and 45 scenes, all cut from
+the owner's own full take (checked sample by sample). Scenes 7 and 32 are not: the files the first film used for them
+were generated with the Gemini voice. The owner's own takes are kept in `audio/import_orig/`. Scene 7 says "roughly 18
+months", which conflicts with F5. The Shorts loop lines were generated too. The owner decides these at Gate 2
+(`script_av.md`, voice notes).
 
 ## 2. Two direction conflicts for the owner to settle
 
@@ -134,7 +137,7 @@ One repeat in the first five rows (structure, with a reason): passes.
 | 11, 14, 16 | Highlights: China, French Indochina, Dutch East Indies; no flags; locate sequence on Oahu in segment 1 |
 | 13, 23 | Phone check on every segment preview |
 | 18, 19, 32 | Title and thumbnail text exactly as given; thumbnail designs only from film frames and licensed photographs |
-| 21 | Three Shorts (hook, moment, loop); the loop lines already exist in the owner's voice |
+| 21 | Three Shorts (hook, moment, loop); the loop lines must be recorded by the owner (the first film's were generated) |
 | 22, 29, 34 | Punchy mix, effects library about 7 dB under the voice |
 | 26 | Every number from FACTS.md; ranges (civilians 49-68, Japanese dead) in the description |
 | 37, 38, 39 | Clean hybrid look throughout |
