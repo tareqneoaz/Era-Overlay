@@ -420,6 +420,9 @@ def is_live(story, i):
     b = story["beats"][i]
     if any(b.get(k) for k in LIVE_KEYS) or any(ic.get("fate") for ic in b.get("icons", [])):
         return True
+    from engine import explainer                       # word-cued elements and the clean look need every frame
+    if explainer.is_live(b) or explainer.clean(story):
+        return True
     return any(f.get("persist") for e in story["beats"][:i] for f in e.get("fires", []))
 
 

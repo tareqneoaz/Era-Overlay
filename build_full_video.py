@@ -326,6 +326,8 @@ def beat_plan(project_slug, beat_idx, fps, with_base=False):
         with open(os.path.join(proj_dir, "story.json"), "r", encoding="utf-8") as f:
             story = json.load(f)
         prepare_story(story)
+        from engine import explainer                    # spoken-word cues -> seconds (audio/words/beat_XXX.json)
+        explainer.resolve(story, proj_dir)
         gis_dir = os.path.join(proj_dir, "gis")
         base_png = os.path.join(gis_dir, "base_mosaic.png")
         _STORY_CACHE[project_slug] = (story, load_palette(), gis_dir, base_png)
@@ -370,7 +372,13 @@ def render_frames_chunk(args_tuple):
         t = min(1.0, i / float(max(1, p["n_move"])))
         since = i / float(p["render_fps"])
         clock = smooth(min(1.0, since / LEAD_IN)) if story.get("_timeline") else t
-        return state_at(story, beat_idx, p["beat_prev"], smooth(t), clock, since=since), t
+        st = state_at(story, beat_idx, p["beat_prev"], smooth(t), clock, since=since)
+        if p["n_draw"] > p["n_move"] and i > p["n_move"]:
+            # a beat drawn on every frame keeps pushing in slowly after the camera has arrived (the picture is never
+            # still), ending exactly where the next beat's move starts from (previous_state, HOLD_DRIFT)
+            u = (i - p["n_move"]) / float(max(1, p["n_draw"] - p["n_move"]))
+            st["camera_bbox"] = scale_bbox(st["camera_bbox"], 1.0 / (1.0 + (HOLD_DRIFT - 1.0) * smooth(u)))
+        return st, t
 
     if i0 < 0:
         if os.environ.get("ERA_RESUME") == "1" and all(

@@ -1,0 +1,631 @@
+"""Explainer layer: the clean, word-cued look of the best map-explainer Shorts (owner direction, 11 Dec 2026:
+"use best practice from this", with two reference Shorts: "Why Is Germany's Capital Almost in Poland?" and
+"Only 5 Countries Are Still Communist"; study in brand/STYLE_REFERENCE.md, "Clean explainer Shorts").
+
+What the references do that our dashboard frames did not:
+  * nothing on screen that the narrator is not talking about: no permanent clock card, minimap, loss box or
+    bottom card; each element arrives ON THE WORD that names it and leaves when the sentence moves on;
+  * one hero piece of type at a time: a big serif date/time that rolls to the new moment, then steps aside;
+  * bold, flat, meaningful fills (one colour per side), areas that morph between dates, a focus area with the
+    rest of the map dimmed;
+  * red name tags with a gold ring that pop in, a measured distance, handwritten-style notes with an arrow,
+    a big number that lands, a 1-in-3 pictogram, a dark beat on a question and a flash on its answer;
+  * the picture is never still (a slow push-in through every beat) and captions light the current word.
+
+Story format
+  meta.hud: "clean"            the clean look for the whole film (no clock card, minimap, loss box, bottom card,
+                               portrait card on the left, town names; corps names only when a cue names them)
+  meta.captions: true          burned-in captions with the current word lit (landscape films; Shorts have their own)
+  beat.cues: [ {type, at, ...} ]  each element appears on a spoken word:
+      at      a word or phrase of the beat's narration ("Rafah", "Um Katef", "airfields#2" = its second time),
+              or seconds into the narration (number); until: the same, for when it leaves (default: beat end)
+      keep    true: stays through the next beat (fades with that beat's end instead)
+    types:
+      tag       {name, coordinates, color: red|blue|gold, side: "up"|"down"|"left"|"right"}  pin ring + name tag
+      ring      {coordinates, r (px), color}                    a ring that draws itself round a place
+      measure   {from, to, label}                               a distance line that draws on, label at its middle
+      note      {text, coordinates, offset: [dx, dy] px, arrow: true}   italic serif note, arrow to the place
+      number    {text | count_to, fmt, sub, pos: [fx, fy]}      a big number lands (counts up with count_to)
+      ratio     {n, of, label, pos: [fx, fy], color}            n of `of` people figures in colour (1 in 3)
+      fill      {country | area, color, alpha, focus, label, label_at}   bold flat fill; focus dims the rest
+      morph     {from, to (country name or area), dur, color, alpha}      a shape grows/shrinks into another
+      label     {corps: id}                                     that formation's name appears now
+      dim       {level}                                         the map darkens for a question
+      flash     {}                                              a white flash on the answer
+  vector.cue: word or seconds -> the arrow grows from that word over `grow` seconds (default 1.6)
+
+Word timings come from the owner's own recording, never from generated speech: `python engine/explainer.py words
+<slug>` transcribes each beat's recorded file offline (faster-whisper) and aligns it to the script, so the words on
+screen are the script's spelling, at the owner's timing (audio/words/beat_XXX.json). The recording is only read.
+"""
+import difflib
+import json
+import math
+import os
+import re
+import sys
+
+import numpy as np
+import matplotlib.patheffects as pe
+from matplotlib.colors import to_rgba
+from matplotlib.patches import Circle, FancyBboxPatch, PathPatch
+from matplotlib.path import Path
+
+COLORS = {"red": "#D9433E", "blue": "#2F6BE0", "gold": "#E8B94A", "navy": "#2F437E", "slate": "#5E6874",
+          "green": "#4FAF6A", "white": "#F5F3EE"}
+RING = "#F2C14E"
+INK = "#F5F3EE"
+SHADOW = [pe.withSimplePatchShadow(offset=(2, -2), shadow_rgbFace="#000000", alpha=0.55),
+          pe.withStroke(linewidth=4, foreground="#06090C", alpha=0.55)]
+HERO_HOLD = 2.6          # seconds the big date holds after the clock has arrived, before it steps aside
+CUE_KEYS = ("cues",)
+
+
+def clean(story):
+    return story["meta"].get("hud") == "clean"
+
+
+def _c(name, default="red"):
+    return COLORS.get(name or default, name or COLORS[default])
+
+
+def _ramp(x, a, b):
+    return 0.0 if x <= a else 1.0 if x >= b else (x - a) / (b - a)
+
+
+def _smooth(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3.0 - 2.0 * x)
+
+
+def _back(x, s=1.9):
+    x = min(1.0, max(0.0, x))
+    return 1.0 + (s + 1.0) * (x - 1.0) ** 3 + s * (x - 1.0) ** 2
+
+
+def _pt(px):
+    return px / 1.39               # matplotlib points from pixels at 1080p (CLAUDE.md type scale)
+
+
+# ------------------------------------------------------------------ words: the owner's own timing, script spelling
+def _norm(w):
+    return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+def transcribe(audio_path):
+    """[(start, end, word)] heard in a recording (offline, faster-whisper base.en). The file is only read."""
+    import subprocess
+    import wave
+    from faster_whisper import WhisperModel
+    tmp = audio_path + ".16k.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", audio_path, "-ac", "1", "-ar", "16000", tmp], check=True)
+    with wave.open(tmp) as w:
+        a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768.0
+    os.remove(tmp)
+    model = WhisperModel("base.en", device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(a, word_timestamps=True)
+    return [(w.start, w.end, w.word.strip()) for s in segs for w in s.words]
+
+
+def align(script_text, heard):
+    """The script's own words with the times they were heard at: matched words take their time, mis-heard names
+    ("Rafa", "Yofi") take the time of what was heard in their place, the rest are spread between neighbours."""
+    script = script_text.split()
+    a, b = [_norm(w) for w in script], [_norm(w[2]) for w in heard]
+    times = [None] * len(script)
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                times[i1 + k] = (heard[j1 + k][0], heard[j1 + k][1])
+        elif tag == "replace":
+            s0, e0 = heard[j1][0], heard[j2 - 1][1]
+            n = i2 - i1
+            for k in range(n):
+                times[i1 + k] = (s0 + (e0 - s0) * k / n, s0 + (e0 - s0) * (k + 1) / n)
+    known = [k for k, t in enumerate(times) if t]
+    for k in range(len(times)):
+        if times[k] is None:
+            lo = max([j for j in known if j < k], default=None)
+            hi = min([j for j in known if j > k], default=None)
+            t0 = times[lo][1] if lo is not None else (times[hi][0] if hi is not None else 0.0)
+            t1 = times[hi][0] if hi is not None else t0 + 0.3
+            span = (hi if hi is not None else k + 1) - (lo if lo is not None else k - 1) - 1
+            pos = k - (lo if lo is not None else k - 1)
+            s = t0 + (t1 - t0) * (pos - 1) / max(1, span)
+            times[k] = (s, s + (t1 - t0) / max(1, span))
+    return [(round(s, 3), round(e, 3), w) for (s, e), w in zip(times, script)]
+
+
+def words_path(proj_dir, beat):
+    return os.path.join(proj_dir, "audio", "words", f"beat_{int(beat.get('beat_id', 0)):03d}.json")
+
+
+def make_words(project_slug, force=False):
+    """Writes audio/words/beat_XXX.json for every beat with a recorded narration file."""
+    proj = os.path.join("projects", project_slug)
+    with open(os.path.join(proj, "story.json"), encoding="utf-8") as f:
+        story = json.load(f)
+    for b in story["beats"]:
+        src = b.get("vo_file")
+        out = words_path(proj, b)
+        if not src or not os.path.exists(src) or (os.path.exists(out) and not force):
+            continue
+        heard = transcribe(src)
+        words = align(b.get("narration_text", ""), heard)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "w", encoding="utf-8") as f:
+            json.dump({"source": src, "script": b.get("narration_text", ""), "words": words,
+                       "heard": [list(h) for h in heard]}, f, indent=1)
+        print(f"[Words] beat {b.get('beat_id')}: {len(words)} words timed from {src}")
+
+
+def _find(words, phrase):
+    """Start time of `phrase` ("Um Katef", "airfields#2") in the beat's timed words, or None."""
+    nth = 1
+    if isinstance(phrase, str) and "#" in phrase:
+        phrase, nth = phrase.rsplit("#", 1)
+        nth = int(nth)
+    toks = [_norm(t) for t in str(phrase).split() if _norm(t)]
+    seen = 0
+    for i in range(len(words) - len(toks) + 1):
+        ok = all(_norm(words[i + k][2]) == t or (k == len(toks) - 1 and _norm(words[i + k][2]).startswith(t))
+                 for k, t in enumerate(toks))
+        if ok:
+            seen += 1
+            if seen == nth:
+                return words[i][0]
+    return None
+
+
+def resolve(story, proj_dir):
+    """Turns every cue's spoken word into seconds into its beat (`_at`, `_until`), once per run."""
+    if story.get("_cues_resolved"):
+        return
+    story["_cues_resolved"] = True
+    from engine.timeline import LEAD_IN
+    for b in story["beats"]:
+        words = []
+        wp = words_path(proj_dir, b)
+        if os.path.exists(wp):
+            with open(wp, encoding="utf-8") as f:
+                words = json.load(f)["words"]
+        b["_words"] = words
+        start = (LEAD_IN if "datetime" in b else 0.0) + float(b.get("tts_pause_before", 0.0))
+        b["_narr_start"] = start
+
+        def when(v, what):
+            if v is None:
+                return None
+            if isinstance(v, (int, float)):
+                return start + float(v)
+            t = _find(words, v)
+            if t is None:
+                print(f"[Layout QA] Cue word {v!r} not found in beat {b.get('beat_id')} ({what}); shown at the start")
+                return start
+            return start + t
+        for c in b.get("cues", []):
+            c["_at"] = when(c.get("at", 0.0), c.get("type"))
+            c["_until"] = when(c.get("until"), c.get("type"))
+        for v in b.get("vectors", []):
+            if "cue" in v:
+                v["_at"] = when(v["cue"], "arrow")
+
+
+# ------------------------------------------------------------------ state (called from engine/timeline.state_at)
+def apply_state(story, s, cur, prev, since, leave):
+    """Adds the cue elements' timing to the beat state `s`; arrows with a cue grow from their word."""
+    held = since >= 1e8
+    out = []
+    for c in cur.get("cues", []):
+        at = c.get("_at", 0.0)
+        t = 1e9 if held else since - at
+        if t < 0:
+            continue
+        alpha = 1.0
+        if c.get("_until") is not None and not held:
+            alpha = 1.0 - _ramp(since, c["_until"], c["_until"] + 0.35)
+        if alpha > 0.01:
+            out.append(dict(c, t=t, alpha=alpha))
+    if prev is not cur:
+        for c in prev.get("cues", []):
+            if c.get("type") in ("dim", "flash"):
+                continue
+            if c.get("keep"):
+                out.append(dict(c, t=1e9, alpha=1.0))
+            elif leave > 0 and c.get("_until") is None:
+                out.append(dict(c, t=1e9, alpha=leave))
+    s["cues"] = out
+    for v in s.get("vectors", []):
+        if "_at" in v:
+            v["progress"] = 1.0 if held else _smooth((since - v["_at"]) / float(v.get("grow", 1.6)))
+            v["since"] = 1e9 if held else max(0.0, since - v["_at"])
+            for r in s.get("routes", []):          # its route trail draws with it, from the same word
+                if r.get("coordinates") == v.get("coordinates") and r.get("live") is not None:
+                    r["progress"], r["live"] = v["progress"], v["progress"] < 0.999
+    # the hero date rolls to the new moment while the clock runs, holds, then steps aside to a small chip
+    changed = prev is not cur and (prev.get("_opening") or prev.get("datetime") != cur.get("datetime")
+                                   or bool(cur.get("clock_main")))
+    s["_hero_t"] = since if (changed and not held) else None
+    # the big date steps aside as soon as the first element arrives (one hero piece of type at a time)
+    firsts = [c.get("_at", 0.0) for c in cur.get("cues", []) if c.get("type") not in ("label",)]
+    firsts += [v["_at"] for v in cur.get("vectors", []) if "_at" in v]
+    s["_hero_end"] = min(firsts) if firsts else None
+    if clean(story):                     # battle markers without time labels: the hero date and chip say when
+        for m in s.get("markers", []):
+            m["label"] = None
+    s["_words"] = cur.get("_words", [])
+    s["_narr_start"] = cur.get("_narr_start", 0.0)
+
+
+def is_live(beat):
+    return bool(beat.get("cues")) or any("cue" in v for v in beat.get("vectors", []))
+
+
+# ------------------------------------------------------------------ geometry helpers
+def _area_rings(spec, gis_dir):
+    from engine.highlight import _rings
+    if isinstance(spec, str):
+        spec = {"country": spec}
+    return _rings(spec, gis_dir)
+
+
+def _rings_path(rings):
+    verts, codes = [], []
+    for r in rings:
+        r = np.asarray(r, float)
+        verts += list(r) + [r[0]]
+        codes += [Path.MOVETO] + [Path.LINETO] * (len(r) - 1) + [Path.CLOSEPOLY]
+    return Path(verts, codes)
+
+
+def _sdf(rings, gx, gy, cell):
+    """Signed distance (negative inside) of a set of rings on a lon/lat grid, in grid cells."""
+    from scipy.ndimage import distance_transform_edt
+    pts = np.c_[gx.ravel(), gy.ravel()]
+    inside = np.zeros(len(pts), bool)
+    for r in rings:
+        inside |= Path(np.asarray(r, float)).contains_points(pts)
+    inside = inside.reshape(gx.shape)
+    return distance_transform_edt(~inside) - distance_transform_edt(inside)
+
+
+_SDF_CACHE = {}
+
+
+def _morph_field(spec_a, spec_b, view, gis_dir, n=360):
+    key = (json.dumps(spec_a, sort_keys=True), json.dumps(spec_b, sort_keys=True), tuple(round(v, 3) for v in view))
+    if key not in _SDF_CACHE:
+        x0, y0, x1, y1 = view
+        pad_x, pad_y = (x1 - x0) * 0.15, (y1 - y0) * 0.15
+        gx, gy = np.meshgrid(np.linspace(x0 - pad_x, x1 + pad_x, n), np.linspace(y0 - pad_y, y1 + pad_y, int(n * 0.6)))
+        _SDF_CACHE.clear()
+        _SDF_CACHE[key] = (gx, gy, _sdf(_area_rings(spec_a, gis_dir), gx, gy, 1),
+                           _sdf(_area_rings(spec_b, gis_dir), gx, gy, 1))
+    return _SDF_CACHE[key]
+
+
+# ------------------------------------------------------------------ drawing
+def draw_map_layer(ax, beat, view, palette, gis_dir):
+    """Fills, focus dimming and morphs: on the map, under the troops and arrows."""
+    for c in beat.get("cues", []):
+        a, t = float(c.get("alpha", 1.0)), float(c.get("t", 1e9))
+        if c["type"] == "fill":
+            k = _smooth(t / 0.5) * a
+            if k <= 0.01:
+                continue
+            rings = _area_rings({"country": c["country"]} if c.get("country") else {"area": c["area"]}, gis_dir)
+            if not rings:
+                continue
+            path = _rings_path(rings)
+            if c.get("focus"):
+                x0, y0, x1, y1 = view
+                big = [[x0 - 5, y0 - 5], [x1 + 5, y0 - 5], [x1 + 5, y1 + 5], [x0 - 5, y1 + 5]]
+                hole = _rings_path([big] + [r[::-1] for r in rings])
+                ax.add_patch(PathPatch(hole, facecolor="#05080C", edgecolor="none", alpha=0.5 * k, zorder=3.2))
+            col = _c(c.get("color"), "gold")
+            ax.add_patch(PathPatch(path, facecolor=col, edgecolor="none", alpha=float(c.get("alpha_fill", 0.62)) * k,
+                                   zorder=3.3))
+            ax.add_patch(PathPatch(path, facecolor="none", edgecolor=to_rgba("#FFFFFF", 0.85 * k), linewidth=2.2,
+                                   zorder=3.35, path_effects=[pe.withStroke(linewidth=6, foreground=to_rgba(col, 0.35 * k))]))
+        elif c["type"] == "morph":
+            dur = float(c.get("dur", 2.2))
+            u = _smooth(t / dur)
+            gx, gy, sa, sb = _morph_field(c["from"], c["to"], view, gis_dir)
+            f = sa * (1 - u) + sb * u
+            col = _c(c.get("color"), "red")
+            ax.contourf(gx, gy, f, levels=[-1e9, 0], colors=[col], alpha=float(c.get("alpha_fill", 0.62)) * a,
+                        zorder=3.3, antialiased=True)
+            cs = ax.contour(gx, gy, f, levels=[0], colors=[to_rgba("#FFFFFF", 0.85 * a)], linewidths=2.0, zorder=3.35)
+            cs.set_path_effects([pe.withStroke(linewidth=6, foreground=to_rgba(col, 0.35 * a))])
+
+
+def _tag(hud, x, y, text, color, k, alpha, side="up", size=30):
+    """Gold ring on the place and a red name tag beside it; `k` is the pop (0..~1.1)."""
+    r = 13 * k
+    hud.add_patch(Circle((x, y), r, facecolor="none", edgecolor=to_rgba(RING, alpha), linewidth=3.2, zorder=9))
+    hud.add_patch(Circle((x, y), 3.2 * k, facecolor=to_rgba(RING, alpha), edgecolor="none", zorder=9))
+    off = {"up": (0, 24, "center", "bottom"), "down": (0, -24, "center", "top"),
+           "right": (24, 0, "left", "center"), "left": (-24, 0, "right", "center")}[side]
+    fg = "#1C1608" if color == "gold" else "#FFFFFF"
+    hud.text(x + off[0] * k, y + off[1] * k, text, fontsize=_pt(size) * max(0.2, k), color=to_rgba(fg, alpha),
+             ha=off[2], va=off[3], fontweight="bold", family=_SANS[0], zorder=10,
+             bbox=dict(boxstyle="round,pad=0.32,rounding_size=0.25", facecolor=to_rgba(_c(color), alpha),
+                       edgecolor="none"))
+
+
+def _bezier(p0, p2, bend=0.25, n=40):
+    p0, p2 = np.asarray(p0, float), np.asarray(p2, float)
+    d = p2 - p0
+    p1 = (p0 + p2) / 2 + np.array([-d[1], d[0]]) * bend
+    u = np.linspace(0, 1, n)[:, None]
+    return (1 - u) ** 2 * p0 + 2 * (1 - u) * u * p1 + u ** 2 * p2
+
+
+_SANS = ["Segoe UI", "DejaVu Sans"]
+
+
+def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
+    """Everything in screen space: tags, notes, numbers, pictograms, hero date, captions, dim and flash."""
+    global _SANS
+    if palette.get("label_font"):
+        _SANS = [palette["label_font"], "DejaVu Sans"]
+    to_px = ax.transData.transform
+    S = FH / 1080.0
+    for c in beat.get("cues", []):
+        a, t, typ = float(c.get("alpha", 1.0)), float(c.get("t", 1e9)), c["type"]
+        if a <= 0.01:
+            continue
+        if typ == "tag":
+            x, y = to_px(c["coordinates"])
+            k = _back(t / 0.38)
+            _tag(hud, x, y, c["name"], c.get("color", "red"), k, a * min(1.0, t / 0.12 + 0.2), c.get("side", "up"),
+                 size=c.get("size", 30) * S)
+        elif typ == "ring":
+            x, y = to_px(c["coordinates"])
+            u = _smooth(t / 0.55)
+            r = float(c.get("r", 60)) * S
+            th = np.linspace(math.pi / 2, math.pi / 2 + 2 * math.pi * u, 80)
+            hud.plot(x + r * np.cos(th), y + r * np.sin(th), color=to_rgba(_c(c.get("color"), "gold"), a),
+                     linewidth=3.4, solid_capstyle="round", zorder=8,
+                     path_effects=[pe.withStroke(linewidth=7, foreground=to_rgba("#000000", 0.35 * a))])
+        elif typ == "measure":
+            (x0, y0), (x1, y1) = to_px(c["from"]), to_px(c["to"])
+            u = _smooth(t / 0.7)
+            xe, ye = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+            hud.plot([x0, xe], [y0, ye], color=to_rgba("#FFFFFF", a), linewidth=3.0, zorder=8, solid_capstyle="round",
+                     path_effects=[pe.withStroke(linewidth=6.5, foreground=to_rgba("#000000", 0.45 * a))])
+            for xx, yy in ((x0, y0), (xe, ye)):
+                hud.add_patch(Circle((xx, yy), 5 * S, facecolor=to_rgba("#FFFFFF", a), edgecolor="none", zorder=8))
+            if u > 0.95:
+                k = _back((t - 0.65) / 0.35)
+                hud.text((x0 + x1) / 2, (y0 + y1) / 2 + 22 * S, c["label"], fontsize=_pt(30 * S) * max(0.2, k),
+                         color=to_rgba("#FFFFFF", a), ha="center", va="bottom", fontweight="bold", family=_SANS[0],
+                         zorder=10, bbox=dict(boxstyle="round,pad=0.32,rounding_size=0.25",
+                                              facecolor=to_rgba(COLORS["red"], a), edgecolor="none"))
+        elif typ == "note":
+            x, y = to_px(c["coordinates"]) if c.get("coordinates") else (c["pos"][0] * FW, c["pos"][1] * FH)
+            dx, dy = c.get("offset", [0, 80])
+            tx, ty = x + dx * S, y + dy * S
+            text = c["text"]
+            n = int(round(len(text) * _ramp(t, 0.0, 0.05 * len(text) ** 0.5 + 0.45)))
+            if n > 0:
+                hud.text(tx, ty, text[:n], fontsize=_pt(44 * S), style="italic", color=to_rgba(INK, a), ha="center",
+                         va="center", zorder=10, path_effects=SHADOW)
+            if c.get("arrow", True) and c.get("coordinates"):
+                u = _smooth((t - 0.35) / 0.6)
+                if u > 0.01:
+                    start = (tx, ty - 30 * S if dy > 0 else ty + 30 * S)
+                    pts = _bezier(start, (x, y + (14 if dy > 0 else -14) * S), bend=0.28 * (1 if dx >= 0 else -1))
+                    m = max(2, int(len(pts) * u))
+                    hud.plot(pts[:m, 0], pts[:m, 1], color=to_rgba(INK, a), linewidth=2.6, zorder=10,
+                             solid_capstyle="round", path_effects=[pe.withStroke(linewidth=5.5, foreground=to_rgba("#000000", 0.4 * a))])
+                    if u > 0.98:
+                        p, q = pts[-1], pts[-4]
+                        ang = math.atan2(p[1] - q[1], p[0] - q[0])
+                        for s_ in (2.6, -2.6):
+                            hud.plot([p[0], p[0] - 16 * S * math.cos(ang + s_ / 6)],
+                                     [p[1], p[1] - 16 * S * math.sin(ang + s_ / 6)], color=to_rgba(INK, a),
+                                     linewidth=2.6, zorder=10, solid_capstyle="round")
+        elif typ == "number":
+            fx, fy = c.get("pos", [0.5, 0.30])
+            k = _back(t / 0.42, 1.2)
+            if c.get("count_to") is not None:
+                v = float(c["count_to"]) * _smooth(t / float(c.get("count_sec", 1.1)))
+                text = c.get("fmt", "{:,.0f}").format(v)
+            else:
+                text = c["text"]
+            hud.text(fx * FW, fy * FH, text, fontsize=_pt(118 * S) * (0.85 + 0.15 * k), color=to_rgba("#FFFFFF", a),
+                     ha="center", va="bottom", fontweight="bold", family=_SANS[0], zorder=11,
+                     path_effects=[pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.6),
+                                   pe.withStroke(linewidth=7, foreground=to_rgba("#06090C", 0.6 * a))])
+            if c.get("sub"):
+                hud.text(fx * FW, fy * FH - 14 * S, c["sub"], fontsize=_pt(38 * S), color=to_rgba(INK, a * _ramp(t, 0.25, 0.6)),
+                         ha="center", va="top", family=_SANS[0], zorder=11, path_effects=SHADOW)
+        elif typ == "ratio":
+            fx, fy = c.get("pos", [0.5, 0.35])
+            n_all, n_on = int(c.get("of", 3)), int(c.get("n", 1))
+            h = 96 * S
+            gap = 74 * S
+            x0 = fx * FW - gap * (n_all - 1) / 2
+            for k_ in range(n_all):
+                k = _back((t - 0.14 * k_) / 0.35)
+                if k <= 0.01:
+                    continue
+                col = _c(c.get("color"), "red") if k_ < n_on else "#F2EEE6"
+                _person(hud, x0 + gap * k_, fy * FH, h * k, col, a)
+            if c.get("label"):
+                hud.text(fx * FW, fy * FH - 18 * S, c["label"], fontsize=_pt(36 * S), color=to_rgba(INK, a * _ramp(t, 0.5, 0.8)),
+                         ha="center", va="top", fontweight="bold", family=_SANS[0], zorder=11, path_effects=SHADOW)
+        elif typ == "fill" and c.get("label"):
+            k = _back((t - 0.3) / 0.4)
+            if k > 0.01:
+                lx, ly = to_px(c["label_at"])
+                hud.text(lx, ly, c["label"].upper(), fontsize=_pt(40 * S) * max(0.2, k), color=to_rgba("#FFFFFF", a),
+                         ha="center", va="center", fontweight="bold", family=_SANS[0], zorder=9, path_effects=SHADOW)
+    _hero_and_chip(hud, story, beat, FW, FH, vertical)
+    if story["meta"].get("captions") and not vertical:
+        _captions(hud, beat, FW, FH)
+    # a dark beat for the question, a white flash for the answer (screen-wide, over everything)
+    for c in beat.get("cues", []):
+        a, t = float(c.get("alpha", 1.0)), float(c.get("t", 1e9))
+        if c["type"] == "dim":
+            v = float(c.get("level", 0.78)) * _smooth(t / 0.45) * a
+            hud.add_patch(FancyBboxPatch((0, 0), FW, FH, boxstyle="square,pad=0", facecolor=to_rgba("#020305", v),
+                                         edgecolor="none", zorder=20))
+        elif c["type"] == "flash" and t < 0.5:
+            hud.add_patch(FancyBboxPatch((0, 0), FW, FH, boxstyle="square,pad=0",
+                                         facecolor=to_rgba("#FFFDF6", 0.85 * (1 - _smooth(t / 0.45))), edgecolor="none",
+                                         zorder=21))
+
+
+def _person(hud, x, y, h, col, a):
+    """A plain person pictogram (head and body), standing on y."""
+    w = h * 0.42
+    body = FancyBboxPatch((x - w / 2, y), w, h * 0.58, boxstyle=f"round,pad=0,rounding_size={w * 0.45}",
+                          facecolor=to_rgba(col, a), edgecolor=to_rgba("#0A0F18", 0.9 * a), linewidth=1.6, zorder=11)
+    hud.add_patch(body)
+    hud.add_patch(Circle((x, y + h * 0.78), h * 0.17, facecolor=to_rgba(col, a), edgecolor=to_rgba("#0A0F18", 0.9 * a),
+                         linewidth=1.6, zorder=11))
+
+
+def _hero_and_chip(hud, story, beat, FW, FH, vertical):
+    """The big date rolls to the new moment, holds, then steps aside to a small date chip at the top left."""
+    if not clean(story) or "clock_main_label" not in beat:
+        return
+    from engine.timeline import LEAD_IN, _fmt_time, WEEKDAYS, MONTHS
+    S = FH / 1080.0
+    dt = beat.get("_when")
+    sub = beat.get("clock_sub_label", "")
+    show_time = dt is not None and story.get("_hourly") and ("a.m." in sub or "p.m." in sub)
+    if show_time:
+        big = _fmt_time(dt)
+        small = f"{WEEKDAYS[dt.weekday()]} · {dt.day} {MONTHS[dt.month - 1]} {dt.year}".upper()
+        if story["meta"].get("clock_suffix"):
+            small += " · " + story["meta"]["clock_suffix"].upper()
+        chip = f"{dt.day} {MONTHS[dt.month - 1]} {dt.year} · {_fmt_time(dt)}"
+    else:
+        big, small, chip = beat["clock_main_label"], beat.get("clock_sub_label", "").upper(), beat["clock_main_label"]
+    ht = beat.get("_hero_t")
+    end = LEAD_IN + HERO_HOLD
+    if beat.get("_hero_end") is not None:
+        end = max(LEAD_IN + 0.6, min(end, beat["_hero_end"] - 0.15))
+    hero = 0.0 if ht is None else _ramp(ht, 0.0, 0.3) * (1.0 - _ramp(ht, end, end + 0.45))
+    if hero > 0.01:
+        k = 0.92 + 0.08 * _smooth(ht / 0.5)
+        y = FH - (190 if not vertical else 430) * S
+        hx = _hero_x(beat, FW, FH, y) if not vertical else FW / 2
+        hud.text(hx, y, big, fontsize=_pt(132 * S) * k, color=to_rgba("#FFFFFF", hero), ha="center", va="bottom",
+                 zorder=12, path_effects=[pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.6),
+                                          pe.withStroke(linewidth=6, foreground=to_rgba("#06090C", 0.5 * hero))])
+        hud.text(hx, y - 10 * S, small, fontsize=_pt(28 * S), color=to_rgba("#F2C14E", hero), ha="center", va="top",
+                 zorder=12, family=_SANS[0], fontweight="bold", path_effects=SHADOW)
+    chip_a = 1.0 - hero
+    if chip_a > 0.01 and not vertical:
+        hud.text(46 * S, FH - 52 * S, chip, fontsize=_pt(34 * S), color=to_rgba("#FFFFFF", chip_a), ha="left", va="center",
+                 zorder=12, path_effects=SHADOW)
+
+
+def _hero_x(beat, FW, FH, y):
+    """Where the big date goes along the top: the centre unless the action is there (troops, tags, areas)."""
+    view = beat.get("camera_bbox")
+    if not view:
+        return FW / 2
+    from engine.geo import fit_aspect
+    v = fit_aspect(view)
+    pts = [c["coordinates"] for c in beat.get("corps", [])]
+    pts += [c["coordinates"] for c in beat.get("cues", []) if c.get("coordinates")]
+    for vec in beat.get("vectors", []):
+        pts += vec.get("coordinates", [])
+    for c in beat.get("cues", []):
+        if c.get("area"):
+            pts += c["area"][::max(1, len(c["area"]) // 40)]
+    px = [((x - v[0]) / (v[2] - v[0]) * FW, (yy - v[1]) / (v[3] - v[1]) * FH) for x, yy in pts]
+    best, score = FW / 2, None
+    for cx in (FW / 2, FW * 0.30, FW * 0.70):
+        n = sum(1 for x, yy in px if abs(x - cx) < 360 and yy > y - 170)
+        if score is None or n < score - 0.5:
+            best, score = cx, n
+    return best
+
+
+def _captions(hud, beat, FW, FH):
+    """Burned-in captions: a short phrase at a time, the word being spoken lit in gold."""
+    words = beat.get("_words") or []
+    since = beat.get("_since")
+    if not words or since is None or since >= 1e8:
+        return
+    now = since - beat.get("_narr_start", 0.0)
+    groups, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(" ".join(x[2] for x in cur)) > 34 or re.search(r"[.,;:?!]$", w[2]):
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    show = None
+    for g in groups:
+        if g[0][0] - 0.05 <= now <= g[-1][1] + 0.25:
+            show = g
+    if show is None:
+        return
+    S = FH / 1080.0
+    fs = _pt(46 * S)
+    # lay the words out left to right, measured, centred
+    r = hud.figure.canvas.get_renderer()
+    arts, widths = [], []
+    for w in show:
+        lit = w[0] <= now + 0.02
+        cur_word = w[0] <= now < w[1] + 0.08
+        txt = hud.text(0, 0, w[2], fontsize=fs, color="#F2C14E" if cur_word else ("#FFFFFF" if lit else "#E6E2DA"),
+                       ha="left", va="baseline", fontweight="bold", family=_SANS[0], zorder=13, path_effects=SHADOW)
+        arts.append(txt)
+        widths.append(txt.get_window_extent(r).width)
+    space = 14 * S
+    total = sum(widths) + space * (len(widths) - 1)
+    x = FW / 2 - total / 2
+    for txt, w_ in zip(arts, widths):
+        txt.set_position((x, 70 * S))
+        x += w_ + space
+
+
+# ------------------------------------------------------------------ sound: a soft pop or whoosh on each element
+def sound_events(beat):
+    """(effect id, seconds into the beat, gain, pan) for each cue element (engine/sound_design.py)."""
+    ev = []
+    view = beat.get("camera_bbox")
+    for c in beat.get("cues", []):
+        at = c.get("_at")
+        if at is None:
+            continue
+        pan = 0.0
+        xy = c.get("coordinates")
+        if xy and view:
+            pan = max(-1.0, min(1.0, ((xy[0] - view[0]) / max(1e-6, view[2] - view[0])) * 2 - 1))
+        cue = {"tag": "ui_pop", "ring": "ui_pop", "measure": "ui_pop", "note": "ui_pop", "ratio": "ui_pop",
+               "number": "ui_hit", "flash": "ui_hit", "fill": "whoosh_1", "morph": "whoosh_2"}.get(c["type"])
+        if cue:
+            ev.append((cue, at, 0.55 if cue == "ui_pop" else 0.7, pan))
+    return ev
+
+
+def make_ui_sfx(sfx_dir):
+    """Two small interface sounds, code-made: a soft pop for tags and notes, a low hit for big numbers."""
+    from engine.sfx_synth import save_wav, _t, _filt, _reverb, RNG
+    os.makedirs(sfx_dir, exist_ok=True)
+    t = _t(0.18)
+    pop = np.sin(2 * np.pi * (520 + 900 * np.exp(-t * 40)) * t) * np.exp(-t * 28)
+    pop += 0.25 * _filt(RNG.normal(0, 1, len(t)), "band", [2000, 6000]) * np.exp(-t * 90)
+    save_wav(os.path.join(sfx_dir, "ui_pop.wav"), _reverb(pop * 0.6, 0.6, 0.15))
+    t = _t(1.4)
+    hit = np.sin(2 * np.pi * (48 + 60 * np.exp(-t * 9)) * t) * np.exp(-t * 3.2)
+    hit += 0.3 * _filt(RNG.normal(0, 1, len(t)), "low", 900) * np.exp(-t * 14)
+    save_wav(os.path.join(sfx_dir, "ui_hit.wav"), _reverb(hit * 0.9, 1.4, 0.25))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "words":
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        make_words(sys.argv[2], force="--force" in sys.argv)
+    else:
+        print("usage: python engine/explainer.py words <slug> [--force]")

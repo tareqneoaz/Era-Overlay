@@ -521,6 +521,8 @@ def _v_init(project_slug, story_path, frames_dir):
     R.set_frame(RW, RH)
     story = json.load(open(story_path, encoding="utf-8"))
     prepare_story(story)
+    from engine import explainer                    # word cues -> seconds (audio/words/beat_XXX.json)
+    explainer.resolve(story, os.path.join("projects", project_slug))
     gis = os.path.join("projects", project_slug, "gis")
     prepare_satellite_tiles(gis, story["meta"].get("satellite_grade", "dark"))
     base_png = os.path.join(gis, "base_mosaic_v.png")

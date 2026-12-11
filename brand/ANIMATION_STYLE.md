@@ -177,6 +177,14 @@ or comes from real public-domain photographs.
   - `tilt` (0..1): the map leans into a 3D oblique view with a haze on the horizon; HUD cards stay flat. 0.3-0.5 for attack scenes; ease back to 0 for overviews.
   - Photo `pan`: `{from, to, zoom}` travels across an archival photograph.
   - Positions, numbers of aircraft and timings are illustrative unless sourced: say so in `loss_note`.
+- **Explainer look (Gate 0, 11 Dec 2026, `engine/explainer.py`; owner direction "use best practice from this" with two map-explainer Shorts, study in `STYLE_REFERENCE.md`; shown in `projects/explainer_demo` as before/after on the Six-Day War, waiting for the owner's approval):** answers "same template" and the dashboard frames. Nothing on screen that the narrator is not saying; each element arrives on the word.
+  - `meta.hud: "clean"`: no clock card, minimap, loss box, timeline bar, bottom card, left portrait card or town names; a formation is named only by a `label` cue; credits stay as fine print. The date is a big serif hero that rolls to the new moment, then steps aside to a small chip at the top left when the first element arrives (placed away from the action).
+  - Beat `cues` (`at` = a word or phrase of the narration, or seconds; `until`; `keep`): `tag` (gold ring + red name tag, pops), `ring`, `measure` (distance line + label), `note` (italic serif note written in, arrow drawn to the place), `number` (big number, `count_to` counts up), `ratio` (n of m people figures), `fill` (bold flat colour, `focus` dims the rest, `label`), `morph` (one sourced shape grows into another), `label` (a formation's name), `dim` (question beat), `flash` (the answer).
+  - Vector `cue`: the arrow (and its route trail) grows from that word over `grow` seconds.
+  - `meta.captions: true`: burned-in captions, current word in gold, the script's spelling at the owner's timing.
+  - Word timings: `python engine/explainer.py words <slug>` transcribes each recorded line offline and aligns it to the script; the recording is only read.
+  - Beats drawn frame by frame push in slowly to their end (3.5%), so the picture is never still and the next move starts where it ended.
+  - Colours carry meaning and stay fixed for the film (e.g. blue = ground Israel took, red = Egyptian-held); one strong fill at a time; numbers on screen only when spoken and sourced.
 - **Climax scenes** (`climax: true`): 4 in the film (Pegasus Bridge, Utah, Omaha, the Panzer counter-attack). The music lifts with a rising sweep and an impact.
 
 ## 7. Type sizes (phone-first; most viewers watch on a phone)

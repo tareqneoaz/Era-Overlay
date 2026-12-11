@@ -928,7 +928,12 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
 
     # Collision-free label placement: HUD cards, scale bar/credits and river names are already taken
     profile_on = beat.get("profile") and beat.get("profile_alpha", 1.0) > 0.05
-    if VERTICAL:
+    # Clean explainer look (meta.hud "clean", engine/explainer.py; owner direction 11 Dec 2026): no permanent
+    # cards; only the hero date band at the top, the date chip and the caption band are kept clear
+    CLEAN = story["meta"].get("hud") == "clean"
+    if CLEAN and not VERTICAL:
+        placer = LabelPlacer(fig, ax, [(0, 0, FW, 140), (480, 860, 1440, FH), (0, FH - 90, 720, FH)])
+    elif VERTICAL:
         placer = LabelPlacer(fig, ax, VERTICAL_KEEP_OUT + ([tuple(v * VS for v in (20, 490, 700, 830))] if profile_on else []))
     else:
         placer = LabelPlacer(fig, ax, HUD_KEEP_OUT + [(30, 40, 240, 72), (0, 0, 840, 18)]
@@ -997,13 +1002,17 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         for tr in beat["traces"]:
             draw_trace(ax, tr, palette, gis_dir, frame_seed=beat.get("_frame_seed", 0.0))
 
+    if beat.get("cues"):
+        from engine import explainer as _ex
+        _ex.draw_map_layer(ax, beat, view, palette, gis_dir)
+
     # A place named by a caption card right now does not also show its static name next to it
     captioned = [c["coordinates"] for c in beat.get("callouts", []) if c.get("alpha", 1.0) > 0.05]
     if beat.get("stamp") and beat.get("stamp_alpha", 1.0) > 0.05:
         captioned.append(beat["stamp"]["coordinates"])          # the stamp names the place itself
     named_by_caption = lambda xy: any(abs(xy[0] - c[0]) < 0.003 and abs(xy[1] - c[1]) < 0.002 for c in captioned)
     towns = []
-    for town in story.get("settlements", []):
+    for town in ([] if CLEAN else story.get("settlements", [])):
         tx, ty = town["coordinates"]
         if town.get("max_view") and dx > town["max_view"]:
             continue                      # small towns appear only on close views (settlement key "max_view", degrees)
@@ -1147,6 +1156,12 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
             continue                      # a scattering or faded army keeps no name tag on the map
         if not (min_lon <= corps["coordinates"][0] <= max_lon and min_lat <= corps["coordinates"][1] <= max_lat):
             continue                      # a formation just off screen leaves no stray label at the edge
+        if CLEAN:                         # the clean look names a formation only when the narrator does
+            cue_a = max([c.get("alpha", 1.0) * min(1.0, c.get("t", 1e9) / 0.4) for c in beat.get("cues", [])
+                         if c.get("type") == "label" and c.get("corps") == corps["id"]] or [0.0])
+            if cue_a <= 0.02:
+                continue
+            fade = fade * cue_a
         if "label_font" in palette:
             txt = ax.text(0, 0, corps["label"].upper(), fontsize=19, fontweight="bold", family=palette["label_font"],
                           color=palette["label_ink"], zorder=8, alpha=fade, path_effects=palette["label_shadow"])
@@ -1206,7 +1221,13 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         v[..., 3] = palette["vignette"] * np.clip((r - 0.35) / 0.65, 0, 1) ** 1.6
         hud.imshow((np.clip(v, 0, 1) * 255).astype(np.uint8), extent=(0, FW, 0, FH), interpolation="bilinear", zorder=-1, aspect="auto")
 
-    if not VERTICAL:
+    if CLEAN and not VERTICAL:
+        if story["meta"].get("sentinel"):
+            gis["sentinel_year"] = story["meta"]["sentinel"].get("year", 2024)
+        if story["meta"].get("extra_credit"):
+            gis["extra_credit"] = story["meta"]["extra_credit"]
+        draw_scale_and_credits(hud, view, palette, gis)       # licence credits stay (fine print)
+    elif not VERTICAL:
         # 5A. Top-Left Clock & Fixed-Scale Legend Card (every text is fitted to the card's inner width)
         fit.text(44, 1040, beat["clock_main_label"], 340, 32, 20, fontweight="bold", color=ink, va="top")
         fit.text(44, 984, beat["clock_sub_label"], 360, 17, 12, color=muted, va="top")   # clear gap under the date
@@ -1257,6 +1278,8 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
 
     # Portrait card (beat key "portrait"): the person acting now, photo + name + role, left side above the scale bar
     pc = beat.get("portrait")
+    if CLEAN and pc and not pc.get("anchor"):
+        pc = None                       # the clean look keeps a portrait only beside the place the person acted
     pa = float(beat.get("card_alpha", 1.0)) if pc else 0.0
     if pc and pa > 0.01 and os.path.exists(pc.get("img", "")):
         px0, py0, pw, ph = (30 * VS, 520 * VS, 260, 300) if VERTICAL else (30, 470, 260, 300)
@@ -1307,7 +1330,7 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
     if gis_dir and beat.get("profile") and beat.get("profile_alpha", 1.0) > 0.01:
         draw_profile_card(hud, fit, gis_dir, beat["profile"], float(beat.get("profile_alpha", 1.0)), palette, card_box, SANS)
 
-    if not VERTICAL:        # no loss box or timeline bar in a Short
+    if not VERTICAL and not CLEAN:        # no loss box or timeline bar in a Short or the clean look
         # 5C. Bottom-Right Cumulative Attrition & Timeline Box
         hide_losses = bool(beat.get("hide_losses"))
         # meta "timeline_bar": false for films told out of date order (the bar would jump back and forth)
@@ -1352,7 +1375,10 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
             hud.text(1876, y - 8, fmt(last), fontsize=10, color=muted, ha="right", va="top", **SANS)
             hud.text(1675, y - 8, "TIMELINE", fontsize=9, color=muted, ha="center", va="top", **SANS_B)
 
-    if not VERTICAL:        # the Short's own captions replace the bottom card
+    if CLEAN or beat.get("cues"):          # word-cued elements, hero date and captions (engine/explainer.py)
+        from engine import explainer as _ex
+        _ex.draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=VERTICAL)
+    if not VERTICAL and not CLEAN:        # the Short's own captions replace the bottom card
         # 5D. Bottom-Center Editorial Event / Primary-Source Quote Card (body wraps to two lines before shrinking far)
         card = beat.get("bottom_card")
         ca = float(beat.get("card_alpha", 1.0))      # cards fade out and in between beats
@@ -1510,6 +1536,8 @@ def run_preview(project_slug):
     with open(story_path, "r", encoding="utf-8") as f:
         story = json.load(f)
     prepare_story(story)
+    from engine import explainer                    # word cues -> seconds (audio/words/beat_XXX.json)
+    explainer.resolve(story, os.path.join("projects", project_slug))
     palette = load_palette()
     beats = story.get("beats", [])
     indices = sorted(list(set([0, len(beats)//4, len(beats)//2, (3*len(beats))//4, len(beats)-1])))

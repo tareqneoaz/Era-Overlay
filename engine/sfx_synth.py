@@ -249,6 +249,8 @@ def generate_all_sfx(project_slug):
     print(f"[SFX] Synthesized procedural WAV sound effects in {sfx_dir}")
     from engine import sfx_library                      # realistic effects (Gate 0 library) replace synthesised ones
     sfx_library.install(sfx_dir)
+    from engine import explainer                        # soft pop / low hit for word-cued elements
+    explainer.make_ui_sfx(sfx_dir)
 
 
 # ---------------------------------------------------------------- music

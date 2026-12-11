@@ -281,6 +281,8 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
     punch = (style or story.get("meta", {}).get("sound_style", "punchy")) == "punchy"
     sfx_dir = os.path.join("projects", project_slug, "audio", "sfx")
     tmp_dir = os.path.join("projects", project_slug, "audio")
+    from engine import explainer                        # word cues -> seconds, for their sounds
+    explainer.resolve(story, os.path.join("projects", project_slug))
     beats = story["beats"]
     starts = intro_sec + np.concatenate([[0.0], np.cumsum([float(b.get("duration_sec", 5.0)) for b in beats])])
     end = starts[-1] + outro_sec
@@ -387,6 +389,12 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
                 clip = load_wav(p)
                 _place(fx, _pan(clip if clip.ndim == 1 else clip.mean(axis=1), p_x * 0.8), s + at,
                        g * vary.uniform(0.85, 1.05))
+        from engine import explainer                    # a soft pop or hit on each word-cued element
+        for cue, at, g, p_x in explainer.sound_events(b):
+            p = os.path.join(sfx_dir, f"{cue}.wav")
+            if os.path.exists(p) and 0 <= at < dur:
+                clip = load_wav(p)
+                _place(fx, _pan(clip if clip.ndim == 1 else clip.mean(axis=1), p_x * 0.6), s + at, g)
         for k, cue in enumerate(b.get("sfx_cues", [])):
             p = os.path.join(sfx_dir, f"{cue}.wav")
             if os.path.exists(p):

@@ -450,6 +450,11 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
         s["bottom_card"], s["card_alpha"] = prev["bottom_card"], leave
     else:
         s["card_alpha"] = arrive
+    # Explainer layer (engine/explainer.py; owner direction 11 Dec 2026): elements arrive on the spoken word
+    if cur.get("cues") or prev.get("cues") or story["meta"].get("hud") == "clean" or \
+            any("cue" in v for v in cur.get("vectors", [])):
+        from engine import explainer
+        explainer.apply_state(story, s, cur, prev, since, leave)
     return s
 
 
@@ -462,6 +467,7 @@ def opening_state(story, intro_zoom, scale_bbox):
     first["highlights"], first["highlight"], first["locate"] = [], None, None
     first["icons"], first["traces"], first["trace"], first["drops"] = [], [], None, []
     first["flights"], first["flak"], first["guns"], first["fires"], first["tilt"] = [], [], [], [], 0.0
+    first["cues"], first["_hero_t"], first["_opening"] = [], None, True
     first["camera_bbox"] = scale_bbox(first["camera_bbox"], intro_zoom)
     if story.get("_timeline"):
         first["_drops"] = []

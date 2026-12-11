@@ -174,3 +174,53 @@ the engine at once: war symbols about 40% larger (missile 56 px, drone 50, jet 6
 1080p), trails, borders and traced lines about 30% thicker (3.4 pt cores), impact bursts 24 px, larger moving heads;
 `renderer.py --preview` now checks animated elements mid-motion in `phone_check.png`. Story rules (one idea per scene,
 close framing, contrast first, action clear of the HUD) are in `CLAUDE.md` §3.
+
+## Clean explainer Shorts (studied 2026-12-11)
+Supplied by the owner as video files with "use best practice from this", together with two screenshots of our own
+published frames (Russia-Ukraine, 20 Nov 2025; Six-Day War, 5 June 1967 at Um Katef) for comparison:
+- "Why Is Germany's Capital Almost in Poland? | Berlin Never Moved" (81 s, 720x1280, 189 words a minute)
+- "Only 5 Countries Are Still Communist" (90 s, 720x1280, 137 words a minute)
+Both studied frame by frame (1 fps sheets and 5 fps strips of key moments), transcribed, and measured: loudness about
+-17 LUFS; picture change sampled 10 times a second: the Berlin Short is never still, the other is still for 0.5 s at most.
+
+**What they do (and our frames did not)**
+1. Nothing on screen that the narrator is not saying. No permanent cards: no clock card, minimap, loss box, legend,
+   scale bar or portrait panel. Our Russia-Ukraine frame carries seven panels at once, the Six-Day frame ten labels.
+2. Every element arrives on the word. "capital": the flag; "Berlin": the pin; "60 kilometres": the measuring line and
+   "60 km" tag; "1618": the year; "Königsberg": the photo with its leader. When the sentence moves on, it leaves.
+3. One hero piece of type at a time: a big serif year (1618, 1701, 1945, "1991 / CHRISTMAS DAY") that rolls in,
+   holds, and steps aside; numbers as heroes ("338 : 320", "1.56 billion").
+4. Bold, flat, meaning-coded fills: a whole country in one strong colour with a thin light edge (gold Germany, red
+   Poland, navy empire, blue West against red East), recoloured or morphed between dates (Brandenburg grows into
+   Prussia, Germany loses the east).
+5. Small, consistent marks: a red name tag beside a gold ring; a white measuring line; handwritten-style italic notes
+   ("the middle", "Berlin never moved.") with a drawn arrow; a ring that draws round the place in question.
+6. Structure: hook in the first second (the claim is the title, built word by word), a question ("So why…?", "But do
+   you know how…?"), a darkened beat on the question, a flash on the answer ("By mistake."), a twist, an ending that
+   reframes the hook ("It's the country around it that moved west").
+7. Constant motion: a slow push-in on every shot, a new element every one to two seconds, the camera gliding between
+   places (a globe in the second Short), never a cut to a still map.
+8. Captions with the current word lit (the second Short: bold, key words gold), low in the frame.
+9. Era cue: modern satellite for "today", a parchment relief map for history ("Go back to the 1400s"), crossfaded.
+10. Data pictograms: "one in three people" as three figures, one in red.
+
+**Adopted (built 11 Dec 2026, `engine/explainer.py`; demo `projects/explainer_demo`, waiting for the owner's approval)**
+- The clean look (`meta.hud: "clean"`): no permanent cards; a corps is named only when a cue names it; town names
+  only as tags on the word; the licence credits stay as fine print.
+- Word cues (beat `cues`, vector `cue`): every element and arrow starts on a word of the owner's own recording,
+  timed offline from the recording itself and aligned to the script (`python engine/explainer.py words <slug>`).
+- Hero date that rolls to the new moment and steps aside to a small date chip when the first element arrives, placed
+  where the action is not.
+- Bold fills (with `focus` dimming the rest), shape morphs between dates (signed-distance blend of two sourced
+  shapes), name tags with a gold ring, rings, measuring lines, italic notes with drawn arrows, big numbers (counting
+  up), people pictograms, a darkened question beat and a flash on the answer.
+- Captions with the current word lit (`meta.captions`), the script's spelling at the owner's timing.
+- A slow push-in through every beat that is drawn frame by frame (ends exactly where the next move begins).
+- A soft pop or low hit on each element (code-made `ui_pop`, `ui_hit`), under the voice.
+
+**Not adopted**
+- Cartoon kings, soldiers, reporter hands, the TV set, the calendar prop, the balance scale and the question-mark
+  doodles (mascots and props: channel rule); flags and flag badges (owner's no-flags decision, 1 Dec 2026).
+- Music dropping to silence on the question (owner rule, 6 Dec 2026: no sound break; the score dips instead).
+- Backlog (not built yet): a 3D globe for world-scale films; the parchment/satellite era switch within one film;
+  crowd particles (thousands at the crossings); a title that builds word by word in the first second of a Short.
