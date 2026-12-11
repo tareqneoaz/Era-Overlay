@@ -42,6 +42,7 @@ def main():
     ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--preview", action="store_true", help="half-size frames encoded fast (a quick look only)")
+    ap.add_argument("--sound-only", action="store_true", help="mix the sound again onto the segment already drawn")
     a = ap.parse_args()
     slug = a.project
     proj = os.path.join("projects", slug)
@@ -51,6 +52,15 @@ def main():
     clips_dir = os.path.join(proj, "clips")
     os.makedirs(clips_dir, exist_ok=True)
 
+    B.generate_all_sfx(slug)                      # the film's effects folder, as the full build makes it
+    tag = f"{idx[0]}-{idx[-1]}"
+    silent = os.path.join(clips_dir, f"segment_{tag}_picture.mp4")
+    if not (a.sound_only and os.path.exists(silent)):
+        draw(slug, idx, a, story, clips_dir, tag, silent)
+    mix(slug, idx, a, story, silent, tag, proj)
+
+
+def draw(slug, idx, a, story, clips_dir, tag, silent):
     plans = {i: B.beat_plan(slug, i, a.fps) for i in idx}
     tasks = [(slug, i, a.fps, -1, 0) for i in idx]
     for i in idx:
@@ -61,14 +71,14 @@ def main():
     with ProcessPoolExecutor(max_workers=a.workers) as pool:
         list(pool.map(B.render_frames_chunk, tasks))
         clips = list(pool.map(B.encode_beat_clip, [(slug, i, a.fps) for i in idx]))
-    tag = f"{idx[0]}-{idx[-1]}"
     lst = os.path.join(clips_dir, f"segment_{tag}.txt")
     with open(lst, "w") as f:
         f.writelines(f"file '{os.path.abspath(c)}'\n" for c in clips)
-    silent = os.path.join(clips_dir, f"segment_{tag}_picture.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent],
                    check=True)
 
+
+def mix(slug, idx, a, story, silent, tag, proj):
     # The film's own mix for these scenes only
     B.prepare_story(story)
     sub = copy.deepcopy(story)
@@ -87,7 +97,7 @@ def main():
     out = os.path.join(proj, "previews", f"segment_{tag}{'_preview' if a.preview else ''}.mp4")
     vf = ["-vf", "scale=960:540"] if a.preview else []
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", *vf,
-                    "-af", master_loudness(wav), "-ar", "48000", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-af", master_loudness(wav) + ",afade=t=in:d=0.03", "-ar", "48000", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                     "-crf", "28" if a.preview else "18", "-preset", "veryfast" if a.preview else "medium",
                     "-c:a", "aac", "-b:a", "256k", "-shortest", out], check=True)
     print(f"[Segment] {out}", flush=True)

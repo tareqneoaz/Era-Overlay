@@ -465,6 +465,11 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
 MASTER_CHAIN = "acompressor=threshold=-18dB:ratio=2:attack=20:release=250:makeup=1.5:knee=6"
 
 
+# A last true-peak guard after loudness normalisation: loudnorm alone, followed by AAC encoding, let peaks reach
+# +0.3 to +0.8 dBTP (the first Pearl Harbor master, the v2 pilot); this limiter keeps the encoded file under -1 dBTP
+PEAK_GUARD = ",alimiter=limit=0.84:attack=1:release=50:level=false"
+
+
 def master_loudness(in_audio):
     """First pass of two-pass loudness normalisation: measures the mix after the glue compressor and returns
     the filter string that brings it to -14 LUFS / -1 dBTP linearly (no pumping)."""
@@ -475,7 +480,8 @@ def master_loudness(in_audio):
                          capture_output=True, text=True).stderr
     m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", out, re.S)
     if not m:
-        return MASTER_CHAIN + ",loudnorm=I=-14:TP=-1.0:LRA=11"
+        return MASTER_CHAIN + ",loudnorm=I=-14:TP=-1.0:LRA=11" + PEAK_GUARD
     j = json.loads(m.group(0))
     return (MASTER_CHAIN + f",loudnorm=I=-14:TP=-1.0:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}"
-            f":measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+            f":measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+            + PEAK_GUARD)
