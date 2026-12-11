@@ -282,7 +282,14 @@
      }
     }
    ],
-   "source": "ElevenLabs Music (music_v1), paid plan"
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "approved by the owner, 11 Dec 2026: \"approved\""
   }
- ]
+ ],
+ "approved": {
+  "when": "2026-12-11",
+  "owner_words": "approved",
+  "sample": "audio/music/sample_0_with_voice.mp3 (segment 1 + 14 s of segment 2)",
+  "next": "generate the whole score (python engine/music_gen.py --project pearl_harbor_1941_v2) once story.json exists, then set meta.music with these words"
+ }
 }
