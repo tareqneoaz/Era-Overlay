@@ -237,6 +237,9 @@ SFX_LIBRARY = {
 # How loud each cue sits in the effects layer (relative), so no single sound spikes over the others
 CUE_GAIN = {"cannon_salvo": 0.8, "distant_artillery": 1.0, "musket_volley": 0.75, "cavalry_charge": 1.0,
             "bell_toll": 0.6, "marching_drums": 0.55, "winter_wind": 0.8}
+# library effects (assets/sfx, all levelled to about -16 LUFS) default to 1.0; ambiences sit lower
+CUE_GAIN.update({"harbour_morning": 0.6, "wind_open": 0.6, "fire_large": 0.7, "warship_underway": 0.7,
+                 "crowd_cheer_distant": 0.6, "morse_radio": 0.6})
 
 
 def generate_all_sfx(project_slug):
@@ -244,6 +247,8 @@ def generate_all_sfx(project_slug):
     for name, fn in SFX_LIBRARY.items():
         fn(os.path.join(sfx_dir, f"{name}.wav"))
     print(f"[SFX] Synthesized procedural WAV sound effects in {sfx_dir}")
+    from engine import sfx_library                      # realistic effects (Gate 0 library) replace synthesised ones
+    sfx_library.install(sfx_dir)
 
 
 # ---------------------------------------------------------------- music

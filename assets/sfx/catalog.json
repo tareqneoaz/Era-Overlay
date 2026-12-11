@@ -1,0 +1,239 @@
+{
+ "approved_by_owner": null,
+ "effects": [
+  {
+   "id": "prop_fighter_flyby",
+   "kind": "aircraft",
+   "seconds": 5,
+   "file": "assets/sfx/prop_fighter_flyby.mp3",
+   "use": "one aircraft crossing the map (WWII)",
+   "prompt": "A single World War II propeller fighter plane flies low overhead from left to right, loud radial engine roar, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "bomber_formation",
+   "kind": "aircraft",
+   "seconds": 8,
+   "file": "assets/sfx/bomber_formation.mp3",
+   "use": "waves of aircraft approaching (WWII)",
+   "prompt": "Many World War II four-engine propeller bombers fly overhead together, loud pulsing propeller drone with clear engine growl and beating rhythm, approaching then passing, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "dive_bomber",
+   "kind": "aircraft",
+   "seconds": 5,
+   "file": "assets/sfx/dive_bomber.mp3",
+   "use": "dive attacks on ships or targets",
+   "prompt": "A World War II dive bomber screaming down in a steep dive, rising engine whine, then pulling out, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "jet_flyby",
+   "kind": "aircraft",
+   "seconds": 5,
+   "file": "assets/sfx/jet_flyby.mp3",
+   "use": "modern air strikes",
+   "prompt": "A modern fighter jet passes low and fast overhead, powerful turbine roar and rumble, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "drone_buzz",
+   "kind": "aircraft",
+   "seconds": 6,
+   "file": "assets/sfx/drone_buzz.mp3",
+   "use": "drone attacks",
+   "prompt": "A small military attack drone with a buzzing two-stroke propeller engine passes overhead, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "bomb_impact",
+   "kind": "explosion",
+   "seconds": 4,
+   "file": "assets/sfx/bomb_impact.mp3",
+   "use": "a bomb or shell landing",
+   "prompt": "A heavy aerial bomb explodes nearby, sharp blast, deep boom and falling debris, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "ship_magazine_explosion",
+   "kind": "explosion",
+   "seconds": 7,
+   "file": "assets/sfx/ship_magazine_explosion.mp3",
+   "use": "a ship blowing up (e.g. USS Arizona)",
+   "prompt": "An enormous explosion of a warship's ammunition magazine, massive deep blast rolling across water, long rumbling tail, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "explosion_distant",
+   "kind": "explosion",
+   "seconds": 6,
+   "file": "assets/sfx/explosion_distant.mp3",
+   "use": "a battle seen from far away",
+   "prompt": "Three large explosions about a mile away, each a sharp crack followed by a rolling boom and echo, debris settling, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "missile_launch",
+   "kind": "explosion",
+   "seconds": 5,
+   "file": "assets/sfx/missile_launch.mp3",
+   "use": "missile launches",
+   "prompt": "A ballistic missile launches, ignition roar and rushing rocket exhaust climbing away, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "missile_impact",
+   "kind": "explosion",
+   "seconds": 4,
+   "file": "assets/sfx/missile_impact.mp3",
+   "use": "missile strikes",
+   "prompt": "A cruise missile streaks in with a rushing whoosh and hits with a huge explosion, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "torpedo_hit",
+   "kind": "explosion",
+   "seconds": 5,
+   "file": "assets/sfx/torpedo_hit.mp3",
+   "use": "torpedo hits on ships",
+   "prompt": "A torpedo strikes a steel warship: a heavy explosion against the hull, a loud metallic crunch, then a tall column of water splashing down hard and steel groaning, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "flak_aa_fire",
+   "kind": "guns",
+   "seconds": 6,
+   "file": "assets/sfx/flak_aa_fire.mp3",
+   "use": "air defence firing back",
+   "prompt": "Anti-aircraft guns firing rapidly at planes, staccato pom-pom bursts and flak shells popping in the sky, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "machine_gun_distant",
+   "kind": "guns",
+   "seconds": 5,
+   "file": "assets/sfx/machine_gun_distant.mp3",
+   "use": "infantry fighting",
+   "prompt": "Machine guns firing bursts at a distance, crackling rattle echoing, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "artillery_salvo",
+   "kind": "guns",
+   "seconds": 6,
+   "file": "assets/sfx/artillery_salvo.mp3",
+   "use": "artillery barrages (20th century)",
+   "prompt": "A battery of field artillery guns firing a salvo, heavy booms in sequence with echo, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "naval_gun_salvo",
+   "kind": "guns",
+   "seconds": 6,
+   "file": "assets/sfx/naval_gun_salvo.mp3",
+   "use": "warships firing",
+   "prompt": "A battleship fires its main guns: three enormous separate cannon blasts a second apart, each a huge concussive boom with a long rolling echo over open sea, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "musket_volley",
+   "kind": "guns",
+   "seconds": 4,
+   "file": "assets/sfx/musket_volley.mp3",
+   "use": "musket battles (1700s-1860s)",
+   "prompt": "A line of 19th century infantry fire one musket volley together: a single ragged crash of many muskets within one second, then echo and silence, then distant shouting, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "cannon_19th_century",
+   "kind": "guns",
+   "seconds": 5,
+   "file": "assets/sfx/cannon_19th_century.mp3",
+   "use": "cannon in pre-1900 battles",
+   "prompt": "Several 19th century muzzle-loading cannons fire one after another, deep booms across a field, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "tank_column",
+   "kind": "vehicles",
+   "seconds": 8,
+   "file": "assets/sfx/tank_column.mp3",
+   "use": "armour advancing",
+   "prompt": "A column of heavy tanks rolling past, diesel engines and squeaking clanking metal tracks, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "warship_underway",
+   "kind": "sea",
+   "seconds": 8,
+   "file": "assets/sfx/warship_underway.mp3",
+   "use": "ships moving",
+   "prompt": "A large steam warship moving through the sea, engine hum, bow wave and water rushing along the hull, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "harbour_morning",
+   "kind": "sea",
+   "seconds": 8,
+   "file": "assets/sfx/harbour_morning.mp3",
+   "use": "quiet scenes before an attack",
+   "prompt": "Close-up of small waves lapping against a wooden pier in a harbour, clear seagull calls overhead, a ship bell rings once in the distance, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "ship_alarm",
+   "kind": "sea",
+   "seconds": 5,
+   "file": "assets/sfx/ship_alarm.mp3",
+   "use": "the moment a ship is attacked",
+   "prompt": "A warship's general quarters alarm, urgent repeating klaxon and bell on deck, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "air_raid_siren",
+   "kind": "atmosphere",
+   "seconds": 8,
+   "file": "assets/sfx/air_raid_siren.mp3",
+   "use": "air raids, warnings",
+   "prompt": "A World War II air raid siren winding up and wailing over a city, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "fire_large",
+   "kind": "atmosphere",
+   "seconds": 8,
+   "file": "assets/sfx/fire_large.mp3",
+   "use": "burning ships, cities, oil",
+   "prompt": "A large fire burning fiercely, roaring flames, crackling and popping, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "wind_open",
+   "kind": "atmosphere",
+   "seconds": 8,
+   "file": "assets/sfx/wind_open.mp3",
+   "use": "deserts, plains, mountains",
+   "prompt": "Strong wind blowing across open empty land, gusts, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "morse_radio",
+   "kind": "atmosphere",
+   "seconds": 6,
+   "file": "assets/sfx/morse_radio.mp3",
+   "use": "warnings, intercepted messages",
+   "prompt": "Old military radio, morse code beeps through static and crackle, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  },
+  {
+   "id": "crowd_cheer_distant",
+   "kind": "atmosphere",
+   "seconds": 6,
+   "file": "assets/sfx/crowd_cheer_distant.mp3",
+   "use": "celebrations, declarations",
+   "prompt": "A large crowd in a city square cheering and shouting in the distance, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use depends on the owner's ElevenLabs plan"
+  }
+ ]
+}

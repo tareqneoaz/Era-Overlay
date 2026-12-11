@@ -177,9 +177,9 @@ audit can compare films.
 ## Tools this workflow needs (status, 11 Dec 2026)
 | Tool | Status |
 |---|---|
-| Effects library + catalog (Gate 0) | To build; needs the owner's ElevenLabs key or supplied recordings |
+| Effects library + catalog (Gate 0) | Built 11 Dec 2026: 26 ElevenLabs effects in `assets/sfx/` (`engine/sfx_library.py`, `catalog.json`), levelled to -16 LUFS, used by every build; **waiting for the owner's approval** of `demo.mp4` and `demo_under_voice.mp3` |
 | Motion library demo reel (Gate 0) | To build: aircraft, fire and smoke, sinking ships, 3D tilt are new; missiles, drones, jets, ships, tanks exist |
-| ElevenLabs music and effects client | To build; needs the key |
+| ElevenLabs music and effects client | Effects: built (`engine/sfx_library.py generate`; key saved as a network secret in the cloud, `ELEVENLABS_API_KEY` on the PC). Music: to build once the owner picks the music approach |
 | Fast preview render (480p, 12 fps, per segment) | To build |
 | Motion, voice, effects and music audits (Gate 4) | To build |
 | Viewer review (Gate 6) | Needs the owner's YouTube data (shared, or through vidIQ) |

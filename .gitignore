@@ -22,3 +22,8 @@ projects/*/shorts/_tmp/
 projects/*/previews/_thumb_*.png
 projects/*/research/ne_cache/
 EraOverlay_reference_pack.zip
+
+# effects library (Gate 0) is kept in the repo; its demos are not
+!assets/sfx/*.mp3
+!assets/sfx/raw/*.mp3
+assets/sfx/demo*
