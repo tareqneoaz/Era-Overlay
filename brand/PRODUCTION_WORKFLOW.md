@@ -1,36 +1,52 @@
-# Production workflow: five gates, nothing built without the owner's yes
+# Production workflow: approval gates, nothing built without the owner's yes
 
 Written 11 Dec 2026 after the owner's review of Pearl Harbor: "AI slop. You changed the voiceover, you give the
 same template for each video, the same boring piano background music, flat animation, and you forget what I
-directed earlier." This file is the fix. It overrides any older step in `CLAUDE.md` or the era-overlay skill that
-says to build first and show the owner afterwards.
+directed earlier." Extended the same day with segment-by-segment approval, a music sample, realistic audible
+effects, and five production improvements the owner adopted (three-column script, pilot segment, fast previews,
+shared libraries, learning from viewers). This file overrides any older step in `CLAUDE.md` or the era-overlay
+skill that says to build first and show the owner afterwards.
 
-The five failures and the rule that answers each one:
+The failures and the rule that answers each one:
 
 | Failure | Cause | Rule |
 |---|---|---|
 | The voice was changed | Scenes 07 and 32 of the owner's take were replaced and the loop Short's lines were generated, without asking | **Voice lock** (section 1) |
-| Every film looks like a template | One fixed structure (counter hook, map fly-in, bottom cards, closing callout); only positions varied | **Treatment gate + sameness check** (Gate 1) |
-| The same boring music | One code-generated piece for every film; mood only changed its loudness | **A score per film** (section 2, Gate 3) |
-| Flat animation | "No invented routes" was read as "nothing moves" | **Motion plan + motion audit** (Gate 3, Gate 4) |
+| Every film looks like a template | One fixed structure (counter hook, map fly-in, bottom cards, closing callout); only positions varied | **Treatment + sameness check** (Gate 1) |
+| The same boring music | One code-generated piece for every film; mood only changed its loudness | **A score per film, sample approved first** (section 2, Gate 3a) |
+| Flat animation, few war elements | "No invented routes" was read as "nothing moves"; Pearl Harbor had no aircraft and ships in 4 of 47 scenes | **Three-column script, motion library, pilot segment, motion audit** |
+| Effects unrealistic and too quiet | One synthesised cannon sound, 14 dB under the voice | **Effects library, 6-8 dB under the voice** (Gate 0, section 4) |
 | Earlier directions forgotten | Directions scattered through a 300-line `CLAUDE.md` | **Directions ledger** (`brand/DIRECTIONS.md`) checked at every gate |
+| No way to know what works | The process ended at upload | **Viewer review after each upload** (Gate 6) |
 
-## The five gates
+Each gate ends with something the owner can look at or listen to, and a plain question. Claude does not start the
+next gate until the owner says yes. Silence is not a yes.
 
-Each gate ends with something the owner can look at, and a plain question. Claude does not start the next gate
-until the owner says yes. Silence is not a yes.
+## Gate 0: Shared libraries (built once, approved once, reused by every film)
+Built before the next film, then extended only with the owner's approval.
+- **Effects library** (`assets/sfx/`): realistic effects sorted by kind (aircraft engines and dives, bombs and
+  explosions, anti-aircraft fire, artillery, small arms, tanks, ships and horns, sea and wind, sirens, crowds,
+  radio). Generated with ElevenLabs sound effects (owner's key) or licensed recordings the owner supplies. Every file
+  is level-matched and listed in `assets/sfx/catalog.json` with its source and licence. The owner listens to the
+  library (a short demo of each kind) and approves it.
+- **Motion library** (`engine/war_icons.py` and friends): aircraft formations and dives, fire and smoke that
+  grow and drift, ships listing and settling, artillery flashes, impacts, a slight 3D map tilt, photo pans. Shown to
+  the owner as one **demo reel** (about 60-90 s, with effects) and approved once, so films use them instead of
+  reinventing or forgetting them.
+- **Music approach**: which source the channel uses (section 2), approved once. Each film still gets its own score.
 
-### Gate 1: Treatment (before any research script or code)
+## Gate 1: Treatment (before any research script or code)
 A one-page plan, shown to the owner:
 - **The question the film answers**, in one sentence.
 - **Structure**, chosen for this story from the menu below, and why.
 - **The opening**: the first 15 seconds, written for this film (not the counter hook by default).
 - **The ending**: what the last 20 seconds show and say.
-- **One new visual idea** this film adds to the channel, and which existing techniques it uses (from
-  `brand/ANIMATION_STYLE.md`).
-- **Music brief**: instruments, tempo, key, how it changes chapter by chapter (section 2).
+- **One new visual idea** this film adds, and which library and `brand/ANIMATION_STYLE.md` techniques it uses.
+- **Music brief**: instruments, tempo, key, how it changes chapter by chapter.
+- **Lessons from viewers**: what the last films' viewer reviews (Gate 6) say to do or avoid, and how this film
+  acts on them.
 - **Sameness check**: a table comparing this film with the last three in `brand/FILM_LOG.md` on structure,
-  opening, ending, music, colour grade and the main visual device. Anything repeated must be listed with a reason.
+  opening, ending, music, colour grade and the main visual device. Anything repeated is listed with a reason.
   Two or more repeats in the first five rows means the treatment is redone.
 - **Directions check**: every line of `brand/DIRECTIONS.md` that applies, and how the film meets it.
 
@@ -39,60 +55,70 @@ countdown to a moment · mystery and reveal (the answer held back to the end) ·
 one place across time (the map is the character) · one object or person followed through the story ·
 "what if it had gone the other way" (with only sourced facts) · myth against record · day by day / hour by hour.
 
-### Gate 2: Script and voice
-1. The script is the owner's, or Claude's draft that the owner approves word for word.
-2. The owner records it (AI Studio, Charon) **including the Shorts lines**, in the same session, so every line in
-   every video is the owner's take.
+## Gate 2: Three-column script, then the owner's recording
+1. **The script is written in three columns**, scene by scene: what the narrator says | what moves on screen (war
+   elements, coloured and border-marked areas, lines, photos, numbers, camera) | what is heard (effects from the
+   library, music section). Kept in `projects/<slug>/research/script_av.md`. The words are the owner's, or Claude's
+   draft that the owner approves word for word. The owner approves all three columns together; this is the plan
+   every segment is checked against later.
+2. The owner records the narration (AI Studio, Charon) **including the Shorts lines**, so every line in every
+   video is the owner's take.
 3. Claude transcribes the take and gives the owner a list: scene, what the script says, what was spoken.
    **Claude changes nothing.** The owner decides for each line: keep, re-record, or (only if the owner says so)
    trim a few words at a pause.
 4. If the owner provides an ElevenLabs key and chooses a voice, the same rule holds: only the voice the owner
    picked, only lines the owner approved, settings saved in `brand/voice.json` so every film sounds the same.
 
-### Gate 3: Music sample, then segment-by-segment approval (owner rule, 11 Dec 2026)
-**3a. Music sample first.** Before anything is animated, the owner hears a sample of the film's background music
-(about 60 seconds, under the real narration) and approves it, or asks for another. No segment is animated on a
-score the owner has not approved.
+## Gate 3: Music sample, pilot segment, then segment by segment
+**3a. Music sample first.** Before anything is animated, the owner hears about 60 seconds of the film's own
+music under the real narration, and approves it or asks for another. No segment is animated on a score the owner
+has not approved.
 
-**3b. Segment by segment.** The film is split into segments (normally its chapters). For each segment, in order:
-1. Claude shows the segment plan: every scene, what moves (war symbols, coloured and border-marked areas, lines,
-   photos, numbers), where it comes from, and the sound effects in it.
-2. The owner approves the plan or changes it.
-3. Claude animates that segment only and sends a short clip of it with its own sound (voice, music, effects).
-4. The owner approves the clip or asks for changes. Only then does Claude start the next segment.
+**3b. Pilot segment at full quality.** One segment of 60-90 seconds (usually the film's biggest moment) is made
+completely: animation, war elements, outlined areas, realistic effects, music and the owner's voice, at 1080p.
+Sent with phone-size stills (640x360). Once approved it is the standard the rest of the film must match; if it is
+not approved, the problem is fixed here, before any other segment is made.
 
-**Every segment plan must answer:** which animated war elements appear (aircraft, ships, missiles, tanks, fire,
-smoke, impacts: `engine/war_icons.py`), which areas are coloured and border-marked (`highlight`, `trace`), and which
-realistic sound effects play where. A segment with none of these needs a reason the owner accepts.
+**3c. The remaining segments, one at a time, in order.** For each segment:
+1. Claude shows its rows of the three-column script, with any change since Gate 2 marked.
+2. Claude sends a **fast preview**: the segment at low resolution (about 480p, 12 frames a second), with voice,
+   music and effects, ready in minutes instead of hours.
+3. The owner approves the preview or asks for changes; changes are made and previewed again.
+4. Only after the owner's yes is the segment drawn at full quality, and Claude moves on to the next segment.
 
-**Sound effects must be realistic and loud enough to hear properly.** Synthesised effects are replaced by realistic
-recorded or generated effects (ElevenLabs sound effects with the owner's key, or licensed recordings the owner
-supplies). Each effect is placed on the action it belongs to. Key effects sit clearly audible under the voice (about
-6-8 dB below the narration, not the old 14 dB), and the owner judges the level in each segment clip.
+**Every segment must have:** animated war elements (aircraft, ships, missiles, tanks, fire, smoke, impacts),
+coloured and border-marked areas where the story points to a place, and realistic effects on the actions. A segment
+without them needs a reason the owner accepts.
 
-The segments approved here are the film's picture; Gate 4 joins them.
+**Effects must be realistic and loud enough to hear properly**: taken from the effects library, placed on the
+action they belong to, with key effects about 6-8 dB under the narration (not the old 14 dB). The owner judges
+the level in each preview.
 
-### Gate 3 (also): Look and motion samples
-- **Five style frames** at full size and at phone size (640x360): the opening, two key scenes, a data card, the end.
-- **A 60-second music sample** from the film's own score, under the real narration.
-- **A motion plan**: one line per scene saying what moves, why, and its source (see the motion rules below).
-- **An animatic**: the whole film at low resolution (about 480p, 12 frames a second, quick to draw) with the
-  owner's voice and the score, so pacing and motion can be judged before hours of rendering.
-
-### Gate 4: Rough cut
-The full film at 1080p. Claude first runs its own checks and only then sends it:
+## Gate 4: Rough cut
+The approved full-quality segments joined into the film at 1080p. Claude first runs its own checks and only then
+sends it:
 - **Motion audit**: measured from the frames; any stretch longer than 4 seconds where only the slow drift moves
   is listed and fixed or justified.
 - **Voice audit**: every narration file compared byte for byte with the owner's take (`audio/import_orig/`):
-  must be identical except for owner-approved trims.
+  identical except for owner-approved trims.
 - **Music audit**: no gap, no repeat of a previous film's score (the cue sheet is compared).
+- **Effects audit**: every effect in the three-column script is present and audible at its moment.
 - **Directions report**: each applicable line of `brand/DIRECTIONS.md`, met or not, with the frame or file that
   shows it.
 - Phone check and loudness (-14 LUFS), as before.
 
-### Gate 5: Packaging
-Titles, thumbnails, Shorts, upload text: shown as options. Nothing is called final until the owner picks.
+## Gate 5: Packaging
+Titles, thumbnails, Shorts and upload text, shown as options. Nothing is called final until the owner picks.
 Then the `FILM_LOG.md` entry, written with the owner's choices.
+
+## Gate 6: Viewer review (about 7 days after upload)
+- Claude reads the video's audience retention, click-through rate and traffic sources (YouTube Studio data the
+  owner shares, or vidIQ), and compares the retention graph with the three-column script: where viewers left,
+  stayed or re-watched, and what was on screen and on the soundtrack at those moments.
+- Written to `projects/<slug>/research/viewer_review.md`, with 3-5 concrete lessons ("viewers left during the
+  40-second background section with no movement", "re-watches on the aircraft sequence").
+- The lessons go into the film's `FILM_LOG.md` entry, and the next treatment (Gate 1) must say how it acts on them.
+  The owner decides which lessons become standing directions in `brand/DIRECTIONS.md`.
 
 ## Section 1: Voice lock (hard rules)
 - Files in `audio/import/` that came from the owner are **read-only**. Claude never replaces, splices, re-times,
@@ -102,34 +128,43 @@ Then the `FILM_LOG.md` entry, written with the owner's choices.
 - When the take differs from the script, the owner is told and decides. "Fixing" it quietly is not allowed.
 
 ## Section 2: A score per film
-The built-in score (`engine/sfx_synth.py`, `music_loop`) is one piece with one progression. From the next film it
-is a fallback only, used when the owner says so.
-
-Options, the owner picks per film at Gate 1:
+The built-in score (`engine/sfx_synth.py`, `music_loop`) is one piece with one progression. It is a fallback
+only, used when the owner says so. Sources (the owner chooses the channel's approach at Gate 0, and confirms per
+film at Gate 1):
 1. **ElevenLabs Music** (needs the owner's ElevenLabs key and a plan that allows commercial use; check the plan
    before the first film). Claude writes a composition plan from the treatment: one section per chapter with its
-   own instruments, tempo and intensity, and lengths taken from the narration timings. The owner hears the
-   60-second sample at Gate 3 before the full score is generated.
-2. **Licensed tracks the owner supplies** (library music with a licence for YouTube). Claude cuts them to the
-   chapters and mixes them.
-3. **A new built-in score**: different instruments, key, tempo and structure from the last three films, written
-   for this film. The cue sheet is saved in `projects/<slug>/research/music.json` so the sameness check can
-   compare it.
+   own instruments, tempo and intensity, lengths taken from the narration timings.
+2. **Licensed tracks the owner supplies** (library music licensed for YouTube), cut to the chapters.
+3. **A new built-in score**: different instruments, key, tempo and structure from the last three films.
 
-Sound effects: with an ElevenLabs key, the effects for each film (aircraft, explosions, ship horns, sea, crowds)
-are generated from text prompts per scene and kept in `projects/<slug>/audio/sfx/`, instead of the same
-synthesised set every time.
+Every film's cue sheet is saved in `projects/<slug>/research/music.json`, so the sameness check and the music
+audit can compare films.
 
 ## Section 3: Motion rules
 - No scene holds still. Every scene has at least one movement that carries meaning: something appears, spreads,
   moves, fills, counts, or is revealed, in step with the narration.
 - Movement must be sourced. When routes are not documented (Pearl Harbor), move what is documented instead:
-  damage appearing in the order the sources give it, smoke and fire at the recorded places, ships settling,
-  numbers building, photographs revealed and explored with a slow pan across the detail the narrator names, maps
-  of before and after, the camera travelling between real places.
-- The motion plan at Gate 3 lists every scene. The motion audit at Gate 4 checks it.
+  aircraft over the places the sources say were hit, damage appearing in the order the sources give it, smoke and
+  fire at the recorded places, ships settling, numbers building, photographs explored with a slow pan across the
+  detail the narrator names, before-and-after maps, the camera travelling between real places.
+- The three-column script lists every scene's movement; the motion audit at Gate 4 checks it.
 
-## Section 4: Credentials
+## Section 4: Where the work runs
+- **Owner's PC:** photo and archive downloads (Wikimedia refuses cloud downloads), final full-quality renders with
+  the real fonts, and anything that needs the owner's accounts.
+- **Cloud session:** research, scripts, plans, libraries, fast previews and checks.
+
+## Section 5: Credentials
 - Keys are never pasted in chat. In a cloud session Claude asks for the ElevenLabs key through the secure
   credential form (host `api.elevenlabs.io`, header `xi-api-key`). On the PC, the key goes in the
   `ELEVENLABS_API_KEY` environment variable, which the owner sets.
+
+## Tools this workflow needs (status, 11 Dec 2026)
+| Tool | Status |
+|---|---|
+| Effects library + catalog (Gate 0) | To build; needs the owner's ElevenLabs key or supplied recordings |
+| Motion library demo reel (Gate 0) | To build: aircraft, fire and smoke, sinking ships, 3D tilt are new; missiles, drones, jets, ships, tanks exist |
+| ElevenLabs music and effects client | To build; needs the key |
+| Fast preview render (480p, 12 fps, per segment) | To build |
+| Motion, voice, effects and music audits (Gate 4) | To build |
+| Viewer review (Gate 6) | Needs the owner's YouTube data (shared, or through vidIQ) |

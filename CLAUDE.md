@@ -1,8 +1,9 @@
 # Era Overlay (@EraOverlay) — Cartographic & Editorial System Constitution
 
-> **Read first (owner rule, 11 Dec 2026):** every film follows `brand/PRODUCTION_WORKFLOW.md`: five gates
-> (treatment, script and voice, look/sound/motion samples, rough cut, packaging), and nothing goes to the next gate
-> without the owner's yes. Check `brand/DIRECTIONS.md` (every owner direction, with how it is checked) at every
+> **Read first (owner rule, 11 Dec 2026):** every film follows `brand/PRODUCTION_WORKFLOW.md`: shared libraries
+> approved once, then treatment, three-column script and the owner's recording, music sample, pilot segment, segment
+> by segment previews, rough cut, packaging and a viewer review after upload; nothing goes to the next gate without
+> the owner's yes. Check `brand/DIRECTIONS.md` (every owner direction, with how it is checked) at every
 > gate. The owner's voice files are never changed or replaced, and no narration is generated unless the owner asked
 > for that line. Where anything below says to build first and show afterwards, the workflow wins.
 
