@@ -31,6 +31,8 @@ options or thumbnail words unless the owner asks.
 - **Approval.** Each gate ends with something the owner can see or hear and a plain question. Do not start the
   next gate until the owner says yes. Silence is not a yes.
 - **Every new owner direction** goes into `brand/DIRECTIONS.md` the same session, with the date and the owner's words.
+- **After any change** to the workflow, the engine or the instructions: run `make_reference_pack.py` and send the
+  owner the new `EraOverlay_reference_pack.zip`.
 
 ## The gates (details in `brand/PRODUCTION_WORKFLOW.md`)
 - **Gate 1, treatment:** question, structure (from the menu), opening, ending, new visual idea, music brief, viewer
