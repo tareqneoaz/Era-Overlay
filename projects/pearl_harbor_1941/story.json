@@ -84,7 +84,7 @@
         }
       ]
     },
-    "region_label": "PACIFIC · MODERN BORDERS",
+    "region_label": "PACIFIC \u00b7 MODERN BORDERS",
     "minimap_bbox": [
       90.0,
       -15.0,
@@ -102,7 +102,7 @@
     "voice": "import",
     "loss_label": "KILLED",
     "hook": {
-      "kicker": "7 December 1941 · Oahu, Hawaii",
+      "kicker": "7 December 1941 \u00b7 Oahu, Hawaii",
       "count_to": 2403,
       "count_label": "Americans killed",
       "line": "The air attack began at 7:48 on a Sunday morning.",
@@ -234,7 +234,9 @@
       "pinned_comment": "Every number on screen is sourced, and where the sources differ (Japanese dead, civilian dead, oil reserves) the description gives the range. No attack routes are drawn: only the places hit and the damage recorded. Was Pearl Harbor a blunder, or Japan's only gamble left?",
       "category": "Education",
       "playlist": "Wars explained on the map"
-    }
+    },
+    "hook_vo": "projects/pearl_harbor_1941/audio/vo/hook.mp3",
+    "hook_sec": 24.4
   },
   "settlements": [
     {
@@ -623,12 +625,15 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/west_virginia.jpg",
         "caption": "USS West Virginia burning, 7 December 1941",
-        "credit": "U.S. Navy / National Archives · public domain",
+        "credit": "U.S. Navy / National Archives \u00b7 public domain",
         "side": "right",
         "width": 600
       },
       "hide_time": true,
-      "beat_id": 1
+      "beat_id": 1,
+      "tts_input": "But why did Japan choose to strike Pearl Harbor? What did its leaders hope to achieve? And how could an attack that inflicted such enormous damage ultimately fail to secure Japan's strategic objectives?",
+      "duration_sec": 13.52,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_001.mp3"
     },
     {
       "datetime": "1941-12-07T08:00",
@@ -642,7 +647,7 @@
       "bottom_card": {
         "type": "event",
         "header": "THREE ANSWERS",
-        "body": "Resources · readiness · a miscalculation"
+        "body": "Resources \u00b7 readiness \u00b7 a miscalculation"
       },
       "sfx_cues": [],
       "mood": "calm",
@@ -668,7 +673,10 @@
         }
       ],
       "hide_time": true,
-      "beat_id": 2
+      "beat_id": 2,
+      "tts_input": "The answers lie in Japan's struggle for resources, America's failure to prepare adequately, and a fundamental miscalculation about the war that would follow.",
+      "duration_sec": 11.09,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_002.mp3"
     },
     {
       "datetime": "1937-07-07",
@@ -719,7 +727,10 @@
           "persist": true
         }
       ],
-      "beat_id": 3
+      "beat_id": 3,
+      "tts_input": "Japan had been fighting a prolonged war in China since 1937. Its military expansion placed enormous pressure on the country's access to fuel and industrial resources.",
+      "duration_sec": 12.31,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_003.mp3"
     },
     {
       "datetime": "1941-07-01",
@@ -779,7 +790,10 @@
       "clock_cut": true,
       "clock_main": "1941",
       "clock_note": "The road to war",
-      "beat_id": 4
+      "beat_id": 4,
+      "tts_input": "Southeast Asia offered what Japan needed: oil, rubber and other strategic materials. But expansion into the region threatened the interests of Britain, the Netherlands and the United States.",
+      "duration_sec": 13.52,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_004.mp3"
     },
     {
       "datetime": "1941-07-28",
@@ -809,7 +823,7 @@
             106.2,
             12.6
           ],
-          "detail": "occupied 24–28 July"
+          "detail": "occupied 24\u201328 July"
         },
         {
           "text": "NORTHERN INDOCHINA",
@@ -832,7 +846,10 @@
         }
       ],
       "hide_time": true,
-      "beat_id": 5
+      "beat_id": 5,
+      "tts_input": "The crisis intensified in July 1941, when Japan occupied southern French Indochina. The United States responded by freezing Japanese assets and imposing an oil embargo.",
+      "duration_sec": 13.59,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_005.mp3"
     },
     {
       "datetime": "1941-08-01",
@@ -845,7 +862,7 @@
       "narration_text": "Britain and the Dutch government-in-exile also joined the financial and economic restrictions, cutting off Japan's access to vital oil supplies.",
       "bottom_card": {
         "type": "event",
-        "header": "26 JULY – 1 AUGUST 1941",
+        "header": "26 JULY \u2013 1 AUGUST 1941",
         "body": "Assets frozen; US oil embargo"
       },
       "sfx_cues": [],
@@ -873,7 +890,10 @@
         }
       ],
       "hide_time": true,
-      "beat_id": 6
+      "beat_id": 6,
+      "tts_input": "Britain and the Dutch government-in-exile also joined the financial and economic restrictions, cutting off Japan's access to vital oil supplies.",
+      "duration_sec": 10.17,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_006.mp3"
     },
     {
       "datetime": "1941-08-01T12:00",
@@ -908,7 +928,10 @@
       ],
       "hide_time": true,
       "clock_note": "August 1941",
-      "beat_id": 7
+      "beat_id": 7,
+      "tts_input": "Japan had perhaps 18 months to two years of oil reserves. Its military faced a narrowing window to secure alternative supplies before fuel shortages threatened its ability to continue the war.",
+      "duration_sec": 13.8,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_007.mp3"
     },
     {
       "datetime": "1941-11-01",
@@ -948,7 +971,10 @@
         "name": "Isoroku Yamamoto",
         "role": "Commander-in-chief, Combined Fleet"
       },
-      "beat_id": 8
+      "beat_id": 8,
+      "tts_input": "Admiral Isoroku Yah-mah-moh-toh, commander-in-chief of Japan's Combined Fleet, understood the danger of a prolonged war against American industrial power.",
+      "duration_sec": 10.82,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_008.mp3"
     },
     {
       "datetime": "1941-11-05",
@@ -1015,7 +1041,10 @@
       ],
       "clock_main": "1941",
       "clock_note": "The plan",
-      "beat_id": 9
+      "beat_id": 9,
+      "tts_input": "Japan's leadership therefore pursued a high-risk strategy. It intended to secure resource-rich territories across Southeast Asia while weakening the military power that might prevent those conquests.",
+      "duration_sec": 14.46,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_009.mp3"
     },
     {
       "datetime": "1941-11-15",
@@ -1057,7 +1086,10 @@
       ],
       "clock_main": "1941",
       "clock_note": "The plan",
-      "beat_id": 10
+      "beat_id": 10,
+      "tts_input": "Pearl Harbor was central to that calculation. Japan hoped to damage the American Pacific Fleet badly enough to delay effective American intervention.",
+      "duration_sec": 10.62,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_010.mp3"
     },
     {
       "datetime": "1941-11-20",
@@ -1098,7 +1130,10 @@
       ],
       "clock_main": "1941",
       "clock_note": "The plan",
-      "beat_id": 11
+      "beat_id": 11,
+      "tts_input": "The plan depended on one enormous assumption: that a sudden military disaster would make the United States less willing or less able to fight a long war.",
+      "duration_sec": 12.0,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_011.mp3"
     },
     {
       "datetime": "1941-11-27",
@@ -1139,7 +1174,10 @@
       ],
       "clock_cut": true,
       "hide_time": true,
-      "beat_id": 12
+      "beat_id": 12,
+      "tts_input": "The United States had reasons to expect trouble with Japan. Diplomatic relations had deteriorated, intelligence services had intercepted important Japanese diplomatic communications, and American military leaders had received warnings that war was possible.",
+      "duration_sec": 17.12,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_012.mp3"
     },
     {
       "datetime": "1941-12-06",
@@ -1172,7 +1210,10 @@
         }
       ],
       "hide_time": true,
-      "beat_id": 13
+      "beat_id": 13,
+      "tts_input": "But those intercepted messages did not provide an explicit warning that Pearl Harbor was the target. They were diplomatic communications, not Japanese naval operational orders.",
+      "duration_sec": 12.31,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_013.mp3"
     },
     {
       "datetime": "1941-12-06T18:00",
@@ -1212,7 +1253,10 @@
         }
       ],
       "hide_time": true,
-      "beat_id": 14
+      "beat_id": 14,
+      "tts_input": "On Oh-ah-hoo, preparations reflected competing fears. American commanders were concerned about sabotage, so aircraft at several airfields were parked close together to make them easier to guard. That arrangement created a serious vulnerability to an external attack.",
+      "duration_sec": 17.51,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_014.mp3"
     },
     {
       "datetime": "1941-12-07T07:02",
@@ -1247,11 +1291,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/radar_plot.jpg",
         "caption": "The Opana radar plot of 7 December 1941",
-        "credit": "U.S. Army · public domain",
+        "credit": "U.S. Army \u00b7 public domain",
         "side": "right",
         "width": 600
       },
-      "beat_id": 15
+      "beat_id": 15,
+      "tts_input": "There was also a warning from the island's radar network. Radar operators George Elliott and Joseph Lockard detected a large approaching aircraft formation.",
+      "duration_sec": 10.69,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_015.mp3"
     },
     {
       "datetime": "1941-12-07T07:20",
@@ -1284,7 +1331,10 @@
         "detail": "Information Center",
         "approx": true
       },
-      "beat_id": 16
+      "beat_id": 16,
+      "tts_input": "They reported what they saw to Lieutenant Kermit Tyler, who assumed the radar return represented an expected arrival of American B-17 bombers. The warning was therefore not treated as evidence of an imminent attack.",
+      "duration_sec": 13.86,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_016.mp3"
     },
     {
       "datetime": "1941-12-07T07:45",
@@ -1323,7 +1373,10 @@
           ]
         }
       ],
-      "beat_id": 17
+      "beat_id": 17,
+      "tts_input": "The radar operators had done their job. The failure came in interpreting and responding to the information. The danger had been discussed. The warning signs existed. But the American forces at Pearl Harbor were not prepared for what was about to happen.",
+      "duration_sec": 16.89,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_017.mp3"
     },
     {
       "datetime": "1941-12-07T07:48",
@@ -1678,11 +1731,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/torpedo_run.jpg",
         "caption": "Battleship Row under torpedo attack, photographed from a Japanese aircraft",
-        "credit": "Imperial Japanese Navy, captured photo (U.S. Navy) · public domain",
+        "credit": "Imperial Japanese Navy, captured photo (U.S. Navy) \u00b7 public domain",
         "side": "right",
         "width": 600
       },
-      "beat_id": 18
+      "beat_id": 18,
+      "tts_input": "The Japanese assault was a large, coordinated carrier-based operation involving approximately 353 aircraft.",
+      "duration_sec": 10.02,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_018.mp3"
     },
     {
       "datetime": "1941-12-07T07:53",
@@ -1711,11 +1767,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/hickam.jpg",
         "caption": "Hickam Field after the attack",
-        "credit": "U.S. Army Air Forces · public domain",
+        "credit": "U.S. Army Air Forces \u00b7 public domain",
         "side": "right",
         "width": 600
       },
-      "beat_id": 19
+      "beat_id": 19,
+      "tts_input": "It was organized in two broad attack waves. The first inflicted catastrophic damage on the American fleet and air installations. The second added to the destruction while American defenses were becoming more active.",
+      "duration_sec": 15.21,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_019.mp3"
     },
     {
       "datetime": "1941-12-07T07:57",
@@ -1771,7 +1830,10 @@
           ]
         }
       ],
-      "beat_id": 20
+      "beat_id": 20,
+      "tts_input": "The shallow waters of Pearl Harbor made the operation particularly challenging. Japanese planners had adapted their aerial torpedoes for use in a harbor where conventional torpedoes could sink too deeply. They also prepared armor-piercing bombs capable of penetrating the protective decks of major ships.",
+      "duration_sec": 19.29,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_020.mp3"
     },
     {
       "datetime": "1941-12-07T08:06",
@@ -1817,11 +1879,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/arizona.jpg",
         "caption": "USS Arizona burning, 7 December 1941",
-        "credit": "U.S. Navy / National Archives · public domain",
+        "credit": "U.S. Navy / National Archives \u00b7 public domain",
         "side": "left",
         "width": 600
       },
-      "beat_id": 21
+      "beat_id": 21,
+      "tts_input": "At Battleship Row, the USS Arizona suffered a catastrophic explosion. Its forward ammunition magazines detonated, destroying much of the ship and killing 1,177 members of its crew.",
+      "duration_sec": 14.77,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_021.mp3"
     },
     {
       "datetime": "1941-12-07T08:10",
@@ -1857,11 +1922,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/oklahoma.jpg",
         "caption": "USS Oklahoma capsized, beside USS Maryland",
-        "credit": "U.S. Navy / NHHC · public domain",
+        "credit": "U.S. Navy / NHHC \u00b7 public domain",
         "side": "left",
         "width": 600
       },
-      "beat_id": 22
+      "beat_id": 22,
+      "tts_input": "The USS Oklahoma capsized. Its overturned hull trapped sailors inside. A total of 429 sailors and Marines died.",
+      "duration_sec": 10.51,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_022.mp3"
     },
     {
       "datetime": "1941-12-07T09:10",
@@ -1906,11 +1974,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/nevada.jpg",
         "caption": "USS Nevada beached at Hospital Point, 9:25 a.m.",
-        "credit": "U.S. Navy / National Archives · public domain",
+        "credit": "U.S. Navy / National Archives \u00b7 public domain",
         "side": "left",
         "width": 600
       },
-      "beat_id": 23
+      "beat_id": 23,
+      "tts_input": "The USS Nevada was the only American battleship to get underway during the attack. Its crew deliberately grounded the damaged ship to prevent it from blocking the harbor channel and to preserve the vessel from sinking in deeper water.",
+      "duration_sec": 13.57,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_023.mp3"
     },
     {
       "datetime": "1941-12-07T09:20",
@@ -1960,11 +2031,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/wheeler.jpg",
         "caption": "Wheeler Field under attack",
-        "credit": "U.S. Army · public domain",
+        "credit": "U.S. Army \u00b7 public domain",
         "side": "right",
         "width": 600
       },
-      "beat_id": 24
+      "beat_id": 24,
+      "tts_input": "The destruction extended beyond the battleships. American aircraft were destroyed or damaged across Oh-ah-hoo's military airfields. Fires, wreckage and casualties overwhelmed the island's military facilities.",
+      "duration_sec": 14.66,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_024.mp3"
     },
     {
       "datetime": "1941-12-07T09:30",
@@ -1998,7 +2072,10 @@
         }
       ],
       "hide_time": true,
-      "beat_id": 25
+      "beat_id": 25,
+      "tts_input": "Civilians were also caught in the disaster. At least 49 civilians were killed, and possibly 68. Most died from American anti-aircraft shells that failed to detonate properly and fell into Honolulu.",
+      "duration_sec": 13.88,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_025.mp3"
     },
     {
       "datetime": "1941-12-07T10:00",
@@ -2023,7 +2100,10 @@
       "markers": [],
       "callouts": [],
       "hide_time": true,
-      "beat_id": 26
+      "beat_id": 26,
+      "tts_input": "The attack had struck the fleet, the airfields and the people of Oh-ah-hoo with devastating consequences.",
+      "duration_sec": 7.14,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_026.mp3"
     },
     {
       "datetime": "1941-12-07T12:00",
@@ -2049,7 +2129,7 @@
       "callouts": [],
       "hide_time": true,
       "tally": {
-        "title": "7 DECEMBER 1941 · THE TOLL",
+        "title": "7 DECEMBER 1941 \u00b7 THE TOLL",
         "columns": [
           {
             "name": "United States",
@@ -2097,7 +2177,10 @@
           }
         ]
       },
-      "beat_id": 27
+      "beat_id": 27,
+      "tts_input": "The American death toll reached 2,403, a count that includes 68 civilians. Another 1,178 people were wounded.",
+      "duration_sec": 12.58,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_027.mp3"
     },
     {
       "datetime": "1941-12-07T12:01",
@@ -2123,7 +2206,7 @@
       "callouts": [],
       "hide_time": true,
       "tally": {
-        "title": "7 DECEMBER 1941 · THE TOLL",
+        "title": "7 DECEMBER 1941 \u00b7 THE TOLL",
         "columns": [
           {
             "name": "United States",
@@ -2216,10 +2299,13 @@
             "damaged",
             "damaged"
           ],
-          "note": "4 sank · Nevada beached · 3 damaged"
+          "note": "4 sank \u00b7 Nevada beached \u00b7 3 damaged"
         }
       },
-      "beat_id": 28
+      "beat_id": 28,
+      "tts_input": "The United States lost 188 aircraft, with another 159 damaged. Four battleships sank. A fifth, Nevada, was beached and settled in shallow water, and three more were damaged. Other vessels and military installations were also hit.",
+      "duration_sec": 19.58,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_028.mp3"
     },
     {
       "datetime": "1941-12-07T12:02",
@@ -2245,7 +2331,7 @@
       "callouts": [],
       "hide_time": true,
       "tally": {
-        "title": "7 DECEMBER 1941 · THE TOLL",
+        "title": "7 DECEMBER 1941 \u00b7 THE TOLL",
         "columns": [
           {
             "name": "United States",
@@ -2354,10 +2440,13 @@
             "damaged",
             "damaged"
           ],
-          "note": "4 sank · Nevada beached · 3 damaged"
+          "note": "4 sank \u00b7 Nevada beached \u00b7 3 damaged"
         }
       },
-      "beat_id": 29
+      "beat_id": 29,
+      "tts_input": "Japan's losses were much smaller, but they were not negligible. Sixty-four Japanese personnel were killed: 55 airmen and nine members of the midget-submarine crews. One submarine crewman, Ensign Kazuo Sah-kah-mah-kee, was captured. Japan lost 29 aircraft and all five midget submarines.",
+      "duration_sec": 21.69,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_029.mp3"
     },
     {
       "datetime": "1941-12-07T12:03",
@@ -2383,7 +2472,7 @@
       "callouts": [],
       "hide_time": true,
       "tally": {
-        "title": "7 DECEMBER 1941 · THE TOLL",
+        "title": "7 DECEMBER 1941 \u00b7 THE TOLL",
         "columns": [
           {
             "name": "United States",
@@ -2492,10 +2581,13 @@
             "damaged",
             "damaged"
           ],
-          "note": "4 sank · Nevada beached · 3 damaged"
+          "note": "4 sank \u00b7 Nevada beached \u00b7 3 damaged"
         }
       },
-      "beat_id": 30
+      "beat_id": 30,
+      "tts_input": "The immediate military balance was unmistakable. Japan had inflicted far greater losses on the United States. But the figures alone did not reveal the full strategic outcome. Important facilities remained available, and the American capacity to rebuild had not disappeared.",
+      "duration_sec": 19.05,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_030.mp3"
     },
     {
       "datetime": "1941-12-07T12:04",
@@ -2596,7 +2688,10 @@
           "drift": 0.0
         }
       ],
-      "beat_id": 31
+      "beat_id": 31,
+      "tts_input": "Several of America's most valuable naval assets were absent from Pearl Harbor. The aircraft carriers USS Enterprise, USS Lexington and USS Saratoga were not in the harbor during the attack. Enterprise and Lexington were involved in aircraft-ferrying missions in the Pacific, while Saratoga was on the American West Coast.",
+      "duration_sec": 21.17,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_031.mp3"
     },
     {
       "datetime": "1941-12-07T12:05",
@@ -2656,11 +2751,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/enterprise.jpg",
         "caption": "USS Enterprise, June 1941",
-        "credit": "U.S. Navy / NHHC · public domain",
+        "credit": "U.S. Navy / NHHC \u00b7 public domain",
         "side": "right",
         "width": 600
       },
-      "beat_id": 32
+      "beat_id": 32,
+      "tts_input": "Their survival mattered enormously. Aircraft carriers were becoming central to modern naval warfare. Their ability to project air power across vast ocean distances would shape the Pacific conflict.",
+      "duration_sec": 14.43,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_032.mp3"
     },
     {
       "datetime": "1941-12-07T12:06",
@@ -2710,11 +2808,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/tank_farm.jpg",
         "caption": "Submarine base and fuel tank farms, October 1941",
-        "credit": "U.S. Navy / National Archives · public domain",
+        "credit": "U.S. Navy / National Archives \u00b7 public domain",
         "side": "left",
         "width": 600
       },
-      "beat_id": 33
+      "beat_id": 33,
+      "tts_input": "The attack had also left essential infrastructure intact. The naval shipyard, repair facilities, submarine base and major fuel-storage installations survived. The tank farms held more than four million barrels of fuel oil, preserving a vital logistical resource for the Pacific Fleet.",
+      "duration_sec": 19.39,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_033.mp3"
     },
     {
       "datetime": "1941-12-07T13:00",
@@ -2772,7 +2873,10 @@
           "drift": 0.0
         }
       ],
-      "beat_id": 34
+      "beat_id": 34,
+      "tts_input": "Japanese commander Vice Admiral Chuichi Nah-goo-moh faced a difficult decision about continuing the operation. The element of surprise had disappeared, American defenses were more active, and the location of the American carriers was uncertain.",
+      "duration_sec": 16.0,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_034.mp3"
     },
     {
       "datetime": "1941-12-07T13:30",
@@ -2809,7 +2913,10 @@
           "drift": 14.0
         }
       ],
-      "beat_id": 35
+      "beat_id": 35,
+      "tts_input": "Further operations could risk Japan's irreplaceable carriers against an unseen American counterstrike. Nah-goo-moh withdrew. The surviving American infrastructure and carriers would become critical advantages in the months ahead.",
+      "duration_sec": 15.71,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_035.mp3"
     },
     {
       "datetime": "1942-01-09",
@@ -2834,7 +2941,7 @@
       "markers": [],
       "callouts": [],
       "clock_cut": true,
-      "clock_main": "1942 – 1944",
+      "clock_main": "1942 \u2013 1944",
       "clock_note": "Flash-forward",
       "climax": true,
       "chapter": {
@@ -2844,11 +2951,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/california_salvage.jpg",
         "caption": "USS California during salvage, early 1942",
-        "credit": "U.S. Navy / NHHC · public domain",
+        "credit": "U.S. Navy / NHHC \u00b7 public domain",
         "side": "right",
         "width": 600
       },
-      "beat_id": 36
+      "beat_id": 36,
+      "tts_input": "The battleships left behind in Pearl Harbor were not all permanent losses. Six of the eight American battleships eventually returned to service.",
+      "duration_sec": 10.46,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_036.mp3"
     },
     {
       "datetime": "1942-06-09",
@@ -2872,16 +2982,19 @@
       "vectors": [],
       "markers": [],
       "callouts": [],
-      "clock_main": "1942 – 1944",
+      "clock_main": "1942 \u2013 1944",
       "clock_note": "Flash-forward",
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/west_virginia_dock.jpg",
         "caption": "USS West Virginia entering dry dock, 9 June 1942",
-        "credit": "U.S. Navy / National Archives · public domain",
+        "credit": "U.S. Navy / National Archives \u00b7 public domain",
         "side": "right",
         "width": 600
       },
-      "beat_id": 37
+      "beat_id": 37,
+      "tts_input": "The USS Nevada, after being deliberately grounded and later sunk in shallow water, was raised and repaired. The USS California and USS West Virginia were also salvaged and restored. Pennsylvania, Tennessee and Maryland returned to service after repairs.",
+      "duration_sec": 18.58,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_037.mp3"
     },
     {
       "datetime": "1943-03-08",
@@ -2905,7 +3018,7 @@
       "vectors": [],
       "markers": [],
       "callouts": [],
-      "clock_main": "1942 – 1944",
+      "clock_main": "1942 \u2013 1944",
       "clock_note": "Flash-forward",
       "stamp": {
         "name": "USS ARIZONA",
@@ -2918,11 +3031,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/oklahoma_righting.jpg",
         "caption": "Righting USS Oklahoma, 1943",
-        "credit": "U.S. Navy / NHHC · public domain",
+        "credit": "U.S. Navy / NHHC \u00b7 public domain",
         "side": "left",
         "width": 600
       },
-      "beat_id": 38
+      "beat_id": 38,
+      "tts_input": "The USS Arizona and USS Oklahoma never returned to the fleet. Arizona remained a permanent wreck, while Oklahoma was raised but not rebuilt. The former battleship USS Utah also remained a permanent loss.",
+      "duration_sec": 15.32,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_038.mp3"
     },
     {
       "datetime": "1943-03-09",
@@ -2946,14 +3062,17 @@
       "vectors": [],
       "markers": [],
       "callouts": [],
-      "clock_main": "1942 – 1944",
+      "clock_main": "1942 \u2013 1944",
       "clock_note": "Flash-forward",
       "portrait": {
         "img": "projects/pearl_harbor_1941/photos/raw/wallin.jpg",
         "name": "Homer N. Wallin",
         "role": "Salvage officer (later photo)"
       },
-      "beat_id": 39
+      "beat_id": 39,
+      "tts_input": "Captain Homer N. Wallin became one of the leading figures in the salvage operation. His crews worked through hazardous conditions to inspect damaged hulls, remove wreckage, seal flooded compartments and prepare vessels for recovery.",
+      "duration_sec": 14.87,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_039.mp3"
     },
     {
       "datetime": "1944-01-01",
@@ -2977,9 +3096,12 @@
       "vectors": [],
       "markers": [],
       "callouts": [],
-      "clock_main": "1942 – 1944",
+      "clock_main": "1942 \u2013 1944",
       "clock_note": "Flash-forward",
-      "beat_id": 40
+      "beat_id": 40,
+      "tts_input": "This was an extraordinary engineering effort. The recovery could not bring back the dead. But it restored a substantial part of the American battleship force. Japan had damaged the fleet. It had not eliminated America's ability to rebuild it.",
+      "duration_sec": 15.92,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_040.mp3"
     },
     {
       "datetime": "1941-12-08",
@@ -2992,7 +3114,7 @@
       "narration_text": "Pearl Harbor was one part of a coordinated Japanese offensive across the Pacific and Southeast Asia. Japanese forces immediately struck American and British positions.",
       "bottom_card": {
         "type": "event",
-        "header": "7–8 DECEMBER 1941",
+        "header": "7\u20138 DECEMBER 1941",
         "body": "American and British positions struck"
       },
       "sfx_cues": [],
@@ -3105,9 +3227,12 @@
       ],
       "clock_cut": true,
       "hide_time": true,
-      "clock_main": "7–8 December 1941",
-      "clock_note": "Local dates · back to 1941",
-      "beat_id": 41
+      "clock_main": "7\u20138 December 1941",
+      "clock_note": "Local dates \u00b7 back to 1941",
+      "beat_id": 41,
+      "tts_input": "Pearl Harbor was one part of a coordinated Japanese offensive across the Pacific and Southeast Asia. Japanese forces immediately struck American and British positions.",
+      "duration_sec": 12.08,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_041.mp3"
     },
     {
       "datetime": "1942-01-11",
@@ -3147,7 +3272,10 @@
         "detail": "first landing",
         "approx": true
       },
-      "beat_id": 42
+      "beat_id": 42,
+      "tts_input": "Japan's first landings in the Dutch East Indies followed in January 1942.",
+      "duration_sec": 6.59,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_042.mp3"
     },
     {
       "datetime": "1941-12-08T09:00",
@@ -3182,7 +3310,10 @@
       "clock_cut": true,
       "hide_time": true,
       "clock_note": "Back to December 1941",
-      "beat_id": 43
+      "beat_id": 43,
+      "tts_input": "The attack on Hawaii transformed American public opinion. Before Pearl Harbor, the United States was divided over direct entry into the war. Afterward, the political situation changed dramatically.",
+      "duration_sec": 14.22,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_043.mp3"
     },
     {
       "datetime": "1941-12-08T12:30",
@@ -3211,11 +3342,14 @@
       "photo": {
         "img": "projects/pearl_harbor_1941/photos/raw/fdr_signing.jpg",
         "caption": "Roosevelt signs the declaration of war, 8 December 1941",
-        "credit": "Library of Congress · public domain",
+        "credit": "Library of Congress \u00b7 public domain",
         "side": "right",
         "width": 600
       },
-      "beat_id": 44
+      "beat_id": 44,
+      "tts_input": "President Franklin D. Roosevelt asked Congress to declare war on Japan. The declaration was approved on December 8, 1941. Germany and Italy declared war on the United States three days later.",
+      "duration_sec": 13.8,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_044.mp3"
     },
     {
       "datetime": "1941-12-11",
@@ -3257,7 +3391,10 @@
       "hide_time": true,
       "clock_main": "December 1941",
       "clock_note": "The gamble's weakness",
-      "beat_id": 45
+      "beat_id": 45,
+      "tts_input": "Japan had achieved a devastating opening victory. But its strategy depended on preventing American power from becoming decisive. That was the gamble's fatal weakness.",
+      "duration_sec": 13.12,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_045.mp3"
     },
     {
       "datetime": "1941-12-12",
@@ -3299,7 +3436,10 @@
       "hide_time": true,
       "clock_main": "December 1941",
       "clock_note": "What America kept",
-      "beat_id": 46
+      "beat_id": 46,
+      "tts_input": "The United States retained its industrial capacity, important naval infrastructure and surviving carriers. Its damaged battleships could be salvaged, its forces rebuilt, and its economy mobilized for a prolonged conflict.",
+      "duration_sec": 15.66,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_046.mp3"
     },
     {
       "datetime": "1941-12-13",
@@ -3339,9 +3479,12 @@
         }
       ],
       "hide_time": true,
-      "clock_main": "1941 – 1945",
+      "clock_main": "1941 \u2013 1945",
       "clock_note": "The long war",
-      "beat_id": 47
+      "beat_id": 47,
+      "tts_input": "Yah-mah-moh-toh's gamble had bought Japan time. It had not removed the power that would eventually confront it. That calculation failed.",
+      "duration_sec": 10.3,
+      "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_047.mp3"
     }
   ]
 }

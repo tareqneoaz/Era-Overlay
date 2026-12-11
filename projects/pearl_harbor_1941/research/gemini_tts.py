@@ -74,7 +74,8 @@ def main():
     ap.add_argument("--part", default="01")
     ap.add_argument("--model", default=MODEL)
     a = ap.parse_args()
-    scenes = json.load(open(os.path.join(VOICE, "scenes_tagged.json"), encoding="utf-8"))
+    sp = os.path.join(VOICE, "scenes_tagged.json")       # not needed for the loop lines
+    scenes = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
     if a.mode == "sample":
         text = scenes["hook"] + " <long pause> " + scenes["03"]
         for v in a.voices.split(","):
