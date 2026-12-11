@@ -1,6 +1,7 @@
 # Pearl Harbor 1941 (hybrid look): three-column script (Gate 2)
 
 Treatment approved 11 Dec 2026 (fixes F1-F5 kept; the hybrid look replaces direction #7 for this film).
+**Approved by the owner, 11 Dec 2026** ("approved, I'll re-record 7 and 32 and the loop lines"). Recording sheet: `RECORDING.md`.
 
 **How to read it.**
 - **Narrator** is the owner's words, as recorded (the scene number is the file in
