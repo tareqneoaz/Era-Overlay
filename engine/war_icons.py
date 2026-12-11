@@ -239,6 +239,10 @@ def draw_beat_icons(ax, icons, faction_colors, palette):
                 q = pos - fwd * (L * 0.6 + j * 9) + side * (3 if j % 2 else -3)
                 ax.plot(*inv.transform(q), marker="o", markersize=5 + 2 * j, color="#D9C9A8", markeredgecolor="none",
                         alpha=(0.45 - 0.1 * j) * a, zorder=7.5)
+        if ic.get("fate"):                                            # list / sink / capsize / explode
+            from engine.motion_fx import draw_ship_fate
+            if draw_ship_fate(ax, ic, pos, h, color, palette, a):
+                continue
         draw_icon(ax, kind, pos[0], pos[1], h, color, palette, alpha=a, scale=float(ic.get("scale", 1.0)))
         if ic.get("hit"):
             hit_at = ic.get("hit_at", 0.55 * float(ic["move_dur"]) if ic.get("move_dur") else 2.0)

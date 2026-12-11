@@ -256,6 +256,8 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
         story["_cam_limits"] = [min(b[0] for b in boxes), min(b[1] for b in boxes),
                                 max(b[2] for b in boxes), max(b[3] for b in boxes)]
     s["camera_bbox"] = camera_path(prev["camera_bbox"], cur["camera_bbox"], move, story["_cam_limits"])
+    # 3D tilt (beat key "tilt", 0..1, engine/renderer.tilt_image): leans in and out with the move
+    s["_tilt"] = lerp(float(prev.get("tilt", 0.0) or 0.0), float(cur.get("tilt", 0.0) or 0.0), move)
     # "Locate" (beat key "locate": {"country": name or list, "wide": bbox}; owner request, 1 Dec 2026): the camera
     # pulls out to a wide view of the country, its border draws itself on with the glow, then the camera zooms in
     # on the place, where the stamp and captions pop in once it has landed.
@@ -410,7 +412,9 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     # plays; a "hit" burst shows once the beat's markers have landed. The previous beat's fade out with its captions.
     # placed symbols appear once the camera is closing in (they are drawn at a fixed size: on a wide view in
     # mid-flight they would pile up), and a hit lands at 55% of the beat's motion, with the place in frame
-    near = 1.0 if prev is cur else max(0.0, min(1.0, (move - 0.45) / 0.2))
+    same_view = max(abs(a - b) for a, b in zip(prev["camera_bbox"], cur["camera_bbox"])) < \
+        0.1 * (cur["camera_bbox"][2] - cur["camera_bbox"][0])
+    near = 1.0 if (prev is cur or same_view) else max(0.0, min(1.0, (move - 0.45) / 0.2))
     s["drops"] = [dict(d, since=since, alpha=1.0) for d in cur.get("drops", [])]
     if leave > 0:
         s["drops"] += [dict(d, since=1e9, alpha=leave) for d in prev.get("drops", [])]
@@ -428,6 +432,17 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
                         for tr in as_list(prev.get("trace"))]
     s["traces"] += [dict(tr, t=started - float(tr.get("start", 0.0)), alpha=1.0)
                     for tr in as_list(cur.get("trace")) if started - float(tr.get("start", 0.0)) > 0]
+    # Living motion (engine/motion_fx.py), timed from the clock's arrival like the highlights; fires marked
+    # "persist" keep burning through later beats, others fade with the previous beat's captions
+    el_t = lambda el: 1e9 if since >= 1e8 else started - float(el.get("start", 0.0))
+    for key in ("flights", "flak", "guns"):
+        s[key] = [dict(x, t=el_t(x), alpha=1.0) for x in cur.get(key, [])]
+    burning = 1e9 if since >= 1e8 else 60.0 + since
+    s["fires"] = [dict(f, t=burning, alpha=0.9) for b in beats[:max(0, i - 1)] for f in b.get("fires", [])
+                  if f.get("persist")]
+    if prev is not cur:
+        s["fires"] += [dict(f, t=burning, alpha=0.9 if f.get("persist") else leave) for f in prev.get("fires", [])]
+    s["fires"] += [dict(f, t=el_t(f), alpha=1.0) for f in cur.get("fires", [])]
     s["_frame_seed"] = 0.0 if since >= 1e8 else since
     s["_move"], s["_since"] = move, since          # photo cards push in with the move; chapter cards run on seconds
 
@@ -446,6 +461,7 @@ def opening_state(story, intro_zoom, scale_bbox):
     first["dead_alpha"], first["profile_alpha"] = 0.0, 0.0
     first["highlights"], first["highlight"], first["locate"] = [], None, None
     first["icons"], first["traces"], first["trace"], first["drops"] = [], [], None, []
+    first["flights"], first["flak"], first["guns"], first["fires"], first["tilt"] = [], [], [], [], 0.0
     first["camera_bbox"] = scale_bbox(first["camera_bbox"], intro_zoom)
     if story.get("_timeline"):
         first["_drops"] = []

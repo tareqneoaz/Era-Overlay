@@ -168,6 +168,15 @@ or comes from real public-domain photographs.
   - `salvo: n` sends several one after another, each landing with a burst and an expanding ring.
   - Symbols stand for the kind of weapon reported, not for numbers or real size (say so in `loss_note`).
 - **Parachute drops** (`drops: {coordinates, radius_km, count}`): canopies open over scattered spots and leave small dots where sticks landed. Used for the 6th, 101st and 82nd Airborne.
+- **Living motion (Gate 0 motion library, 11 Dec 2026, `engine/motion_fx.py`; shown in `projects/motion_demo`, waiting for the owner's approval):** answers the owner's "flat animation" critique. Every beat that uses these keys is drawn frame by frame to its end (no still drift), the camera settles early (`move_sec`, default 30% of the beat, 2.5-4 s) so the action plays on a steady view, and each event's sound from the effects library lands on its frame, panned to its place (`motion_fx.sound_events`).
+  - `flights`: aircraft formations (`vee`, `line`, `echelon`, `stream`) with ground shadows that show height; `attack: "dive"` (peel off in turn, dive, bomb, pull out), `"torpedo"` (low run, drop, the wake runs to the target, water column), `"level"` (a stick of bombs). Use for any air attack; never more than 2 formations on screen.
+  - `flak`: anti-aircraft bursts (dark puffs with a light rim, so they read on dark imagery) with tracers from gun positions.
+  - `fires`: flickering flames with a glow and a rolling charcoal plume downwind; `persist: true` keeps a fire burning for the rest of the film (burning ships, oil, cities).
+  - `guns`: artillery or naval gunfire, muzzle flash and smoke, shells on an arc, bursts scattered round the target.
+  - `icons[*].fate`: `list`, `sink` (oil slick, bubbles, rings, the hull goes under), `capsize` (rolls keel-up, anti-fouling red), `explode` (fireball, shock ring, debris, then fire); `fate_at` in seconds.
+  - `tilt` (0..1): the map leans into a 3D oblique view with a haze on the horizon; HUD cards stay flat. 0.3-0.5 for attack scenes; ease back to 0 for overviews.
+  - Photo `pan`: `{from, to, zoom}` travels across an archival photograph.
+  - Positions, numbers of aircraft and timings are illustrative unless sourced: say so in `loss_note`.
 - **Climax scenes** (`climax: true`): 4 in the film (Pegasus Bridge, Utah, Omaha, the Panzer counter-attack). The music lifts with a rising sweep and an impact.
 
 ## 7. Type sizes (phone-first; most viewers watch on a phone)

@@ -377,6 +377,16 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
     for i, (b, s) in enumerate(zip(beats, starts)):
         pan = _action_pan(b)
         dur = float(b.get("duration_sec", 5.0))
+        # living motion (engine/motion_fx.py): each aircraft, bomb, torpedo, gun and ship's fate is heard on the
+        # frame where it happens, panned to where it is on screen
+        from engine.motion_fx import sound_events
+        from engine.timeline import LEAD_IN
+        for cue, at, g, p_x in sound_events(b, LEAD_IN):
+            p = os.path.join(sfx_dir, f"{cue}.wav")
+            if os.path.exists(p) and 0 <= at < dur:
+                clip = load_wav(p)
+                _place(fx, _pan(clip if clip.ndim == 1 else clip.mean(axis=1), p_x * 0.8), s + at,
+                       g * vary.uniform(0.85, 1.05))
         for k, cue in enumerate(b.get("sfx_cues", [])):
             p = os.path.join(sfx_dir, f"{cue}.wav")
             if os.path.exists(p):

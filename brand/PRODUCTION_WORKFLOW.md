@@ -185,7 +185,7 @@ audit can compare films.
 | Tool | Status |
 |---|---|
 | Effects library + catalog (Gate 0) | Built 11 Dec 2026: 26 ElevenLabs effects in `assets/sfx/` (`engine/sfx_library.py`, `catalog.json`), levelled to -16 LUFS, used by every build; approved by the owner 11 Dec 2026. **Made on the free plan: regenerate after upgrading** (`sfx_library.py generate --force`) so they carry the commercial licence |
-| Motion library demo reel (Gate 0) | To build: aircraft, fire and smoke, sinking ships, 3D tilt are new; missiles, drones, jets, ships, tanks exist |
+| Motion library demo reel (Gate 0) | Built 11 Dec 2026: `engine/motion_fx.py` (aircraft formations, dive and torpedo attacks, flak, fire and smoke, artillery, ships listing/sinking/capsizing/exploding), 3D `tilt`, photo `pan`; reel `projects/motion_demo/motion_demo_reel.mp4`; **waiting for the owner's approval** |
 | ElevenLabs music and effects client | Effects: built (`engine/sfx_library.py generate`; key saved as a network secret in the cloud, `ELEVENLABS_API_KEY` on the PC). Music: built (`engine/music_gen.py`, cue sheet `research/music.json`, sample per section, seamless joins), tested offline; **needs a paid ElevenLabs plan** (the key's account is on the free plan) |
 | Fast preview render (480p, 12 fps, per segment) | To build |
 | Motion, voice, effects and music audits (Gate 4) | To build |

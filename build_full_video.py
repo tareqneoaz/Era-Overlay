@@ -344,8 +344,17 @@ def beat_plan(project_slug, beat_idx, fps, with_base=False):
     else:
         move_dur = min(3.5, max(1.5, duration * 0.30))
     render_fps = min(fps, 30)
+    # living motion (fires, aircraft, guns, sinking ships, tilt; engine/motion_fx.py) keeps moving to the beat's
+    # last frame: every frame is drawn, none of the beat is a still drifting image
+    from engine.motion_fx import is_live
+    draw_dur = duration if is_live(story, beat_idx) else move_dur
+    if draw_dur == duration and move_dur > 0:
+        # with living action the camera settles early (beat key "move_sec", default 30% of the beat, 2.5-4 s), so
+        # the attack plays on a steady view; the frames keep moving to the end, nothing is a frozen drift
+        move_dur = min(move_dur, float(beat_cur.get("move_sec", min(4.0, max(2.5, 0.3 * duration)))))
     return dict(story=story, palette=palette, gis_dir=gis_dir, base=base, beat_cur=beat_cur, beat_prev=beat_prev,
                 duration=duration, move_dur=move_dur, render_fps=render_fps, n_move=int(round(move_dur * render_fps)),
+                draw_dur=draw_dur, n_draw=int(round(draw_dur * render_fps)),
                 frames_dir=os.path.join(proj_dir, "temp_frames", f"beat_{beat_idx:03d}"))
 
 
@@ -358,7 +367,7 @@ def render_frames_chunk(args_tuple):
     smooth = lambda x: x * x * (3.0 - 2.0 * x)   # smoothstep: starts and stops gently
 
     def state(i):
-        t = i / float(p["n_move"])
+        t = min(1.0, i / float(max(1, p["n_move"])))
         since = i / float(p["render_fps"])
         clock = smooth(min(1.0, since / LEAD_IN)) if story.get("_timeline") else t
         return state_at(story, beat_idx, p["beat_prev"], smooth(t), clock, since=since), t
@@ -403,7 +412,7 @@ def encode_beat_clip(args_tuple):
     project_slug, beat_idx, fps = args_tuple
     p = beat_plan(project_slug, beat_idx, fps)
     frames_dir, duration, move_dur, render_fps = p["frames_dir"], p["duration"], p["move_dur"], p["render_fps"]
-    move_pngs = [os.path.join(frames_dir, f"f_{i:04d}.png") for i in range(p["n_move"])]
+    move_pngs = [os.path.join(frames_dir, f"f_{i:04d}.png") for i in range(p["n_draw"])]
     map_png = os.path.join(frames_dir, "hold_map.png")
     hud_png = os.path.join(frames_dir, "hold_hud.png")
     b_id = p["beat_cur"]["beat_id"]
@@ -418,14 +427,14 @@ def encode_beat_clip(args_tuple):
     ], stdin=subprocess.PIPE)
 
     total_frames = int(round(duration * fps))
-    move_frames = int(round(move_dur * fps))
+    move_frames = int(round(p["draw_dur"] * fps))
     for k in range(move_frames):
         src = move_pngs[min(len(move_pngs) - 1, int(k * render_fps / fps))]
         enc.stdin.write(Image.open(src).convert("RGB").tobytes())
 
     base = Image.open(map_png).convert("RGB")
     hud = Image.open(hud_png).convert("RGBA")
-    hold_frames = max(1, total_frames - move_frames)
+    hold_frames = max(0 if p["draw_dur"] >= duration else 1, total_frames - move_frames)
     cx, cy = 960.0, 540.0
     for k in range(hold_frames):
         t = k / float(max(1, hold_frames - 1))
@@ -696,8 +705,8 @@ def main():
     tasks = [(args.project, i, args.fps, -1, 0) for i in todo]
     for i in todo:
         p = plans[i]
-        tasks += [(args.project, i, args.fps, a, min(a + CHUNK_FRAMES, p["n_move"])) for a in range(0, p["n_move"], CHUNK_FRAMES)]
-    n_frames = sum(plans[i]["n_move"] + 1 for i in todo)
+        tasks += [(args.project, i, args.fps, a, min(a + CHUNK_FRAMES, p["n_draw"])) for a in range(0, p["n_draw"], CHUNK_FRAMES)]
+    n_frames = sum(plans[i]["n_draw"] + 1 for i in todo)
     print(f"[Render] {workers} parallel workers drawing {n_frames} frames for {len(todo)} beats at {args.fps}fps...")
     t_start = time.time()
     # Each beat is encoded as soon as all its frames are drawn (one encoder thread in this process), and its

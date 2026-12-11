@@ -3,7 +3,8 @@ Story cards drawn on the HUD layer for explainer films (Pearl Harbor, Dec 2026):
 cards and the loss tally panel. All sizes follow the phone type scale in CLAUDE.md (pt = px / 1.39).
 
 Story keys (per beat):
-  photo    {img, caption, credit, side: "right"|"left", anchor: [lon, lat], focus: [fx, fy], width}
+  photo    {img, caption, credit, side: "right"|"left", anchor: [lon, lat], focus: [fx, fy], width,
+            pan: {from: [fx, fy], to: [fx, fy], zoom}}  (pan: travels across the picture at that zoom)
            or a list of them (shown one after another across the beat's motion, crossfading).
            A real, licensed archival photograph in a dark card with its caption and credit; a slow push-in
            (to about 6%) eases to rest as the camera lands, so the still hold does not stop a moving picture.
@@ -87,6 +88,12 @@ def draw_photo(hud, fit, p, rect, alpha, move, palette, card_box, sans, to_px=No
     fx, fy = p.get("focus", [0.5, 0.5])
     want = (iy1 - iy0) / float(ix1 - ix0)
     z = 1.0 + 0.06 * _smooth(move)
+    pan = p.get("pan")
+    if pan:      # photo key "pan": {"from": [fx, fy], "to": [fx, fy], "zoom": 1.5}: travels across the picture
+        k = _smooth(move)
+        (ax0, ay0), (ax1, ay1) = pan.get("from", [fx, fy]), pan.get("to", [fx, fy])
+        fx, fy = ax0 + (ax1 - ax0) * k, ay0 + (ay1 - ay0) * k
+        z = float(pan.get("zoom", 1.5)) * (1.0 + 0.04 * k)
     cw = im.width / z
     ch = cw * want
     if ch > im.height / z:

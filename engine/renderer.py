@@ -60,13 +60,13 @@ def draw_vertical_clock(story, beat, fit, card_box, palette, ink, muted, sans_b)
     """Vertical Shorts: a compact clock card under the Short's headline (date, day and time, figure scale)."""
     x, top = 40 * VS, FH - 330 * VS
     fit.text(x + 20 * VS, top - 14 * VS, beat["clock_main_label"], 440 * VS, 30 * VS, 20 * VS, fontweight="bold", color=ink, va="top")
-    fit.text(x + 20 * VS, top - 60 * VS, beat["clock_sub_label"], 440 * VS, 21 * VS, 14 * VS, color=muted, va="top")
+    fit.text(x + 20 * VS, top - 68 * VS, beat["clock_sub_label"], 440 * VS, 21 * VS, 14 * VS, color=muted, va="top")
     if not story["meta"].get("unit_legend", True):      # explainer films without troops: no figure-scale row
-        card_box(x, top - 100 * VS, x + 480 * VS, top)
+        card_box(x, top - 108 * VS, x + 480 * VS, top)
         return
     unit = beat.get("unit_label") or story["meta"].get("unit_label", f"1 figure = {story['meta'].get('unit_scale', 2000):,} men")
-    fit.text(x + 20 * VS, top - 98 * VS, unit, 440 * VS, 16 * VS, 12 * VS, color=ink, va="top", **sans_b)
-    card_box(x, top - 134 * VS, x + 480 * VS, top)
+    fit.text(x + 20 * VS, top - 106 * VS, unit, 440 * VS, 16 * VS, 12 * VS, color=ink, va="top", **sans_b)
+    card_box(x, top - 142 * VS, x + 480 * VS, top)
 
 
 # Book serif for every label; falls back gracefully on PCs without Garamond
@@ -1092,6 +1092,17 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
             qx, qy = to_px(ic["coordinates"])
             placer.block((qx - 24, qy - 14, qx + 24, qy + 14))
 
+    # Living motion (engine/motion_fx.py): fires and smoke, artillery, flak, aircraft formations and attacks
+    if beat.get("fires") or beat.get("guns") or beat.get("flak") or beat.get("flights"):
+        from engine import motion_fx as _mfx
+        _mfx.draw_fires(ax, beat.get("fires", []), palette)
+        _mfx.draw_guns(ax, beat.get("guns", []), faction_colors, palette)
+        _mfx.draw_flak(ax, beat.get("flak", []), palette)
+        _mfx.draw_flights(ax, beat.get("flights", []), faction_colors, palette)
+        for f in beat.get("fires", []):
+            qx, qy = to_px(f["coordinates"])
+            placer.block((qx - 30, qy - 30, qx + 30, qy + 30))
+
     # Event captions on the map, each in a small card linked to its place by a leader line
     stamp_xy = beat["stamp"]["coordinates"] if beat.get("stamp") and beat.get("stamp_alpha", 1.0) > 0.05 else None
     for co in beat.get("callouts", []):
@@ -1198,15 +1209,15 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
     if not VERTICAL:
         # 5A. Top-Left Clock & Fixed-Scale Legend Card (every text is fitted to the card's inner width)
         fit.text(44, 1040, beat["clock_main_label"], 340, 32, 20, fontweight="bold", color=ink, va="top")
-        fit.text(44, 994, beat["clock_sub_label"], 360, 17, 12, color=muted, va="top")
-        hud.plot([44, 402], [962, 962], color=to_rgba(palette.get("hud_rule", palette["hud_card_border"]), palette.get("hud_rule_alpha", 1.0)), linewidth=0.8)
+        fit.text(44, 984, beat["clock_sub_label"], 360, 17, 12, color=muted, va="top")   # clear gap under the date
+        hud.plot([44, 402], [952, 952], color=to_rgba(palette.get("hud_rule", palette["hud_card_border"]), palette.get("hud_rule_alpha", 1.0)), linewidth=0.8)
 
         unit_scale = story["meta"].get("unit_scale", 2000)
         if story["meta"].get("unit_legend", True):     # explainer films without troops (meta "unit_legend": false)
-            fit.text(44, 948, beat.get("unit_label") or story["meta"].get("unit_label", f"1 figure = {unit_scale:,} men"), 360, 16 if SANS else 17, 12,
+            fit.text(44, 940, beat.get("unit_label") or story["meta"].get("unit_label", f"1 figure = {unit_scale:,} men"), 360, 16 if SANS else 17, 12,
                      color=ink, va="top", **SANS_B)
 
-        y_cursor = 908
+        y_cursor = 900 if story["meta"].get("unit_legend", True) else 932     # no empty band under the rule
         if terr is not None:
             y_cursor = draw_territory_key(hud, fit, story, beat, terr, y_cursor + 4, palette, ink, muted, SANS) + 30
         for fac in beat.get("factions", []):
@@ -1400,6 +1411,11 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
 
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     hud_axes = [a for a in fig.axes if a is not ax]
+    tilt = float(beat.get("_tilt", beat.get("tilt", 0.0)) or 0.0)
+    if tilt > 0.01:
+        _save_tilted(fig, ax, hud_axes, base, view, tilt, out_png, hud_png)
+        plt.close(fig)
+        return
     if base is not None:
         # Draw only the moving layers on a transparent canvas and lay them over the base map cut-out
         fig.patch.set_alpha(0.0)
@@ -1434,6 +1450,57 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
     else:
         fig.savefig(out_png, dpi=100, pil_kwargs={"compress_level": 1})
     plt.close(fig)
+
+def tilt_image(img, tilt):
+    """3D tilt (beat key "tilt", 0..1; Dec 2026 motion library): the map seen from a lower, oblique angle, as if
+    the camera pitched forward. The far (top) edge shows more ground, compressed; the near edge is magnified; a
+    soft haze lies over the horizon. `tilt` 0.3 is a gentle lean, 0.6 a strong one."""
+    W, H = img.size
+    b = 0.22 * tilt * W                        # how much narrower the near edge's source strip is
+    top = 0.10 * tilt * H                      # the horizon pulls the far edge in a little
+    src = [(0, top), (W, top), (W - b, H), (b, H)]
+    dst = [(0, 0), (W, 0), (W, H), (0, H)]
+    A = []
+    for (x, y), (u, v) in zip(dst, src):
+        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y])
+        A.append([0, 0, 0, x, y, 1, -v * x, -v * y])
+    coeffs = np.linalg.solve(np.array(A, float), np.array([c for p in src for c in p], float))
+    out = img.transform((W, H), Image.PERSPECTIVE, tuple(coeffs), resample=Image.BICUBIC)
+    haze = np.zeros((H, W, 4), np.uint8)
+    ramp = np.clip(1.0 - np.arange(H) / (0.32 * H), 0, 1) ** 1.6 * 0.55 * min(1.0, tilt / 0.4)
+    haze[..., :3] = (196, 214, 230)
+    haze[..., 3] = (ramp * 255).astype(np.uint8)[:, None]
+    out = out.convert("RGBA")
+    out.alpha_composite(Image.fromarray(haze, "RGBA"))
+    return out
+
+
+def _save_tilted(fig, ax, hud_axes, base, view, tilt, out_png, hud_png):
+    """Map layers tilted in 3D, HUD cards drawn flat on top (they are not part of the map)."""
+    def grab(transparent):
+        if transparent:
+            fig.patch.set_alpha(0.0)
+        fig.canvas.draw()
+        return Image.frombuffer("RGBA", fig.canvas.get_width_height(), bytes(fig.canvas.buffer_rgba()), "raw", "RGBA", 0, 1).copy()
+    for a in hud_axes:
+        a.set_visible(False)
+    if base is not None:
+        mp = base.view_image(view).convert("RGBA")
+        mp.alpha_composite(grab(True))
+    else:
+        mp = grab(False)
+    mp = tilt_image(mp, tilt)
+    for a in hud_axes:
+        a.set_visible(True)
+    ax.set_visible(False)
+    hud = grab(True)
+    if hud_png:
+        mp.convert("RGB").save(out_png, compress_level=1)
+        hud.save(hud_png, compress_level=1)
+    else:
+        mp.alpha_composite(hud)
+        mp.convert("RGB").save(out_png, compress_level=1)
+
 
 def run_preview(project_slug):
     story_path = os.path.join("projects", project_slug, "story.json")

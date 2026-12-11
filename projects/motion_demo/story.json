@@ -1,0 +1,696 @@
+{
+ "meta": {
+  "map_style": "satellite",
+  "satellite_source": "nasa",
+  "satellite_grade": "ocean",
+  "satellite_tiles": [
+   {
+    "bbox": [
+     197.0,
+     17.5,
+     207.5,
+     23.8
+    ],
+    "px": 4000
+   },
+   {
+    "bbox": [
+     201.6,
+     21.15,
+     202.45,
+     21.8
+    ],
+    "px": 3000
+   }
+  ],
+  "sentinel": {
+   "year": 2023,
+   "scenes": [
+    {
+     "path": "data/sentinel2/win/S2A_4QEJ_20230118_0_L2A_oahu.png",
+     "epsg": 32604,
+     "transform": [
+      10,
+      0,
+      570320,
+      0,
+      -10,
+      2400000
+     ]
+    },
+    {
+     "path": "data/sentinel2/win/S2A_4QFJ_20230118_0_L2A_oahu.png",
+     "epsg": 32604,
+     "transform": [
+      10,
+      0,
+      600000,
+      0,
+      -10,
+      2400000
+     ]
+    }
+   ],
+   "tiles": [
+    {
+     "bbox": [
+      201.96,
+      21.3,
+      202.13,
+      21.4
+     ],
+     "res_deg": 9e-05
+    },
+    {
+     "bbox": [
+      201.68,
+      21.24,
+      202.38,
+      21.695
+     ],
+     "res_deg": 0.00025
+    }
+   ]
+  },
+  "sentinel_prefer": true,
+  "base_mosaic": false,
+  "minimap_bbox": [
+   90.0,
+   -15.0,
+   250.0,
+   55.0
+  ],
+  "palette": {
+   "faction_primary_navy": "#4D8DFF",
+   "faction_tertiary_slate": "#F0473E"
+  },
+  "unit_legend": false,
+  "timeline_bar": false,
+  "region_label": "PACIFIC \u00b7 MODERN BORDERS",
+  "clock": "hours",
+  "clock_suffix": "Hawaii time",
+  "master_bbox": [
+   96.0,
+   -12.0,
+   246.0,
+   52.0
+  ],
+  "title": "Motion library demo",
+  "loss_label": "",
+  "unit_scale": 1000,
+  "fx_gain": 0.55,
+  "loss_note": "Demonstration of animation techniques. Aircraft numbers, paths, gun positions and timings are illustrative; ship berths are approximate (Pearl Harbor FACTS.md)."
+ },
+ "settlements": [
+  {
+   "name": "Honolulu",
+   "coordinates": [
+    202.1417,
+    21.3069
+   ],
+   "major": true,
+   "max_view": 3.0
+  },
+  {
+   "name": "Tokyo",
+   "coordinates": [
+    139.6917,
+    35.6895
+   ],
+   "major": true
+  },
+  {
+   "name": "Manila",
+   "coordinates": [
+    120.9842,
+    14.5995
+   ],
+   "major": false
+  },
+  {
+   "name": "Singapore",
+   "coordinates": [
+    103.8198,
+    1.3521
+   ],
+   "major": false
+  }
+ ],
+ "roads": [],
+ "beats": [
+  {
+   "datetime": "1941-12-07T07:40",
+   "camera_bbox": [
+    201.7,
+    21.28,
+    202.34,
+    21.74
+   ],
+   "duration_sec": 10,
+   "tilt": 0.5,
+   "bottom_card": {
+    "type": "event",
+    "header": "MOTION LIBRARY 1 / 7 \u00b7 AIRCRAFT FORMATIONS",
+    "body": "Planes fly in formation with their shadows; the map tilts in 3D"
+   },
+   "flights": [
+    {
+     "type": "plane",
+     "count": 7,
+     "formation": "vee",
+     "from": [
+      202.03,
+      21.73
+     ],
+     "to": [
+      202.05,
+      21.4
+     ],
+     "fly_sec": 8.5,
+     "faction": "tertiary"
+    },
+    {
+     "type": "plane",
+     "count": 5,
+     "formation": "echelon",
+     "from": [
+      201.8,
+      21.67
+     ],
+     "to": [
+      201.95,
+      21.4
+     ],
+     "fly_sec": 8.5,
+     "faction": "tertiary",
+     "start": 0.8
+    }
+   ],
+   "hide_losses": true
+  },
+  {
+   "datetime": "1941-12-07T07:55",
+   "camera_bbox": [
+    202.022,
+    21.349,
+    202.072,
+    21.377
+   ],
+   "duration_sec": 12,
+   "tilt": 0.35,
+   "icons": [
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0452,
+      21.36
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0476,
+      21.3624
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0489,
+      21.3638
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0511,
+      21.3661
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    }
+   ],
+   "bottom_card": {
+    "type": "event",
+    "header": "MOTION LIBRARY 2 / 7 \u00b7 DIVE-BOMBING",
+    "body": "Planes peel off one by one, dive, release and pull out; flak bursts"
+   },
+   "flights": [
+    {
+     "type": "plane",
+     "count": 5,
+     "formation": "vee",
+     "from": [
+      202.06203,
+      21.37311
+     ],
+     "to": [
+      202.05228,
+      21.36844
+     ],
+     "fly_sec": 2.4,
+     "faction": "tertiary",
+     "attack": "dive",
+     "peel_gap": 0.75,
+     "start": 1.4,
+     "targets": [
+      [
+       202.0452,
+       21.36
+      ],
+      [
+       202.0511,
+       21.3661
+      ],
+      [
+       202.0499,
+       21.3648
+      ],
+      [
+       202.0476,
+       21.3624
+      ],
+      [
+       202.0489,
+       21.3638
+      ]
+     ],
+     "exit": 120
+    }
+   ],
+   "flak": [
+    {
+     "coordinates": [
+      202.04811,
+      21.36533
+     ],
+     "radius": 200,
+     "rate": 5,
+     "start": 1.0,
+     "from": [
+      [
+       202.0452,
+       21.36
+      ],
+      [
+       202.0511,
+       21.3661
+      ]
+     ]
+    }
+   ],
+   "hide_losses": true
+  },
+  {
+   "datetime": "1941-12-07T07:57",
+   "camera_bbox": [
+    202.022,
+    21.349,
+    202.072,
+    21.377
+   ],
+   "duration_sec": 13,
+   "tilt": 0.35,
+   "icons": [
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0452,
+      21.36
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0476,
+      21.3624
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "capsize",
+     "fate_at": 8.9
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0489,
+      21.3638
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "list",
+     "fate_at": 9.4
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0511,
+      21.3661
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    }
+   ],
+   "bottom_card": {
+    "type": "event",
+    "header": "MOTION LIBRARY 3 / 7 \u00b7 TORPEDO ATTACK",
+    "body": "A low run, the torpedo's wake, a water column; a ship rolls over"
+   },
+   "flights": [
+    {
+     "type": "plane",
+     "count": 3,
+     "formation": "line",
+     "from": [
+      202.0662,
+      21.35419
+     ],
+     "to": [
+      202.05396,
+      21.35885
+     ],
+     "fly_sec": 2.5,
+     "faction": "tertiary",
+     "attack": "torpedo",
+     "peel_gap": 0.5,
+     "torpedo_sec": 1.8,
+     "start": 1.4,
+     "targets": [
+      [
+       202.0452,
+       21.36
+      ],
+      [
+       202.0476,
+       21.3624
+      ],
+      [
+       202.0489,
+       21.3638
+      ]
+     ]
+    }
+   ],
+   "hide_losses": true
+  },
+  {
+   "datetime": "1941-12-07T08:06",
+   "camera_bbox": [
+    202.022,
+    21.349,
+    202.072,
+    21.377
+   ],
+   "duration_sec": 12,
+   "tilt": 0.4,
+   "icons": [
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0452,
+      21.36
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0476,
+      21.3624
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "capsize",
+     "fate_at": -30
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0489,
+      21.3638
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "sink",
+     "fate_at": 5.0
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "explode",
+     "fate_at": 3.0,
+     "fire": false
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0511,
+      21.3661
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    }
+   ],
+   "fires": [
+    {
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "size": 1.5,
+     "wind": 315,
+     "start": 1.8,
+     "persist": true,
+     "smoke": "black"
+    },
+    {
+     "coordinates": [
+      202.0489,
+      21.3638
+     ],
+     "size": 0.8,
+     "wind": 315,
+     "start": 3.8,
+     "persist": true,
+     "smoke": "black"
+    }
+   ],
+   "bottom_card": {
+    "type": "event",
+    "header": "MOTION LIBRARY 4 / 7 \u00b7 EXPLOSION, FIRE AND SMOKE",
+    "body": "A magazine blows up; fires burn with rolling smoke; a ship sinks"
+   },
+   "hide_losses": true
+  },
+  {
+   "datetime": "1941-12-07T08:30",
+   "camera_bbox": [
+    201.93,
+    21.27,
+    202.13,
+    21.385
+   ],
+   "duration_sec": 10,
+   "tilt": 0.3,
+   "bottom_card": {
+    "type": "event",
+    "header": "MOTION LIBRARY 5 / 7 \u00b7 ARTILLERY AND GUNFIRE",
+    "body": "Muzzle flashes, shells on an arc, bursts scattered round the target"
+   },
+   "guns": [
+    {
+     "from": [
+      [
+       202.04,
+       21.335
+      ],
+      [
+       202.047,
+       21.332
+      ],
+      [
+       202.054,
+       21.329
+      ],
+      [
+       202.061,
+       21.326
+      ],
+      [
+       202.068,
+       21.323
+      ]
+     ],
+     "to": [
+      202.0,
+      21.29
+     ],
+     "spread": 70,
+     "every": 1.2,
+     "shell_sec": 1.2,
+     "arc": 0.25,
+     "water": true,
+     "start": 1.6
+    }
+   ],
+   "hide_losses": true
+  },
+  {
+   "datetime": "1941-12-07T09:00",
+   "camera_bbox": [
+    202.022,
+    21.349,
+    202.072,
+    21.377
+   ],
+   "duration_sec": 10,
+   "tilt": 0.0,
+   "icons": [
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0452,
+      21.36
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0476,
+      21.3624
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "capsize",
+     "fate_at": -30
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0489,
+      21.3638
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "sink",
+     "fate_at": -30
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "explode",
+     "fate_at": -30,
+     "fire": false
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0511,
+      21.3661
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    }
+   ],
+   "photo": {
+    "img": "projects/pearl_harbor_1941/photos/raw/arizona.jpg",
+    "side": "left",
+    "width": 760,
+    "caption": "USS Arizona burning, 7 December 1941",
+    "credit": "U.S. National Archives 195617 \u00b7 public domain",
+    "pan": {
+     "from": [
+      0.25,
+      0.35
+     ],
+     "to": [
+      0.75,
+      0.55
+     ],
+     "zoom": 1.8
+    }
+   },
+   "bottom_card": {
+    "type": "event",
+    "header": "MOTION LIBRARY 6 / 7 \u00b7 PHOTO PAN",
+    "body": "An archival photograph, travelling slowly across the picture"
+   },
+   "hide_losses": true
+  },
+  {
+   "datetime": "1941-12-07T10:00",
+   "camera_bbox": [
+    201.66,
+    21.2,
+    202.42,
+    21.76
+   ],
+   "duration_sec": 8,
+   "bottom_card": {
+    "type": "event",
+    "header": "MOTION LIBRARY 7 / 7 \u00b7 FIRES STAY",
+    "body": "Fires set earlier keep burning wherever the camera goes (persist)"
+   },
+   "hide_losses": true
+  }
+ ]
+}
