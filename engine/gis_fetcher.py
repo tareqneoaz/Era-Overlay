@@ -63,7 +63,15 @@ def _clip_layers(layers, bbox, out_path):
     frames = []
     for layer_name, zip_path, keep_cols in layers:
         gdf = gpd.read_file(zip_path)
-        gdf = gdf[gdf.geometry.notna()].cx[bbox[0]:bbox[2], bbox[1]:bbox[3]]
+        gdf = gdf[gdf.geometry.notna()]
+        if bbox[2] > 180.0:
+            # Pacific films (meta "lon360", Pearl Harbor, Dec 2026) use longitudes 0..360 so a view can cross the
+            # antimeridian: a copy of the world shifted 360 degrees east supplies everything past 180 (Natural Earth
+            # already splits features at 180, so the two copies meet cleanly)
+            east = gdf.copy()
+            east["geometry"] = east.geometry.translate(xoff=360.0)
+            gdf = gpd.GeoDataFrame(pd.concat([gdf, east], ignore_index=True), crs=gdf.crs)
+        gdf = gdf.cx[bbox[0]:bbox[2], bbox[1]:bbox[3]]
         if gdf.empty:
             continue
         gdf = gdf.copy()
@@ -239,7 +247,7 @@ def _elevation_grid(bbox, out_path):
     mosaic = np.zeros(((ty1 - ty0 + 1) * 256, (tx1 - tx0 + 1) * 256), dtype=np.float32)
     for ty in range(ty0, ty1 + 1):
         for tx in range(tx0, tx1 + 1):
-            resp = requests.get(TERRAIN_URL.format(z=z, x=tx, y=ty), headers=HEADERS, timeout=60)
+            resp = requests.get(TERRAIN_URL.format(z=z, x=tx % (2 ** z), y=ty), headers=HEADERS, timeout=60)
             resp.raise_for_status()
             rgb = np.asarray(Image.open(io.BytesIO(resp.content)).convert("RGB"), dtype=np.float32)
             elev = rgb[..., 0] * 256.0 + rgb[..., 1] + rgb[..., 2] / 256.0 - 32768.0
@@ -286,23 +294,33 @@ def _gibs_image(layer, bbox, w, h, time=None, chunk=2048):
             lon1 = bbox[0] + px1 / w * (bbox[2] - bbox[0])
             lat1 = bbox[3] - py0 / h * (bbox[3] - bbox[1])
             lat0 = bbox[3] - py1 / h * (bbox[3] - bbox[1])
-            params = {"SERVICE": "WMS", "REQUEST": "GetMap", "VERSION": "1.1.1", "SRS": "EPSG:4326",
-                      "FORMAT": "image/jpeg", "LAYERS": layer, "BBOX": f"{lon0},{lat0},{lon1},{lat1}",
-                      "WIDTH": px1 - px0, "HEIGHT": py1 - py0}
-            if time:
-                params["TIME"] = time
-            for attempt in range(6):
-                try:
-                    r = requests.get(GIBS_WMS, params=params, headers=HEADERS, timeout=180)
-                    r.raise_for_status()
-                    piece = Image.open(io.BytesIO(r.content)).convert("RGB")
-                    break
-                except Exception as e:
-                    if attempt == 5:
-                        raise
-                    print(f"[GIS] NASA imagery retry {attempt + 1} ({str(e)[:60]})")
-                    _t.sleep(4 * (attempt + 1))
-            out.paste(piece, (px0, py0))
+            # longitudes past 180 (meta "lon360") are requested as their -180..180 twins; a chunk that straddles
+            # the antimeridian is fetched as two pieces split at the pixel column where it crosses 180
+            cuts = [(px0, px1, lon0, lon1)]
+            if lon0 < 180.0 < lon1:
+                pc = px0 + max(1, min(px1 - px0 - 1, int(round((180.0 - bbox[0]) / (bbox[2] - bbox[0]) * w)) - px0))
+                lc = 180.0                                     # within a pixel of the true crossing column
+                cuts = [(px0, pc, lon0, lc), (pc, px1, lc, lon1)]
+            for qx0, qx1, q0, q1 in cuts:
+                if q0 >= 180.0 - 1e-9:
+                    q0, q1 = q0 - 360.0, q1 - 360.0
+                params = {"SERVICE": "WMS", "REQUEST": "GetMap", "VERSION": "1.1.1", "SRS": "EPSG:4326",
+                          "FORMAT": "image/jpeg", "LAYERS": layer, "BBOX": f"{q0},{lat0},{min(q1, 180.0)},{lat1}",
+                          "WIDTH": qx1 - qx0, "HEIGHT": py1 - py0}
+                if time:
+                    params["TIME"] = time
+                for attempt in range(6):
+                    try:
+                        r = requests.get(GIBS_WMS, params=params, headers=HEADERS, timeout=180)
+                        r.raise_for_status()
+                        piece = Image.open(io.BytesIO(r.content)).convert("RGB")
+                        break
+                    except Exception as e:
+                        if attempt == 5:
+                            raise
+                        print(f"[GIS] NASA imagery retry {attempt + 1} ({str(e)[:60]})")
+                        _t.sleep(4 * (attempt + 1))
+                out.paste(piece, (qx0, py0))
     return out
 
 
@@ -370,9 +388,10 @@ def fetch_satellite_sentinel(story, gis_dir):
     for k, t, _, _ in todo:
         b, r = t["bbox"], t["res_deg"]
         outs[k] = np.zeros((int(round((b[3] - b[1]) / r)), int(round((b[2] - b[0]) / r)), 3), np.uint8)
-    for sc in cfg["scenes"]:
+    for si, sc in enumerate(cfg["scenes"]):
         print(f"[GIS] Sentinel-2: reading {os.path.basename(sc['path'])}...")
         img = np.asarray(Image.open(sc["path"]).convert("RGB"))
+        has = (img.max(axis=2) > 0).astype(np.float32)      # where the scene has data (swath edges are empty)
         a, _, x0, _, e, y0 = sc["transform"][:6]
         tr = Transformer.from_crs("EPSG:4326", f"EPSG:{sc['epsg']}", always_xy=True)
         for k, t, _, _ in todo:
@@ -380,20 +399,39 @@ def fetch_satellite_sentinel(story, gis_dir):
             out = outs[k]
             hgt, wid = out.shape[:2]
             lons = b[0] + (np.arange(wid) + 0.5) * r
-            for j0 in range(0, hgt, 400):
-                j1 = min(hgt, j0 + 400)
-                lats = b[3] - (np.arange(j0, j1) + 0.5) * r
-                LON, LAT = np.meshgrid(lons, lats)
-                x, y = tr.transform(LON, LAT)
-                col = (x - x0) / a - 0.5
-                row = (y - y0) / e - 0.5
-                inside = (col >= 0) & (col <= img.shape[1] - 1) & (row >= 0) & (row <= img.shape[0] - 1)
-                if not inside.any():
-                    continue
-                block = out[j0:j1]
+
+            def blocks():
+                for j0 in range(0, hgt, 400):
+                    j1 = min(hgt, j0 + 400)
+                    lats = b[3] - (np.arange(j0, j1) + 0.5) * r
+                    LON, LAT = np.meshgrid(lons, lats)
+                    x, y = tr.transform(np.where(LON > 180.0, LON - 360.0, LON), LAT)
+                    col = (x - x0) / a - 0.5
+                    row = (y - y0) / e - 0.5
+                    inside = (col >= 0) & (col <= img.shape[1] - 1) & (row >= 0) & (row <= img.shape[0] - 1)
+                    if inside.any():
+                        # no pixel blended with the empty edge of a swath (it drew a dark seam line)
+                        inside &= map_coordinates(has, [row, col], order=1, mode="nearest") > 0.999
+                        yield out[j0:j1], inside, [map_coordinates(img[..., c], [row, col], order=1, mode="nearest")
+                                                   for c in range(3)]
+
+            # scenes after the first fill only what is still empty, at the first scene's brightness: a gain per
+            # channel from the overlap (Pearl Harbor, Dec 2026: a 2023 and a 2026 scene met in a visible seam)
+            gain = [1.0, 1.0, 1.0]
+            if si > 0:
+                sums = np.zeros((2, 3))
+                for block, inside, vals in blocks():
+                    for c in range(3):
+                        both = inside & (block[..., c] > 0) & (vals[c] > 0)
+                        sums[0, c] += block[..., c][both].sum()
+                        sums[1, c] += vals[c][both].sum()
+                gain = [float(np.clip(sums[0, c] / sums[1, c], 0.6, 1.6)) if sums[1, c] > 0 else 1.0 for c in range(3)]
+                if sums[1].sum() > 0:
+                    print(f"[GIS] Sentinel-2 tile {k}: matched to the first scene (gain {gain[0]:.2f} {gain[1]:.2f} {gain[2]:.2f})")
+            for block, inside, vals in blocks():
                 for c in range(3):
-                    v = map_coordinates(img[..., c], [row, col], order=1, mode="nearest")
-                    fill = inside & (block[..., c] == 0) & (v > 0)
+                    v = np.clip(vals[c] * gain[c], 1, 255).astype(np.uint8) if gain[c] != 1.0 else vals[c]
+                    fill = inside & (block[..., c] == 0) & (vals[c] > 0)
                     block[..., c][fill] = v[fill]
         del img
     year = cfg.get("year", "")

@@ -464,6 +464,20 @@ def draw_battle_marker(ax, placer, marker, palette):
     inv = ax.transData.inverted()
     cx, cy = ax.transData.transform(marker["coordinates"])
     red = palette["loss_battle_red"]
+    if marker.get("style") == "damage" and marker.get("small"):
+        # an earlier hit: a small faint dot, so a harbour hit hours ago does not shout over the scene now
+        ax.plot(*inv.transform((cx, cy)), marker="o", markersize=7, color=red, markeredgecolor="#FFFFFF",
+                markeredgewidth=1.0, alpha=min(1.0, 1.6 * a), zorder=3.5)
+        return
+    if marker.get("style") == "damage":
+        # A restrained damage marker (Pearl Harbor, Dec 2026: "restrained damage markers", no swords for ships
+        # hit at their moorings): a red dot with a white rim inside a soft ring
+        ax.plot(*inv.transform((cx, cy)), marker="o", markersize=26, markerfacecolor="none", markeredgecolor=red,
+                markeredgewidth=2.0, alpha=0.5 * a, zorder=7.4)
+        ax.plot(*inv.transform((cx, cy)), marker="o", markersize=12, color=red, markeredgecolor="#FFFFFF",
+                markeredgewidth=1.8, alpha=a, zorder=7.5)
+        placer.block((cx - 14, cy - 14, cx + 14, cy + 14))
+        return
     if marker.get("small"):
         # An earlier fight: a small faint X under everything else, never blocking newer labels
         for sx in (-1, 1):
@@ -594,6 +608,7 @@ def _best_rect(placer, px, py, w, h, offsets, key):
 
 
 def _fmt_coord(lon, lat, approx=False):
+    lon = lon - 360.0 if lon > 180.0 else lon            # Pacific films (meta "lon360") keep longitudes in 0..360
     s = f"{abs(lat):.2f}° {'N' if lat >= 0 else 'S'}  ·  {abs(lon):.2f}° {'E' if lon >= 0 else 'W'}"
     return ("approx. " + s) if approx else s
 
@@ -913,6 +928,33 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
     else:
         placer = LabelPlacer(fig, ax, HUD_KEEP_OUT + [(30, 40, 240, 72), (0, 0, 840, 18)]
                              + ([(20, 140, 700, 480)] if profile_on else []))
+    # Archival photo cards (engine/cards.py) take their place first, so map labels keep clear of them
+    from engine import cards as _cards
+    photo_items = []
+    plist = _cards.photos_of(beat)
+    pa_all = float(beat.get("card_alpha", 1.0))
+    if plist and pa_all > 0.01:
+        mv = float(beat.get("_move", 1.0))
+        for k, (pp, (wa, wb)) in enumerate(zip(plist, _cards.photo_windows(len(plist)))):
+            fade_in = 1.0 if k == 0 else _cards._ramp(mv, wa - 0.03, wa + 0.03)
+            fade_out = 1.0 if k == len(plist) - 1 else 1.0 - _cards._ramp(mv, wb - 0.03, wb + 0.03)
+            a_k = pa_all * fade_in * fade_out
+            if a_k <= 0.01 or not os.path.exists(pp.get("img", "")):
+                continue
+            pp = dict(pp)
+            rect = _cards.photo_rect(pp, FW, FH)
+            if pp.get("anchor"):
+                axx, axy = ax.transData.transform(pp["anchor"])
+                if 40 <= axx <= FW - 40 and 40 <= axy <= FH - 40:
+                    w_, h_ = rect[2] - rect[0], rect[3] - rect[1]
+                    offs = [(dx_, dy_) for dist in (90, 180) for dx_, dy_ in
+                            ((dist, -h_ / 2), (-dist - w_, -h_ / 2), (dist, 30), (-dist - w_, 30),
+                             (dist, -30 - h_), (-dist - w_, -30 - h_))]
+                    (rx0, ry0, _, _), _ = _best_rect(placer, axx, axy, w_, h_, offs, ("photo", pp.get("img", "")))
+                    rect = (rx0, ry0, rx0 + w_, ry0 + h_)
+                    pp["_anchor_px"] = (axx, axy)
+            placer.block(rect)
+            photo_items.append((pp, rect, a_k, mv))
     for txt in river_labels:
         r = placer._extent(txt)
         if any(_overlap(r, h) > 0 for h in (VERTICAL_KEEP_OUT if VERTICAL else HUD_KEEP_OUT)):
@@ -1150,8 +1192,9 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         hud.plot([44, 402], [962, 962], color=to_rgba(palette.get("hud_rule", palette["hud_card_border"]), palette.get("hud_rule_alpha", 1.0)), linewidth=0.8)
 
         unit_scale = story["meta"].get("unit_scale", 2000)
-        fit.text(44, 948, beat.get("unit_label") or story["meta"].get("unit_label", f"1 figure = {unit_scale:,} men"), 360, 16 if SANS else 17, 12,
-                 color=ink, va="top", **SANS_B)
+        if story["meta"].get("unit_legend", True):     # explainer films without troops (meta "unit_legend": false)
+            fit.text(44, 948, beat.get("unit_label") or story["meta"].get("unit_label", f"1 figure = {unit_scale:,} men"), 360, 16 if SANS else 17, 12,
+                     color=ink, va="top", **SANS_B)
 
         y_cursor = 908
         if terr is not None:
@@ -1231,19 +1274,30 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         fit.text(px0 + pw / 2, py0 + (52 if small else 46), pc.get("role", ""), pw - 20, 16, 12, max_lines=2, ha="center", va="top",
                  color=muted, alpha=pa, zorder=5, **SANS)
 
+    # Archival photos, the loss tally and chapter cards (engine/cards.py)
+    for pp, rect, a_k, mv in photo_items:
+        _cards.draw_photo(hud, fit, pp, rect, a_k, mv, palette, card_box, SANS, fh=FH)
+    since_now = beat.get("_since")
+    if beat.get("tally"):
+        _cards.draw_tally(hud, fit, beat["tally"], float(beat.get("card_alpha", 1.0)), since_now, FW, FH, palette, SANS, SANS_B)
+    if beat.get("chapter"):
+        _cards.draw_chapter(hud, beat["chapter"], since_now, FW, FH, palette)
+
     if gis_dir and beat.get("profile") and beat.get("profile_alpha", 1.0) > 0.01:
         draw_profile_card(hud, fit, gis_dir, beat["profile"], float(beat.get("profile_alpha", 1.0)), palette, card_box, SANS)
 
     if not VERTICAL:        # no loss box or timeline bar in a Short
         # 5C. Bottom-Right Cumulative Attrition & Timeline Box
         hide_losses = bool(beat.get("hide_losses"))
+        # meta "timeline_bar": false for films told out of date order (the bar would jump back and forth)
+        timeline = "_clock_fraction" in beat and terr is None and story["meta"].get("timeline_bar", True)
         if terr is not None:
             draw_territory_panel(hud, fit, story, beat, terr, card_box, palette, ink, muted, SANS, SANS_B)
         elif hide_losses:
-            card_box(1454, 22, 1896, 92)
+            if timeline:
+                card_box(1454, 22, 1896, 92)
         else:
             card_box(1454, 22, 1896, 199)
-        timeline = "_clock_fraction" in beat and terr is None
         # Says exactly what the counters count (story meta "loss_label", default: killed or wounded)
         if not hide_losses and terr is None:
             hud.text(1675, 192, story["meta"].get("loss_label", "KILLED OR WOUNDED"), fontsize=10, color=muted, ha="center",

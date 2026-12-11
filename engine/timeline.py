@@ -339,11 +339,22 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
 
     # Running clock
     p_dt = prev.get("_dt", cur["_dt"])
+    # beat key "clock_cut" (Pearl Harbor, Dec 2026): a film told out of date order (background years, a flash-
+    # forward to the salvage) jumps straight to this beat's date instead of running the clock backwards or
+    # sweeping through years
+    if cur.get("clock_cut"):
+        p_dt = cur["_dt"]
     dt = p_dt + (cur["_dt"] - p_dt) * clock
     # an untimed beat at either end of the move keeps the hour off the clock while it runs, so no hour is implied
     hidden = cur.get("_hide_time") or prev.get("_hide_time")
     show_time = (cur["_has_time"] and (clock >= 0.999 or not hidden)) or (clock < 0.999 and not hidden)
     s["clock_main_label"], s["clock_sub_label"] = clock_labels(story, dt, show_time)
+    # beat keys "clock_main" / "clock_note": the clock card's lines for a span rather than a moment ("1937 – 1941",
+    # "Flash-forward"); they apply once the move has begun, so the previous beat's own lines leave with it
+    if cur.get("clock_main") and (clock > 0.02 or cur.get("clock_cut")):
+        s["clock_main_label"] = cur["clock_main"]
+    if cur.get("clock_note") and (clock > 0.02 or cur.get("clock_cut")):
+        s["clock_sub_label"] = cur["clock_note"]
     s["_when"] = dt                    # the moment on the clock (territory mode draws the ground held then)
     s["_clock_fraction"] = (dt - story["_t0"]).total_seconds() / max(1.0, (beats[-1]["_dt"] - story["_t0"]).total_seconds())
 
@@ -418,6 +429,7 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     s["traces"] += [dict(tr, t=started - float(tr.get("start", 0.0)), alpha=1.0)
                     for tr in as_list(cur.get("trace")) if started - float(tr.get("start", 0.0)) > 0]
     s["_frame_seed"] = 0.0 if since >= 1e8 else since
+    s["_move"], s["_since"] = move, since          # photo cards push in with the move; chapter cards run on seconds
 
     if leave > 0 and prev.get("bottom_card"):
         s["bottom_card"], s["card_alpha"] = prev["bottom_card"], leave

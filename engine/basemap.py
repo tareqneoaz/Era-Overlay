@@ -309,6 +309,22 @@ def _grade_satellite(path, grade):
     elif grade == "slate":                             # near-monochrome slate: the modern city sinks, relief leads
         a = grey + (a - grey) * 0.15
         a = np.clip((a - 0.5) * 0.9 + 0.5, 0, 1) * 0.42 * np.array([0.94, 0.98, 1.06], dtype=np.float32)
+    elif grade == "ocean" and os.path.basename(path).startswith("satellite_s"):
+        # Sentinel-2 close-ups keep their own water (cloud shadows would turn sea-blue): the "natural" grade
+        a = grey + (a - grey) * 0.95
+        a = np.clip((a - 0.5) * 1.06 + 0.53, 0, 1) * 0.86
+    elif grade == "ocean":                             # natural, with the open sea lifted to a readable deep blue
+        # (Pearl Harbor, Dec 2026: NASA's ocean is near-black, so a Pacific map read as a black screen on a phone,
+        # and Landsat tiles' empty sea showed as boxes; the darkest pixels are pulled to one deep-sea colour)
+        a = grey + (a - grey) * 0.95
+        a = np.clip((a - 0.5) * 1.06 + 0.53, 0, 1) * 0.86
+        sea = np.array([0.075, 0.19, 0.31], dtype=np.float32)
+        t = np.clip((a.max(axis=2, keepdims=True) - 0.10) / 0.16, 0, 1)
+        t = t * t * (3 - 2 * t)
+        # only water-coloured pixels (blue at least as strong as red and green, or no data): dark forest stays green
+        hue = np.clip((a[..., 2:3] - np.maximum(a[..., 0:1], a[..., 1:2]) + 0.02) / 0.03, 0, 1)
+        t = 1 - (1 - t) * hue
+        a = sea * (1 - t) + a * t
     else:                                              # "dark": calmer and darker so overlays pop
         a = grey + (a - grey) * 0.82
         a = np.clip((a - 0.5) * 1.06 + 0.5, 0, 1) * 0.80
@@ -335,19 +351,57 @@ def _satellite_image(gis, path=None):
     return cache[(path, grade)]
 
 
+def _land_mask(gis, path, extent, shape):
+    """0..1 land mask (Natural Earth land, buffered about 2 km so harbours and lagoons stay in, soft edge) on a tile's pixel grid, computed once and
+    kept as a memory-mapped array next to the tile. The "ocean" grade draws finer NASA tiles over land only, so
+    their empty or speckled sea never shows as boxes over the base tile's sea."""
+    cache = gis.setdefault("_land_cache", {})
+    if path not in cache:
+        npy = f"{path}.land.npy"
+        if not (os.path.exists(npy) and os.path.getmtime(npy) >= os.path.getmtime(path)):
+            from PIL import ImageDraw, ImageFilter
+            h, w = shape
+            e0, e1, e2, e3 = extent
+            m = Image.new("L", (w, h), 0)
+            d = ImageDraw.Draw(m)
+            tile_box = box(e0, e1, e2, e3)
+            for g in gis["ne_land"]:
+                if not g.intersects(tile_box):
+                    continue
+                g = g.buffer(0.02).intersection(tile_box)
+                for poly in getattr(g, "geoms", [g]):
+                    if poly.geom_type != "Polygon" or poly.is_empty:
+                        continue
+                    xy = np.asarray(poly.exterior.coords)
+                    px = [((x - e0) / (e2 - e0) * w, (e3 - y) / (e3 - e1) * h) for x, y in xy]
+                    d.polygon(px, fill=255)
+            m = m.filter(ImageFilter.GaussianBlur(max(1.0, w / (e2 - e0) * 0.006)))
+            tmp = f"{npy}.{os.getpid()}.tmp"
+            with open(tmp, "wb") as f:
+                np.save(f, np.asarray(m, dtype=np.uint8))
+            try:
+                os.replace(tmp, npy)
+            except PermissionError:
+                os.remove(tmp)
+        cache[path] = np.load(npy, mmap_mode="r")
+    return cache[path]
+
+
 def prepare_satellite_tiles(gis_dir, grade):
     """Grades every aerial tile once, before parallel workers start, so they only ever open finished files."""
     gis = load_gis(gis_dir)
     gis["sat_grade"] = grade
-    for tile in gis.get("sat_tiles") or ([{"path": gis["sat_path"]}] if gis.get("sat_path") else []):
-        _satellite_image(gis, tile["path"])
+    for n, tile in enumerate(gis.get("sat_tiles") or ([{"path": gis["sat_path"]}] if gis.get("sat_path") else [])):
+        img = _satellite_image(gis, tile["path"])
+        if grade == "ocean" and n > 0:
+            _land_mask(gis, tile["path"], tile["extent"], img.shape[:2])
     gis.pop("_sat_cache", None)
 
 
 def _draw_satellite(ax, view, palette, gis, style_view):
     """Aerial imagery base (modern landscape) with the named streams drawn on top so the water reads."""
     min_lon, min_lat, max_lon, max_lat = view
-    ax.add_patch(Rectangle((min_lon, min_lat), max_lon - min_lon, max_lat - min_lat, facecolor="#1B1F1A", zorder=0))
+    ax.add_patch(Rectangle((min_lon, min_lat), max_lon - min_lon, max_lat - min_lat, facecolor="#13304F" if gis.get("sat_grade") == "ocean" else "#1B1F1A", zorder=0))
     base_ppd = None
     for n, tile in enumerate(gis.get("sat_tiles") or [{"path": gis["sat_path"], "extent": gis["sat_extent"]}]):
         e0, e1, e2, e3 = tile["extent"]
@@ -395,6 +449,10 @@ def _draw_satellite(ax, view, palette, gis, style_view):
                 fx = np.minimum(cc, w - cc) / (w * 0.03)
                 fy = np.minimum(rr, h - rr) / (h * 0.03)
                 alpha = np.clip(np.minimum(fy[:, None], fx[None, :]), 0, 1) * zoom_a
+                if gis.get("sat_grade") == "ocean":
+                    lm = _land_mask(gis, tile["path"], tile["extent"], (h, w))[r0:r1:k, c0:c1:k]
+                    lm = np.asarray(Image.fromarray(np.ascontiguousarray(lm)).resize((ww, hh), Image.BILINEAR))
+                    alpha = alpha * (lm.astype(np.float32) / 255.0)
                 sub = np.dstack([sub, (alpha * 255).astype(np.uint8)])
             ax.imshow(sub, extent=(e0 + c0 / w * (e2 - e0), e0 + c1 / w * (e2 - e0),
                                    e3 - r1 / h * (e3 - e1), e3 - r0 / h * (e3 - e1)),

@@ -1,0 +1,39 @@
+{
+  "titles": [
+    "Pearl Harbor 1941: Why Japan Struck, and Why the Gamble Failed",
+    "Pearl Harbor on the Map: What Japan Missed on 7 December 1941",
+    "Why Pearl Harbor Failed: The Carriers, the Fuel and the Salvage"
+  ],
+  "description_top": "Pearl Harbor, 7 December 1941, explained on a real satellite map of the Pacific: why Japan struck (the war in China, the oil embargo, Yamamoto's plan), the warnings that were missed (the Opana radar), what the attack destroyed on Battleship Row and Oahu's airfields, and why the gamble failed: the carriers that were not in harbor, the fuel and shipyards left intact, and the salvage that returned six of the eight battleships to service.",
+  "chapter_intro": "Cold open and title",
+  "chapters": [
+    [0, "The shock"],
+    [2, "Japan's strategic gamble"],
+    [7, "Yamamoto's plan"],
+    [11, "Warnings and vulnerabilities"],
+    [14, "The Opana radar"],
+    [17, "The attack"],
+    [20, "USS Arizona"],
+    [26, "The toll"],
+    [30, "What survived"],
+    [35, "The fleet recovered"],
+    [40, "The Pacific offensive"],
+    [43, "War declared"],
+    [44, "Why the gamble failed"]
+  ],
+  "chapter_outro": "Your turn",
+  "description_body": "The film follows the sources: no attack routes or tactical movements are drawn, only the places hit and the damage recorded. Damage markers sit at the ships' berths and the airfields (berth positions approximate); carrier positions on 7 December are approximate. The film is told out of date order (background, the attack, a flash-forward to the 1942-44 salvage, back to December 1941), and the clock says so. Japanese dead: 64 (55 airmen and nine midget-submarine crew); some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. Highlighted areas use modern borders.",
+  "sources": [
+    "Wikipedia: \"Attack on Pearl Harbor\", \"Events leading to the attack on Pearl Harbor\", \"Japanese invasion of French Indochina\", \"Opana Radar Site\", \"Radar warning of Pearl Harbor attack\", \"USS Arizona (BB-39)\", \"USS Oklahoma (BB-37)\", \"Battleship Row\", \"Pearl Harbor Navy Yard\", \"Dutch East Indies campaign\", \"Isoroku Yamamoto\"",
+    "US National Park Service, Pearl Harbor National Memorial",
+    "Homer N. Wallin, Pearl Harbor: Why, How, Fleet Salvage and Final Appraisal (Naval History Division, 1968), as cited by Wikipedia",
+    "Gordon W. Prange, At Dawn We Slept (1981), as cited by Wikipedia",
+    "Photographs: US National Archives, Naval History and Heritage Command, Library of Congress (public domain, via Wikimedia Commons)",
+    "Maps: Natural Earth (public domain); NASA GIBS imagery (public domain); contains modified Copernicus Sentinel data 2023"
+  ],
+  "hashtags": ["#PearlHarbor", "#History", "#WW2"],
+  "tags": ["pearl harbor", "pearl harbor 1941", "attack on pearl harbor", "pearl harbor explained", "why japan attacked pearl harbor", "december 7 1941", "uss arizona", "battleship row", "yamamoto", "opana radar", "pearl harbor salvage", "pacific war", "ww2 pacific", "world war 2", "history map", "satellite map", "oil embargo 1941", "uss oklahoma", "uss nevada", "kermit tyler"],
+  "pinned_comment": "Every number on screen is sourced, and where the sources differ (Japanese dead, civilian dead, oil reserves) the description gives the range. No attack routes are drawn: only the places hit and the damage recorded. Was Pearl Harbor a blunder, or Japan's only gamble left?",
+  "category": "Education",
+  "playlist": "Wars explained on the map"
+}
