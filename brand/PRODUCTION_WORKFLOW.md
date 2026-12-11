@@ -143,9 +143,16 @@ Then the `FILM_LOG.md` entry, written with the owner's choices.
 - When the take differs from the script, the owner is told and decides. "Fixing" it quietly is not allowed.
 
 ## Section 2: A score per film
+**Channel decision (owner, 11 Dec 2026): "use ElevenLabs Music for the score".** Every film gets its own score
+from ElevenLabs Music, made with `engine/music_gen.py` from the film's cue sheet `research/music.json` (written at
+Gate 1 from the treatment: global style, what to avoid, one section per chapter with its own instruments, tempo and
+intensity; section lengths come from the owner's recording). Gate 3a: `--sample <section>` makes one section, played
+to the owner under their own voice; only after the owner's yes is the whole score made (crossfaded into one
+continuous track of exactly the film's length) and `meta.music` set to it with the owner's words. Needs a paid
+ElevenLabs plan: the Music API refuses free accounts, and paid plans carry the commercial licence.
+
 The built-in score (`engine/sfx_synth.py`, `music_loop`) is one piece with one progression. It is a fallback
-only, used when the owner says so. Sources (the owner chooses the channel's approach at Gate 0, and confirms per
-film at Gate 1):
+only, used when the owner says so. The options were (kept for reference):
 1. **ElevenLabs Music** (needs the owner's ElevenLabs key and a plan that allows commercial use; check the plan
    before the first film). Claude writes a composition plan from the treatment: one section per chapter with its
    own instruments, tempo and intensity, lengths taken from the narration timings.
@@ -177,9 +184,9 @@ audit can compare films.
 ## Tools this workflow needs (status, 11 Dec 2026)
 | Tool | Status |
 |---|---|
-| Effects library + catalog (Gate 0) | Built 11 Dec 2026: 26 ElevenLabs effects in `assets/sfx/` (`engine/sfx_library.py`, `catalog.json`), levelled to -16 LUFS, used by every build; **waiting for the owner's approval** of `demo.mp4` and `demo_under_voice.mp3` |
+| Effects library + catalog (Gate 0) | Built 11 Dec 2026: 26 ElevenLabs effects in `assets/sfx/` (`engine/sfx_library.py`, `catalog.json`), levelled to -16 LUFS, used by every build; approved by the owner 11 Dec 2026. **Made on the free plan: regenerate after upgrading** (`sfx_library.py generate --force`) so they carry the commercial licence |
 | Motion library demo reel (Gate 0) | To build: aircraft, fire and smoke, sinking ships, 3D tilt are new; missiles, drones, jets, ships, tanks exist |
-| ElevenLabs music and effects client | Effects: built (`engine/sfx_library.py generate`; key saved as a network secret in the cloud, `ELEVENLABS_API_KEY` on the PC). Music: to build once the owner picks the music approach |
+| ElevenLabs music and effects client | Effects: built (`engine/sfx_library.py generate`; key saved as a network secret in the cloud, `ELEVENLABS_API_KEY` on the PC). Music: built (`engine/music_gen.py`, cue sheet `research/music.json`, sample per section, seamless joins), tested offline; **needs a paid ElevenLabs plan** (the key's account is on the free plan) |
 | Fast preview render (480p, 12 fps, per segment) | To build |
 | Motion, voice, effects and music audits (Gate 4) | To build |
 | Viewer review (Gate 6) | Needs the owner's YouTube data (shared, or through vidIQ) |

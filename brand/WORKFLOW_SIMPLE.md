@@ -19,7 +19,7 @@ moving elements (planes, fire and smoke, ships sinking). The owner approves; eve
 2. **Three-column script.** The owner's words | what moves on screen | what is heard. *Owner approves.*
 3. **The owner records the voice** in AI Studio, including the Shorts lines. Claude lists any differences from
    the script; the owner decides. Claude never touches the recording.
-4. **Music sample.** About one minute of this film's own music under the owner's voice. *Owner approves.*
+4. **Music sample.** One section of this film's own score (made with ElevenLabs Music) under the owner's voice. *Owner approves.*
 5. **Test piece.** One part of the film (60-90 seconds), fully finished. *Owner approves*; it sets the standard.
 6. **The rest, part by part.** A quick preview of each part; after the owner's yes, it is made in full quality.
 7. **The whole film.** Claude checks it (movement, untouched voice, audible effects, music, every direction),

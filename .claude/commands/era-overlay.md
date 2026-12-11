@@ -14,8 +14,10 @@ showed the owner at the end. That is no longer allowed.
    owner direction and how it is checked).
 2. Read `brand/FILM_LOG.md` (finished films, standing decisions, viewer lessons) and `brand/ANIMATION_STYLE.md`
    (approved techniques). `CLAUDE.md` is the technical reference for the engine.
-3. Check the Gate 0 libraries exist and are approved (effects library, motion demo reel, music approach). If not,
-   building and showing them comes first.
+3. Check the Gate 0 libraries exist and are approved (effects library `assets/sfx/`, approved 11 Dec 2026;
+   motion demo reel; music approach: ElevenLabs Music, decided 11 Dec 2026). If not, building and showing them
+   comes first. Check the effects catalogue's `licence` note: effects made on a free ElevenLabs plan are
+   regenerated on a paid plan before a film using them is published.
 
 ## What the owner gives you
 For each film the owner provides the **raw script, the title and the thumbnail text**. Use them as given. Suggest
@@ -26,8 +28,9 @@ options or thumbnail words unless the owner asks.
 - **Voice lock.** The owner's recordings are never edited, spliced, re-timed or replaced. No narration is generated
   in any voice unless the owner asked for that exact line in that voice (`research/voice_approval.json`, written
   only with the owner's own words). `engine/voice_lock.py` enforces it; never work around it.
-- **Music.** Each film has its own score, and the owner approves a sample before any animation (`meta.music`
-  with the owner's words). The old built-in score is used only when the owner chooses it for that film.
+- **Music.** Each film has its own score from ElevenLabs Music (`engine/music_gen.py`, cue sheet
+  `research/music.json` written from the treatment, one section per chapter), and the owner approves a sample
+  (`--sample <section>`, under their own voice) before any animation (`meta.music` with the owner's words). The old built-in score is used only when the owner chooses it for that film.
 - **Approval.** Each gate ends with something the owner can see or hear and a plain question. Do not start the
   next gate until the owner says yes. Silence is not a yes.
 - **Every new owner direction** goes into `brand/DIRECTIONS.md` the same session, with the date and the owner's words.

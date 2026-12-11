@@ -1,5 +1,6 @@
 {
- "approved_by_owner": null,
+ "approved_by_owner": "11 Dec 2026: \"approved\" (demo.mp4 and demo_under_voice.mp3)",
+ "licence": "Generated 11 Dec 2026 on a FREE ElevenLabs plan, which does not include commercial use. Upgrade to a paid plan and run `python engine/sfx_library.py generate --force` before any film using them is published; then set this note to the plan and date.",
  "effects": [
   {
    "id": "prop_fighter_flyby",

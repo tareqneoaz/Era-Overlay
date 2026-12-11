@@ -92,12 +92,17 @@ def _level(src, dst):
                     "-b:a", "192k", dst], check=True)
 
 
-def generate():
+def generate(force=False):
+    """force: makes every effect again (same prompts), e.g. after the ElevenLabs plan is upgraded."""
     os.makedirs(os.path.join(LIB, "raw"), exist_ok=True)
     entries = []
     for eid, kind, sec, prompt, use in CATALOG:
         raw = os.path.join(LIB, "raw", f"{eid}.mp3")
         out = os.path.join(LIB, f"{eid}.mp3")
+        if force:
+            for f in (raw, out):
+                if os.path.exists(f):
+                    os.remove(f)
         if not os.path.exists(raw):
             print(f"[SFX] generating {eid} ({sec} s)")
             _generate(eid, sec, prompt, raw)
@@ -107,8 +112,15 @@ def generate():
                         "prompt": f"{prompt}, {REAL}",
                         "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use "
                                   "depends on the owner's ElevenLabs plan"})
-    with open(os.path.join(LIB, "catalog.json"), "w", encoding="utf-8") as f:
-        json.dump({"approved_by_owner": None, "effects": entries}, f, indent=1)
+    cat = os.path.join(LIB, "catalog.json")
+    old = json.load(open(cat, encoding="utf-8")) if os.path.exists(cat) else {}
+    licence = old.get("licence", "")
+    if force:
+        licence = (f"Regenerated {time.strftime('%d %b %Y')}; set the ElevenLabs plan here (paid plans include "
+                   "commercial use).")
+    with open(cat, "w", encoding="utf-8") as f:     # keeps the owner's approval and the licence note
+        json.dump({"approved_by_owner": old.get("approved_by_owner"), "licence": licence, "effects": entries}, f,
+                  indent=1)
     print(f"[SFX] {len(entries)} effects in {LIB}")
 
 
@@ -215,4 +227,4 @@ def under_voice(project, out=None, fx_gain=0.55):
 
 
 if __name__ == "__main__":
-    {"generate": generate, "demo": demo, "under_voice": lambda: under_voice(*sys.argv[2:])}[sys.argv[1] if len(sys.argv) > 1 else "generate"]()
+    {"generate": lambda: generate("--force" in sys.argv), "demo": demo, "under_voice": lambda: under_voice(*sys.argv[2:])}[sys.argv[1] if len(sys.argv) > 1 else "generate"]()
