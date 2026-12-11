@@ -184,6 +184,14 @@ or comes from real public-domain photographs.
   - `meta.captions: true`: burned-in captions, current word in gold, the script's spelling at the owner's timing.
   - Word timings: `python engine/explainer.py words <slug>` transcribes each recorded line offline and aligns it to the script; the recording is only read.
   - Beats drawn frame by frame push in slowly to their end (3.5%), so the picture is never still and the next move starts where it ended.
+- **Hybrid look (Gate 0, 11 Dec 2026; owner direction "incorporate this with Motion library demo reel so that hybrid animation will make the film strong"; shown in `projects/hybrid_demo` as before/after on five Pearl Harbor attack scenes, waiting for the owner's approval):** the living-motion library and the explainer layer together, both on the owner's spoken words. Motion carries the action; the explainer names it and counts it.
+  - Word cues for motion (`engine/explainer.py`, `_resolve_motion`): `flights`/`flak`/`guns`/`fires` `cue` = the element starts on that word; flights `hit_cue` = the first bomb or torpedo lands on that word (computed from the attack geometry, `motion_fx.first_hit`); icons `fate_cue` = a ship's fate (explode, capsize, sink, list) starts on that word. They become the library's own `start`/`fate_at`, so the frame and its sound (`motion_fx.sound_events`) agree. `from_list: true` starts a capsize from the angle a ship was already listing at.
+  - One hero at a time: no big number, note or pictogram within 1 s of an explosion or capsize (the build prints `[Layout QA]` if one does); the hero date steps aside as soon as the first cued element (label or motion) arrives.
+  - Name the thing, then show what happens to it: the tag lands on the ship's name, the hit on the verb ("suffered"), the fate on its word ("explosion", "capsized"), the number on the number. Tags go on the side away from the fireball and the smoke's drift.
+  - Tilt (0.3-0.45) on attack scenes, flat (0) on data and overview scenes; flat overlays (tags, rings, notes) are projected onto the tilted map (`renderer.tilt_point`), so they stay pinned to their place.
+  - Frame close (phone-first): the berths of Battleship Row are 0.0012° apart, so placed ships read as single ships only in views up to about 0.065° wide; on wider views shrink them (`scale` 0.5) so the row reads as one line of ships.
+  - Clean HUD and captions on; fires set with `persist` keep burning (and are heard faintly) in later scenes.
+  - Aircraft paths, counts, flak and the moment each ship is hit follow the narration: disclose it in `loss_note`.
   - Colours carry meaning and stay fixed for the film (e.g. blue = ground Israel took, red = Egyptian-held); one strong fill at a time; numbers on screen only when spoken and sourced.
 - **Climax scenes** (`climax: true`): 4 in the film (Pegasus Bridge, Utah, Omaha, the Panzer counter-attack). The music lifts with a rising sweep and an impact.
 

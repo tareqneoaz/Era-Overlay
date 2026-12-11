@@ -33,6 +33,9 @@ Story format
       dim       {level}                                         the map darkens for a question
       flash     {}                                              a white flash on the answer
   vector.cue: word or seconds -> the arrow grows from that word over `grow` seconds (default 1.6)
+  Hybrid (with engine/motion_fx.py): flights/flak/guns/fires `cue` start on a word; flights `hit_cue` put the
+  first bomb or torpedo on a word; icons `fate_cue` start a ship's fate on a word. Rules in
+  brand/ANIMATION_STYLE.md section 6 ("Hybrid look").
 
 Word timings come from the owner's own recording, never from generated speech: `python engine/explainer.py words
 <slug>` transcribes each beat's recorded file offline (faster-whisper) and aligns it to the script, so the words on
@@ -209,6 +212,34 @@ def resolve(story, proj_dir):
         for v in b.get("vectors", []):
             if "cue" in v:
                 v["_at"] = when(v["cue"], "arrow")
+        _resolve_motion(b, when, LEAD_IN)
+
+
+def _resolve_motion(b, when, lead):
+    """Hybrid look: living-motion elements (engine/motion_fx.py) on the owner's spoken words.
+    flights/flak/guns/fires `cue`: the element starts on the word; flights `hit_cue`: the first bomb or torpedo
+    lands on the word; icons `fate_cue`: the ship's fate (explode, capsize, sink, list) begins on the word.
+    They become the library's own `start` / `fate_at`, so the pictures and motion_fx.sound_events agree."""
+    from engine.motion_fx import first_hit
+    t0 = lead - 0.4                                   # motion elements are timed from the clock's arrival
+    for key in ("flights", "flak", "guns", "fires"):
+        for el in b.get(key, []):
+            if "hit_cue" in el and key == "flights":
+                el["_at"] = when(el["hit_cue"], "hit")
+                el["start"] = round(el["_at"] - t0 - first_hit(el), 3)
+            elif "cue" in el:
+                el["_at"] = when(el["cue"], key)
+                el["start"] = round(el["_at"] - t0, 3)
+    for ic in b.get("icons", []):
+        if "fate_cue" in ic:
+            ic["fate_at"] = ic["_at"] = when(ic["fate_cue"], ic.get("fate", "fate"))
+    # one hero at a time: no big type lands within a second of an explosion or capsize
+    big = [ic["fate_at"] for ic in b.get("icons", []) if ic.get("fate") in ("explode", "capsize")
+           and float(ic.get("fate_at", -1)) >= 0]
+    for c in b.get("cues", []):
+        if c.get("type") in ("number", "note", "ratio") and any(abs(c["_at"] - t) < 1.0 for t in big):
+            print(f"[Layout QA] Beat {b.get('beat_id')}: {c['type']} cue lands within 1 s of an explosion; "
+                  f"move it to another word")
 
 
 # ------------------------------------------------------------------ state (called from engine/timeline.state_at)
@@ -249,6 +280,8 @@ def apply_state(story, s, cur, prev, since, leave):
     # the big date steps aside as soon as the first element arrives (one hero piece of type at a time)
     firsts = [c.get("_at", 0.0) for c in cur.get("cues", []) if c.get("type") not in ("label",)]
     firsts += [v["_at"] for v in cur.get("vectors", []) if "_at" in v]
+    firsts += [el["_at"] for k in ("flights", "flak", "guns", "fires", "icons") for el in cur.get(k, [])
+               if "_at" in el]
     s["_hero_end"] = min(firsts) if firsts else None
     if clean(story):                     # battle markers without time labels: the hero date and chip say when
         for m in s.get("markers", []):
@@ -258,7 +291,9 @@ def apply_state(story, s, cur, prev, since, leave):
 
 
 def is_live(beat):
-    return bool(beat.get("cues")) or any("cue" in v for v in beat.get("vectors", []))
+    return bool(beat.get("cues")) or any("cue" in v for v in beat.get("vectors", [])) or any(
+        "cue" in el or "hit_cue" in el or "fate_cue" in el
+        for k in ("flights", "flak", "guns", "fires", "icons") for el in beat.get(k, []))
 
 
 # ------------------------------------------------------------------ geometry helpers
@@ -370,6 +405,10 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
     if palette.get("label_font"):
         _SANS = [palette["label_font"], "DejaVu Sans"]
     to_px = ax.transData.transform
+    tilt = float(beat.get("_tilt", beat.get("tilt", 0.0)) or 0.0)
+    if tilt > 0.01:                       # the map is tilted in 3D after drawing: pin the flat overlays to it
+        from engine.renderer import tilt_point
+        to_px = lambda p, _f=ax.transData.transform: tilt_point(_f(p), tilt, FW, FH)
     S = FH / 1080.0
     for c in beat.get("cues", []):
         a, t, typ = float(c.get("alpha", 1.0)), float(c.get("t", 1e9)), c["type"]

@@ -21,7 +21,8 @@ Beat keys (timed from the moment the clock arrives at the beat; "start" delays a
              "shell_sec": 1.1, "arc": 0.22, "start", "faction"}]
       Artillery or naval gunfire: muzzle flash and smoke at each gun, a shell on an arc, a burst and dust where it
       lands (scattered around the target, never a single exact point).
-  icons[*].fate: "list" | "sink" | "capsize" | "explode" with "fate_at" (seconds into the beat): a placed ship
+  icons[*].fate: "list" | "sink" | "capsize" | "explode" with "fate_at" (seconds into the beat; "from_list": true
+             starts a capsize from the listing angle of an earlier scene): a placed ship
       heels over, settles and slides under (oil slick, bubbles, rings), rolls keel-up, or blows up (fireball,
       shock ring, debris), then burns.
 They show the kind of action the sources report, at map scale; numbers of aircraft, exact paths and moments are
@@ -393,7 +394,8 @@ def draw_ship_fate(ax, ic, pos, h, color, palette, alpha):
     elif fate == "sink":
         roll, sink = min(1.0, age / 3.0) * 0.3, _ease(max(0.0, age - 1.5) / 6.0)
     else:                                                      # capsize: rolls over to keel-up
-        roll, sink = _ease(age / 3.5) * math.pi, _ease(max(0.0, age - 3.5) / 5.0) * 0.25
+        r0 = 0.45 if ic.get("from_list") else 0.0               # "from_list": she was already listing
+        roll, sink = r0 + _ease(age / 3.5) * (math.pi - r0), _ease(max(0.0, age - 3.5) / 5.0) * 0.25
     squash = max(0.18, abs(math.cos(roll)))
     upturned = roll > math.pi / 2
     shift = side * L * 0.12 * math.sin(min(roll, math.pi / 2))
@@ -413,6 +415,14 @@ def draw_ship_fate(ax, ic, pos, h, color, palette, alpha):
 
 
 LIVE_KEYS = ("flights", "flak", "guns", "fires", "tilt")
+
+
+def first_hit(fl):
+    """Seconds from a flight's start to its first impact (attack runs) or its arrival (formations); the same
+    geometry as draw_flights, so a word-cued hit (engine/explainer.py, `hit_cue`) lands on its frame."""
+    fly = float(fl.get("fly_sec", 6.0))
+    return {"dive": fly + 0.62 * 2.6 + 0.35, "torpedo": fly + 0.55 * 2.6 + float(fl.get("torpedo_sec", 1.8)),
+            "level": fly + 0.8 * 3.0}.get(fl.get("attack"), fly)
 
 
 def is_live(story, i):

@@ -1501,6 +1501,25 @@ def tilt_image(img, tilt):
     return out
 
 
+def tilt_point(pts, tilt, W, H):
+    """Where map points (display pixels, y up) land after tilt_image, so flat overlays drawn over a tilted map
+    (explainer tags, rings, notes) stay pinned to their place."""
+    b, top = 0.22 * tilt * W, 0.10 * tilt * H
+    src = [(0, top), (W, top), (W - b, H), (b, H)]          # image pixels (y down) in the untilted map ...
+    dst = [(0, 0), (W, 0), (W, H), (0, H)]                  # ... and where they end up
+    A, rhs = [], []
+    for (u, v), (x, y) in zip(src, dst):
+        A.append([u, v, 1, 0, 0, 0, -x * u, -x * v])
+        A.append([0, 0, 0, u, v, 1, -y * u, -y * v])
+        rhs += [x, y]
+    c = np.linalg.solve(np.array(A, float), np.array(rhs, float))
+    P = np.atleast_2d(np.asarray(pts, float))
+    u, v = P[:, 0], H - P[:, 1]
+    d = c[6] * u + c[7] * v + 1.0
+    out = np.stack([(c[0] * u + c[1] * v + c[2]) / d, H - (c[3] * u + c[4] * v + c[5]) / d], axis=1)
+    return out[0] if np.ndim(pts) == 1 else out
+
+
 def _save_tilted(fig, ax, hud_axes, base, view, tilt, out_png, hud_png):
     """Map layers tilted in 3D, HUD cards drawn flat on top (they are not part of the map)."""
     def grab(transparent):

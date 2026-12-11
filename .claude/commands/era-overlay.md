@@ -15,9 +15,9 @@ showed the owner at the end. That is no longer allowed.
 2. Read `brand/FILM_LOG.md` (finished films, standing decisions, viewer lessons) and `brand/ANIMATION_STYLE.md`
    (approved techniques). `CLAUDE.md` is the technical reference for the engine.
 3. Check the Gate 0 libraries exist and are approved (effects library `assets/sfx/`, approved 11 Dec 2026;
-   motion demo reel; explainer look `engine/explainer.py`, demo `projects/explainer_demo`; music approach: ElevenLabs
+   motion demo reel; explainer look `engine/explainer.py`, demo `projects/explainer_demo`; hybrid look (motion on spoken words), demo `projects/hybrid_demo`; music approach: ElevenLabs
    Music, decided 11 Dec 2026). If not, building and showing them comes first. At Gate 1 the treatment says
-   whether the film uses the clean explainer look (`meta.hud: "clean"`, word cues) and which cues each scene gets. Check the effects catalogue's `licence` note: effects made on a free ElevenLabs plan are
+   whether the film uses the clean explainer look (`meta.hud: "clean"`, word cues) or the hybrid look (motion `cue`/`hit_cue`/`fate_cue` too) and which cues each scene gets. Check the effects catalogue's `licence` note: effects made on a free ElevenLabs plan are
    regenerated on a paid plan before a film using them is published.
 
 ## What the owner gives you

@@ -1,0 +1,912 @@
+{
+ "meta": {
+  "title": "Hybrid look demo (Pearl Harbor scenes)",
+  "unit_scale": 1000,
+  "unit_legend": false,
+  "timeline_bar": false,
+  "fps": 60,
+  "master_bbox": [
+   96.0,
+   -12.0,
+   246.0,
+   52.0
+  ],
+  "map_style": "satellite",
+  "satellite_source": "nasa",
+  "satellite_grade": "ocean",
+  "base_mosaic": false,
+  "satellite_tiles": [
+   {
+    "bbox": [
+     197.0,
+     17.5,
+     207.5,
+     23.8
+    ],
+    "px": 4000
+   },
+   {
+    "bbox": [
+     201.6,
+     21.15,
+     202.45,
+     21.8
+    ],
+    "px": 3000
+   }
+  ],
+  "sentinel": {
+   "year": 2023,
+   "scenes": [
+    {
+     "path": "data/sentinel2/win/S2A_4QEJ_20230118_0_L2A_oahu.png",
+     "epsg": 32604,
+     "transform": [
+      10,
+      0,
+      570320,
+      0,
+      -10,
+      2400000
+     ]
+    },
+    {
+     "path": "data/sentinel2/win/S2A_4QFJ_20230118_0_L2A_oahu.png",
+     "epsg": 32604,
+     "transform": [
+      10,
+      0,
+      600000,
+      0,
+      -10,
+      2400000
+     ]
+    }
+   ],
+   "tiles": [
+    {
+     "bbox": [
+      201.96,
+      21.3,
+      202.13,
+      21.4
+     ],
+     "res_deg": 9e-05
+    },
+    {
+     "bbox": [
+      201.68,
+      21.24,
+      202.38,
+      21.695
+     ],
+     "res_deg": 0.00025
+    }
+   ]
+  },
+  "region_label": "PACIFIC \u00b7 MODERN BORDERS",
+  "minimap_bbox": [
+   90.0,
+   -15.0,
+   250.0,
+   55.0
+  ],
+  "clock": "hours",
+  "clock_suffix": "Hawaii time",
+  "palette": {
+   "faction_primary_navy": "#4D8DFF",
+   "faction_tertiary_slate": "#F0473E"
+  },
+  "intro_zoom": 1.1,
+  "sound_style": "punchy",
+  "voice": "import",
+  "loss_label": "KILLED",
+  "pronunciations": {
+   "Oahu": "Oh-ah-hoo",
+   "Nagumo": "Nah-goo-moh",
+   "Sakamaki": "Sah-kah-mah-kee",
+   "Yamamoto": "Yah-mah-moh-toh"
+  },
+  "loss_note": "Demonstration of the hybrid look. Ship berths and airfields from the film's FACTS.md (airfields approximate). Aircraft paths, numbers of aircraft drawn, flak and the moment each ship is hit follow the narration, not a minute-by-minute record.",
+  "sentinel_prefer": true,
+  "hud": "clean",
+  "captions": true,
+  "fx_gain": 0.55
+ },
+ "settlements": [
+  {
+   "name": "Honolulu",
+   "coordinates": [
+    202.1417,
+    21.3069
+   ],
+   "major": true,
+   "max_view": 3.0
+  },
+  {
+   "name": "Tokyo",
+   "coordinates": [
+    139.6917,
+    35.6895
+   ],
+   "major": true
+  },
+  {
+   "name": "Manila",
+   "coordinates": [
+    120.9842,
+    14.5995
+   ],
+   "major": false
+  },
+  {
+   "name": "Singapore",
+   "coordinates": [
+    103.8198,
+    1.3521
+   ],
+   "major": false
+  }
+ ],
+ "roads": [],
+ "beats": [
+  {
+   "datetime": "1941-12-07T07:48",
+   "camera_bbox": [
+    201.66,
+    21.2,
+    202.42,
+    21.76
+   ],
+   "narration_text": "The Japanese assault was a large, coordinated carrier-based operation involving approximately 353 aircraft.",
+   "mood": "battle",
+   "hide_losses": true,
+   "factions": [],
+   "corps": [],
+   "vectors": [],
+   "markers": [],
+   "climax": true,
+   "beat_id": 18,
+   "tts_input": "The Japanese assault was a large, coordinated carrier-based operation involving approximately 353 aircraft.",
+   "duration_sec": 10.02,
+   "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_018.mp3",
+   "tilt": 0.45,
+   "flights": [
+    {
+     "type": "plane",
+     "count": 7,
+     "formation": "vee",
+     "from": [
+      202.03,
+      21.74
+     ],
+     "to": [
+      202.05,
+      21.4
+     ],
+     "fly_sec": 8.0,
+     "faction": "tertiary",
+     "cue": "assault"
+    },
+    {
+     "type": "plane",
+     "count": 5,
+     "formation": "echelon",
+     "from": [
+      201.8,
+      21.69
+     ],
+     "to": [
+      201.95,
+      21.42
+     ],
+     "fly_sec": 8.0,
+     "faction": "tertiary",
+     "cue": "carrier"
+    }
+   ],
+   "cues": [
+    {
+     "type": "number",
+     "at": "353",
+     "count_to": 353,
+     "count_sec": 1.3,
+     "fmt": "about {:,.0f}",
+     "sub": "carrier aircraft",
+     "pos": [
+      0.78,
+      0.6
+     ]
+    },
+    {
+     "type": "tag",
+     "at": "coordinated",
+     "name": "Pearl Harbor",
+     "coordinates": [
+      202.048,
+      21.362
+     ],
+     "color": "red",
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "datetime": "1941-12-07T07:53",
+   "camera_bbox": [
+    201.955,
+    21.3,
+    202.125,
+    21.396
+   ],
+   "narration_text": "It was organized in two broad attack waves. The first inflicted catastrophic damage on the American fleet and air installations. The second added to the destruction while American defenses were becoming more active.",
+   "mood": "battle",
+   "hide_losses": true,
+   "factions": [],
+   "corps": [],
+   "vectors": [],
+   "markers": [],
+   "beat_id": 19,
+   "tts_input": "It was organized in two broad attack waves. The first inflicted catastrophic damage on the American fleet and air installations. The second added to the destruction while American defenses were becoming more active.",
+   "duration_sec": 15.21,
+   "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_019.mp3",
+   "tilt": 0.35,
+   "icons": [
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0452,
+      21.36
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.5
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0476,
+      21.3624
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.5
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0489,
+      21.3638
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.5
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.5
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0511,
+      21.3661
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.5
+    }
+   ],
+   "flights": [
+    {
+     "type": "plane",
+     "count": 5,
+     "formation": "vee",
+     "from": [
+      202.11,
+      21.392
+     ],
+     "to": [
+      202.075,
+      21.372
+     ],
+     "fly_sec": 2.4,
+     "faction": "tertiary",
+     "attack": "dive",
+     "peel_gap": 0.6,
+     "exit": 150,
+     "targets": [
+      [
+       202.0499,
+       21.3648
+      ],
+      [
+       202.0452,
+       21.36
+      ],
+      [
+       202.0506,
+       21.3353
+      ],
+      [
+       202.0511,
+       21.3661
+      ],
+      [
+       202.0506,
+       21.3353
+      ]
+     ],
+     "hit_cue": "catastrophic"
+    },
+    {
+     "type": "plane",
+     "count": 4,
+     "formation": "line",
+     "from": [
+      202.125,
+      21.3
+     ],
+     "to": [
+      202.075,
+      21.318
+     ],
+     "fly_sec": 2.6,
+     "faction": "tertiary",
+     "attack": "level",
+     "peel_gap": 0.5,
+     "targets": [
+      [
+       202.0506,
+       21.3353
+      ]
+     ],
+     "hit_cue": "destruction"
+    }
+   ],
+   "flak": [
+    {
+     "coordinates": [
+      202.045,
+      21.355
+     ],
+     "radius": 190,
+     "rate": 6,
+     "cue": "defenses",
+     "from": [
+      [
+       202.0511,
+       21.3661
+      ],
+      [
+       202.0452,
+       21.36
+      ]
+     ]
+    }
+   ],
+   "cues": [
+    {
+     "type": "number",
+     "at": "first",
+     "count_to": 183,
+     "count_sec": 0.9,
+     "fmt": "{:,.0f}",
+     "sub": "first wave",
+     "pos": [
+      0.22,
+      0.62
+     ],
+     "until": "second"
+    },
+    {
+     "type": "ring",
+     "at": "fleet",
+     "coordinates": [
+      202.0485,
+      21.3632
+     ],
+     "r": 70
+    },
+    {
+     "type": "tag",
+     "at": "air installations",
+     "name": "Hickam Field",
+     "coordinates": [
+      202.0506,
+      21.3353
+     ],
+     "color": "red",
+     "side": "down"
+    },
+    {
+     "type": "number",
+     "at": "second",
+     "count_to": 167,
+     "count_sec": 0.9,
+     "fmt": "{:,.0f}",
+     "sub": "second wave \u00b7 about an hour later",
+     "pos": [
+      0.22,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "datetime": "1941-12-07T07:57",
+   "camera_bbox": [
+    202.018,
+    21.342,
+    202.082,
+    21.382
+   ],
+   "narration_text": "The shallow waters of Pearl Harbor made the operation particularly challenging. Japanese planners had adapted their aerial torpedoes for use in a harbor where conventional torpedoes could sink too deeply. They also prepared armor-piercing bombs capable of penetrating the protective decks of major ships.",
+   "mood": "battle",
+   "hide_losses": true,
+   "factions": [],
+   "corps": [],
+   "vectors": [],
+   "markers": [],
+   "beat_id": 20,
+   "tts_input": "The shallow waters of Pearl Harbor made the operation particularly challenging. Japanese planners had adapted their aerial torpedoes for use in a harbor where conventional torpedoes could sink too deeply. They also prepared armor-piercing bombs capable of penetrating the protective decks of major ships.",
+   "duration_sec": 19.29,
+   "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_020.mp3",
+   "tilt": 0.3,
+   "icons": [
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0452,
+      21.36
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.7
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0476,
+      21.3624
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.7,
+     "fate": "list",
+     "fate_cue": "sink"
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0489,
+      21.3638
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.7,
+     "fate": "list",
+     "fate_cue": "deeply"
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.7
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0511,
+      21.3661
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.7
+    }
+   ],
+   "flights": [
+    {
+     "type": "plane",
+     "count": 3,
+     "formation": "line",
+     "from": [
+      202.08,
+      21.343
+     ],
+     "to": [
+      202.064,
+      21.351
+     ],
+     "fly_sec": 2.4,
+     "faction": "tertiary",
+     "attack": "torpedo",
+     "peel_gap": 0.55,
+     "torpedo_sec": 1.8,
+     "targets": [
+      [
+       202.0476,
+       21.3624
+      ],
+      [
+       202.0489,
+       21.3638
+      ],
+      [
+       202.0452,
+       21.36
+      ]
+     ],
+     "hit_cue": "conventional"
+    },
+    {
+     "type": "plane",
+     "count": 3,
+     "formation": "vee",
+     "from": [
+      202.077,
+      21.381
+     ],
+     "to": [
+      202.063,
+      21.373
+     ],
+     "fly_sec": 2.2,
+     "faction": "tertiary",
+     "attack": "dive",
+     "peel_gap": 0.7,
+     "exit": 120,
+     "targets": [
+      [
+       202.0499,
+       21.3648
+      ],
+      [
+       202.0511,
+       21.3661
+      ],
+      [
+       202.0499,
+       21.3648
+      ]
+     ],
+     "hit_cue": "decks"
+    }
+   ],
+   "cues": [
+    {
+     "type": "note",
+     "at": "shallow",
+     "text": "a shallow harbor",
+     "coordinates": [
+      202.03,
+      21.352
+     ],
+     "offset": [
+      -170,
+      -120
+     ],
+     "until": "Japanese"
+    },
+    {
+     "type": "tag",
+     "at": "Pearl Harbor",
+     "name": "Battleship Row",
+     "coordinates": [
+      202.0485,
+      21.3632
+     ],
+     "color": "red",
+     "side": "left",
+     "until": "adapted"
+    }
+   ]
+  },
+  {
+   "datetime": "1941-12-07T08:06",
+   "camera_bbox": [
+    202.022,
+    21.349,
+    202.072,
+    21.377
+   ],
+   "narration_text": "At Battleship Row, the USS Arizona suffered a catastrophic explosion. Its forward ammunition magazines detonated, destroying much of the ship and killing 1,177 members of its crew.",
+   "mood": "battle",
+   "hide_losses": true,
+   "factions": [],
+   "corps": [],
+   "vectors": [],
+   "markers": [],
+   "climax": true,
+   "beat_id": 21,
+   "tts_input": "At Battleship Row, the USS Arizona suffered a catastrophic explosion. Its forward ammunition magazines detonated, destroying much of the ship and killing 1,177 members of its crew.",
+   "duration_sec": 14.77,
+   "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_021.mp3",
+   "tilt": 0.4,
+   "icons": [
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0452,
+      21.36
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0476,
+      21.3624
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "list",
+     "fate_at": -30
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0489,
+      21.3638
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "list",
+     "fate_at": -30
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "explode",
+     "fate_cue": "explosion",
+     "fire": false
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0511,
+      21.3661
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    }
+   ],
+   "flights": [
+    {
+     "type": "plane",
+     "count": 3,
+     "formation": "vee",
+     "from": [
+      202.06481,
+      21.37389
+     ],
+     "to": [
+      202.05507,
+      21.36922
+     ],
+     "fly_sec": 2.2,
+     "faction": "tertiary",
+     "attack": "dive",
+     "peel_gap": 0.8,
+     "exit": 120,
+     "targets": [
+      [
+       202.0499,
+       21.3648
+      ],
+      [
+       202.0511,
+       21.3661
+      ],
+      [
+       202.0452,
+       21.36
+      ]
+     ],
+     "hit_cue": "suffered"
+    }
+   ],
+   "fires": [
+    {
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "size": 1.5,
+     "wind": 315,
+     "persist": true,
+     "smoke": "black",
+     "cue": "explosion"
+    }
+   ],
+   "flak": [
+    {
+     "coordinates": [
+      202.04672,
+      21.36585
+     ],
+     "radius": 160,
+     "rate": 4,
+     "cue": "Battleship Row",
+     "from": [
+      [
+       202.0452,
+       21.36
+      ],
+      [
+       202.0511,
+       21.3661
+      ]
+     ]
+    }
+   ],
+   "cues": [
+    {
+     "type": "tag",
+     "at": "Arizona",
+     "name": "USS Arizona",
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "color": "red",
+     "side": "left"
+    },
+    {
+     "type": "number",
+     "at": "1,177",
+     "count_to": 1177,
+     "count_sec": 1.3,
+     "fmt": "{:,.0f}",
+     "sub": "of her crew killed",
+     "pos": [
+      0.76,
+      0.24
+     ]
+    }
+   ]
+  },
+  {
+   "datetime": "1941-12-07T08:10",
+   "camera_bbox": [
+    202.022,
+    21.349,
+    202.072,
+    21.377
+   ],
+   "narration_text": "The USS Oklahoma capsized. Its overturned hull trapped sailors inside. A total of 429 sailors and Marines died.",
+   "mood": "battle",
+   "hide_losses": true,
+   "factions": [],
+   "corps": [],
+   "vectors": [],
+   "markers": [],
+   "hide_time": true,
+   "beat_id": 22,
+   "tts_input": "The USS Oklahoma capsized. Its overturned hull trapped sailors inside. A total of 429 sailors and Marines died.",
+   "duration_sec": 10.51,
+   "vo_file": "projects/pearl_harbor_1941/audio/vo/beat_022.mp3",
+   "tilt": 0.4,
+   "icons": [
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0452,
+      21.36
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0476,
+      21.3624
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "capsize",
+     "from_list": true,
+     "fate_cue": "capsized"
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0489,
+      21.3638
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "list",
+     "fate_at": -30
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0499,
+      21.3648
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85,
+     "fate": "explode",
+     "fate_at": -30,
+     "fire": false
+    },
+    {
+     "type": "warship",
+     "coordinates": [
+      202.0511,
+      21.3661
+     ],
+     "heading": 228,
+     "faction": "primary",
+     "scale": 0.85
+    }
+   ],
+   "cues": [
+    {
+     "type": "tag",
+     "at": "Oklahoma",
+     "name": "USS Oklahoma",
+     "coordinates": [
+      202.0476,
+      21.3624
+     ],
+     "color": "red",
+     "side": "down"
+    },
+    {
+     "type": "note",
+     "at": "trapped",
+     "text": "sailors trapped inside",
+     "coordinates": [
+      202.0476,
+      21.3624
+     ],
+     "offset": [
+      -260,
+      -150
+     ],
+     "until": "total"
+    },
+    {
+     "type": "number",
+     "at": "429",
+     "count_to": 429,
+     "count_sec": 1.0,
+     "fmt": "{:,.0f}",
+     "sub": "sailors and Marines killed",
+     "pos": [
+      0.76,
+      0.24
+     ]
+    }
+   ]
+  }
+ ]
+}
