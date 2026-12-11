@@ -1,0 +1,34 @@
+# Directions ledger: everything the owner has directed, in one place
+
+Read this at the start of every film, and check it at every gate of `brand/PRODUCTION_WORKFLOW.md`. Each line has
+how it is enforced and how it is checked. When the owner gives a new direction, add it here in the same session,
+with the date and the owner's words. Never delete a line; mark it "replaced by" if the owner changes it.
+
+| # | Date | Direction (owner's words where recorded) | Enforced by | Checked at |
+|---|---|---|---|---|
+| 1 | 11 Dec 2026 | "Your generated seems like AI slop": follow the five-gate workflow, nothing built without the owner's yes | `brand/PRODUCTION_WORKFLOW.md` | Every gate |
+| 2 | 11 Dec 2026 | "You has changes voiceover": the owner's voice is never changed or replaced | Voice lock (workflow section 1); originals in `audio/import_orig/` | Gate 2 list, Gate 4 voice audit |
+| 3 | 11 Dec 2026 | "Same template for each video": each film gets its own structure, opening and ending | Treatment + sameness check | Gate 1 |
+| 4 | 11 Dec 2026 | "Same boring piano background music": a score per film | Workflow section 2 | Gate 1 brief, Gate 3 sample, Gate 4 music audit |
+| 5 | 11 Dec 2026 | "Flat animation": every scene moves, with sourced motion | Workflow section 3 | Gate 3 motion plan, Gate 4 motion audit |
+| 6 | 11 Dec 2026 | "Forgetting which I directed earlier": this ledger, checked at every gate | This file | Every gate |
+| 7 | Pearl Harbor script | "Do not animate reconstructed attack routes or tactical movements" (applies when the owner's script says so) | Story choice | Gate 1, Gate 3 |
+| 8 | 7 Dec 2026 | "The intro and extro looks like template": openings and endings drawn from the film's own story | `engine/signature.py` + treatment | Gate 1, Gate 3 |
+| 9 | 6 Dec 2026 | "Background music should be dynamic. Should not have a sound break" | Score runs continuously and changes with the story | Gate 4 music audit |
+| 10 | 6 Dec 2026 | Record every approved style in `brand/ANIMATION_STYLE.md`; pick the best-fit style per film | Treatment lists the techniques | Gate 1, Gate 5 |
+| 11 | 6 Dec 2026 | Highlight the area the story points at (gold draw-on), limits from the sources | `highlight` beats | Gate 3 |
+| 12 | 5 Dec 2026 | "Army's colour too white": figures in solid army colour, thin dark outline | Engine default | Gate 3 frames |
+| 13 | 1 Dec 2026 | Phone first: every scene readable at 640x360 and 390x219 | `previews/phone_check.png` | Gate 3, Gate 4 |
+| 14 | 1 Dec 2026 | Locate sequence whenever the film points to a place | `locate` beats | Gate 3 |
+| 15 | 1 Dec 2026 | War symbols animated in real seconds, never "like a still image" | `engine/war_icons.py` | Gate 3, Gate 4 motion audit |
+| 16 | 1 Dec 2026 | Country highlight in every film, 2-5 times; **no flags**, border and tint only | `highlight` beats | Gate 3 |
+| 17 | 30 Nov 2026 | Narrator voice: Charon (AI Studio, gemini-3.8-flash-tts), the same narrator on every film | Voice lock | Gate 2 |
+| 18 | 29 Nov 2026 | Real people in thumbnails only as licensed photos, cut out, never covering the map | `research/thumbnail_*.py` overlap measure | Gate 5 |
+| 19 | Nov 2026 | Title trio (or thumbnail test), the owner's title and thumbnail prompts applied literally; no AI images | Title audit | Gate 5 |
+| 20 | Nov 2026 | The owner's own voiceover is checked word by word; only differing scenes are re-recorded, **by the owner** | Gate 2 list | Gate 2 |
+| 21 | Nov 2026 | Three vertical Shorts per film (hook, moment, loop), each linking the film; every line in the owner's voice | Shorts script | Gate 5 |
+| 22 | 16 Nov 2026 | Sound: "punchy" trailer-style mix (A/B test) | `meta.sound_style` | Gate 3 sample |
+| 23 | Nov 2026 | Phone-readable type scale; never enlarge text blindly | `CLAUDE.md` type scale | Gate 3 |
+| 24 | Standing | Satellite map with dark-glass HUD; no mascots, props, cartoon faces or AI images | Engine | Gate 3 |
+| 25 | Standing | PC has 7.6 GB: never build during another heavy render; never stop the owner's renders | Ask first | Before any build |
+| 26 | Standing | Every number sourced; ranges where sources disagree; estimates say "about" | Lock 1-2 | Gate 1, Gate 4 |

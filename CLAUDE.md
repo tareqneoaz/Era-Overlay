@@ -1,5 +1,11 @@
 # Era Overlay (@EraOverlay) — Cartographic & Editorial System Constitution
 
+> **Read first (owner rule, 11 Dec 2026):** every film follows `brand/PRODUCTION_WORKFLOW.md`: five gates
+> (treatment, script and voice, look/sound/motion samples, rough cut, packaging), and nothing goes to the next gate
+> without the owner's yes. Check `brand/DIRECTIONS.md` (every owner direction, with how it is checked) at every
+> gate. The owner's voice files are never changed or replaced, and no narration is generated unless the owner asked
+> for that line. Where anything below says to build first and show afterwards, the workflow wins.
+
 ## 1. Brand Identity & Core Philosophy
 - **Channel Name:** Era Overlay (`@EraOverlay`)
 - **Tagline:** "History mapped on its real clock, layer by layer."
