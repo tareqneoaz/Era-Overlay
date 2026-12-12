@@ -581,8 +581,15 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             text = c["text"]
             n = int(round(len(text) * _ramp(t, 0.0, 0.05 * len(text) ** 0.5 + 0.45)))
             if n > 0:
-                hud.text(tx, ty, text[:n], fontsize=_pt(float(c.get("size", 44)) * S), style="italic", color=to_rgba(INK, a), ha="center",
-                         va="center", zorder=10, path_effects=SHADOW)
+                nt = hud.text(tx, ty, text[:n], fontsize=_pt(float(c.get("size", 44)) * S), style="italic",
+                              color=to_rgba(INK, a), ha="center", va="center", zorder=10, path_effects=SHADOW)
+                if vertical:                               # the whole note inside the narrow frame, arrow from it
+                    full = hud.text(tx, ty, text, fontsize=nt.get_fontsize(), style="italic", ha="center", va="center",
+                                    alpha=0.0)
+                    _keep_in(hud, full)
+                    tx = full.get_position()[0]
+                    nt.set_x(tx)
+                    full.remove()
             if c.get("arrow", True) and c.get("coordinates"):
                 u = _smooth((t - 0.35) / 0.6)
                 if u > 0.01:
@@ -608,10 +615,11 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                 text = c.get("fmt", "{:,.0f}").format(v)
             else:
                 text = c["text"]
-            hud.text(fx * FW, fy * FH, text, fontsize=_pt(118 * S) * (0.85 + 0.15 * k), color=to_rgba("#FFFFFF", a),
-                     ha="center", va="bottom", fontweight="bold", family=_SANS[0], zorder=11,
-                     path_effects=[pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.6),
-                                   pe.withStroke(linewidth=7, foreground=to_rgba("#06090C", 0.6 * a))])
+            _fit_width(hud, hud.text(fx * FW, fy * FH, text, fontsize=_pt(118 * S) * (0.85 + 0.15 * k),
+                                     color=to_rgba("#FFFFFF", a), ha="center", va="bottom", fontweight="bold",
+                                     family=_SANS[0], zorder=11,
+                                     path_effects=[pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.6),
+                                                   pe.withStroke(linewidth=7, foreground=to_rgba("#06090C", 0.6 * a))]), 0.9)
             if c.get("sub"):
                 hud.text(fx * FW, fy * FH - 14 * S, c["sub"], fontsize=_pt(38 * S), color=to_rgba(INK, a * _ramp(t, 0.25, 0.6)),
                          ha="center", va="top", family=_SANS[0], zorder=11, path_effects=SHADOW)

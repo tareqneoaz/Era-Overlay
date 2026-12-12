@@ -60,7 +60,7 @@ FOCUS = {
 CUE_FOCUS = {
     (0, 0): (980, 540, 1000),   # "Aircraft": the island and its airfields
     (5, 0): (900, 560, 1100),   # "United": the region, Japan to the Dutch East Indies
-    (31, 1): (1450, 520, 1050),  # "Saratoga" (second time): the camera crosses to San Diego
+    (31, 1): (1600, 500, 1050),  # "Saratoga" (second time): the camera crosses to San Diego
 }
 
 
