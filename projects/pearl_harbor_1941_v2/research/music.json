@@ -107,12 +107,20 @@
     30
    ],
    "styles": [
-    "a solo cello, slow and mournful",
-    "soft low string pad under it"
+    "a solo cello playing one long, unbroken, mournful line from the first second to the last",
+    "a sustained low string pad that never stops, under the cello from the first second to the last",
+    "grave and respectful",
+    "slow",
+    "continuous to the very end, never thinning out"
    ],
    "avoid": [
     "percussion",
-    "brass"
+    "brass",
+    "a quiet or sparse opening",
+    "silence",
+    "rests or gaps between phrases",
+    "fading out",
+    "pauses or breaks"
    ]
   },
   {
@@ -871,7 +879,266 @@
      }
     }
    ],
-   "source": "ElevenLabs Music (music_v1), paid plan"
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "approved by the owner with segment 3, 12 Dec 2026 (take 3)"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_4",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_4.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_4_part1.mp3",
+     "song_id": "EGSfqLaeLaAHAZlfQQf3",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "4 The attack (end)",
+        "positive_local_styles": [
+         "full orchestral percussion and low brass",
+         "the pizzicato ostinato at double pace",
+         "urgent and violent but controlled",
+         "a short dip to low strings in the middle, then the full weight returns",
+         "falls away in the last fifteen seconds"
+        ],
+        "negative_local_styles": [
+         "heroic fanfare"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "5 The losses",
+        "positive_local_styles": [
+         "a solo cello playing one long, unbroken, mournful line from the first second to the last",
+         "a soft sustained low string pad under the cello the whole time",
+         "grave and respectful",
+         "slow",
+         "continuous to the very end, never thinning out"
+        ],
+        "negative_local_styles": [
+         "percussion",
+         "brass",
+         "a quiet or sparse opening",
+         "silence",
+         "rests or gaps between phrases",
+         "fading out",
+         "pauses or breaks"
+        ],
+        "duration_ms": 72900,
+        "lines": []
+       },
+       {
+        "section_name": "6 What survived (start)",
+        "positive_local_styles": [
+         "strings lift from D minor to F major",
+         "quiet hope",
+         "warm violas and cellos",
+         "gentle forward motion"
+        ],
+        "negative_local_styles": [
+         "triumphant brass"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "rejected by Claude: drops to -30 to -41 dB from 37 to 60 s (near silence under the voice); moved to rejected/sample_4_take1.mp3"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_4",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_4.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_4_part1.mp3",
+     "song_id": "fwKt5RJZRUSbGo0HdKIY",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "4 The attack (end)",
+        "positive_local_styles": [
+         "full orchestral percussion and low brass",
+         "the pizzicato ostinato at double pace",
+         "urgent and violent but controlled",
+         "a short dip to low strings in the middle, then the full weight returns",
+         "falls away in the last fifteen seconds"
+        ],
+        "negative_local_styles": [
+         "heroic fanfare"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "5 The losses",
+        "positive_local_styles": [
+         "a solo cello playing one long, unbroken, mournful line from the first second to the last",
+         "a soft sustained low string pad under the cello the whole time",
+         "grave and respectful",
+         "slow",
+         "continuous to the very end, never thinning out"
+        ],
+        "negative_local_styles": [
+         "percussion",
+         "brass",
+         "a quiet or sparse opening",
+         "silence",
+         "rests or gaps between phrases",
+         "fading out",
+         "pauses or breaks"
+        ],
+        "duration_ms": 72900,
+        "lines": []
+       },
+       {
+        "section_name": "6 What survived (start)",
+        "positive_local_styles": [
+         "strings lift from D minor to F major",
+         "quiet hope",
+         "warm violas and cellos",
+         "gentle forward motion"
+        ],
+        "negative_local_styles": [
+         "triumphant brass"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "set aside by Claude: a full silence at 27-29 s (-58 to -76 dB); kept in rejected/sample_4_take2.mp3 as a fallback (the gap could be cut out, as in the pilot)"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_4",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_4.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_4_part1.mp3",
+     "song_id": "QTmq7cBWFPZIRGQ41nVD",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "4 The attack (end)",
+        "positive_local_styles": [
+         "full orchestral percussion and low brass",
+         "the pizzicato ostinato at double pace",
+         "urgent and violent but controlled",
+         "a short dip to low strings in the middle, then the full weight returns",
+         "falls away in the last fifteen seconds"
+        ],
+        "negative_local_styles": [
+         "heroic fanfare"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "5 The losses",
+        "positive_local_styles": [
+         "a solo cello playing one long, unbroken, mournful line from the first second to the last",
+         "a sustained low string pad that never stops, under the cello from the first second to the last",
+         "grave and respectful",
+         "slow",
+         "continuous to the very end, never thinning out"
+        ],
+        "negative_local_styles": [
+         "percussion",
+         "brass",
+         "a quiet or sparse opening",
+         "silence",
+         "rests or gaps between phrases",
+         "fading out",
+         "pauses or breaks"
+        ],
+        "duration_ms": 72900,
+        "lines": []
+       },
+       {
+        "section_name": "6 What survived (start)",
+        "positive_local_styles": [
+         "strings lift from D minor to F major",
+         "quiet hope",
+         "warm violas and cellos",
+         "gentle forward motion"
+        ],
+        "negative_local_styles": [
+         "triumphant brass"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "passed Claude's check (quietest second -35.5 dB at 46 s, a soft cello passage; no silence); used for the segment 5 preview"
   }
  ],
  "approved": {

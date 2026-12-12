@@ -49,11 +49,14 @@ SHAPES = {
     "landing_craft": [np.array([(0.50, 0.20), (-0.50, 0.17), (-0.50, -0.17), (0.50, -0.20)]),
                       np.array([(0.36, 0.20), (0.50, 0.20), (0.50, -0.20), (0.36, -0.20)])],
     "shell": [_mirror([(0.50, 0), (0.05, 0.20), (-0.50, 0.12)])],
+    # Pearl Harbor (Dec 2026): a two-man midget submarine, cigar hull with a small conning tower
+    "midget_sub": [_mirror([(0.50, 0), (0.42, 0.09), (-0.36, 0.10), (-0.46, 0.06), (-0.50, 0.02)]),
+                   np.array([(0.00, 0.045), (0.14, 0.045), (0.14, -0.045), (0.00, -0.045)])],
 }
 # Phone-first sizes (owner rule, 1 Dec 2026): a 1080p frame shows at about a third of its size on a phone, so
 # every symbol is at least ~18 px there
 SIZE_PX = {"missile": 56, "drone": 50, "jet": 62, "warship": 74, "tanker": 80, "tank": 52,
-           "plane": 66, "glider": 62, "landing_craft": 42, "shell": 20}
+           "plane": 66, "glider": 62, "landing_craft": 42, "shell": 20, "midget_sub": 50}
 FLYING = {"missile", "drone", "jet", "plane", "glider", "shell"}
 BOATS = {"landing_craft"}                 # time-animated like the flyers, but with a wake instead of a contrail
 AIRCRAFT = {"jet", "plane", "glider"}     # carry on past the target and fade
@@ -72,7 +75,7 @@ def draw_icon(ax, kind, px, py, heading_rad, color, palette, alpha=1.0, scale=1.
     for k, part in enumerate(SHAPES[kind]):
         pts = (part * L) @ rot.T + (px, py)
         detail = k > 0
-        face = edge if (detail and kind in ("tanker", "warship")) else color
+        face = edge if (detail and kind in ("tanker", "warship", "midget_sub")) else color
         ax.add_patch(Polygon(inv.transform(pts), closed=True, facecolor=face, edgecolor=edge,
                              linewidth=0.8 if detail else 1.3, alpha=0.95 * alpha, joinstyle="round", zorder=zorder + 0.01 * k))
     if kind == "tank":   # turret

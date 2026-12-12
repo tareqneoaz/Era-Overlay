@@ -4,8 +4,9 @@ Built segment by segment through the workflow's gates (brand/PRODUCTION_WORKFLOW
   * approved: treatment (TREATMENT.md), three-column script (script_av.md), the owner's recording, music sample
   * designed here: segment 4, the attack (Gate 3b pilot, scenes 18-26; approved 12 Dec 2026) and segment 1, the
     shock (the opening line, hook.wav, as scene 0, then scenes 1-2; Gate 3c)
-  * segment 2, Japan's gamble (beats 3-11; Gate 3c): flat map, cool slate grade
-  * segments 3 and 5-8: timing only for now (the narration, date, camera and mood of the first film's scenes,
+  * segment 2, Japan's gamble (beats 3-11; Gate 3c): flat map, cool slate grade (approved 12 Dec 2026)
+  * segment 3, the warnings (beats 12-17; approved 12 Dec 2026); segment 5, the losses (beats 27-30; Gate 3c)
+  * segments 6-8: timing only for now (the narration, date, camera and mood of the first film's scenes,
     with no pictures); each is designed from script_av.md at Gate 3c and replaces its placeholder here.
 
 Facts and coordinates: research/FACTS.md (the first film's research, the same script). Narration text: the first
@@ -56,7 +57,8 @@ meta.update({
         "shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are "
         "illustrative. In the warnings scenes the signal line, the radar sweep and its returns, the parked aircraft at "
         "Wheeler Field and the B-17s' path are illustrative (the sources give the radar contact's distance and the "
-        "parking for fear of sabotage, not the picture). Satellite imagery shows the modern "
+        "parking for fear of sabotage, not the picture). The midget submarines' positions off the harbor mouth "
+        "are approximate; each aircraft symbol in the losses stands for 10 aircraft. Satellite imagery shows the modern "
         "landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows "
         "Hawaii time."),
 })
@@ -577,6 +579,63 @@ segment3 = [
           cues=[{"type": "dim", "at": "not prepared", "level": 0.82}]),
 ]
 
+# ------------------------------------------------------------------ segment 5: The losses (Gate 3c)
+# the harbor in the dark under its smoke; the numbers, the aircraft pictograms, the ship ledger, then Japan's side
+LOSS_GRADE = {"warm": 0.5, "dark": 0.55}
+MOUTH = [201.95, 21.25, 202.11, 21.35]                 # the harbor entrance and the sea south of it
+SHIPYARD = [202.025, 21.338, 202.075, 21.372]          # the Navy Yard's dry docks and the tank farms
+TANKS = [202.0580, 21.3560]                            # tank farms, approx. (FACTS section 6)
+# the five midget submarines lost (positions approx., illustrative: off the harbor mouth)
+MIDGETS = [[201.995, 21.285], [202.012, 21.274], [202.030, 21.283], [202.048, 21.272], [202.066, 21.284]]
+LEDGER = ["Arizona", "Oklahoma", "California", "West Virginia", "Nevada", "Pennsylvania", "Maryland", "Tennessee"]
+LOSSES = dict(tilt=0.3, grade=LOSS_GRADE)
+
+segment5 = [
+    # 27 · the harbor darkens under its smoke; 2,403 lands, then 1,178 beside it
+    scene(26, camera_bbox=CITY, **LOSSES,
+          cues=[{"type": "number", "at": "2,403", "count_to": 2403, "count_sec": 1.4, "fmt": "{:,.0f}",
+                 "sub": "killed, including 68 civilians", "pos": [0.32, 0.56]},
+                {"type": "number", "at": "1,178", "count_to": 1178, "count_sec": 1.2, "fmt": "{:,.0f}",
+                 "sub": "wounded", "pos": [0.72, 0.56]}]),
+    # 28 · aircraft as pictograms (1 symbol = 10), then the ship ledger: four go under, Nevada beached, three amber
+    scene(27, camera_bbox=CITY, **LOSSES,
+          cues=[{"type": "planes", "at": "188", "n": 19, "color": "red", "cols": 7, "pos": [0.27, 0.64], "scale": 0.85, "gap": 66,
+                 "label": "188 destroyed", "until": "Four"},
+                {"type": "planes", "at": "159", "n": 16, "color": "#E8A33A", "cols": 7, "pos": [0.73, 0.64], "scale": 0.85, "gap": 66,
+                 "label": "159 damaged", "until": "Four"},
+                {"type": "note", "at": "188", "text": "1 symbol = 10 aircraft", "pos": [0.5, 0.86], "size": 32,
+                 "arrow": False, "until": "Four"},
+                {"type": "ledger", "at": "battleships", "names": LEDGER, "y": 0.30,
+                 "fates": [{"at": "sank", "ships": [0, 1, 2, 3], "fate": "sink"},
+                           {"at": "Nevada", "ships": [4], "fate": "beach"},
+                           {"at": "three", "ships": [5, 6, 7], "fate": "damaged"}]}]),
+    # 29 · Japan's side: 64 killed, Sakamaki captured, 29 aircraft, five midget submarines sink off the harbor mouth
+    scene(28, camera_bbox=MOUTH, **LOSSES,
+          icons=[{"type": "midget_sub", "name": f"midget {k + 1}", "faction": JP, "scale": 1.35, "heading": 20 + 25 * k,
+                  "coordinates": xy, "appear_cue": "midget-submarine", "fate": "sink", "fate_cue": "five"}
+                 for k, xy in enumerate(MIDGETS)],
+          cues=[{"type": "number", "at": "Sixty-four", "count_to": 64, "count_sec": 0.9, "fmt": "{:,.0f}",
+                 "sub": "killed: 55 airmen + 9 submariners", "pos": [0.5, 0.60], "until": "One"},
+                {"type": "note", "at": "Sakamaki", "text": "Ensign Kazuo Sakamaki: captured", "pos": [0.5, 0.66],
+                 "arrow": False, "until": 15.8},
+                {"type": "number", "at": "29", "count_to": 29, "count_sec": 0.7, "fmt": "{:,.0f}",
+                 "sub": "Japanese aircraft lost", "pos": [0.5, 0.60]}]),
+    # 30 · the two ledgers side by side; they fade on "figures alone"; the dry docks and tank farms light up untouched
+    scene(29, camera_bbox=CITY, tilt=0.3, grade={"warm": 0.45, "dark": 0.72},
+          camera_cues=[{"at": "Important", "bbox": SHIPYARD, "sec": 2.2}],
+          cues=[{"type": "compare", "at": "balance", "until": "figures",
+                 "heads": [{"text": "United States", "color": "blue"}, {"text": "Japan", "color": "red"}],
+                 "rows": [["killed", "2,403", "64"], ["aircraft lost", "188", "29"],
+                          ["battleships sunk", "4", "—"], ["midget submarines lost", "—", "5"]],
+                 "pos": [0.5, 0.56]},
+                {"type": "ring", "at": "facilities", "coordinates": NAVY_YARD, "r": 70, "color": "gold"},
+                {"type": "tag", "at": "facilities", "name": "Dry docks", "coordinates": NAVY_YARD, "color": "gold",
+                 "side": "left"},
+                {"type": "ring", "at": "available", "coordinates": TANKS, "r": 70, "color": "gold"},
+                {"type": "tag", "at": "available", "name": "Fuel tank farms", "coordinates": TANKS, "color": "gold",
+                 "side": "right"}]),
+]
+
 beats = [hook_beat]
 for i in range(len(v1["beats"])):
     if SEG_OF[i] == 4:
@@ -587,6 +646,8 @@ for i in range(len(v1["beats"])):
         beats.append(segment2[i - 2])
     elif SEG_OF[i] == 3:
         beats.append(segment3[i - 11])
+    elif SEG_OF[i] == 5:
+        beats.append(segment5[i - 26])
     else:
         beats.append(placeholder(i, SEG_OF[i]))
 

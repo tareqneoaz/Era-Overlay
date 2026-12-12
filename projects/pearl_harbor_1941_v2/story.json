@@ -132,7 +132,7 @@
       "Sakamaki": "Sah-kah-mah-kee",
       "Yamamoto": "Yah-mah-moh-toh"
     },
-    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. The strike force's crossing from Hitokappu Bay is shown by moving carrier symbols (illustrative: the sources give its general course, not a track), and the oil gauge shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are illustrative. In the warnings scenes the signal line, the radar sweep and its returns, the parked aircraft at Wheeler Field and the B-17s' path are illustrative (the sources give the radar contact's distance and the parking for fear of sabotage, not the picture). Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time.",
+    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. The strike force's crossing from Hitokappu Bay is shown by moving carrier symbols (illustrative: the sources give its general course, not a track), and the oil gauge shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are illustrative. In the warnings scenes the signal line, the radar sweep and its returns, the parked aircraft at Wheeler Field and the B-17s' path are illustrative (the sources give the radar contact's distance and the parking for fear of sabotage, not the picture). The midget submarines' positions off the harbor mouth are approximate; each aircraft symbol in the losses stands for 10 aircraft. Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time.",
     "sentinel_prefer": true,
     "open_in_motion": {
       "zoom": 1.08
@@ -5123,16 +5123,47 @@
     {
       "datetime": "1941-12-07T12:00",
       "camera_bbox": [
-        201.66,
-        21.2,
-        202.42,
-        21.76
+        201.985,
+        21.272,
+        202.185,
+        21.384
       ],
       "narration_text": "The American death toll reached 2,403, a count that includes 68 civilians. Another 1,178 people were wounded.",
       "mood": "calm",
       "hide_time": true,
       "beat_id": 27,
-      "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
+      "tilt": 0.3,
+      "grade": {
+        "warm": 0.5,
+        "dark": 0.55
+      },
+      "cues": [
+        {
+          "type": "number",
+          "at": "2,403",
+          "count_to": 2403,
+          "count_sec": 1.4,
+          "fmt": "{:,.0f}",
+          "sub": "killed, including 68 civilians",
+          "pos": [
+            0.32,
+            0.56
+          ]
+        },
+        {
+          "type": "number",
+          "at": "1,178",
+          "count_to": 1178,
+          "count_sec": 1.2,
+          "fmt": "{:,.0f}",
+          "sub": "wounded",
+          "pos": [
+            0.72,
+            0.56
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 12.58,
       "tts_input": "The American death toll reached 2,403, a count that includes 68 civilians. Another 1,178 people were wounded.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_027.mp3"
@@ -5140,16 +5171,108 @@
     {
       "datetime": "1941-12-07T12:01",
       "camera_bbox": [
-        201.66,
-        21.2,
-        202.42,
-        21.76
+        201.985,
+        21.272,
+        202.185,
+        21.384
       ],
       "narration_text": "The United States lost 188 aircraft, with another 159 damaged. Four battleships sank. A fifth, Nevada, was beached and settled in shallow water, and three more were damaged. Other vessels and military installations were also hit.",
       "mood": "calm",
       "hide_time": true,
       "beat_id": 28,
-      "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
+      "tilt": 0.3,
+      "grade": {
+        "warm": 0.5,
+        "dark": 0.55
+      },
+      "cues": [
+        {
+          "type": "planes",
+          "at": "188",
+          "n": 19,
+          "color": "red",
+          "cols": 7,
+          "pos": [
+            0.27,
+            0.64
+          ],
+          "scale": 0.85,
+          "gap": 66,
+          "label": "188 destroyed",
+          "until": "Four"
+        },
+        {
+          "type": "planes",
+          "at": "159",
+          "n": 16,
+          "color": "#E8A33A",
+          "cols": 7,
+          "pos": [
+            0.73,
+            0.64
+          ],
+          "scale": 0.85,
+          "gap": 66,
+          "label": "159 damaged",
+          "until": "Four"
+        },
+        {
+          "type": "note",
+          "at": "188",
+          "text": "1 symbol = 10 aircraft",
+          "pos": [
+            0.5,
+            0.86
+          ],
+          "size": 32,
+          "arrow": false,
+          "until": "Four"
+        },
+        {
+          "type": "ledger",
+          "at": "battleships",
+          "names": [
+            "Arizona",
+            "Oklahoma",
+            "California",
+            "West Virginia",
+            "Nevada",
+            "Pennsylvania",
+            "Maryland",
+            "Tennessee"
+          ],
+          "y": 0.3,
+          "fates": [
+            {
+              "at": "sank",
+              "ships": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fate": "sink"
+            },
+            {
+              "at": "Nevada",
+              "ships": [
+                4
+              ],
+              "fate": "beach"
+            },
+            {
+              "at": "three",
+              "ships": [
+                5,
+                6,
+                7
+              ],
+              "fate": "damaged"
+            }
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 19.58,
       "tts_input": "The United States lost 188 aircraft, with another 159 damaged. Four battleships sank. A fifth, Nevada, was beached and settled in shallow water, and three more were damaged. Other vessels and military installations were also hit.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_028.mp3"
@@ -5157,16 +5280,131 @@
     {
       "datetime": "1941-12-07T12:02",
       "camera_bbox": [
-        201.66,
-        21.2,
-        202.42,
-        21.76
+        201.95,
+        21.25,
+        202.11,
+        21.35
       ],
       "narration_text": "Japan's losses were much smaller, but they were not negligible. Sixty-four Japanese personnel were killed: 55 airmen and nine members of the midget-submarine crews. One submarine crewman, Ensign Kazuo Sakamaki, was captured. Japan lost 29 aircraft and all five midget submarines.",
       "mood": "calm",
       "hide_time": true,
       "beat_id": 29,
-      "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
+      "tilt": 0.3,
+      "grade": {
+        "warm": 0.5,
+        "dark": 0.55
+      },
+      "icons": [
+        {
+          "type": "midget_sub",
+          "name": "midget 1",
+          "faction": "tertiary",
+          "scale": 1.35,
+          "heading": 20,
+          "coordinates": [
+            201.995,
+            21.285
+          ],
+          "appear_cue": "midget-submarine",
+          "fate": "sink",
+          "fate_cue": "five"
+        },
+        {
+          "type": "midget_sub",
+          "name": "midget 2",
+          "faction": "tertiary",
+          "scale": 1.35,
+          "heading": 45,
+          "coordinates": [
+            202.012,
+            21.274
+          ],
+          "appear_cue": "midget-submarine",
+          "fate": "sink",
+          "fate_cue": "five"
+        },
+        {
+          "type": "midget_sub",
+          "name": "midget 3",
+          "faction": "tertiary",
+          "scale": 1.35,
+          "heading": 70,
+          "coordinates": [
+            202.03,
+            21.283
+          ],
+          "appear_cue": "midget-submarine",
+          "fate": "sink",
+          "fate_cue": "five"
+        },
+        {
+          "type": "midget_sub",
+          "name": "midget 4",
+          "faction": "tertiary",
+          "scale": 1.35,
+          "heading": 95,
+          "coordinates": [
+            202.048,
+            21.272
+          ],
+          "appear_cue": "midget-submarine",
+          "fate": "sink",
+          "fate_cue": "five"
+        },
+        {
+          "type": "midget_sub",
+          "name": "midget 5",
+          "faction": "tertiary",
+          "scale": 1.35,
+          "heading": 120,
+          "coordinates": [
+            202.066,
+            21.284
+          ],
+          "appear_cue": "midget-submarine",
+          "fate": "sink",
+          "fate_cue": "five"
+        }
+      ],
+      "cues": [
+        {
+          "type": "number",
+          "at": "Sixty-four",
+          "count_to": 64,
+          "count_sec": 0.9,
+          "fmt": "{:,.0f}",
+          "sub": "killed: 55 airmen + 9 submariners",
+          "pos": [
+            0.5,
+            0.6
+          ],
+          "until": "One"
+        },
+        {
+          "type": "note",
+          "at": "Sakamaki",
+          "text": "Ensign Kazuo Sakamaki: captured",
+          "pos": [
+            0.5,
+            0.66
+          ],
+          "arrow": false,
+          "until": 15.8
+        },
+        {
+          "type": "number",
+          "at": "29",
+          "count_to": 29,
+          "count_sec": 0.7,
+          "fmt": "{:,.0f}",
+          "sub": "Japanese aircraft lost",
+          "pos": [
+            0.5,
+            0.6
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 21.69,
       "tts_input": "Japan's losses were much smaller, but they were not negligible. Sixty-four Japanese personnel were killed: 55 airmen and nine members of the midget-submarine crews. One submarine crewman, Ensign Kazuo Sah-kah-mah-kee, was captured. Japan lost 29 aircraft and all five midget submarines.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_029.mp3"
@@ -5174,16 +5412,118 @@
     {
       "datetime": "1941-12-07T12:03",
       "camera_bbox": [
-        201.66,
-        21.2,
-        202.42,
-        21.76
+        201.985,
+        21.272,
+        202.185,
+        21.384
       ],
       "narration_text": "The immediate military balance was unmistakable. Japan had inflicted far greater losses on the United States. But the figures alone did not reveal the full strategic outcome. Important facilities remained available, and the American capacity to rebuild had not disappeared.",
       "mood": "calm",
       "hide_time": true,
       "beat_id": 30,
-      "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
+      "tilt": 0.3,
+      "grade": {
+        "warm": 0.45,
+        "dark": 0.72
+      },
+      "camera_cues": [
+        {
+          "at": "Important",
+          "bbox": [
+            202.025,
+            21.338,
+            202.075,
+            21.372
+          ],
+          "sec": 2.2
+        }
+      ],
+      "cues": [
+        {
+          "type": "compare",
+          "at": "balance",
+          "until": "figures",
+          "heads": [
+            {
+              "text": "United States",
+              "color": "blue"
+            },
+            {
+              "text": "Japan",
+              "color": "red"
+            }
+          ],
+          "rows": [
+            [
+              "killed",
+              "2,403",
+              "64"
+            ],
+            [
+              "aircraft lost",
+              "188",
+              "29"
+            ],
+            [
+              "battleships sunk",
+              "4",
+              "\u2014"
+            ],
+            [
+              "midget submarines lost",
+              "\u2014",
+              "5"
+            ]
+          ],
+          "pos": [
+            0.5,
+            0.56
+          ]
+        },
+        {
+          "type": "ring",
+          "at": "facilities",
+          "coordinates": [
+            202.045,
+            21.3505
+          ],
+          "r": 70,
+          "color": "gold"
+        },
+        {
+          "type": "tag",
+          "at": "facilities",
+          "name": "Dry docks",
+          "coordinates": [
+            202.045,
+            21.3505
+          ],
+          "color": "gold",
+          "side": "left"
+        },
+        {
+          "type": "ring",
+          "at": "available",
+          "coordinates": [
+            202.058,
+            21.356
+          ],
+          "r": 70,
+          "color": "gold"
+        },
+        {
+          "type": "tag",
+          "at": "available",
+          "name": "Fuel tank farms",
+          "coordinates": [
+            202.058,
+            21.356
+          ],
+          "color": "gold",
+          "side": "right"
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 19.05,
       "tts_input": "The immediate military balance was unmistakable. Japan had inflicted far greater losses on the United States. But the figures alone did not reveal the full strategic outcome. Important facilities remained available, and the American capacity to rebuild had not disappeared.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_030.mp3"

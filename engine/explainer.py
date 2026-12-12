@@ -39,6 +39,12 @@ Story format
       fade_up   {sec}                                           the film's first picture fades up from black
       gauge     {coordinates | pos, label, level: [from, to], dur, color}   a tank gauge that drains (oil reserves)
       window    {from: bbox, to: bbox, dur, color}              two brackets close in round an area (a narrowing window)
+      planes    {n, per, color, pos: [fx, fy], cols, label}     aircraft pictograms in a grid (1 symbol = `per`)
+      ledger    {names: [...], fates: [{at, ships: [i..], fate: sink|beach|damaged}], y, width}
+                                                                battleships in profile in a row along the bottom; on
+                                                                each fate's word they go under, beach or turn amber
+      compare   {heads: [{text, color}, {text, color}], rows: [[label, a, b], ...], pos: [fx, fy]}
+                                                                two ledgers side by side in a dark panel
       radar     {coordinates, reach: [lon, lat], sweep_sec, color}   a radar scope: range rings and a turning sweep
                                                                 with a fading trail, reaching just past `reach`
       blip      {coordinates, n, spread (px), grey: word}       a cluster of radar returns that pulse; on `grey`
@@ -228,6 +234,8 @@ def resolve(story, proj_dir):
                 w["_at"] = when(w.get("at", 0.0), "title word")
             if c.get("grey") is not None:
                 c["_grey"] = when(c["grey"], "grey")
+            for f in c.get("fates", []):
+                f["_at"] = when(f.get("at", 0.0), "ledger fate")
             if c.get("type") == "fade_up":
                 c["_at"] = 0.0                       # from the film's first frame, before the narration
         for v in b.get("vectors", []):
@@ -301,6 +309,7 @@ def apply_state(story, s, cur, prev, since, leave):
             out.append(dict(c, t=t, alpha=alpha))
             if c.get("_grey") is not None:
                 out[-1]["tg"] = 1e9 if held else since - c["_grey"]
+            out[-1]["since"] = 1e9 if held else since
     if prev is not cur:
         for c in prev.get("cues", []):
             if c.get("type") in ("dim", "flash"):
@@ -614,6 +623,28 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                 hud.plot([xe + d * arm * 0.6, xe, xe, xe + d * arm * 0.6], [y0, y0, y1, y1], color=col, linewidth=4.2,
                          solid_capstyle="round", solid_joinstyle="round", zorder=9,
                          path_effects=[pe.withStroke(linewidth=8, foreground=to_rgba("#000000", 0.4 * a))])
+        elif typ == "planes":
+            from engine.war_icons import draw_icon
+            fx, fy = c.get("pos", [0.5, 0.5])
+            n, cols = int(c["n"]), int(c.get("cols", 10))
+            gap = float(c.get("gap", 50)) * S
+            rows = (n + cols - 1) // cols
+            x0 = fx * FW - gap * (min(n, cols) - 1) / 2
+            y0 = fy * FH + gap * (rows - 1) / 2
+            col = _c(c.get("color"), "red")
+            for k_ in range(n):
+                k = _back((t - 0.035 * k_) / 0.3)
+                if k > 0.01:
+                    draw_icon(hud, "plane", x0 + gap * (k_ % cols), y0 - gap * (k_ // cols), math.pi / 2, col,
+                              {"figure_edge": "#FFFFFF"}, alpha=a, scale=float(c.get("scale", 0.62)) * S * k, zorder=10.5)
+            if c.get("label"):
+                hud.text(fx * FW, y0 - gap * rows + 4 * S, c["label"], fontsize=_pt(30 * S),
+                         color=to_rgba(INK, a * _ramp(t, 0.3, 0.6)), ha="center", va="top", fontweight="bold",
+                         family=_SANS[0], zorder=11, path_effects=SHADOW)
+        elif typ == "ledger":
+            _ledger(hud, c, t, a, FW, FH, S)
+        elif typ == "compare":
+            _compare(hud, c, t, a, FW, FH, S)
         elif typ == "fill" and c.get("label"):
             k = _back((t - 0.3) / 0.4)
             if k > 0.01:
@@ -641,6 +672,101 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             hud.add_patch(FancyBboxPatch((0, 0), FW, FH, boxstyle="square,pad=0",
                                          facecolor=to_rgba("#FFFDF6", 0.85 * (1 - _smooth(t / 0.45))), edgecolor="none",
                                          zorder=21))
+
+
+# a battleship in profile, length 1 along x, waterline at y = 0 (hull, superstructure, turrets, funnel, mast)
+_BB = [np.array([(-0.50, 0.07), (-0.47, -0.035), (0.43, -0.035), (0.52, 0.08), (0.30, 0.07)]),
+       np.array([(-0.13, 0.07), (0.11, 0.07), (0.11, 0.15), (-0.13, 0.15)]),
+       np.array([(-0.05, 0.15), (0.02, 0.15), (0.02, 0.28), (-0.05, 0.28)]),
+       np.array([(0.04, 0.12), (0.09, 0.12), (0.09, 0.21), (0.04, 0.21)]),
+       np.array([(0.17, 0.07), (0.31, 0.07), (0.29, 0.115), (0.19, 0.115)]),
+       np.array([(-0.33, 0.07), (-0.19, 0.07), (-0.21, 0.115), (-0.31, 0.115)])]
+
+
+def _ledger(hud, c, t, a, FW, FH, S):
+    """The ship ledger (Pearl Harbor segment 5): battleships in profile along the bottom; each fate on its word."""
+    from matplotlib.patches import Polygon, Rectangle
+    names = c["names"]
+    n = len(names)
+    wy = float(c.get("y", 0.24)) * FH                       # the waterline
+    span = float(c.get("width", 0.82)) * FW
+    step = span / n
+    L = min(step * 0.80, 190 * S)
+    x0 = FW / 2 - span / 2 + step / 2
+    since = float(c.get("since", 1e9))
+    clip = Rectangle((0, wy), FW, FH, transform=hud.transData)
+    band = _ramp(t, 0.0, 0.4)                                 # a soft dark band behind the row, for contrast
+    for j in range(6):
+        hh = (150 - 18 * j) * S
+        hud.add_patch(FancyBboxPatch((FW / 2 - span / 2 - 60 * S, wy - 0.42 * hh), span + 120 * S, hh,
+                                     boxstyle=f"round,pad=0,rounding_size={hh * 0.4}",
+                                     facecolor=to_rgba("#05080C", 0.12 * a * band), edgecolor="none", zorder=10.3))
+    hud.plot([FW / 2 - span / 2 - 20 * S, FW / 2 + span / 2 + 20 * S], [wy, wy], color=to_rgba("#9FCBE6", 0.55 * a),
+             linewidth=2.0, zorder=10.4)
+    for i, name in enumerate(names):
+        k = _back((t - 0.07 * i) / 0.35)
+        if k <= 0.01:
+            continue
+        fate, u = None, 0.0
+        for f in c.get("fates", []):
+            if i in f["ships"] and since >= f["_at"]:
+                fate, u = f["fate"], _smooth((since - f["_at"]) / float(f.get("sec", 1.6)))
+        cx = x0 + step * i
+        ang, dy, col = 0.0, 0.0, np.array(to_rgba(INK))
+        if fate == "sink":
+            ang, dy = math.radians(7.0) * u, -0.34 * L * u
+            col = col * (1 - 0.35 * u) + np.array(to_rgba("#6F7A86")) * 0.35 * u
+        elif fate == "beach":
+            ang, dy = math.radians(-6.0) * u, 0.03 * L * u
+        elif fate == "damaged":
+            col = col * (1 - u) + np.array(to_rgba("#E8A33A")) * u
+        rot = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
+        for j, part in enumerate(_BB):
+            pts = (part * L * k) @ rot.T + (cx, wy + dy)
+            poly = Polygon(pts, closed=True, facecolor=to_rgba(col[:3], a), edgecolor=to_rgba("#0A0F18", 0.9 * a),
+                           linewidth=1.4, zorder=10.5 + 0.01 * j)
+            hud.add_patch(poly)
+            poly.set_clip_path(clip)
+        if fate == "beach" and u > 0.05:                     # the shore she was put on
+            hud.plot([cx - 0.62 * L, cx + 0.62 * L], [wy - 0.06 * L, wy + 0.07 * L * u],
+                     color=to_rgba("#D9C9A8", a * u), linewidth=4.0, solid_capstyle="round", zorder=10.45)
+        if fate == "sink" and u > 0.05:                      # rings on the water where she went down
+            hud.add_patch(FancyBboxPatch((cx - 0.4 * L * u, wy - 3 * S), 0.8 * L * u, 6 * S,
+                                         boxstyle=f"round,pad=0,rounding_size={3 * S}",
+                                         facecolor=to_rgba("#CFE6F5", 0.35 * a * (1 - 0.6 * u)), edgecolor="none",
+                                         zorder=10.6))
+        hud.text(cx, wy - 18 * S, name, fontsize=_pt(22 * S), color=to_rgba(INK, a * _ramp(t, 0.4, 0.8)),
+                 ha="center", va="top", family=_SANS[0], zorder=11, path_effects=SHADOW)
+
+
+def _compare(hud, c, t, a, FW, FH, S):
+    """Two ledgers side by side: a dark panel with a column per side (label, then each side's figure)."""
+    fx, fy = c.get("pos", [0.5, 0.55])
+    rows = c["rows"]
+    rh, w = 66 * S, float(c.get("w", 1000)) * S
+    h = rh * (len(rows) + 1) + 30 * S
+    k = _back(t / 0.4)
+    x0, y1 = fx * FW - w / 2, fy * FH + h / 2
+    hud.add_patch(FancyBboxPatch((x0, y1 - h * k), w, h * k, boxstyle=f"round,pad=0,rounding_size={14 * S}",
+                                 facecolor=to_rgba("#0B1016", 0.78 * a), edgecolor=to_rgba(INK, 0.35 * a),
+                                 linewidth=1.4, zorder=10))
+    if k < 0.9:
+        return
+    cols = [x0 + w * 0.30, x0 + w * 0.62, x0 + w * 0.86]
+    y = y1 - 20 * S - rh / 2
+    for j, hd in enumerate(c["heads"]):
+        hud.text(cols[j + 1], y, hd["text"].upper(), fontsize=_pt(28 * S), color=to_rgba(_c(hd.get("color"), "white"), a),
+                 ha="center", va="center", fontweight="bold", family=_SANS[0], zorder=11)
+    for i, (label, va_, vb_) in enumerate(rows):
+        y -= rh
+        r = _ramp(t, 0.3 + 0.18 * i, 0.55 + 0.18 * i)
+        if r <= 0:
+            continue
+        hud.text(cols[0], y, label, fontsize=_pt(30 * S), color=to_rgba(INK, a * r), ha="center", va="center",
+                 family=_SANS[0], zorder=11)
+        for j, v in enumerate((va_, vb_)):
+            hud.text(cols[j + 1], y, v, fontsize=_pt(40 * S), color=to_rgba("#FFFFFF", a * r), ha="center",
+                     va="center", fontweight="bold", family=_SANS[0], zorder=11)
 
 
 def _title(hud, c, FW, FH, vertical=False):
@@ -813,11 +939,15 @@ def sound_events(beat):
             pan = max(-1.0, min(1.0, ((xy[0] - view[0]) / max(1e-6, view[2] - view[0])) * 2 - 1))
         cue = {"tag": "ui_pop", "ring": "ui_pop", "measure": "ui_pop", "note": "ui_pop", "ratio": "ui_pop",
                "number": "ui_hit", "flash": "ui_hit", "fill": "whoosh_1", "morph": "whoosh_2", "gauge": "ui_pop",
-               "window": "whoosh_2", "blip": "ui_pop"}.get(c["type"])
+               "window": "whoosh_2", "blip": "ui_pop", "planes": "ui_pop", "ledger": "ui_pop",
+               "compare": "whoosh_1"}.get(c["type"])
         if c["type"] == "measure" and c.get("style") == "morse":
             cue = "morse_radio"
         if cue:
             ev.append((cue, at, 0.55 if cue == "ui_pop" else 0.7, pan))
+        for f in c.get("fates", []):                     # the ledger: a soft sound as each ship's fate lands
+            if f.get("_at") is not None:
+                ev.append(({"sink": "whoosh_2", "beach": "whoosh_1"}.get(f["fate"], "ui_pop"), f["_at"], 0.4, 0.0))
     return ev
 
 
