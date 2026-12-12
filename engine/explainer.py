@@ -966,8 +966,9 @@ def _hero_and_chip(hud, story, beat, FW, FH, vertical):
                                  path_effects=[pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.6),
                                                pe.withStroke(linewidth=6, foreground=to_rgba("#06090C", 0.5 * hero))]),
                    0.9)
-        hud.text(hx, y - 10 * S, small, fontsize=_pt(28 * S), color=to_rgba("#F2C14E", hero), ha="center", va="top",
-                 zorder=12, family=_SANS[0], fontweight="bold", path_effects=SHADOW)
+        _fit_width(hud, hud.text(hx, y - 10 * S, small, fontsize=_pt(28 * S), color=to_rgba("#F2C14E", hero),
+                                 ha="center", va="top", zorder=12, family=_SANS[0], fontweight="bold",
+                                 path_effects=SHADOW), 0.92)
     chip_a = 1.0 - hero
     if chip_a > 0.01 and not vertical:
         hud.text(46 * S, FH - 52 * S, chip, fontsize=_pt(34 * S), color=to_rgba("#FFFFFF", chip_a), ha="left", va="center",
