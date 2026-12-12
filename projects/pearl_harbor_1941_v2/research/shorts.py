@@ -285,7 +285,7 @@ def build(name, story, story_v):
 
 def upload_text(results):
     lines = ["ERA OVERLAY (@EraOverlay) — SHORTS UPLOAD", "=" * 60, "",
-             "Drafts for the owner (workflow Gate 5). Each Short links to the full film with YouTube's",
+             "Approved by the owner, 12 Dec 2026 (workflow Gate 5). Each Short links to the full film with YouTube's",
              "\"Related video\" field.", ""]
     for name, (spec, total) in results.items():
         lines += [f"short_{name}.mp4  ({total:.0f} s)", f"  Title: {spec['title']}",

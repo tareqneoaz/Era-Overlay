@@ -278,7 +278,7 @@ or comes from real public-domain photographs.
   - **hook:** the cold open, into Omaha at H-hour, ending on a cliffhanger.
   - **moment:** Taylor's "two kinds of people", then the climb up the bluffs.
   - **loop:** the whole day in about 36 s, with eight new lines recorded in Charon via `research/gemini_tts.py loop`. The last line ("It all began the night before.") runs into the first, so it repeats without a seam.
-  - **Hybrid films (Pearl Harbor v2, 12 Dec 2026):** a living scene (aircraft, fires, ships' fates, word cues, the
+  - **Hybrid films (Pearl Harbor v2, approved by the owner 12 Dec 2026):** a living scene (aircraft, fires, ships' fates, word cues, the
     clean HUD) is drawn on every vertical frame to its end, never as one held picture (`engine/shorts.frame_jobs`,
     the same timing as the film's `beat_plan`). Word-timed camera moves get vertical views too (`vertical_story`
     `cue_focus` = `{(beat, k): (cx, cy, w)}`). Where two places of one scene do not fit a phone frame, the Short
