@@ -1,2025 +1,3265 @@
 {
- "meta": {
-  "title": "Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed",
-  "unit_scale": 1000,
-  "unit_legend": false,
-  "timeline_bar": false,
-  "fps": 60,
-  "master_bbox": [
-   96.0,
-   -12.0,
-   246.0,
-   52.0
-  ],
-  "map_style": "satellite",
-  "satellite_source": "nasa",
-  "satellite_grade": "ocean",
-  "base_mosaic": false,
-  "satellite_tiles": [
-   {
-    "bbox": [
-     197.0,
-     17.5,
-     207.5,
-     23.8
+  "meta": {
+    "title": "Pearl Harbor 1941: Why Japan Struck \u2014 and Why the Gamble Failed",
+    "unit_scale": 1000,
+    "unit_legend": false,
+    "timeline_bar": false,
+    "fps": 60,
+    "master_bbox": [
+      96.0,
+      -12.0,
+      246.0,
+      52.0
     ],
-    "px": 4000
-   },
-   {
-    "bbox": [
-     201.6,
-     21.15,
-     202.45,
-     21.8
+    "map_style": "satellite",
+    "satellite_source": "nasa",
+    "satellite_grade": "ocean",
+    "base_mosaic": false,
+    "satellite_tiles": [
+      {
+        "bbox": [
+          197.0,
+          17.5,
+          207.5,
+          23.8
+        ],
+        "px": 4000
+      },
+      {
+        "bbox": [
+          201.6,
+          21.15,
+          202.45,
+          21.8
+        ],
+        "px": 3000
+      }
     ],
-    "px": 3000
-   }
+    "sentinel": {
+      "year": 2023,
+      "scenes": [
+        {
+          "path": "data/sentinel2/win/S2A_4QEJ_20230118_0_L2A_oahu.png",
+          "epsg": 32604,
+          "transform": [
+            10,
+            0,
+            570320,
+            0,
+            -10,
+            2400000
+          ]
+        },
+        {
+          "path": "data/sentinel2/win/S2A_4QFJ_20230118_0_L2A_oahu.png",
+          "epsg": 32604,
+          "transform": [
+            10,
+            0,
+            600000,
+            0,
+            -10,
+            2400000
+          ]
+        }
+      ],
+      "tiles": [
+        {
+          "bbox": [
+            201.96,
+            21.3,
+            202.13,
+            21.4
+          ],
+          "res_deg": 9e-05
+        },
+        {
+          "bbox": [
+            201.68,
+            21.24,
+            202.38,
+            21.695
+          ],
+          "res_deg": 0.00025
+        }
+      ]
+    },
+    "region_label": "PACIFIC \u00b7 MODERN BORDERS",
+    "minimap_bbox": [
+      90.0,
+      -15.0,
+      250.0,
+      55.0
+    ],
+    "clock": "hours",
+    "clock_suffix": "Hawaii time",
+    "palette": {
+      "faction_primary_navy": "#4D8DFF",
+      "faction_tertiary_slate": "#F0473E"
+    },
+    "intro_zoom": 1.1,
+    "sound_style": "punchy",
+    "voice": "import",
+    "loss_label": "KILLED",
+    "pronunciations": {
+      "Oahu": "Oh-ah-hoo",
+      "Nagumo": "Nah-goo-moh",
+      "Sakamaki": "Sah-kah-mah-kee",
+      "Yamamoto": "Yah-mah-moh-toh"
+    },
+    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time.",
+    "sentinel_prefer": true,
+    "open_in_motion": {
+      "zoom": 1.08
+    },
+    "hud": "clean",
+    "captions": true,
+    "fx_gain": 0.55,
+    "music": {
+      "source": "file",
+      "path": "projects/pearl_harbor_1941_v2/audio/music/score.mp3",
+      "owner_words": "approved (Gate 3a sample, 11 Dec 2026)",
+      "cue_sheet": "projects/pearl_harbor_1941_v2/research/music.json"
+    }
+  },
+  "settlements": [
+    {
+      "name": "Honolulu",
+      "coordinates": [
+        202.1417,
+        21.3069
+      ],
+      "major": true,
+      "max_view": 3.0
+    },
+    {
+      "name": "Tokyo",
+      "coordinates": [
+        139.6917,
+        35.6895
+      ],
+      "major": true
+    },
+    {
+      "name": "Manila",
+      "coordinates": [
+        120.9842,
+        14.5995
+      ],
+      "major": false
+    },
+    {
+      "name": "Singapore",
+      "coordinates": [
+        103.8198,
+        1.3521
+      ],
+      "major": false
+    }
   ],
-  "sentinel": {
-   "year": 2023,
-   "scenes": [
+  "roads": [],
+  "beats": [
     {
-     "path": "data/sentinel2/win/S2A_4QEJ_20230118_0_L2A_oahu.png",
-     "epsg": 32604,
-     "transform": [
-      10,
-      0,
-      570320,
-      0,
-      -10,
-      2400000
-     ]
-    },
-    {
-     "path": "data/sentinel2/win/S2A_4QFJ_20230118_0_L2A_oahu.png",
-     "epsg": 32604,
-     "transform": [
-      10,
-      0,
-      600000,
-      0,
-      -10,
-      2400000
-     ]
-    }
-   ],
-   "tiles": [
-    {
-     "bbox": [
-      201.96,
-      21.3,
-      202.13,
-      21.4
-     ],
-     "res_deg": 9e-05
-    },
-    {
-     "bbox": [
-      201.68,
-      21.24,
-      202.38,
-      21.695
-     ],
-     "res_deg": 0.00025
-    }
-   ]
-  },
-  "region_label": "PACIFIC · MODERN BORDERS",
-  "minimap_bbox": [
-   90.0,
-   -15.0,
-   250.0,
-   55.0
-  ],
-  "clock": "hours",
-  "clock_suffix": "Hawaii time",
-  "palette": {
-   "faction_primary_navy": "#4D8DFF",
-   "faction_tertiary_slate": "#F0473E"
-  },
-  "intro_zoom": 1.1,
-  "sound_style": "punchy",
-  "voice": "import",
-  "loss_label": "KILLED",
-  "pronunciations": {
-   "Oahu": "Oh-ah-hoo",
-   "Nagumo": "Nah-goo-moh",
-   "Sakamaki": "Sah-kah-mah-kee",
-   "Yamamoto": "Yah-mah-moh-toh"
-  },
-  "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time.",
-  "sentinel_prefer": true,
-  "hud": "clean",
-  "captions": true,
-  "fx_gain": 0.55,
-  "music": {
-   "source": "file",
-   "path": "projects/pearl_harbor_1941_v2/audio/music/score.mp3",
-   "owner_words": "approved (Gate 3a sample, 11 Dec 2026)",
-   "cue_sheet": "projects/pearl_harbor_1941_v2/research/music.json"
-  }
- },
- "settlements": [
-  {
-   "name": "Honolulu",
-   "coordinates": [
-    202.1417,
-    21.3069
-   ],
-   "major": true,
-   "max_view": 3.0
-  },
-  {
-   "name": "Tokyo",
-   "coordinates": [
-    139.6917,
-    35.6895
-   ],
-   "major": true
-  },
-  {
-   "name": "Manila",
-   "coordinates": [
-    120.9842,
-    14.5995
-   ],
-   "major": false
-  },
-  {
-   "name": "Singapore",
-   "coordinates": [
-    103.8198,
-    1.3521
-   ],
-   "major": false
-  }
- ],
- "roads": [],
- "beats": [
-  {
-   "datetime": "1941-12-07T07:55",
-   "camera_bbox": [
-    197.2,
-    17.6,
-    207.2,
-    23.6
-   ],
-   "narration_text": "But why did Japan choose to strike Pearl Harbor? What did its leaders hope to achieve? And how could an attack that inflicted such enormous damage ultimately fail to secure Japan's strategic objectives?",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 1,
-   "_placeholder": "segment 1: designed at Gate 3c from script_av.md",
-   "duration_sec": 14.26
-  },
-  {
-   "datetime": "1941-12-07T08:00",
-   "camera_bbox": [
-    96.0,
-    -12.0,
-    246.0,
-    52.0
-   ],
-   "narration_text": "The answers lie in Japan's struggle for resources, America's failure to prepare adequately, and a fundamental miscalculation about the war that would follow.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 2,
-   "_placeholder": "segment 1: designed at Gate 3c from script_av.md",
-   "duration_sec": 11.7
-  },
-  {
-   "datetime": "1937-07-07",
-   "camera_bbox": [
-    97.0,
-    16.0,
-    150.0,
-    47.0
-   ],
-   "narration_text": "Japan had been fighting a prolonged war in China since 1937. Its military expansion placed enormous pressure on the country's access to fuel and industrial resources.",
-   "mood": "calm",
-   "clock_cut": true,
-   "clock_main": "1937",
-   "clock_note": "War in China",
-   "beat_id": 3,
-   "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
-   "duration_sec": 12.93
-  },
-  {
-   "datetime": "1941-07-01",
-   "camera_bbox": [
-    92.0,
-    -11.0,
-    150.0,
-    27.0
-   ],
-   "narration_text": "Southeast Asia offered what Japan needed: oil, rubber and other strategic materials. But expansion into the region threatened the interests of Britain, the Netherlands and the United States.",
-   "mood": "calm",
-   "clock_cut": true,
-   "clock_main": "1941",
-   "clock_note": "The road to war",
-   "beat_id": 4,
-   "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
-   "duration_sec": 14.09
-  },
-  {
-   "datetime": "1941-07-28",
-   "camera_bbox": [
-    95.0,
-    3.5,
-    119.0,
-    24.5
-   ],
-   "narration_text": "The crisis intensified in July 1941, when Japan occupied southern French Indochina. The United States responded by freezing Japanese assets and imposing an oil embargo.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 5,
-   "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
-   "duration_sec": 14.14
-  },
-  {
-   "datetime": "1941-08-01",
-   "camera_bbox": [
-    92.0,
-    -12.0,
-    162.0,
-    46.0
-   ],
-   "narration_text": "Britain and the Dutch government-in-exile also joined the financial and economic restrictions, cutting off Japan's access to vital oil supplies.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 6,
-   "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
-   "duration_sec": 10.72
-  },
-  {
-   "datetime": "1941-08-01T12:00",
-   "camera_bbox": [
-    92.0,
-    -12.0,
-    162.0,
-    46.0
-   ],
-   "narration_text": "Japan had perhaps 18 months to two years of oil reserves. Its military faced a narrowing window to secure alternative supplies before fuel shortages threatened its ability to continue the war.",
-   "mood": "calm",
-   "hide_time": true,
-   "clock_note": "August 1941",
-   "beat_id": 7,
-   "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
-   "duration_sec": 14.51
-  },
-  {
-   "datetime": "1941-11-01",
-   "camera_bbox": [
-    128.0,
-    8.0,
-    214.0,
-    48.0
-   ],
-   "narration_text": "Admiral Isoroku Yamamoto, commander-in-chief of Japan's Combined Fleet, understood the danger of a prolonged war against American industrial power.",
-   "mood": "calm",
-   "clock_cut": true,
-   "clock_main": "1941",
-   "clock_note": "The plan",
-   "beat_id": 8,
-   "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
-   "duration_sec": 11.46
-  },
-  {
-   "datetime": "1941-11-05",
-   "camera_bbox": [
-    96.0,
-    -12.0,
-    246.0,
-    52.0
-   ],
-   "narration_text": "Japan's leadership therefore pursued a high-risk strategy. It intended to secure resource-rich territories across Southeast Asia while weakening the military power that might prevent those conquests.",
-   "mood": "calm",
-   "clock_main": "1941",
-   "clock_note": "The plan",
-   "beat_id": 9,
-   "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
-   "duration_sec": 15.17
-  },
-  {
-   "datetime": "1941-11-15",
-   "camera_bbox": [
-    197.2,
-    17.6,
-    207.2,
-    23.6
-   ],
-   "narration_text": "Pearl Harbor was central to that calculation. Japan hoped to damage the American Pacific Fleet badly enough to delay effective American intervention.",
-   "mood": "calm",
-   "clock_main": "1941",
-   "clock_note": "The plan",
-   "beat_id": 10,
-   "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
-   "duration_sec": 11.62
-  },
-  {
-   "datetime": "1941-11-20",
-   "camera_bbox": [
-    128.0,
-    8.0,
-    214.0,
-    48.0
-   ],
-   "narration_text": "The plan depended on one enormous assumption: that a sudden military disaster would make the United States less willing or less able to fight a long war.",
-   "mood": "calm",
-   "clock_main": "1941",
-   "clock_note": "The plan",
-   "beat_id": 11,
-   "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
-   "duration_sec": 13.5
-  },
-  {
-   "datetime": "1941-11-27",
-   "camera_bbox": [
-    201.66,
-    21.2,
-    202.42,
-    21.76
-   ],
-   "narration_text": "The United States had reasons to expect trouble with Japan. Diplomatic relations had deteriorated, intelligence services had intercepted important Japanese diplomatic communications, and American military leaders had received warnings that war was possible.",
-   "mood": "calm",
-   "clock_cut": true,
-   "hide_time": true,
-   "beat_id": 12,
-   "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
-   "duration_sec": 18.71
-  },
-  {
-   "datetime": "1941-12-06",
-   "camera_bbox": [
-    201.66,
-    21.2,
-    202.42,
-    21.76
-   ],
-   "narration_text": "But those intercepted messages did not provide an explicit warning that Pearl Harbor was the target. They were diplomatic communications, not Japanese naval operational orders.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 13,
-   "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
-   "duration_sec": 13.58
-  },
-  {
-   "datetime": "1941-12-06T18:00",
-   "camera_bbox": [
-    201.66,
-    21.2,
-    202.42,
-    21.76
-   ],
-   "narration_text": "On Oahu, preparations reflected competing fears. American commanders were concerned about sabotage, so aircraft at several airfields were parked close together to make them easier to guard. That arrangement created a serious vulnerability to an external attack.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 14,
-   "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
-   "duration_sec": 18.68
-  },
-  {
-   "datetime": "1941-12-07T07:02",
-   "camera_bbox": [
-    201.7,
-    21.28,
-    202.34,
-    21.74
-   ],
-   "narration_text": "There was also a warning from the island's radar network. Radar operators George Elliott and Joseph Lockard detected a large approaching aircraft formation.",
-   "mood": "calm",
-   "beat_id": 15,
-   "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
-   "duration_sec": 11.7
-  },
-  {
-   "datetime": "1941-12-07T07:20",
-   "camera_bbox": [
-    201.7,
-    21.28,
-    202.34,
-    21.74
-   ],
-   "narration_text": "They reported what they saw to Lieutenant Kermit Tyler, who assumed the radar return represented an expected arrival of American B-17 bombers. The warning was therefore not treated as evidence of an imminent attack.",
-   "mood": "calm",
-   "beat_id": 16,
-   "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
-   "duration_sec": 14.92
-  },
-  {
-   "datetime": "1941-12-07T07:45",
-   "camera_bbox": [
-    201.985,
-    21.318,
-    202.112,
-    21.392
-   ],
-   "narration_text": "The radar operators had done their job. The failure came in interpreting and responding to the information. The danger had been discussed. The warning signs existed. But the American forces at Pearl Harbor were not prepared for what was about to happen.",
-   "mood": "calm",
-   "beat_id": 17,
-   "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
-   "duration_sec": 18.21
-  },
-  {
-   "datetime": "1941-12-07T07:48",
-   "camera_bbox": [
-    201.66,
-    21.2,
-    202.42,
-    21.76
-   ],
-   "narration_text": "The Japanese assault was a large, coordinated carrier-based operation involving approximately 353 aircraft.",
-   "mood": "battle",
-   "beat_id": 18,
-   "tilt": 0.45,
-   "climax": true,
-   "grade": {
-    "warm": 1.0,
-    "dark": 0.0
-   },
-   "flights": [
-    {
-     "type": "plane",
-     "count": 7,
-     "formation": "vee",
-     "from": [
-      202.03,
-      21.74
-     ],
-     "to": [
-      202.05,
-      21.4
-     ],
-     "fly_sec": 8.0,
-     "faction": "tertiary",
-     "cue": "assault"
-    },
-    {
-     "type": "plane",
-     "count": 5,
-     "formation": "echelon",
-     "from": [
-      201.8,
-      21.69
-     ],
-     "to": [
-      201.95,
-      21.42
-     ],
-     "fly_sec": 8.0,
-     "faction": "tertiary",
-     "cue": "carrier"
-    }
-   ],
-   "cues": [
-    {
-     "type": "number",
-     "at": "353",
-     "count_to": 353,
-     "count_sec": 1.3,
-     "fmt": "about {:,.0f}",
-     "sub": "carrier aircraft",
-     "pos": [
-      0.78,
-      0.6
-     ]
-    },
-    {
-     "type": "tag",
-     "at": "coordinated",
-     "name": "Pearl Harbor",
-     "coordinates": [
-      202.048,
-      21.362
-     ],
-     "color": "red",
-     "side": "down"
-    }
-   ],
-   "hide_losses": true,
-   "duration_sec": 11.07
-  },
-  {
-   "datetime": "1941-12-07T07:53",
-   "camera_bbox": [
-    201.955,
-    21.3,
-    202.125,
-    21.396
-   ],
-   "narration_text": "It was organized in two broad attack waves. The first inflicted catastrophic damage on the American fleet and air installations. The second added to the destruction while American defenses were becoming more active.",
-   "mood": "battle",
-   "beat_id": 19,
-   "tilt": 0.35,
-   "icons": [
-    {
-     "type": "warship",
-     "name": "California",
-     "coordinates": [
-      202.0452,
-      21.36
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.5
-    },
-    {
-     "type": "warship",
-     "name": "Oklahoma",
-     "coordinates": [
-      202.0476,
-      21.3624
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.5
-    },
-    {
-     "type": "warship",
-     "name": "West Virginia",
-     "coordinates": [
-      202.0489,
-      21.3638
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.5
-    },
-    {
-     "type": "warship",
-     "name": "Arizona",
-     "coordinates": [
-      202.0499,
-      21.3648
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.5
-    },
-    {
-     "type": "warship",
-     "name": "Nevada",
-     "coordinates": [
-      202.0511,
-      21.3661
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.5
-    }
-   ],
-   "grade": {
-    "warm": 1.0,
-    "dark": 0.05
-   },
-   "flights": [
-    {
-     "type": "plane",
-     "count": 5,
-     "formation": "vee",
-     "from": [
-      202.11,
-      21.392
-     ],
-     "to": [
-      202.075,
-      21.372
-     ],
-     "fly_sec": 2.4,
-     "faction": "tertiary",
-     "attack": "dive",
-     "peel_gap": 0.6,
-     "exit": 150,
-     "targets": [
-      [
-       202.0499,
-       21.3648
+      "beat_id": 0,
+      "datetime": "1941-12-07T10:00",
+      "hide_time": true,
+      "mood": "calm",
+      "narration_text": "On December 7, 1941, the United States suffered a devastating military surprise. At Pearl Harbor, Hawaii, American battleships were burning. Aircraft lay destroyed across military airfields. Sailors fought to escape damaged vessels while rescue crews searched for survivors. In total, the attack killed 2,403 Americans.",
+      "camera_bbox": [
+        202.036,
+        21.3575,
+        202.064,
+        21.3755
       ],
-      [
-       202.0452,
-       21.36
+      "hide_losses": true,
+      "hero_until": "surprise",
+      "tilt": 0.4,
+      "grade": {
+        "warm": 0.65,
+        "dark": 0.3
+      },
+      "icons": [
+        {
+          "type": "warship",
+          "name": "California",
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "Oklahoma",
+          "coordinates": [
+            202.0476,
+            21.3624
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "capsize",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "West Virginia",
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "Arizona",
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "explode",
+          "fate_at": -30,
+          "fire": false
+        },
+        {
+          "type": "warship",
+          "name": "Nevada",
+          "coordinates": [
+            202.0311,
+            21.3463
+          ],
+          "heading": 200,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "launch 1",
+          "coordinates": [
+            202.0543,
+            21.3635
+          ],
+          "heading": 150,
+          "faction": "primary",
+          "scale": 0.42,
+          "path": [
+            [
+              202.0543,
+              21.3635
+            ],
+            [
+              202.0527,
+              21.3636
+            ],
+            [
+              202.0509,
+              21.364
+            ]
+          ],
+          "path_cue": "rescue",
+          "path_end_cue": "Americans"
+        },
+        {
+          "type": "warship",
+          "name": "launch 2",
+          "coordinates": [
+            202.0539,
+            21.3673
+          ],
+          "heading": 150,
+          "faction": "primary",
+          "scale": 0.42,
+          "path": [
+            [
+              202.0539,
+              21.3673
+            ],
+            [
+              202.0521,
+              21.3662
+            ],
+            [
+              202.0507,
+              21.3653
+            ]
+          ],
+          "path_cue": "rescue",
+          "path_end_cue": "Americans"
+        },
+        {
+          "type": "warship",
+          "name": "launch 3",
+          "coordinates": [
+            202.0509,
+            21.3615
+          ],
+          "heading": 150,
+          "faction": "primary",
+          "scale": 0.42,
+          "path": [
+            [
+              202.0509,
+              21.3615
+            ],
+            [
+              202.0496,
+              21.3622
+            ],
+            [
+              202.0484,
+              21.3631
+            ]
+          ],
+          "path_cue": "rescue",
+          "path_end_cue": "Americans"
+        }
       ],
-      [
-       202.0506,
-       21.3353
+      "fires": [
+        {
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "size": 1.5,
+          "wind": 315,
+          "smoke": "black",
+          "start": -30
+        },
+        {
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "size": 1.0,
+          "wind": 315,
+          "smoke": "black",
+          "start": -30
+        },
+        {
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "size": 0.7,
+          "wind": 315,
+          "smoke": "black",
+          "start": -30
+        },
+        {
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "size": 0.9,
+          "wind": 315,
+          "smoke": "black",
+          "cue": "burning"
+        },
+        {
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "size": 0.7,
+          "wind": 315,
+          "smoke": "black",
+          "cue": "burning"
+        },
+        {
+          "coordinates": [
+            201.96,
+            21.4831
+          ],
+          "size": 0.7,
+          "wind": 300,
+          "smoke": "black",
+          "cue": "destroyed"
+        },
+        {
+          "coordinates": [
+            202.0506,
+            21.3353
+          ],
+          "size": 0.7,
+          "wind": 300,
+          "smoke": "black",
+          "cue": "destroyed"
+        },
+        {
+          "coordinates": [
+            202.232,
+            21.4505
+          ],
+          "size": 0.6,
+          "wind": 300,
+          "smoke": "black",
+          "cue": "destroyed"
+        }
       ],
-      [
-       202.0511,
-       21.3661
+      "camera_cues": [
+        {
+          "at": "Aircraft",
+          "bbox": [
+            201.9,
+            21.27,
+            202.3,
+            21.53
+          ],
+          "sec": 1.6
+        },
+        {
+          "at": "escape",
+          "bbox": [
+            202.036,
+            21.3575,
+            202.064,
+            21.3755
+          ],
+          "sec": 2.0
+        }
       ],
-      [
-       202.0506,
-       21.3353
-      ]
-     ],
-     "hit_cue": "catastrophic"
-    },
-    {
-     "type": "plane",
-     "count": 4,
-     "formation": "line",
-     "from": [
-      202.125,
-      21.3
-     ],
-     "to": [
-      202.075,
-      21.318
-     ],
-     "fly_sec": 2.6,
-     "faction": "tertiary",
-     "attack": "level",
-     "peel_gap": 0.5,
-     "targets": [
-      [
-       202.0506,
-       21.3353
-      ]
-     ],
-     "hit_cue": "destruction"
-    }
-   ],
-   "flak": [
-    {
-     "coordinates": [
-      202.045,
-      21.355
-     ],
-     "radius": 190,
-     "rate": 6,
-     "cue": "defenses",
-     "from": [
-      [
-       202.0511,
-       21.3661
+      "sfx_cues": [
+        "harbour_morning",
+        "ship_alarm"
       ],
-      [
-       202.0452,
-       21.36
-      ]
-     ]
-    }
-   ],
-   "cues": [
-    {
-     "type": "number",
-     "at": "first",
-     "count_to": 183,
-     "count_sec": 0.9,
-     "fmt": "{:,.0f}",
-     "sub": "first wave",
-     "pos": [
-      0.22,
-      0.62
-     ],
-     "until": "second"
-    },
-    {
-     "type": "ring",
-     "at": "fleet",
-     "coordinates": [
-      202.0485,
-      21.3632
-     ],
-     "r": 70
-    },
-    {
-     "type": "tag",
-     "at": "air installations",
-     "name": "Hickam Field",
-     "coordinates": [
-      202.0506,
-      21.3353
-     ],
-     "color": "red",
-     "side": "down"
-    },
-    {
-     "type": "number",
-     "at": "second",
-     "count_to": 167,
-     "count_sec": 0.9,
-     "fmt": "{:,.0f}",
-     "sub": "second wave · about an hour later",
-     "pos": [
-      0.22,
-      0.62
-     ]
-    }
-   ],
-   "hide_losses": true,
-   "duration_sec": 15.91
-  },
-  {
-   "datetime": "1941-12-07T07:57",
-   "camera_bbox": [
-    202.018,
-    21.342,
-    202.082,
-    21.382
-   ],
-   "narration_text": "The shallow waters of Pearl Harbor made the operation particularly challenging. Japanese planners had adapted their aerial torpedoes for use in a harbor where conventional torpedoes could sink too deeply. They also prepared armor-piercing bombs capable of penetrating the protective decks of major ships.",
-   "mood": "battle",
-   "beat_id": 20,
-   "tilt": 0.3,
-   "grade": {
-    "warm": 0.95,
-    "dark": 0.1
-   },
-   "icons": [
-    {
-     "type": "warship",
-     "name": "California",
-     "coordinates": [
-      202.0452,
-      21.36
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.7
-    },
-    {
-     "type": "warship",
-     "name": "Oklahoma",
-     "coordinates": [
-      202.0476,
-      21.3624
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.7,
-     "fate": "list",
-     "fate_cue": "sink"
-    },
-    {
-     "type": "warship",
-     "name": "West Virginia",
-     "coordinates": [
-      202.0489,
-      21.3638
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.7,
-     "fate": "list",
-     "fate_cue": "deeply"
-    },
-    {
-     "type": "warship",
-     "name": "Arizona",
-     "coordinates": [
-      202.0499,
-      21.3648
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.7
-    },
-    {
-     "type": "warship",
-     "name": "Nevada",
-     "coordinates": [
-      202.0511,
-      21.3661
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.7
-    }
-   ],
-   "flights": [
-    {
-     "type": "plane",
-     "count": 3,
-     "formation": "line",
-     "from": [
-      202.08,
-      21.343
-     ],
-     "to": [
-      202.064,
-      21.351
-     ],
-     "fly_sec": 2.4,
-     "faction": "tertiary",
-     "attack": "torpedo",
-     "peel_gap": 0.55,
-     "torpedo_sec": 1.8,
-     "targets": [
-      [
-       202.0476,
-       21.3624
+      "cues": [
+        {
+          "type": "fade_up",
+          "sec": 1.4
+        },
+        {
+          "type": "fill",
+          "at": -1.6,
+          "area": [
+            [
+              202.05429,
+              21.3638
+            ],
+            [
+              202.05427,
+              21.36423
+            ],
+            [
+              202.05413,
+              21.36465
+            ],
+            [
+              202.05396,
+              21.36507
+            ],
+            [
+              202.05375,
+              21.36551
+            ],
+            [
+              202.05342,
+              21.36591
+            ],
+            [
+              202.05291,
+              21.3662
+            ],
+            [
+              202.05225,
+              21.36628
+            ],
+            [
+              202.05155,
+              21.36614
+            ],
+            [
+              202.05096,
+              21.3659
+            ],
+            [
+              202.0505,
+              21.36571
+            ],
+            [
+              202.05008,
+              21.36571
+            ],
+            [
+              202.04957,
+              21.36588
+            ],
+            [
+              202.04888,
+              21.3661
+            ],
+            [
+              202.04809,
+              21.3662
+            ],
+            [
+              202.04738,
+              21.36605
+            ],
+            [
+              202.04693,
+              21.36567
+            ],
+            [
+              202.04679,
+              21.36517
+            ],
+            [
+              202.04687,
+              21.36465
+            ],
+            [
+              202.047,
+              21.3642
+            ],
+            [
+              202.04709,
+              21.3638
+            ],
+            [
+              202.04716,
+              21.36342
+            ],
+            [
+              202.04729,
+              21.36305
+            ],
+            [
+              202.04755,
+              21.36271
+            ],
+            [
+              202.04793,
+              21.36245
+            ],
+            [
+              202.04833,
+              21.36223
+            ],
+            [
+              202.04868,
+              21.36199
+            ],
+            [
+              202.04898,
+              21.36164
+            ],
+            [
+              202.04933,
+              21.3612
+            ],
+            [
+              202.04983,
+              21.36077
+            ],
+            [
+              202.0505,
+              21.36051
+            ],
+            [
+              202.05121,
+              21.36057
+            ],
+            [
+              202.05179,
+              21.36093
+            ],
+            [
+              202.05215,
+              21.36147
+            ],
+            [
+              202.05232,
+              21.36199
+            ],
+            [
+              202.05247,
+              21.36238
+            ],
+            [
+              202.05276,
+              21.36262
+            ],
+            [
+              202.05321,
+              21.3628
+            ],
+            [
+              202.05371,
+              21.36305
+            ],
+            [
+              202.05411,
+              21.36339
+            ]
+          ],
+          "color": "#0B0907",
+          "alpha_fill": 0.42,
+          "edge": false
+        },
+        {
+          "type": "tag",
+          "at": 11.6,
+          "name": "Wheeler",
+          "coordinates": [
+            201.96,
+            21.4831
+          ],
+          "color": "red",
+          "side": "left",
+          "until": "fought"
+        },
+        {
+          "type": "tag",
+          "at": 11.9,
+          "name": "Hickam",
+          "coordinates": [
+            202.0506,
+            21.3353
+          ],
+          "color": "red",
+          "side": "down",
+          "until": "fought"
+        },
+        {
+          "type": "tag",
+          "at": 12.2,
+          "name": "Kaneohe",
+          "coordinates": [
+            202.232,
+            21.4505
+          ],
+          "color": "red",
+          "side": "right",
+          "until": "fought"
+        },
+        {
+          "type": "number",
+          "at": "2,403",
+          "count_to": 2403,
+          "count_sec": 1.2,
+          "fmt": "{:,.0f}",
+          "sub": "Americans killed",
+          "pos": [
+            0.5,
+            0.74
+          ]
+        }
       ],
-      [
-       202.0489,
-       21.3638
+      "duration_sec": 24.3,
+      "tts_input": "On December 7, 1941, the United States suffered a devastating military surprise. At Pearl Harbor, Hawaii, American battleships were burning. Aircraft lay destroyed across military airfields. Sailors fought to escape damaged vessels while rescue crews searched for survivors. In total, the attack killed 2,403 Americans.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_000.mp3"
+    },
+    {
+      "datetime": "1941-12-07T10:00",
+      "camera_bbox": [
+        202.036,
+        21.3575,
+        202.064,
+        21.3755
       ],
-      [
-       202.0452,
-       21.36
-      ]
-     ],
-     "hit_cue": "conventional"
-    },
-    {
-     "type": "plane",
-     "count": 3,
-     "formation": "vee",
-     "from": [
-      202.077,
-      21.381
-     ],
-     "to": [
-      202.063,
-      21.373
-     ],
-     "fly_sec": 2.2,
-     "faction": "tertiary",
-     "attack": "dive",
-     "peel_gap": 0.7,
-     "exit": 120,
-     "targets": [
-      [
-       202.0499,
-       21.3648
+      "narration_text": "But why did Japan choose to strike Pearl Harbor? What did its leaders hope to achieve? And how could an attack that inflicted such enormous damage ultimately fail to secure Japan's strategic objectives?",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 1,
+      "tilt": 0.4,
+      "grade": {
+        "warm": 0.65,
+        "dark": 0.3
+      },
+      "icons": [
+        {
+          "type": "warship",
+          "name": "California",
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "Oklahoma",
+          "coordinates": [
+            202.0476,
+            21.3624
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "capsize",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "West Virginia",
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "Arizona",
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "explode",
+          "fate_at": -30,
+          "fire": false
+        },
+        {
+          "type": "warship",
+          "name": "Nevada",
+          "coordinates": [
+            202.0311,
+            21.3463
+          ],
+          "heading": 200,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "list",
+          "fate_at": -30
+        }
       ],
-      [
-       202.0511,
-       21.3661
+      "fires": [
+        {
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "size": 1.5,
+          "wind": 315,
+          "smoke": "black",
+          "start": -30
+        },
+        {
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "size": 1.0,
+          "wind": 315,
+          "smoke": "black",
+          "start": -30
+        },
+        {
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "size": 0.7,
+          "wind": 315,
+          "smoke": "black",
+          "start": -30
+        }
       ],
-      [
-       202.0499,
-       21.3648
-      ]
-     ],
-     "hit_cue": "decks"
-    }
-   ],
-   "cues": [
-    {
-     "type": "note",
-     "at": "shallow",
-     "text": "a shallow harbor",
-     "coordinates": [
-      202.03,
-      21.352
-     ],
-     "offset": [
-      -170,
-      -120
-     ],
-     "until": "Japanese"
-    },
-    {
-     "type": "tag",
-     "at": "Pearl Harbor",
-     "name": "Battleship Row",
-     "coordinates": [
-      202.0485,
-      21.3632
-     ],
-     "color": "red",
-     "side": "left",
-     "until": "adapted"
-    }
-   ],
-   "hide_losses": true,
-   "duration_sec": 20.61
-  },
-  {
-   "datetime": "1941-12-07T08:06",
-   "camera_bbox": [
-    202.022,
-    21.349,
-    202.072,
-    21.377
-   ],
-   "narration_text": "At Battleship Row, the USS Arizona suffered a catastrophic explosion. Its forward ammunition magazines detonated, destroying much of the ship and killing 1,177 members of its crew.",
-   "mood": "battle",
-   "beat_id": 21,
-   "tilt": 0.4,
-   "climax": true,
-   "grade": {
-    "warm": 0.9,
-    "dark": 0.15
-   },
-   "icons": [
-    {
-     "type": "warship",
-     "name": "California",
-     "coordinates": [
-      202.0452,
-      21.36
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.85
-    },
-    {
-     "type": "warship",
-     "name": "Oklahoma",
-     "coordinates": [
-      202.0476,
-      21.3624
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.85,
-     "fate": "list",
-     "fate_at": -30
-    },
-    {
-     "type": "warship",
-     "name": "West Virginia",
-     "coordinates": [
-      202.0489,
-      21.3638
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.85,
-     "fate": "list",
-     "fate_at": -30
-    },
-    {
-     "type": "warship",
-     "name": "Arizona",
-     "coordinates": [
-      202.0499,
-      21.3648
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.85,
-     "fate": "explode",
-     "fate_cue": "explosion",
-     "fire": false
-    },
-    {
-     "type": "warship",
-     "name": "Nevada",
-     "coordinates": [
-      202.0511,
-      21.3661
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.85
-    }
-   ],
-   "flights": [
-    {
-     "type": "plane",
-     "count": 3,
-     "formation": "vee",
-     "from": [
-      202.06481,
-      21.37389
-     ],
-     "to": [
-      202.05507,
-      21.36922
-     ],
-     "fly_sec": 2.2,
-     "faction": "tertiary",
-     "attack": "dive",
-     "peel_gap": 0.8,
-     "exit": 120,
-     "targets": [
-      [
-       202.0499,
-       21.3648
+      "cues": [
+        {
+          "type": "fill",
+          "at": -1.6,
+          "area": [
+            [
+              202.05429,
+              21.3638
+            ],
+            [
+              202.05427,
+              21.36423
+            ],
+            [
+              202.05413,
+              21.36465
+            ],
+            [
+              202.05396,
+              21.36507
+            ],
+            [
+              202.05375,
+              21.36551
+            ],
+            [
+              202.05342,
+              21.36591
+            ],
+            [
+              202.05291,
+              21.3662
+            ],
+            [
+              202.05225,
+              21.36628
+            ],
+            [
+              202.05155,
+              21.36614
+            ],
+            [
+              202.05096,
+              21.3659
+            ],
+            [
+              202.0505,
+              21.36571
+            ],
+            [
+              202.05008,
+              21.36571
+            ],
+            [
+              202.04957,
+              21.36588
+            ],
+            [
+              202.04888,
+              21.3661
+            ],
+            [
+              202.04809,
+              21.3662
+            ],
+            [
+              202.04738,
+              21.36605
+            ],
+            [
+              202.04693,
+              21.36567
+            ],
+            [
+              202.04679,
+              21.36517
+            ],
+            [
+              202.04687,
+              21.36465
+            ],
+            [
+              202.047,
+              21.3642
+            ],
+            [
+              202.04709,
+              21.3638
+            ],
+            [
+              202.04716,
+              21.36342
+            ],
+            [
+              202.04729,
+              21.36305
+            ],
+            [
+              202.04755,
+              21.36271
+            ],
+            [
+              202.04793,
+              21.36245
+            ],
+            [
+              202.04833,
+              21.36223
+            ],
+            [
+              202.04868,
+              21.36199
+            ],
+            [
+              202.04898,
+              21.36164
+            ],
+            [
+              202.04933,
+              21.3612
+            ],
+            [
+              202.04983,
+              21.36077
+            ],
+            [
+              202.0505,
+              21.36051
+            ],
+            [
+              202.05121,
+              21.36057
+            ],
+            [
+              202.05179,
+              21.36093
+            ],
+            [
+              202.05215,
+              21.36147
+            ],
+            [
+              202.05232,
+              21.36199
+            ],
+            [
+              202.05247,
+              21.36238
+            ],
+            [
+              202.05276,
+              21.36262
+            ],
+            [
+              202.05321,
+              21.3628
+            ],
+            [
+              202.05371,
+              21.36305
+            ],
+            [
+              202.05411,
+              21.36339
+            ]
+          ],
+          "color": "#0B0907",
+          "alpha_fill": 0.42,
+          "edge": false
+        },
+        {
+          "type": "dim",
+          "at": "why",
+          "level": 0.6
+        },
+        {
+          "type": "title",
+          "at": "why",
+          "text": "Why?",
+          "size": 120,
+          "pos": [
+            0.5,
+            0.5
+          ],
+          "until": "What"
+        },
+        {
+          "type": "title",
+          "at": "What",
+          "text": "What for?",
+          "size": 120,
+          "pos": [
+            0.5,
+            0.5
+          ],
+          "until": "how"
+        },
+        {
+          "type": "title",
+          "at": "how",
+          "text": "How did it fail?",
+          "size": 120,
+          "pos": [
+            0.5,
+            0.5
+          ]
+        }
       ],
-      [
-       202.0511,
-       21.3661
+      "hide_losses": true,
+      "duration_sec": 13.52,
+      "tts_input": "But why did Japan choose to strike Pearl Harbor? What did its leaders hope to achieve? And how could an attack that inflicted such enormous damage ultimately fail to secure Japan's strategic objectives?",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_001.mp3"
+    },
+    {
+      "datetime": "1941-12-07T10:00",
+      "camera_bbox": [
+        202.036,
+        21.3575,
+        202.064,
+        21.3755
       ],
-      [
-       202.0452,
-       21.36
-      ]
-     ],
-     "hit_cue": "suffered"
-    }
-   ],
-   "fires": [
-    {
-     "coordinates": [
-      202.0499,
-      21.3648
-     ],
-     "size": 1.5,
-     "wind": 315,
-     "persist": true,
-     "smoke": "black",
-     "cue": "explosion"
-    }
-   ],
-   "flak": [
-    {
-     "coordinates": [
-      202.04672,
-      21.36585
-     ],
-     "radius": 160,
-     "rate": 4,
-     "cue": "Battleship Row",
-     "from": [
-      [
-       202.0452,
-       21.36
+      "narration_text": "The answers lie in Japan's struggle for resources, America's failure to prepare adequately, and a fundamental miscalculation about the war that would follow.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 2,
+      "tilt": 0.4,
+      "grade": {
+        "warm": 0.65,
+        "dark": 0.3
+      },
+      "icons": [
+        {
+          "type": "warship",
+          "name": "California",
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "Oklahoma",
+          "coordinates": [
+            202.0476,
+            21.3624
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "capsize",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "West Virginia",
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "Arizona",
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "explode",
+          "fate_at": -30,
+          "fire": false
+        },
+        {
+          "type": "warship",
+          "name": "Nevada",
+          "coordinates": [
+            202.0311,
+            21.3463
+          ],
+          "heading": 200,
+          "faction": "primary",
+          "scale": 1.1,
+          "fate": "list",
+          "fate_at": -30
+        }
       ],
-      [
-       202.0511,
-       21.3661
-      ]
-     ]
-    }
-   ],
-   "cues": [
-    {
-     "type": "tag",
-     "at": "Arizona",
-     "name": "USS Arizona",
-     "coordinates": [
-      202.0499,
-      21.3648
-     ],
-     "color": "red",
-     "side": "left"
-    },
-    {
-     "type": "number",
-     "at": "1,177",
-     "count_to": 1177,
-     "count_sec": 1.3,
-     "fmt": "{:,.0f}",
-     "sub": "of her crew killed",
-     "pos": [
-      0.76,
-      0.24
-     ]
-    }
-   ],
-   "hide_losses": true,
-   "duration_sec": 16.18
-  },
-  {
-   "datetime": "1941-12-07T08:10",
-   "camera_bbox": [
-    202.022,
-    21.349,
-    202.072,
-    21.377
-   ],
-   "narration_text": "The USS Oklahoma capsized. Its overturned hull trapped sailors inside. A total of 429 sailors and Marines died.",
-   "mood": "battle",
-   "hide_time": true,
-   "beat_id": 22,
-   "tilt": 0.4,
-   "grade": {
-    "warm": 0.85,
-    "dark": 0.18
-   },
-   "icons": [
-    {
-     "type": "warship",
-     "name": "California",
-     "coordinates": [
-      202.0452,
-      21.36
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.85
-    },
-    {
-     "type": "warship",
-     "name": "Oklahoma",
-     "coordinates": [
-      202.0476,
-      21.3624
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.85,
-     "fate": "capsize",
-     "from_list": true,
-     "fate_cue": "capsized"
-    },
-    {
-     "type": "warship",
-     "name": "West Virginia",
-     "coordinates": [
-      202.0489,
-      21.3638
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.85,
-     "fate": "list",
-     "fate_at": -30
-    },
-    {
-     "type": "warship",
-     "name": "Arizona",
-     "coordinates": [
-      202.0499,
-      21.3648
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.85,
-     "fate": "explode",
-     "fate_at": -30,
-     "fire": false
-    },
-    {
-     "type": "warship",
-     "name": "Nevada",
-     "coordinates": [
-      202.0511,
-      21.3661
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.85
-    }
-   ],
-   "cues": [
-    {
-     "type": "tag",
-     "at": "Oklahoma",
-     "name": "USS Oklahoma",
-     "coordinates": [
-      202.0476,
-      21.3624
-     ],
-     "color": "red",
-     "side": "down"
-    },
-    {
-     "type": "note",
-     "at": "trapped",
-     "text": "sailors trapped inside",
-     "coordinates": [
-      202.0476,
-      21.3624
-     ],
-     "offset": [
-      -260,
-      -150
-     ],
-     "until": "total"
-    },
-    {
-     "type": "number",
-     "at": "429",
-     "count_to": 429,
-     "count_sec": 1.0,
-     "fmt": "{:,.0f}",
-     "sub": "sailors and Marines killed",
-     "pos": [
-      0.76,
-      0.24
-     ]
-    }
-   ],
-   "hide_losses": true,
-   "duration_sec": 11.95
-  },
-  {
-   "datetime": "1941-12-07T09:10",
-   "camera_bbox": [
-    202.016,
-    21.337,
-    202.068,
-    21.374
-   ],
-   "narration_text": "The USS Nevada was the only American battleship to get underway during the attack. Its crew deliberately grounded the damaged ship to prevent it from blocking the harbor channel and to preserve the vessel from sinking in deeper water.",
-   "mood": "battle",
-   "hide_time": true,
-   "beat_id": 23,
-   "tilt": 0.35,
-   "grade": {
-    "warm": 0.8,
-    "dark": 0.2
-   },
-   "icons": [
-    {
-     "type": "warship",
-     "name": "California",
-     "coordinates": [
-      202.0452,
-      21.36
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.75
-    },
-    {
-     "type": "warship",
-     "name": "Oklahoma",
-     "coordinates": [
-      202.0476,
-      21.3624
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.75,
-     "fate": "capsize",
-     "fate_at": -30
-    },
-    {
-     "type": "warship",
-     "name": "West Virginia",
-     "coordinates": [
-      202.0489,
-      21.3638
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.75,
-     "fate": "list",
-     "fate_at": -30
-    },
-    {
-     "type": "warship",
-     "name": "Arizona",
-     "coordinates": [
-      202.0499,
-      21.3648
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 0.75,
-     "fate": "explode",
-     "fate_at": -30,
-     "fire": false
-    },
-    {
-     "type": "warship",
-     "name": "Nevada",
-     "coordinates": [
-      202.0511,
-      21.3661
-     ],
-     "heading": 228,
-     "faction": "primary",
-     "scale": 1.0,
-     "path": [
-      [
-       202.0511,
-       21.3661
+      "fires": [
+        {
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "size": 1.5,
+          "wind": 315,
+          "smoke": "black",
+          "start": -30
+        },
+        {
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "size": 1.0,
+          "wind": 315,
+          "smoke": "black",
+          "start": -30
+        },
+        {
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "size": 0.7,
+          "wind": 315,
+          "smoke": "black",
+          "start": -30
+        }
       ],
-      [
-       202.0508,
-       21.364
+      "camera_cues": [
+        {
+          "at": "fundamental",
+          "bbox": [
+            201.66,
+            21.2,
+            202.42,
+            21.76
+          ],
+          "sec": 2.6
+        }
       ],
-      [
-       202.0486,
-       21.3613
+      "sfx_cues": [
+        "wind_open"
       ],
-      [
-       202.0444,
-       21.3587
+      "cues": [
+        {
+          "type": "fill",
+          "at": -1.6,
+          "area": [
+            [
+              202.05429,
+              21.3638
+            ],
+            [
+              202.05427,
+              21.36423
+            ],
+            [
+              202.05413,
+              21.36465
+            ],
+            [
+              202.05396,
+              21.36507
+            ],
+            [
+              202.05375,
+              21.36551
+            ],
+            [
+              202.05342,
+              21.36591
+            ],
+            [
+              202.05291,
+              21.3662
+            ],
+            [
+              202.05225,
+              21.36628
+            ],
+            [
+              202.05155,
+              21.36614
+            ],
+            [
+              202.05096,
+              21.3659
+            ],
+            [
+              202.0505,
+              21.36571
+            ],
+            [
+              202.05008,
+              21.36571
+            ],
+            [
+              202.04957,
+              21.36588
+            ],
+            [
+              202.04888,
+              21.3661
+            ],
+            [
+              202.04809,
+              21.3662
+            ],
+            [
+              202.04738,
+              21.36605
+            ],
+            [
+              202.04693,
+              21.36567
+            ],
+            [
+              202.04679,
+              21.36517
+            ],
+            [
+              202.04687,
+              21.36465
+            ],
+            [
+              202.047,
+              21.3642
+            ],
+            [
+              202.04709,
+              21.3638
+            ],
+            [
+              202.04716,
+              21.36342
+            ],
+            [
+              202.04729,
+              21.36305
+            ],
+            [
+              202.04755,
+              21.36271
+            ],
+            [
+              202.04793,
+              21.36245
+            ],
+            [
+              202.04833,
+              21.36223
+            ],
+            [
+              202.04868,
+              21.36199
+            ],
+            [
+              202.04898,
+              21.36164
+            ],
+            [
+              202.04933,
+              21.3612
+            ],
+            [
+              202.04983,
+              21.36077
+            ],
+            [
+              202.0505,
+              21.36051
+            ],
+            [
+              202.05121,
+              21.36057
+            ],
+            [
+              202.05179,
+              21.36093
+            ],
+            [
+              202.05215,
+              21.36147
+            ],
+            [
+              202.05232,
+              21.36199
+            ],
+            [
+              202.05247,
+              21.36238
+            ],
+            [
+              202.05276,
+              21.36262
+            ],
+            [
+              202.05321,
+              21.3628
+            ],
+            [
+              202.05371,
+              21.36305
+            ],
+            [
+              202.05411,
+              21.36339
+            ]
+          ],
+          "color": "#0B0907",
+          "alpha_fill": 0.42,
+          "edge": false
+        },
+        {
+          "type": "dim",
+          "at": -1.6,
+          "level": 0.6,
+          "hold_in": true,
+          "until": "answers"
+        },
+        {
+          "type": "flash",
+          "at": "answers"
+        },
+        {
+          "type": "title",
+          "at": "answers",
+          "text": "Pearl Harbor 1941",
+          "sub": "Why Japan Struck \u2014 and Why the Gamble Failed",
+          "size": 104,
+          "pos": [
+            0.5,
+            0.74
+          ],
+          "words": [
+            {
+              "text": "resources",
+              "at": "resources"
+            },
+            {
+              "text": "prepare",
+              "at": "prepare"
+            },
+            {
+              "text": "miscalculation",
+              "at": "miscalculation"
+            }
+          ]
+        }
       ],
-      [
-       202.0399,
-       21.3564
+      "hide_losses": true,
+      "duration_sec": 11.09,
+      "tts_input": "The answers lie in Japan's struggle for resources, America's failure to prepare adequately, and a fundamental miscalculation about the war that would follow.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_002.mp3"
+    },
+    {
+      "datetime": "1937-07-07",
+      "camera_bbox": [
+        97.0,
+        16.0,
+        150.0,
+        47.0
       ],
-      [
-       202.0364,
-       21.3541
+      "narration_text": "Japan had been fighting a prolonged war in China since 1937. Its military expansion placed enormous pressure on the country's access to fuel and industrial resources.",
+      "mood": "calm",
+      "clock_cut": true,
+      "clock_main": "1937",
+      "clock_note": "War in China",
+      "beat_id": 3,
+      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "duration_sec": 12.31,
+      "tts_input": "Japan had been fighting a prolonged war in China since 1937. Its military expansion placed enormous pressure on the country's access to fuel and industrial resources.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_003.mp3"
+    },
+    {
+      "datetime": "1941-07-01",
+      "camera_bbox": [
+        92.0,
+        -11.0,
+        150.0,
+        27.0
       ],
-      [
-       202.0337,
-       21.3519
+      "narration_text": "Southeast Asia offered what Japan needed: oil, rubber and other strategic materials. But expansion into the region threatened the interests of Britain, the Netherlands and the United States.",
+      "mood": "calm",
+      "clock_cut": true,
+      "clock_main": "1941",
+      "clock_note": "The road to war",
+      "beat_id": 4,
+      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "duration_sec": 13.52,
+      "tts_input": "Southeast Asia offered what Japan needed: oil, rubber and other strategic materials. But expansion into the region threatened the interests of Britain, the Netherlands and the United States.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_004.mp3"
+    },
+    {
+      "datetime": "1941-07-28",
+      "camera_bbox": [
+        95.0,
+        3.5,
+        119.0,
+        24.5
       ],
-      [
-       202.0316,
-       21.3493
+      "narration_text": "The crisis intensified in July 1941, when Japan occupied southern French Indochina. The United States responded by freezing Japanese assets and imposing an oil embargo.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 5,
+      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "duration_sec": 13.59,
+      "tts_input": "The crisis intensified in July 1941, when Japan occupied southern French Indochina. The United States responded by freezing Japanese assets and imposing an oil embargo.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_005.mp3"
+    },
+    {
+      "datetime": "1941-08-01",
+      "camera_bbox": [
+        92.0,
+        -12.0,
+        162.0,
+        46.0
       ],
-      [
-       202.0309,
-       21.3472
+      "narration_text": "Britain and the Dutch government-in-exile also joined the financial and economic restrictions, cutting off Japan's access to vital oil supplies.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 6,
+      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "duration_sec": 10.17,
+      "tts_input": "Britain and the Dutch government-in-exile also joined the financial and economic restrictions, cutting off Japan's access to vital oil supplies.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_006.mp3"
+    },
+    {
+      "datetime": "1941-08-01T12:00",
+      "camera_bbox": [
+        92.0,
+        -12.0,
+        162.0,
+        46.0
       ],
-      [
-       202.0311,
-       21.3463
-      ]
-     ],
-     "path_cue": "underway",
-     "path_end_cue": "grounded",
-     "hit_cue": "attack",
-     "fate": "list",
-     "fate_cue": "preserve"
-    }
-   ],
-   "flights": [
-    {
-     "type": "plane",
-     "count": 3,
-     "formation": "vee",
-     "from": [
-      202.07,
-      21.372
-     ],
-     "to": [
-      202.054,
-      21.36
-     ],
-     "fly_sec": 2.2,
-     "faction": "tertiary",
-     "attack": "dive",
-     "peel_gap": 0.5,
-     "exit": 200,
-     "targets": [
-      [
-       202.0446,
-       21.3568
-      ]
-     ],
-     "track_icon": "Nevada",
-     "hit_cue": "attack"
-    }
-   ],
-   "cues": [
-    {
-     "type": "tag",
-     "at": "Nevada",
-     "name": "USS Nevada",
-     "coordinates": [
-      202.0511,
-      21.3661
-     ],
-     "color": "blue",
-     "side": "right",
-     "until": "attack"
+      "narration_text": "Japan had perhaps 18 months to two years of oil reserves. Its military faced a narrowing window to secure alternative supplies before fuel shortages threatened its ability to continue the war.",
+      "mood": "calm",
+      "hide_time": true,
+      "clock_note": "August 1941",
+      "beat_id": 7,
+      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "duration_sec": 13.49,
+      "tts_input": "Japan had perhaps 18 months to two years of oil reserves. Its military faced a narrowing window to secure alternative supplies before fuel shortages threatened its ability to continue the war.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_007.mp3"
     },
     {
-     "type": "tag",
-     "at": "grounded",
-     "name": "Hospital Point",
-     "coordinates": [
-      202.031,
-      21.346
-     ],
-     "color": "gold",
-     "side": "left"
-    },
-    {
-     "type": "note",
-     "at": "channel",
-     "text": "the channel kept clear",
-     "coordinates": [
-      202.0337,
-      21.3519
-     ],
-     "offset": [
-      -330,
-      90
-     ]
-    }
-   ],
-   "hide_losses": true,
-   "duration_sec": 14.7
-  },
-  {
-   "datetime": "1941-12-07T09:20",
-   "camera_bbox": [
-    201.66,
-    21.2,
-    202.42,
-    21.76
-   ],
-   "narration_text": "The destruction extended beyond the battleships. American aircraft were destroyed or damaged across Oahu's military airfields. Fires, wreckage and casualties overwhelmed the island's military facilities.",
-   "mood": "battle",
-   "hide_time": true,
-   "beat_id": 24,
-   "tilt": 0.35,
-   "grade": {
-    "warm": 0.75,
-    "dark": 0.24
-   },
-   "flights": [
-    {
-     "type": "plane",
-     "count": 3,
-     "formation": "vee",
-     "from": [
-      201.92,
-      21.64
-     ],
-     "to": [
-      201.952,
-      21.52
-     ],
-     "fly_sec": 2.4,
-     "faction": "tertiary",
-     "attack": "dive",
-     "peel_gap": 0.5,
-     "exit": 90,
-     "targets": [
-      [
-       201.96,
-       21.4831
-      ]
-     ],
-     "hit_cue": "destroyed"
-    },
-    {
-     "type": "plane",
-     "count": 3,
-     "formation": "vee",
-     "from": [
-      202.17,
-      21.26
-     ],
-     "to": [
-      202.085,
-      21.32
-     ],
-     "fly_sec": 2.4,
-     "faction": "tertiary",
-     "attack": "dive",
-     "peel_gap": 0.5,
-     "exit": 200,
-     "targets": [
-      [
-       202.0506,
-       21.3353
-      ]
-     ],
-     "hit_cue": "damaged"
-    },
-    {
-     "type": "plane",
-     "count": 3,
-     "formation": "vee",
-     "from": [
-      202.33,
-      21.58
-     ],
-     "to": [
-      202.26,
-      21.49
-     ],
-     "fly_sec": 2.4,
-     "faction": "tertiary",
-     "attack": "dive",
-     "peel_gap": 0.5,
-     "exit": 30,
-     "targets": [
-      [
-       202.232,
-       21.4505
-      ]
-     ],
-     "hit_cue": "airfields"
-    }
-   ],
-   "fires": [
-    {
-     "coordinates": [
-      201.96,
-      21.4831
-     ],
-     "size": 1.1,
-     "wind": 300,
-     "persist": true,
-     "smoke": "black",
-     "cue": "Fires"
-    },
-    {
-     "coordinates": [
-      202.0506,
-      21.3353
-     ],
-     "size": 1.1,
-     "wind": 300,
-     "persist": true,
-     "smoke": "black",
-     "cue": "Fires"
-    },
-    {
-     "coordinates": [
-      202.232,
-      21.4505
-     ],
-     "size": 0.9,
-     "wind": 300,
-     "persist": true,
-     "smoke": "black",
-     "cue": "Fires"
-    }
-   ],
-   "cues": [
-    {
-     "type": "tag",
-     "at": "destroyed",
-     "name": "Wheeler Field",
-     "coordinates": [
-      201.96,
-      21.4831
-     ],
-     "color": "red",
-     "side": "left"
-    },
-    {
-     "type": "tag",
-     "at": "damaged",
-     "name": "Hickam Field",
-     "coordinates": [
-      202.0506,
-      21.3353
-     ],
-     "color": "red",
-     "side": "down"
-    },
-    {
-     "type": "tag",
-     "at": "airfields",
-     "name": "Kaneohe",
-     "coordinates": [
-      202.232,
-      21.4505
-     ],
-     "color": "red",
-     "side": "right"
-    }
-   ],
-   "hide_losses": true,
-   "duration_sec": 15.72
-  },
-  {
-   "datetime": "1941-12-07T09:30",
-   "camera_bbox": [
-    201.985,
-    21.272,
-    202.185,
-    21.384
-   ],
-   "narration_text": "Civilians were also caught in the disaster. At least 49 civilians were killed, and possibly 68. Most died from American anti-aircraft shells that failed to detonate properly and fell into Honolulu.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 25,
-   "tilt": 0.3,
-   "grade": {
-    "warm": 0.7,
-    "dark": 0.27
-   },
-   "guns": [
-    {
-     "from": [
-      [
-       202.047,
-       21.356
+      "datetime": "1941-11-01",
+      "camera_bbox": [
+        128.0,
+        8.0,
+        214.0,
+        48.0
       ],
-      [
-       202.043,
-       21.351
+      "narration_text": "Admiral Isoroku Yamamoto, commander-in-chief of Japan's Combined Fleet, understood the danger of a prolonged war against American industrial power.",
+      "mood": "calm",
+      "clock_cut": true,
+      "clock_main": "1941",
+      "clock_note": "The plan",
+      "beat_id": 8,
+      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "duration_sec": 10.82,
+      "tts_input": "Admiral Isoroku Yah-mah-moh-toh, commander-in-chief of Japan's Combined Fleet, understood the danger of a prolonged war against American industrial power.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_008.mp3"
+    },
+    {
+      "datetime": "1941-11-05",
+      "camera_bbox": [
+        96.0,
+        -12.0,
+        246.0,
+        52.0
       ],
-      [
-       202.052,
-       21.361
-      ]
-     ],
-     "to": [
-      202.1417,
-      21.3069
-     ],
-     "spread": 70,
-     "every": 1.3,
-     "shell_sec": 2.4,
-     "arc": 0.3,
-     "faction": "primary",
-     "cue": "anti-aircraft"
-    }
-   ],
-   "fires": [
-    {
-     "coordinates": [
-      202.138,
-      21.311
-     ],
-     "size": 0.6,
-     "wind": 300,
-     "persist": true,
-     "smoke": "grey",
-     "cue": "Honolulu"
-    }
-   ],
-   "sfx_cues": [
-    "explosion_distant"
-   ],
-   "cues": [
-    {
-     "type": "tag",
-     "at": "Civilians",
-     "name": "Honolulu",
-     "coordinates": [
-      202.1417,
-      21.3069
-     ],
-     "color": "gold",
-     "side": "down"
+      "narration_text": "Japan's leadership therefore pursued a high-risk strategy. It intended to secure resource-rich territories across Southeast Asia while weakening the military power that might prevent those conquests.",
+      "mood": "calm",
+      "clock_main": "1941",
+      "clock_note": "The plan",
+      "beat_id": 9,
+      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "duration_sec": 14.46,
+      "tts_input": "Japan's leadership therefore pursued a high-risk strategy. It intended to secure resource-rich territories across Southeast Asia while weakening the military power that might prevent those conquests.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_009.mp3"
     },
     {
-     "type": "number",
-     "at": "49",
-     "text": "49–68",
-     "sub": "civilians killed",
-     "pos": [
-      0.3,
-      0.3
-     ]
-    }
-   ],
-   "hide_losses": true,
-   "duration_sec": 14.91
-  },
-  {
-   "datetime": "1941-12-07T10:00",
-   "camera_bbox": [
-    201.985,
-    21.272,
-    202.185,
-    21.384
-   ],
-   "narration_text": "The attack had struck the fleet, the airfields and the people of Oahu with devastating consequences.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 26,
-   "tilt": 0.3,
-   "grade": {
-    "warm": 0.65,
-    "dark": 0.3
-   },
-   "cues": [
-    {
-     "type": "ring",
-     "at": "fleet",
-     "coordinates": [
-      202.0485,
-      21.3632
-     ],
-     "r": 55
+      "datetime": "1941-11-15",
+      "camera_bbox": [
+        197.2,
+        17.6,
+        207.2,
+        23.6
+      ],
+      "narration_text": "Pearl Harbor was central to that calculation. Japan hoped to damage the American Pacific Fleet badly enough to delay effective American intervention.",
+      "mood": "calm",
+      "clock_main": "1941",
+      "clock_note": "The plan",
+      "beat_id": 10,
+      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "duration_sec": 10.62,
+      "tts_input": "Pearl Harbor was central to that calculation. Japan hoped to damage the American Pacific Fleet badly enough to delay effective American intervention.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_010.mp3"
     },
     {
-     "type": "ring",
-     "at": "airfields",
-     "coordinates": [
-      202.0506,
-      21.3353
-     ],
-     "r": 55
+      "datetime": "1941-11-20",
+      "camera_bbox": [
+        128.0,
+        8.0,
+        214.0,
+        48.0
+      ],
+      "narration_text": "The plan depended on one enormous assumption: that a sudden military disaster would make the United States less willing or less able to fight a long war.",
+      "mood": "calm",
+      "clock_main": "1941",
+      "clock_note": "The plan",
+      "beat_id": 11,
+      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "duration_sec": 12.0,
+      "tts_input": "The plan depended on one enormous assumption: that a sudden military disaster would make the United States less willing or less able to fight a long war.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_011.mp3"
     },
     {
-     "type": "ring",
-     "at": "people",
-     "coordinates": [
-      202.1417,
-      21.3069
-     ],
-     "r": 70
+      "datetime": "1941-11-27",
+      "camera_bbox": [
+        201.66,
+        21.2,
+        202.42,
+        21.76
+      ],
+      "narration_text": "The United States had reasons to expect trouble with Japan. Diplomatic relations had deteriorated, intelligence services had intercepted important Japanese diplomatic communications, and American military leaders had received warnings that war was possible.",
+      "mood": "calm",
+      "clock_cut": true,
+      "hide_time": true,
+      "beat_id": 12,
+      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "duration_sec": 17.12,
+      "tts_input": "The United States had reasons to expect trouble with Japan. Diplomatic relations had deteriorated, intelligence services had intercepted important Japanese diplomatic communications, and American military leaders had received warnings that war was possible.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_012.mp3"
+    },
+    {
+      "datetime": "1941-12-06",
+      "camera_bbox": [
+        201.66,
+        21.2,
+        202.42,
+        21.76
+      ],
+      "narration_text": "But those intercepted messages did not provide an explicit warning that Pearl Harbor was the target. They were diplomatic communications, not Japanese naval operational orders.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 13,
+      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "duration_sec": 12.31,
+      "tts_input": "But those intercepted messages did not provide an explicit warning that Pearl Harbor was the target. They were diplomatic communications, not Japanese naval operational orders.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_013.mp3"
+    },
+    {
+      "datetime": "1941-12-06T18:00",
+      "camera_bbox": [
+        201.66,
+        21.2,
+        202.42,
+        21.76
+      ],
+      "narration_text": "On Oahu, preparations reflected competing fears. American commanders were concerned about sabotage, so aircraft at several airfields were parked close together to make them easier to guard. That arrangement created a serious vulnerability to an external attack.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 14,
+      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "duration_sec": 17.51,
+      "tts_input": "On Oh-ah-hoo, preparations reflected competing fears. American commanders were concerned about sabotage, so aircraft at several airfields were parked close together to make them easier to guard. That arrangement created a serious vulnerability to an external attack.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_014.mp3"
+    },
+    {
+      "datetime": "1941-12-07T07:02",
+      "camera_bbox": [
+        201.7,
+        21.28,
+        202.34,
+        21.74
+      ],
+      "narration_text": "There was also a warning from the island's radar network. Radar operators George Elliott and Joseph Lockard detected a large approaching aircraft formation.",
+      "mood": "calm",
+      "beat_id": 15,
+      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "duration_sec": 10.69,
+      "tts_input": "There was also a warning from the island's radar network. Radar operators George Elliott and Joseph Lockard detected a large approaching aircraft formation.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_015.mp3"
+    },
+    {
+      "datetime": "1941-12-07T07:20",
+      "camera_bbox": [
+        201.7,
+        21.28,
+        202.34,
+        21.74
+      ],
+      "narration_text": "They reported what they saw to Lieutenant Kermit Tyler, who assumed the radar return represented an expected arrival of American B-17 bombers. The warning was therefore not treated as evidence of an imminent attack.",
+      "mood": "calm",
+      "beat_id": 16,
+      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "duration_sec": 13.86,
+      "tts_input": "They reported what they saw to Lieutenant Kermit Tyler, who assumed the radar return represented an expected arrival of American B-17 bombers. The warning was therefore not treated as evidence of an imminent attack.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_016.mp3"
+    },
+    {
+      "datetime": "1941-12-07T07:45",
+      "camera_bbox": [
+        201.985,
+        21.318,
+        202.112,
+        21.392
+      ],
+      "narration_text": "The radar operators had done their job. The failure came in interpreting and responding to the information. The danger had been discussed. The warning signs existed. But the American forces at Pearl Harbor were not prepared for what was about to happen.",
+      "mood": "calm",
+      "beat_id": 17,
+      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "duration_sec": 16.89,
+      "tts_input": "The radar operators had done their job. The failure came in interpreting and responding to the information. The danger had been discussed. The warning signs existed. But the American forces at Pearl Harbor were not prepared for what was about to happen.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_017.mp3"
+    },
+    {
+      "datetime": "1941-12-07T07:48",
+      "camera_bbox": [
+        201.66,
+        21.2,
+        202.42,
+        21.76
+      ],
+      "narration_text": "The Japanese assault was a large, coordinated carrier-based operation involving approximately 353 aircraft.",
+      "mood": "battle",
+      "beat_id": 18,
+      "tilt": 0.45,
+      "climax": true,
+      "grade": {
+        "warm": 1.0,
+        "dark": 0.0
+      },
+      "flights": [
+        {
+          "type": "plane",
+          "count": 7,
+          "formation": "vee",
+          "from": [
+            202.03,
+            21.74
+          ],
+          "to": [
+            202.05,
+            21.4
+          ],
+          "fly_sec": 8.0,
+          "faction": "tertiary",
+          "cue": "assault"
+        },
+        {
+          "type": "plane",
+          "count": 5,
+          "formation": "echelon",
+          "from": [
+            201.8,
+            21.69
+          ],
+          "to": [
+            201.95,
+            21.42
+          ],
+          "fly_sec": 8.0,
+          "faction": "tertiary",
+          "cue": "carrier"
+        }
+      ],
+      "cues": [
+        {
+          "type": "number",
+          "at": "353",
+          "count_to": 353,
+          "count_sec": 1.3,
+          "fmt": "about {:,.0f}",
+          "sub": "carrier aircraft",
+          "pos": [
+            0.78,
+            0.6
+          ]
+        },
+        {
+          "type": "tag",
+          "at": "coordinated",
+          "name": "Pearl Harbor",
+          "coordinates": [
+            202.048,
+            21.362
+          ],
+          "color": "red",
+          "side": "down"
+        }
+      ],
+      "hide_losses": true,
+      "duration_sec": 10.02,
+      "tts_input": "The Japanese assault was a large, coordinated carrier-based operation involving approximately 353 aircraft.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_018.mp3"
+    },
+    {
+      "datetime": "1941-12-07T07:53",
+      "camera_bbox": [
+        201.955,
+        21.3,
+        202.125,
+        21.396
+      ],
+      "narration_text": "It was organized in two broad attack waves. The first inflicted catastrophic damage on the American fleet and air installations. The second added to the destruction while American defenses were becoming more active.",
+      "mood": "battle",
+      "beat_id": 19,
+      "tilt": 0.35,
+      "icons": [
+        {
+          "type": "warship",
+          "name": "California",
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.5
+        },
+        {
+          "type": "warship",
+          "name": "Oklahoma",
+          "coordinates": [
+            202.0476,
+            21.3624
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.5
+        },
+        {
+          "type": "warship",
+          "name": "West Virginia",
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.5
+        },
+        {
+          "type": "warship",
+          "name": "Arizona",
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.5
+        },
+        {
+          "type": "warship",
+          "name": "Nevada",
+          "coordinates": [
+            202.0511,
+            21.3661
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.5
+        }
+      ],
+      "grade": {
+        "warm": 1.0,
+        "dark": 0.05
+      },
+      "flights": [
+        {
+          "type": "plane",
+          "count": 5,
+          "formation": "vee",
+          "from": [
+            202.11,
+            21.392
+          ],
+          "to": [
+            202.075,
+            21.372
+          ],
+          "fly_sec": 2.4,
+          "faction": "tertiary",
+          "attack": "dive",
+          "peel_gap": 0.6,
+          "exit": 150,
+          "targets": [
+            [
+              202.0499,
+              21.3648
+            ],
+            [
+              202.0452,
+              21.36
+            ],
+            [
+              202.0506,
+              21.3353
+            ],
+            [
+              202.0511,
+              21.3661
+            ],
+            [
+              202.0506,
+              21.3353
+            ]
+          ],
+          "hit_cue": "catastrophic"
+        },
+        {
+          "type": "plane",
+          "count": 4,
+          "formation": "line",
+          "from": [
+            202.125,
+            21.3
+          ],
+          "to": [
+            202.075,
+            21.318
+          ],
+          "fly_sec": 2.6,
+          "faction": "tertiary",
+          "attack": "level",
+          "peel_gap": 0.5,
+          "targets": [
+            [
+              202.0506,
+              21.3353
+            ]
+          ],
+          "hit_cue": "destruction"
+        }
+      ],
+      "flak": [
+        {
+          "coordinates": [
+            202.045,
+            21.355
+          ],
+          "radius": 190,
+          "rate": 6,
+          "cue": "defenses",
+          "from": [
+            [
+              202.0511,
+              21.3661
+            ],
+            [
+              202.0452,
+              21.36
+            ]
+          ]
+        }
+      ],
+      "cues": [
+        {
+          "type": "number",
+          "at": "first",
+          "count_to": 183,
+          "count_sec": 0.9,
+          "fmt": "{:,.0f}",
+          "sub": "first wave",
+          "pos": [
+            0.22,
+            0.62
+          ],
+          "until": "second"
+        },
+        {
+          "type": "ring",
+          "at": "fleet",
+          "coordinates": [
+            202.0485,
+            21.3632
+          ],
+          "r": 70
+        },
+        {
+          "type": "tag",
+          "at": "air installations",
+          "name": "Hickam Field",
+          "coordinates": [
+            202.0506,
+            21.3353
+          ],
+          "color": "red",
+          "side": "down"
+        },
+        {
+          "type": "number",
+          "at": "second",
+          "count_to": 167,
+          "count_sec": 0.9,
+          "fmt": "{:,.0f}",
+          "sub": "second wave \u00b7 about an hour later",
+          "pos": [
+            0.22,
+            0.62
+          ]
+        }
+      ],
+      "hide_losses": true,
+      "duration_sec": 15.21,
+      "tts_input": "It was organized in two broad attack waves. The first inflicted catastrophic damage on the American fleet and air installations. The second added to the destruction while American defenses were becoming more active.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_019.mp3"
+    },
+    {
+      "datetime": "1941-12-07T07:57",
+      "camera_bbox": [
+        202.018,
+        21.342,
+        202.082,
+        21.382
+      ],
+      "narration_text": "The shallow waters of Pearl Harbor made the operation particularly challenging. Japanese planners had adapted their aerial torpedoes for use in a harbor where conventional torpedoes could sink too deeply. They also prepared armor-piercing bombs capable of penetrating the protective decks of major ships.",
+      "mood": "battle",
+      "beat_id": 20,
+      "tilt": 0.3,
+      "grade": {
+        "warm": 0.95,
+        "dark": 0.1
+      },
+      "icons": [
+        {
+          "type": "warship",
+          "name": "California",
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.7
+        },
+        {
+          "type": "warship",
+          "name": "Oklahoma",
+          "coordinates": [
+            202.0476,
+            21.3624
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.7,
+          "fate": "list",
+          "fate_cue": "sink"
+        },
+        {
+          "type": "warship",
+          "name": "West Virginia",
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.7,
+          "fate": "list",
+          "fate_cue": "deeply"
+        },
+        {
+          "type": "warship",
+          "name": "Arizona",
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.7
+        },
+        {
+          "type": "warship",
+          "name": "Nevada",
+          "coordinates": [
+            202.0511,
+            21.3661
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.7
+        }
+      ],
+      "flights": [
+        {
+          "type": "plane",
+          "count": 3,
+          "formation": "line",
+          "from": [
+            202.08,
+            21.343
+          ],
+          "to": [
+            202.064,
+            21.351
+          ],
+          "fly_sec": 2.4,
+          "faction": "tertiary",
+          "attack": "torpedo",
+          "peel_gap": 0.55,
+          "torpedo_sec": 1.8,
+          "targets": [
+            [
+              202.0476,
+              21.3624
+            ],
+            [
+              202.0489,
+              21.3638
+            ],
+            [
+              202.0452,
+              21.36
+            ]
+          ],
+          "hit_cue": "conventional"
+        },
+        {
+          "type": "plane",
+          "count": 3,
+          "formation": "vee",
+          "from": [
+            202.077,
+            21.381
+          ],
+          "to": [
+            202.063,
+            21.373
+          ],
+          "fly_sec": 2.2,
+          "faction": "tertiary",
+          "attack": "dive",
+          "peel_gap": 0.7,
+          "exit": 120,
+          "targets": [
+            [
+              202.0499,
+              21.3648
+            ],
+            [
+              202.0511,
+              21.3661
+            ],
+            [
+              202.0499,
+              21.3648
+            ]
+          ],
+          "hit_cue": "decks"
+        }
+      ],
+      "cues": [
+        {
+          "type": "note",
+          "at": "shallow",
+          "text": "a shallow harbor",
+          "coordinates": [
+            202.03,
+            21.352
+          ],
+          "offset": [
+            -170,
+            -120
+          ],
+          "until": "Japanese"
+        },
+        {
+          "type": "tag",
+          "at": "Pearl Harbor",
+          "name": "Battleship Row",
+          "coordinates": [
+            202.0485,
+            21.3632
+          ],
+          "color": "red",
+          "side": "left",
+          "until": "adapted"
+        }
+      ],
+      "hide_losses": true,
+      "duration_sec": 19.29,
+      "tts_input": "The shallow waters of Pearl Harbor made the operation particularly challenging. Japanese planners had adapted their aerial torpedoes for use in a harbor where conventional torpedoes could sink too deeply. They also prepared armor-piercing bombs capable of penetrating the protective decks of major ships.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_020.mp3"
+    },
+    {
+      "datetime": "1941-12-07T08:06",
+      "camera_bbox": [
+        202.022,
+        21.349,
+        202.072,
+        21.377
+      ],
+      "narration_text": "At Battleship Row, the USS Arizona suffered a catastrophic explosion. Its forward ammunition magazines detonated, destroying much of the ship and killing 1,177 members of its crew.",
+      "mood": "battle",
+      "beat_id": 21,
+      "tilt": 0.4,
+      "climax": true,
+      "grade": {
+        "warm": 0.9,
+        "dark": 0.15
+      },
+      "icons": [
+        {
+          "type": "warship",
+          "name": "California",
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.85
+        },
+        {
+          "type": "warship",
+          "name": "Oklahoma",
+          "coordinates": [
+            202.0476,
+            21.3624
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.85,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "West Virginia",
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.85,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "Arizona",
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.85,
+          "fate": "explode",
+          "fate_cue": "explosion",
+          "fire": false
+        },
+        {
+          "type": "warship",
+          "name": "Nevada",
+          "coordinates": [
+            202.0511,
+            21.3661
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.85
+        }
+      ],
+      "flights": [
+        {
+          "type": "plane",
+          "count": 3,
+          "formation": "vee",
+          "from": [
+            202.06481,
+            21.37389
+          ],
+          "to": [
+            202.05507,
+            21.36922
+          ],
+          "fly_sec": 2.2,
+          "faction": "tertiary",
+          "attack": "dive",
+          "peel_gap": 0.8,
+          "exit": 120,
+          "targets": [
+            [
+              202.0499,
+              21.3648
+            ],
+            [
+              202.0511,
+              21.3661
+            ],
+            [
+              202.0452,
+              21.36
+            ]
+          ],
+          "hit_cue": "suffered"
+        }
+      ],
+      "fires": [
+        {
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "size": 1.5,
+          "wind": 315,
+          "persist": true,
+          "smoke": "black",
+          "cue": "explosion"
+        }
+      ],
+      "flak": [
+        {
+          "coordinates": [
+            202.04672,
+            21.36585
+          ],
+          "radius": 160,
+          "rate": 4,
+          "cue": "Battleship Row",
+          "from": [
+            [
+              202.0452,
+              21.36
+            ],
+            [
+              202.0511,
+              21.3661
+            ]
+          ]
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "Arizona",
+          "name": "USS Arizona",
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "color": "red",
+          "side": "left"
+        },
+        {
+          "type": "number",
+          "at": "1,177",
+          "count_to": 1177,
+          "count_sec": 1.3,
+          "fmt": "{:,.0f}",
+          "sub": "of her crew killed",
+          "pos": [
+            0.76,
+            0.24
+          ]
+        }
+      ],
+      "hide_losses": true,
+      "duration_sec": 14.77,
+      "tts_input": "At Battleship Row, the USS Arizona suffered a catastrophic explosion. Its forward ammunition magazines detonated, destroying much of the ship and killing 1,177 members of its crew.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_021.mp3"
+    },
+    {
+      "datetime": "1941-12-07T08:10",
+      "camera_bbox": [
+        202.022,
+        21.349,
+        202.072,
+        21.377
+      ],
+      "narration_text": "The USS Oklahoma capsized. Its overturned hull trapped sailors inside. A total of 429 sailors and Marines died.",
+      "mood": "battle",
+      "hide_time": true,
+      "beat_id": 22,
+      "tilt": 0.4,
+      "grade": {
+        "warm": 0.85,
+        "dark": 0.18
+      },
+      "icons": [
+        {
+          "type": "warship",
+          "name": "California",
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.85
+        },
+        {
+          "type": "warship",
+          "name": "Oklahoma",
+          "coordinates": [
+            202.0476,
+            21.3624
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.85,
+          "fate": "capsize",
+          "from_list": true,
+          "fate_cue": "capsized"
+        },
+        {
+          "type": "warship",
+          "name": "West Virginia",
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.85,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "Arizona",
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.85,
+          "fate": "explode",
+          "fate_at": -30,
+          "fire": false
+        },
+        {
+          "type": "warship",
+          "name": "Nevada",
+          "coordinates": [
+            202.0511,
+            21.3661
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.85
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "Oklahoma",
+          "name": "USS Oklahoma",
+          "coordinates": [
+            202.0476,
+            21.3624
+          ],
+          "color": "red",
+          "side": "down"
+        },
+        {
+          "type": "note",
+          "at": "trapped",
+          "text": "sailors trapped inside",
+          "coordinates": [
+            202.0476,
+            21.3624
+          ],
+          "offset": [
+            -260,
+            -150
+          ],
+          "until": "total"
+        },
+        {
+          "type": "number",
+          "at": "429",
+          "count_to": 429,
+          "count_sec": 1.0,
+          "fmt": "{:,.0f}",
+          "sub": "sailors and Marines killed",
+          "pos": [
+            0.76,
+            0.24
+          ]
+        }
+      ],
+      "hide_losses": true,
+      "duration_sec": 10.51,
+      "tts_input": "The USS Oklahoma capsized. Its overturned hull trapped sailors inside. A total of 429 sailors and Marines died.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_022.mp3"
+    },
+    {
+      "datetime": "1941-12-07T09:10",
+      "camera_bbox": [
+        202.016,
+        21.337,
+        202.068,
+        21.374
+      ],
+      "narration_text": "The USS Nevada was the only American battleship to get underway during the attack. Its crew deliberately grounded the damaged ship to prevent it from blocking the harbor channel and to preserve the vessel from sinking in deeper water.",
+      "mood": "battle",
+      "hide_time": true,
+      "beat_id": 23,
+      "tilt": 0.35,
+      "grade": {
+        "warm": 0.8,
+        "dark": 0.2
+      },
+      "icons": [
+        {
+          "type": "warship",
+          "name": "California",
+          "coordinates": [
+            202.0452,
+            21.36
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.75
+        },
+        {
+          "type": "warship",
+          "name": "Oklahoma",
+          "coordinates": [
+            202.0476,
+            21.3624
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.75,
+          "fate": "capsize",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "West Virginia",
+          "coordinates": [
+            202.0489,
+            21.3638
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.75,
+          "fate": "list",
+          "fate_at": -30
+        },
+        {
+          "type": "warship",
+          "name": "Arizona",
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 0.75,
+          "fate": "explode",
+          "fate_at": -30,
+          "fire": false
+        },
+        {
+          "type": "warship",
+          "name": "Nevada",
+          "coordinates": [
+            202.0511,
+            21.3661
+          ],
+          "heading": 228,
+          "faction": "primary",
+          "scale": 1.0,
+          "path": [
+            [
+              202.0511,
+              21.3661
+            ],
+            [
+              202.0508,
+              21.364
+            ],
+            [
+              202.0486,
+              21.3613
+            ],
+            [
+              202.0444,
+              21.3587
+            ],
+            [
+              202.0399,
+              21.3564
+            ],
+            [
+              202.0364,
+              21.3541
+            ],
+            [
+              202.0337,
+              21.3519
+            ],
+            [
+              202.0316,
+              21.3493
+            ],
+            [
+              202.0309,
+              21.3472
+            ],
+            [
+              202.0311,
+              21.3463
+            ]
+          ],
+          "path_cue": "underway",
+          "path_end_cue": "grounded",
+          "hit_cue": "attack",
+          "fate": "list",
+          "fate_cue": "preserve"
+        }
+      ],
+      "flights": [
+        {
+          "type": "plane",
+          "count": 3,
+          "formation": "vee",
+          "from": [
+            202.07,
+            21.372
+          ],
+          "to": [
+            202.054,
+            21.36
+          ],
+          "fly_sec": 2.2,
+          "faction": "tertiary",
+          "attack": "dive",
+          "peel_gap": 0.5,
+          "exit": 200,
+          "targets": [
+            [
+              202.0446,
+              21.3568
+            ]
+          ],
+          "track_icon": "Nevada",
+          "hit_cue": "attack"
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "Nevada",
+          "name": "USS Nevada",
+          "coordinates": [
+            202.0511,
+            21.3661
+          ],
+          "color": "blue",
+          "side": "right",
+          "until": "attack"
+        },
+        {
+          "type": "tag",
+          "at": "grounded",
+          "name": "Hospital Point",
+          "coordinates": [
+            202.031,
+            21.346
+          ],
+          "color": "gold",
+          "side": "left"
+        },
+        {
+          "type": "note",
+          "at": "channel",
+          "text": "the channel kept clear",
+          "coordinates": [
+            202.0337,
+            21.3519
+          ],
+          "offset": [
+            -330,
+            90
+          ]
+        }
+      ],
+      "hide_losses": true,
+      "duration_sec": 13.57,
+      "tts_input": "The USS Nevada was the only American battleship to get underway during the attack. Its crew deliberately grounded the damaged ship to prevent it from blocking the harbor channel and to preserve the vessel from sinking in deeper water.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_023.mp3"
+    },
+    {
+      "datetime": "1941-12-07T09:20",
+      "camera_bbox": [
+        201.66,
+        21.2,
+        202.42,
+        21.76
+      ],
+      "narration_text": "The destruction extended beyond the battleships. American aircraft were destroyed or damaged across Oahu's military airfields. Fires, wreckage and casualties overwhelmed the island's military facilities.",
+      "mood": "battle",
+      "hide_time": true,
+      "beat_id": 24,
+      "tilt": 0.35,
+      "grade": {
+        "warm": 0.75,
+        "dark": 0.24
+      },
+      "flights": [
+        {
+          "type": "plane",
+          "count": 3,
+          "formation": "vee",
+          "from": [
+            201.92,
+            21.64
+          ],
+          "to": [
+            201.952,
+            21.52
+          ],
+          "fly_sec": 2.4,
+          "faction": "tertiary",
+          "attack": "dive",
+          "peel_gap": 0.5,
+          "exit": 90,
+          "targets": [
+            [
+              201.96,
+              21.4831
+            ]
+          ],
+          "hit_cue": "destroyed"
+        },
+        {
+          "type": "plane",
+          "count": 3,
+          "formation": "vee",
+          "from": [
+            202.17,
+            21.26
+          ],
+          "to": [
+            202.085,
+            21.32
+          ],
+          "fly_sec": 2.4,
+          "faction": "tertiary",
+          "attack": "dive",
+          "peel_gap": 0.5,
+          "exit": 200,
+          "targets": [
+            [
+              202.0506,
+              21.3353
+            ]
+          ],
+          "hit_cue": "damaged"
+        },
+        {
+          "type": "plane",
+          "count": 3,
+          "formation": "vee",
+          "from": [
+            202.33,
+            21.58
+          ],
+          "to": [
+            202.26,
+            21.49
+          ],
+          "fly_sec": 2.4,
+          "faction": "tertiary",
+          "attack": "dive",
+          "peel_gap": 0.5,
+          "exit": 30,
+          "targets": [
+            [
+              202.232,
+              21.4505
+            ]
+          ],
+          "hit_cue": "airfields"
+        }
+      ],
+      "fires": [
+        {
+          "coordinates": [
+            201.96,
+            21.4831
+          ],
+          "size": 1.1,
+          "wind": 300,
+          "persist": true,
+          "smoke": "black",
+          "cue": "Fires"
+        },
+        {
+          "coordinates": [
+            202.0506,
+            21.3353
+          ],
+          "size": 1.1,
+          "wind": 300,
+          "persist": true,
+          "smoke": "black",
+          "cue": "Fires"
+        },
+        {
+          "coordinates": [
+            202.232,
+            21.4505
+          ],
+          "size": 0.9,
+          "wind": 300,
+          "persist": true,
+          "smoke": "black",
+          "cue": "Fires"
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "destroyed",
+          "name": "Wheeler Field",
+          "coordinates": [
+            201.96,
+            21.4831
+          ],
+          "color": "red",
+          "side": "left"
+        },
+        {
+          "type": "tag",
+          "at": "damaged",
+          "name": "Hickam Field",
+          "coordinates": [
+            202.0506,
+            21.3353
+          ],
+          "color": "red",
+          "side": "down"
+        },
+        {
+          "type": "tag",
+          "at": "airfields",
+          "name": "Kaneohe",
+          "coordinates": [
+            202.232,
+            21.4505
+          ],
+          "color": "red",
+          "side": "right"
+        }
+      ],
+      "hide_losses": true,
+      "duration_sec": 14.66,
+      "tts_input": "The destruction extended beyond the battleships. American aircraft were destroyed or damaged across Oh-ah-hoo's military airfields. Fires, wreckage and casualties overwhelmed the island's military facilities.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_024.mp3"
+    },
+    {
+      "datetime": "1941-12-07T09:30",
+      "camera_bbox": [
+        201.985,
+        21.272,
+        202.185,
+        21.384
+      ],
+      "narration_text": "Civilians were also caught in the disaster. At least 49 civilians were killed, and possibly 68. Most died from American anti-aircraft shells that failed to detonate properly and fell into Honolulu.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 25,
+      "tilt": 0.3,
+      "grade": {
+        "warm": 0.7,
+        "dark": 0.27
+      },
+      "guns": [
+        {
+          "from": [
+            [
+              202.047,
+              21.356
+            ],
+            [
+              202.043,
+              21.351
+            ],
+            [
+              202.052,
+              21.361
+            ]
+          ],
+          "to": [
+            202.1417,
+            21.3069
+          ],
+          "spread": 70,
+          "every": 1.3,
+          "shell_sec": 2.4,
+          "arc": 0.3,
+          "faction": "primary",
+          "cue": "anti-aircraft"
+        }
+      ],
+      "fires": [
+        {
+          "coordinates": [
+            202.138,
+            21.311
+          ],
+          "size": 0.6,
+          "wind": 300,
+          "persist": true,
+          "smoke": "grey",
+          "cue": "Honolulu"
+        }
+      ],
+      "sfx_cues": [
+        "explosion_distant"
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "Civilians",
+          "name": "Honolulu",
+          "coordinates": [
+            202.1417,
+            21.3069
+          ],
+          "color": "gold",
+          "side": "down"
+        },
+        {
+          "type": "number",
+          "at": "49",
+          "text": "49\u201368",
+          "sub": "civilians killed",
+          "pos": [
+            0.3,
+            0.3
+          ]
+        }
+      ],
+      "hide_losses": true,
+      "duration_sec": 13.88,
+      "tts_input": "Civilians were also caught in the disaster. At least 49 civilians were killed, and possibly 68. Most died from American anti-aircraft shells that failed to detonate properly and fell into Honolulu.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_025.mp3"
+    },
+    {
+      "datetime": "1941-12-07T10:00",
+      "camera_bbox": [
+        201.985,
+        21.272,
+        202.185,
+        21.384
+      ],
+      "narration_text": "The attack had struck the fleet, the airfields and the people of Oahu with devastating consequences.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 26,
+      "tilt": 0.3,
+      "grade": {
+        "warm": 0.65,
+        "dark": 0.3
+      },
+      "cues": [
+        {
+          "type": "ring",
+          "at": "fleet",
+          "coordinates": [
+            202.0485,
+            21.3632
+          ],
+          "r": 55
+        },
+        {
+          "type": "ring",
+          "at": "airfields",
+          "coordinates": [
+            202.0506,
+            21.3353
+          ],
+          "r": 55
+        },
+        {
+          "type": "ring",
+          "at": "people",
+          "coordinates": [
+            202.1417,
+            21.3069
+          ],
+          "r": 70
+        }
+      ],
+      "hide_losses": true,
+      "duration_sec": 7.14,
+      "tts_input": "The attack had struck the fleet, the airfields and the people of Oh-ah-hoo with devastating consequences.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_026.mp3"
+    },
+    {
+      "datetime": "1941-12-07T12:00",
+      "camera_bbox": [
+        201.66,
+        21.2,
+        202.42,
+        21.76
+      ],
+      "narration_text": "The American death toll reached 2,403, a count that includes 68 civilians. Another 1,178 people were wounded.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 27,
+      "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
+      "duration_sec": 12.58,
+      "tts_input": "The American death toll reached 2,403, a count that includes 68 civilians. Another 1,178 people were wounded.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_027.mp3"
+    },
+    {
+      "datetime": "1941-12-07T12:01",
+      "camera_bbox": [
+        201.66,
+        21.2,
+        202.42,
+        21.76
+      ],
+      "narration_text": "The United States lost 188 aircraft, with another 159 damaged. Four battleships sank. A fifth, Nevada, was beached and settled in shallow water, and three more were damaged. Other vessels and military installations were also hit.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 28,
+      "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
+      "duration_sec": 19.58,
+      "tts_input": "The United States lost 188 aircraft, with another 159 damaged. Four battleships sank. A fifth, Nevada, was beached and settled in shallow water, and three more were damaged. Other vessels and military installations were also hit.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_028.mp3"
+    },
+    {
+      "datetime": "1941-12-07T12:02",
+      "camera_bbox": [
+        201.66,
+        21.2,
+        202.42,
+        21.76
+      ],
+      "narration_text": "Japan's losses were much smaller, but they were not negligible. Sixty-four Japanese personnel were killed: 55 airmen and nine members of the midget-submarine crews. One submarine crewman, Ensign Kazuo Sakamaki, was captured. Japan lost 29 aircraft and all five midget submarines.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 29,
+      "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
+      "duration_sec": 21.69,
+      "tts_input": "Japan's losses were much smaller, but they were not negligible. Sixty-four Japanese personnel were killed: 55 airmen and nine members of the midget-submarine crews. One submarine crewman, Ensign Kazuo Sah-kah-mah-kee, was captured. Japan lost 29 aircraft and all five midget submarines.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_029.mp3"
+    },
+    {
+      "datetime": "1941-12-07T12:03",
+      "camera_bbox": [
+        201.66,
+        21.2,
+        202.42,
+        21.76
+      ],
+      "narration_text": "The immediate military balance was unmistakable. Japan had inflicted far greater losses on the United States. But the figures alone did not reveal the full strategic outcome. Important facilities remained available, and the American capacity to rebuild had not disappeared.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 30,
+      "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
+      "duration_sec": 19.05,
+      "tts_input": "The immediate military balance was unmistakable. Japan had inflicted far greater losses on the United States. But the figures alone did not reveal the full strategic outcome. Important facilities remained available, and the American capacity to rebuild had not disappeared.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_030.mp3"
+    },
+    {
+      "datetime": "1941-12-07T12:04",
+      "camera_bbox": [
+        176.0,
+        12.0,
+        248.0,
+        40.0
+      ],
+      "narration_text": "Several of America's most valuable naval assets were absent from Pearl Harbor. The aircraft carriers USS Enterprise, USS Lexington and USS Saratoga were not in the harbor during the attack. Enterprise and Lexington were involved in aircraft-ferrying missions in the Pacific, while Saratoga was on the American West Coast.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 31,
+      "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
+      "duration_sec": 21.17,
+      "tts_input": "Several of America's most valuable naval assets were absent from Pearl Harbor. The aircraft carriers USS Enterprise, USS Lexington and USS Saratoga were not in the harbor during the attack. Enterprise and Lexington were involved in aircraft-ferrying missions in the Pacific, while Saratoga was on the American West Coast.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_031.mp3"
+    },
+    {
+      "datetime": "1941-12-07T12:05",
+      "camera_bbox": [
+        176.0,
+        12.0,
+        248.0,
+        40.0
+      ],
+      "narration_text": "Their survival mattered enormously. Aircraft carriers were becoming central to modern naval warfare. Their ability to project air power across vast ocean distances would shape the Pacific conflict.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 32,
+      "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
+      "duration_sec": 13.62,
+      "tts_input": "Their survival mattered enormously. Aircraft carriers were becoming central to modern naval warfare. Their ability to project air power across vast ocean distances would shape the Pacific conflict.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_032.mp3"
+    },
+    {
+      "datetime": "1941-12-07T12:06",
+      "camera_bbox": [
+        201.985,
+        21.318,
+        202.112,
+        21.392
+      ],
+      "narration_text": "The attack had also left essential infrastructure intact. The naval shipyard, repair facilities, submarine base and major fuel-storage installations survived. The tank farms held more than four million barrels of fuel oil, preserving a vital logistical resource for the Pacific Fleet.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 33,
+      "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
+      "duration_sec": 19.39,
+      "tts_input": "The attack had also left essential infrastructure intact. The naval shipyard, repair facilities, submarine base and major fuel-storage installations survived. The tank farms held more than four million barrels of fuel oil, preserving a vital logistical resource for the Pacific Fleet.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_033.mp3"
+    },
+    {
+      "datetime": "1941-12-07T13:00",
+      "camera_bbox": [
+        196.5,
+        18.5,
+        208.5,
+        28.5
+      ],
+      "narration_text": "Japanese commander Vice Admiral Chuichi Nagumo faced a difficult decision about continuing the operation. The element of surprise had disappeared, American defenses were more active, and the location of the American carriers was uncertain.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 34,
+      "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
+      "duration_sec": 16.0,
+      "tts_input": "Japanese commander Vice Admiral Chuichi Nah-goo-moh faced a difficult decision about continuing the operation. The element of surprise had disappeared, American defenses were more active, and the location of the American carriers was uncertain.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_034.mp3"
+    },
+    {
+      "datetime": "1941-12-07T13:30",
+      "camera_bbox": [
+        196.5,
+        18.5,
+        208.5,
+        28.5
+      ],
+      "narration_text": "Further operations could risk Japan's irreplaceable carriers against an unseen American counterstrike. Nagumo withdrew. The surviving American infrastructure and carriers would become critical advantages in the months ahead.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 35,
+      "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
+      "duration_sec": 15.71,
+      "tts_input": "Further operations could risk Japan's irreplaceable carriers against an unseen American counterstrike. Nah-goo-moh withdrew. The surviving American infrastructure and carriers would become critical advantages in the months ahead.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_035.mp3"
+    },
+    {
+      "datetime": "1942-01-09",
+      "camera_bbox": [
+        201.985,
+        21.318,
+        202.112,
+        21.392
+      ],
+      "narration_text": "The battleships left behind in Pearl Harbor were not all permanent losses. Six of the eight American battleships eventually returned to service.",
+      "mood": "calm",
+      "clock_cut": true,
+      "clock_main": "1942 \u2013 1944",
+      "clock_note": "Flash-forward",
+      "beat_id": 36,
+      "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
+      "duration_sec": 10.46,
+      "tts_input": "The battleships left behind in Pearl Harbor were not all permanent losses. Six of the eight American battleships eventually returned to service.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_036.mp3"
+    },
+    {
+      "datetime": "1942-06-09",
+      "camera_bbox": [
+        201.985,
+        21.318,
+        202.112,
+        21.392
+      ],
+      "narration_text": "The USS Nevada, after being deliberately grounded and later sunk in shallow water, was raised and repaired. The USS California and USS West Virginia were also salvaged and restored. Pennsylvania, Tennessee and Maryland returned to service after repairs.",
+      "mood": "calm",
+      "clock_main": "1942 \u2013 1944",
+      "clock_note": "Flash-forward",
+      "beat_id": 37,
+      "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
+      "duration_sec": 18.58,
+      "tts_input": "The USS Nevada, after being deliberately grounded and later sunk in shallow water, was raised and repaired. The USS California and USS West Virginia were also salvaged and restored. Pennsylvania, Tennessee and Maryland returned to service after repairs.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_037.mp3"
+    },
+    {
+      "datetime": "1943-03-08",
+      "camera_bbox": [
+        202.022,
+        21.349,
+        202.072,
+        21.377
+      ],
+      "narration_text": "The USS Arizona and USS Oklahoma never returned to the fleet. Arizona remained a permanent wreck, while Oklahoma was raised but not rebuilt. The former battleship USS Utah also remained a permanent loss.",
+      "mood": "calm",
+      "clock_main": "1942 \u2013 1944",
+      "clock_note": "Flash-forward",
+      "beat_id": 38,
+      "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
+      "duration_sec": 15.32,
+      "tts_input": "The USS Arizona and USS Oklahoma never returned to the fleet. Arizona remained a permanent wreck, while Oklahoma was raised but not rebuilt. The former battleship USS Utah also remained a permanent loss.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_038.mp3"
+    },
+    {
+      "datetime": "1943-03-09",
+      "camera_bbox": [
+        201.985,
+        21.318,
+        202.112,
+        21.392
+      ],
+      "narration_text": "Captain Homer N. Wallin became one of the leading figures in the salvage operation. His crews worked through hazardous conditions to inspect damaged hulls, remove wreckage, seal flooded compartments and prepare vessels for recovery.",
+      "mood": "calm",
+      "clock_main": "1942 \u2013 1944",
+      "clock_note": "Flash-forward",
+      "beat_id": 39,
+      "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
+      "duration_sec": 14.87,
+      "tts_input": "Captain Homer N. Wallin became one of the leading figures in the salvage operation. His crews worked through hazardous conditions to inspect damaged hulls, remove wreckage, seal flooded compartments and prepare vessels for recovery.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_039.mp3"
+    },
+    {
+      "datetime": "1944-01-01",
+      "camera_bbox": [
+        201.985,
+        21.318,
+        202.112,
+        21.392
+      ],
+      "narration_text": "This was an extraordinary engineering effort. The recovery could not bring back the dead. But it restored a substantial part of the American battleship force. Japan had damaged the fleet. It had not eliminated America's ability to rebuild it.",
+      "mood": "calm",
+      "clock_main": "1942 \u2013 1944",
+      "clock_note": "Flash-forward",
+      "beat_id": 40,
+      "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
+      "duration_sec": 15.92,
+      "tts_input": "This was an extraordinary engineering effort. The recovery could not bring back the dead. But it restored a substantial part of the American battleship force. Japan had damaged the fleet. It had not eliminated America's ability to rebuild it.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_040.mp3"
+    },
+    {
+      "datetime": "1941-12-08",
+      "camera_bbox": [
+        96.0,
+        -12.0,
+        246.0,
+        52.0
+      ],
+      "narration_text": "Pearl Harbor was one part of a coordinated Japanese offensive across the Pacific and Southeast Asia. Japanese forces immediately struck American and British positions.",
+      "mood": "calm",
+      "clock_cut": true,
+      "hide_time": true,
+      "clock_main": "7\u20138 December 1941",
+      "clock_note": "Local dates \u00b7 back to 1941",
+      "beat_id": 41,
+      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "duration_sec": 12.08,
+      "tts_input": "Pearl Harbor was one part of a coordinated Japanese offensive across the Pacific and Southeast Asia. Japanese forces immediately struck American and British positions.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_041.mp3"
+    },
+    {
+      "datetime": "1942-01-11",
+      "camera_bbox": [
+        94.0,
+        -11.0,
+        142.0,
+        10.0
+      ],
+      "narration_text": "Japan's first landings in the Dutch East Indies followed in January 1942.",
+      "mood": "calm",
+      "clock_cut": true,
+      "hide_time": true,
+      "clock_note": "Ahead to January 1942",
+      "beat_id": 42,
+      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "duration_sec": 6.59,
+      "tts_input": "Japan's first landings in the Dutch East Indies followed in January 1942.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_042.mp3"
+    },
+    {
+      "datetime": "1941-12-08T09:00",
+      "camera_bbox": [
+        96.0,
+        -12.0,
+        246.0,
+        52.0
+      ],
+      "narration_text": "The attack on Hawaii transformed American public opinion. Before Pearl Harbor, the United States was divided over direct entry into the war. Afterward, the political situation changed dramatically.",
+      "mood": "calm",
+      "clock_cut": true,
+      "hide_time": true,
+      "clock_note": "Back to December 1941",
+      "beat_id": 43,
+      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "duration_sec": 14.22,
+      "tts_input": "The attack on Hawaii transformed American public opinion. Before Pearl Harbor, the United States was divided over direct entry into the war. Afterward, the political situation changed dramatically.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_043.mp3"
+    },
+    {
+      "datetime": "1941-12-08T12:30",
+      "camera_bbox": [
+        96.0,
+        -12.0,
+        246.0,
+        52.0
+      ],
+      "narration_text": "President Franklin D. Roosevelt asked Congress to declare war on Japan. The declaration was approved on December 8, 1941. Germany and Italy declared war on the United States three days later.",
+      "mood": "calm",
+      "hide_time": true,
+      "beat_id": 44,
+      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "duration_sec": 13.8,
+      "tts_input": "President Franklin D. Roosevelt asked Congress to declare war on Japan. The declaration was approved on December 8, 1941. Germany and Italy declared war on the United States three days later.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_044.mp3"
+    },
+    {
+      "datetime": "1941-12-11",
+      "camera_bbox": [
+        96.0,
+        -12.0,
+        246.0,
+        52.0
+      ],
+      "narration_text": "Japan had achieved a devastating opening victory. But its strategy depended on preventing American power from becoming decisive. That was the gamble's fatal weakness.",
+      "mood": "calm",
+      "hide_time": true,
+      "clock_main": "December 1941",
+      "clock_note": "The gamble's weakness",
+      "beat_id": 45,
+      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "duration_sec": 13.12,
+      "tts_input": "Japan had achieved a devastating opening victory. But its strategy depended on preventing American power from becoming decisive. That was the gamble's fatal weakness.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_045.mp3"
+    },
+    {
+      "datetime": "1941-12-12",
+      "camera_bbox": [
+        201.985,
+        21.318,
+        202.112,
+        21.392
+      ],
+      "narration_text": "The United States retained its industrial capacity, important naval infrastructure and surviving carriers. Its damaged battleships could be salvaged, its forces rebuilt, and its economy mobilized for a prolonged conflict.",
+      "mood": "calm",
+      "hide_time": true,
+      "clock_main": "December 1941",
+      "clock_note": "What America kept",
+      "beat_id": 46,
+      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "duration_sec": 15.66,
+      "tts_input": "The United States retained its industrial capacity, important naval infrastructure and surviving carriers. Its damaged battleships could be salvaged, its forces rebuilt, and its economy mobilized for a prolonged conflict.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_046.mp3"
+    },
+    {
+      "datetime": "1941-12-13",
+      "camera_bbox": [
+        96.0,
+        -12.0,
+        246.0,
+        52.0
+      ],
+      "narration_text": "Yamamoto's gamble had bought Japan time. It had not removed the power that would eventually confront it. That calculation failed.",
+      "mood": "calm",
+      "hide_time": true,
+      "clock_main": "1941 \u2013 1945",
+      "clock_note": "The long war",
+      "beat_id": 47,
+      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "duration_sec": 10.3,
+      "tts_input": "Yah-mah-moh-toh's gamble had bought Japan time. It had not removed the power that would eventually confront it. That calculation failed.",
+      "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_047.mp3"
     }
-   ],
-   "hide_losses": true,
-   "duration_sec": 7.6
-  },
-  {
-   "datetime": "1941-12-07T12:00",
-   "camera_bbox": [
-    201.66,
-    21.2,
-    202.42,
-    21.76
-   ],
-   "narration_text": "The American death toll reached 2,403, a count that includes 68 civilians. Another 1,178 people were wounded.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 27,
-   "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
-   "duration_sec": 12.94
-  },
-  {
-   "datetime": "1941-12-07T12:01",
-   "camera_bbox": [
-    201.66,
-    21.2,
-    202.42,
-    21.76
-   ],
-   "narration_text": "The United States lost 188 aircraft, with another 159 damaged. Four battleships sank. A fifth, Nevada, was beached and settled in shallow water, and three more were damaged. Other vessels and military installations were also hit.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 28,
-   "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
-   "duration_sec": 20.56
-  },
-  {
-   "datetime": "1941-12-07T12:02",
-   "camera_bbox": [
-    201.66,
-    21.2,
-    202.42,
-    21.76
-   ],
-   "narration_text": "Japan's losses were much smaller, but they were not negligible. Sixty-four Japanese personnel were killed: 55 airmen and nine members of the midget-submarine crews. One submarine crewman, Ensign Kazuo Sakamaki, was captured. Japan lost 29 aircraft and all five midget submarines.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 29,
-   "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
-   "duration_sec": 22.79
-  },
-  {
-   "datetime": "1941-12-07T12:03",
-   "camera_bbox": [
-    201.66,
-    21.2,
-    202.42,
-    21.76
-   ],
-   "narration_text": "The immediate military balance was unmistakable. Japan had inflicted far greater losses on the United States. But the figures alone did not reveal the full strategic outcome. Important facilities remained available, and the American capacity to rebuild had not disappeared.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 30,
-   "_placeholder": "segment 5: designed at Gate 3c from script_av.md",
-   "duration_sec": 20.05
-  },
-  {
-   "datetime": "1941-12-07T12:04",
-   "camera_bbox": [
-    176.0,
-    12.0,
-    248.0,
-    40.0
-   ],
-   "narration_text": "Several of America's most valuable naval assets were absent from Pearl Harbor. The aircraft carriers USS Enterprise, USS Lexington and USS Saratoga were not in the harbor during the attack. Enterprise and Lexington were involved in aircraft-ferrying missions in the Pacific, while Saratoga was on the American West Coast.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 31,
-   "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
-   "duration_sec": 22.08
-  },
-  {
-   "datetime": "1941-12-07T12:05",
-   "camera_bbox": [
-    176.0,
-    12.0,
-    248.0,
-    40.0
-   ],
-   "narration_text": "Their survival mattered enormously. Aircraft carriers were becoming central to modern naval warfare. Their ability to project air power across vast ocean distances would shape the Pacific conflict.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 32,
-   "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
-   "duration_sec": 14.72
-  },
-  {
-   "datetime": "1941-12-07T12:06",
-   "camera_bbox": [
-    201.985,
-    21.318,
-    202.112,
-    21.392
-   ],
-   "narration_text": "The attack had also left essential infrastructure intact. The naval shipyard, repair facilities, submarine base and major fuel-storage installations survived. The tank farms held more than four million barrels of fuel oil, preserving a vital logistical resource for the Pacific Fleet.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 33,
-   "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
-   "duration_sec": 20.26
-  },
-  {
-   "datetime": "1941-12-07T13:00",
-   "camera_bbox": [
-    196.5,
-    18.5,
-    208.5,
-    28.5
-   ],
-   "narration_text": "Japanese commander Vice Admiral Chuichi Nagumo faced a difficult decision about continuing the operation. The element of surprise had disappeared, American defenses were more active, and the location of the American carriers was uncertain.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 34,
-   "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
-   "duration_sec": 16.8
-  },
-  {
-   "datetime": "1941-12-07T13:30",
-   "camera_bbox": [
-    196.5,
-    18.5,
-    208.5,
-    28.5
-   ],
-   "narration_text": "Further operations could risk Japan's irreplaceable carriers against an unseen American counterstrike. Nagumo withdrew. The surviving American infrastructure and carriers would become critical advantages in the months ahead.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 35,
-   "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
-   "duration_sec": 16.45
-  },
-  {
-   "datetime": "1942-01-09",
-   "camera_bbox": [
-    201.985,
-    21.318,
-    202.112,
-    21.392
-   ],
-   "narration_text": "The battleships left behind in Pearl Harbor were not all permanent losses. Six of the eight American battleships eventually returned to service.",
-   "mood": "calm",
-   "clock_cut": true,
-   "clock_main": "1942 – 1944",
-   "clock_note": "Flash-forward",
-   "beat_id": 36,
-   "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
-   "duration_sec": 11.19
-  },
-  {
-   "datetime": "1942-06-09",
-   "camera_bbox": [
-    201.985,
-    21.318,
-    202.112,
-    21.392
-   ],
-   "narration_text": "The USS Nevada, after being deliberately grounded and later sunk in shallow water, was raised and repaired. The USS California and USS West Virginia were also salvaged and restored. Pennsylvania, Tennessee and Maryland returned to service after repairs.",
-   "mood": "calm",
-   "clock_main": "1942 – 1944",
-   "clock_note": "Flash-forward",
-   "beat_id": 37,
-   "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
-   "duration_sec": 19.38
-  },
-  {
-   "datetime": "1943-03-08",
-   "camera_bbox": [
-    202.022,
-    21.349,
-    202.072,
-    21.377
-   ],
-   "narration_text": "The USS Arizona and USS Oklahoma never returned to the fleet. Arizona remained a permanent wreck, while Oklahoma was raised but not rebuilt. The former battleship USS Utah also remained a permanent loss.",
-   "mood": "calm",
-   "clock_main": "1942 – 1944",
-   "clock_note": "Flash-forward",
-   "beat_id": 38,
-   "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
-   "duration_sec": 16.41
-  },
-  {
-   "datetime": "1943-03-09",
-   "camera_bbox": [
-    201.985,
-    21.318,
-    202.112,
-    21.392
-   ],
-   "narration_text": "Captain Homer N. Wallin became one of the leading figures in the salvage operation. His crews worked through hazardous conditions to inspect damaged hulls, remove wreckage, seal flooded compartments and prepare vessels for recovery.",
-   "mood": "calm",
-   "clock_main": "1942 – 1944",
-   "clock_note": "Flash-forward",
-   "beat_id": 39,
-   "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
-   "duration_sec": 16.0
-  },
-  {
-   "datetime": "1944-01-01",
-   "camera_bbox": [
-    201.985,
-    21.318,
-    202.112,
-    21.392
-   ],
-   "narration_text": "This was an extraordinary engineering effort. The recovery could not bring back the dead. But it restored a substantial part of the American battleship force. Japan had damaged the fleet. It had not eliminated America's ability to rebuild it.",
-   "mood": "calm",
-   "clock_main": "1942 – 1944",
-   "clock_note": "Flash-forward",
-   "beat_id": 40,
-   "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
-   "duration_sec": 16.94
-  },
-  {
-   "datetime": "1941-12-08",
-   "camera_bbox": [
-    96.0,
-    -12.0,
-    246.0,
-    52.0
-   ],
-   "narration_text": "Pearl Harbor was one part of a coordinated Japanese offensive across the Pacific and Southeast Asia. Japanese forces immediately struck American and British positions.",
-   "mood": "calm",
-   "clock_cut": true,
-   "hide_time": true,
-   "clock_main": "7–8 December 1941",
-   "clock_note": "Local dates · back to 1941",
-   "beat_id": 41,
-   "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
-   "duration_sec": 13.01
-  },
-  {
-   "datetime": "1942-01-11",
-   "camera_bbox": [
-    94.0,
-    -11.0,
-    142.0,
-    10.0
-   ],
-   "narration_text": "Japan's first landings in the Dutch East Indies followed in January 1942.",
-   "mood": "calm",
-   "clock_cut": true,
-   "hide_time": true,
-   "clock_note": "Ahead to January 1942",
-   "beat_id": 42,
-   "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
-   "duration_sec": 7.37
-  },
-  {
-   "datetime": "1941-12-08T09:00",
-   "camera_bbox": [
-    96.0,
-    -12.0,
-    246.0,
-    52.0
-   ],
-   "narration_text": "The attack on Hawaii transformed American public opinion. Before Pearl Harbor, the United States was divided over direct entry into the war. Afterward, the political situation changed dramatically.",
-   "mood": "calm",
-   "clock_cut": true,
-   "hide_time": true,
-   "clock_note": "Back to December 1941",
-   "beat_id": 43,
-   "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
-   "duration_sec": 15.06
-  },
-  {
-   "datetime": "1941-12-08T12:30",
-   "camera_bbox": [
-    96.0,
-    -12.0,
-    246.0,
-    52.0
-   ],
-   "narration_text": "President Franklin D. Roosevelt asked Congress to declare war on Japan. The declaration was approved on December 8, 1941. Germany and Italy declared war on the United States three days later.",
-   "mood": "calm",
-   "hide_time": true,
-   "beat_id": 44,
-   "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
-   "duration_sec": 14.41
-  },
-  {
-   "datetime": "1941-12-11",
-   "camera_bbox": [
-    96.0,
-    -12.0,
-    246.0,
-    52.0
-   ],
-   "narration_text": "Japan had achieved a devastating opening victory. But its strategy depended on preventing American power from becoming decisive. That was the gamble's fatal weakness.",
-   "mood": "calm",
-   "hide_time": true,
-   "clock_main": "December 1941",
-   "clock_note": "The gamble's weakness",
-   "beat_id": 45,
-   "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
-   "duration_sec": 13.62
-  },
-  {
-   "datetime": "1941-12-12",
-   "camera_bbox": [
-    201.985,
-    21.318,
-    202.112,
-    21.392
-   ],
-   "narration_text": "The United States retained its industrial capacity, important naval infrastructure and surviving carriers. Its damaged battleships could be salvaged, its forces rebuilt, and its economy mobilized for a prolonged conflict.",
-   "mood": "calm",
-   "hide_time": true,
-   "clock_main": "December 1941",
-   "clock_note": "What America kept",
-   "beat_id": 46,
-   "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
-   "duration_sec": 16.31
-  },
-  {
-   "datetime": "1941-12-13",
-   "camera_bbox": [
-    96.0,
-    -12.0,
-    246.0,
-    52.0
-   ],
-   "narration_text": "Yamamoto's gamble had bought Japan time. It had not removed the power that would eventually confront it. That calculation failed.",
-   "mood": "calm",
-   "hide_time": true,
-   "clock_main": "1941 – 1945",
-   "clock_note": "The long war",
-   "beat_id": 47,
-   "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
-   "duration_sec": 10.7
-  }
- ]
+  ]
 }

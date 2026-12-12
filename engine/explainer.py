@@ -30,8 +30,15 @@ Story format
       fill      {country | area, color, alpha, focus, label, label_at}   bold flat fill; focus dims the rest
       morph     {from, to (country name or area), dur, color, alpha}      a shape grows/shrinks into another
       label     {corps: id}                                     that formation's name appears now
-      dim       {level}                                         the map darkens for a question
+      dim       {level, hold_in}                                the map darkens for a question (hold_in: already
+                                                                dark when the beat starts, e.g. at: -1.6)
       flash     {}                                              a white flash on the answer
+      title     {text, sub, pos: [fx, fy], size (px), words: [{text, at}]}   big serif type that rises (a film's
+                                                                title over the map, a question word); the words
+                                                                pin under it one by one on their own spoken words
+      fade_up   {sec}                                           the film's first picture fades up from black
+  beat.camera_cues: [{at, bbox, sec}]  the camera eases to a new view on a spoken word, within the beat
+  beat.hero_until: word        the big date steps aside on this word (default: the first element's word)
   vector.cue: word or seconds -> the arrow grows from that word over `grow` seconds (default 1.6)
   Hybrid (with engine/motion_fx.py): flights/flak/guns/fires `cue` start on a word; flights `hit_cue` put the
   first bomb or torpedo on a word; icons `fate_cue` start a ship's fate on a word. Rules in
@@ -209,9 +216,17 @@ def resolve(story, proj_dir):
         for c in b.get("cues", []):
             c["_at"] = when(c.get("at", 0.0), c.get("type"))
             c["_until"] = when(c.get("until"), c.get("type"))
+            for w in c.get("words", []):
+                w["_at"] = when(w.get("at", 0.0), "title word")
+            if c.get("type") == "fade_up":
+                c["_at"] = 0.0                       # from the film's first frame, before the narration
         for v in b.get("vectors", []):
             if "cue" in v:
                 v["_at"] = when(v["cue"], "arrow")
+        for cc in b.get("camera_cues", []):
+            cc["_at"] = when(cc.get("at", 0.0), "camera")
+        if "hero_until" in b:
+            b["_hero_until"] = when(b["hero_until"], "hero date")
         _resolve_motion(b, when, LEAD_IN)
 
 
@@ -293,11 +308,13 @@ def apply_state(story, s, cur, prev, since, leave):
                                    or bool(cur.get("clock_main")))
     s["_hero_t"] = since if (changed and not held) else None
     # the big date steps aside as soon as the first element arrives (one hero piece of type at a time)
-    firsts = [c.get("_at", 0.0) for c in cur.get("cues", []) if c.get("type") not in ("label",)]
+    firsts = [c.get("_at", 0.0) for c in cur.get("cues", []) if c.get("type") not in ("label", "fade_up")]
     firsts += [v["_at"] for v in cur.get("vectors", []) if "_at" in v]
     firsts += [el["_at"] for k in ("flights", "flak", "guns", "fires", "icons") for el in cur.get(k, [])
                if "_at" in el]
     s["_hero_end"] = min(firsts) if firsts else None
+    if cur.get("_hero_until") is not None:
+        s["_hero_end"] = cur["_hero_until"]
     if clean(story):                     # battle markers without time labels: the hero date and chip say when
         for m in s.get("markers", []):
             m["label"] = None
@@ -306,7 +323,7 @@ def apply_state(story, s, cur, prev, since, leave):
 
 
 def is_live(beat):
-    return bool(beat.get("cues")) or any("cue" in v for v in beat.get("vectors", [])) or any(
+    return bool(beat.get("cues")) or bool(beat.get("camera_cues")) or any("cue" in v for v in beat.get("vectors", [])) or any(
         "cue" in el or "hit_cue" in el or "fate_cue" in el or "path_cue" in el
         for k in ("flights", "flak", "guns", "fires", "icons") for el in beat.get(k, []))
 
@@ -375,8 +392,9 @@ def draw_map_layer(ax, beat, view, palette, gis_dir):
             col = _c(c.get("color"), "gold")
             ax.add_patch(PathPatch(path, facecolor=col, edgecolor="none", alpha=float(c.get("alpha_fill", 0.62)) * k,
                                    zorder=3.3))
-            ax.add_patch(PathPatch(path, facecolor="none", edgecolor=to_rgba("#FFFFFF", 0.85 * k), linewidth=2.2,
-                                   zorder=3.35, path_effects=[pe.withStroke(linewidth=6, foreground=to_rgba(col, 0.35 * k))]))
+            if c.get("edge", True):
+                ax.add_patch(PathPatch(path, facecolor="none", edgecolor=to_rgba("#FFFFFF", 0.85 * k), linewidth=2.2,
+                                       zorder=3.35, path_effects=[pe.withStroke(linewidth=6, foreground=to_rgba(col, 0.35 * k))]))
         elif c["type"] == "morph":
             dur = float(c.get("dur", 2.2))
             u = _smooth(t / dur)
@@ -516,6 +534,9 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                 lx, ly = to_px(c["label_at"])
                 hud.text(lx, ly, c["label"].upper(), fontsize=_pt(40 * S) * max(0.2, k), color=to_rgba("#FFFFFF", a),
                          ha="center", va="center", fontweight="bold", family=_SANS[0], zorder=9, path_effects=SHADOW)
+    for c in beat.get("cues", []):
+        if c["type"] == "title" and float(c.get("alpha", 1.0)) > 0.01:
+            _title(hud, c, FW, FH, vertical)
     _hero_and_chip(hud, story, beat, FW, FH, vertical)
     if story["meta"].get("captions") and not vertical:
         _captions(hud, beat, FW, FH)
@@ -523,13 +544,61 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
     for c in beat.get("cues", []):
         a, t = float(c.get("alpha", 1.0)), float(c.get("t", 1e9))
         if c["type"] == "dim":
-            v = float(c.get("level", 0.78)) * _smooth(t / 0.45) * a
+            v = float(c.get("level", 0.78)) * (1.0 if c.get("hold_in") else _smooth(t / 0.45)) * a
             hud.add_patch(FancyBboxPatch((0, 0), FW, FH, boxstyle="square,pad=0", facecolor=to_rgba("#020305", v),
                                          edgecolor="none", zorder=20))
+        elif c["type"] == "fade_up" and t < float(c.get("sec", 1.2)):
+            v = 1.0 - _smooth(t / float(c.get("sec", 1.2)))
+            hud.add_patch(FancyBboxPatch((0, 0), FW, FH, boxstyle="square,pad=0", facecolor=to_rgba("#000000", v),
+                                         edgecolor="none", zorder=30))
         elif c["type"] == "flash" and t < 0.5:
             hud.add_patch(FancyBboxPatch((0, 0), FW, FH, boxstyle="square,pad=0",
                                          facecolor=to_rgba("#FFFDF6", 0.85 * (1 - _smooth(t / 0.45))), edgecolor="none",
                                          zorder=21))
+
+
+def _title(hud, c, FW, FH, vertical=False):
+    """Big serif type that rises into place over the map (the film's title, a question), above the dim; its words
+    (`words`: [{text, at}]) pin underneath one by one, each on its own spoken word."""
+    S = FH / 1080.0
+    a, t = float(c.get("alpha", 1.0)), float(c.get("t", 1e9))
+    fx, fy = c.get("pos", [0.5, 0.56])
+    u = _smooth(t / 0.7)
+    y = fy * FH - 46 * S * (1.0 - u)
+    size = float(c.get("size", 92)) * (0.78 if vertical else 1.0)
+    fx_shadow = [pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.65),
+                 pe.withStroke(linewidth=7, foreground=to_rgba("#06090C", 0.55 * a * u))]
+    hud.text(fx * FW, y, c["text"], fontsize=_pt(size * S), color=to_rgba("#FFFFFF", a * u), ha="center",
+             va="bottom", fontweight="bold", zorder=22, path_effects=fx_shadow)
+    below = y - 16 * S
+    if c.get("sub"):
+        k = _ramp(t, 0.35, 0.9)
+        hud.text(fx * FW, below, c["sub"], fontsize=_pt(size * 0.44 * S), style="italic",
+                 color=to_rgba("#F2C14E", a * k), ha="center", va="top", zorder=22, path_effects=SHADOW)
+        below -= size * 0.44 * S * 1.55
+    words = c.get("words", [])
+    if words:
+        r = hud.figure.canvas.get_renderer()
+        fs = _pt(36 * S)
+        arts, widths, ks = [], [], []
+        for w in words:
+            wt = t - (float(w.get("_at", c.get("_at", 0.0))) - float(c.get("_at", 0.0)))
+            k = _back(wt / 0.38) if wt > 0 else 0.0
+            on = min(1.0, max(0.0, wt) / 0.12)
+            txt = hud.text(0, below - 10 * S, w["text"].upper(), fontsize=fs, color=to_rgba("#FFFFFF", a * on),
+                           ha="center", va="top", fontweight="bold", family=_SANS[0], zorder=22,
+                           bbox=dict(boxstyle="round,pad=0.38,rounding_size=0.22",
+                                     facecolor=to_rgba(COLORS["red"], 0.92 * a * on), edgecolor="none"))
+            arts.append(txt)
+            widths.append(txt.get_window_extent(r).width)        # measured at full size, box included
+            ks.append(k)
+        gap = 46 * S                                             # room for each label's box padding
+        total = sum(widths) + gap * (len(widths) - 1)
+        x = fx * FW - total / 2
+        for txt, w_, k in zip(arts, widths, ks):               # fixed places; each pops in at its own spot
+            txt.set_x(x + w_ / 2)
+            txt.set_fontsize(fs * max(0.2, min(1.15, k)))
+            x += w_ + gap
 
 
 def _person(hud, x, y, h, col, a):

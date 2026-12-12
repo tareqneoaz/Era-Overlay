@@ -2,8 +2,9 @@
 
 Built segment by segment through the workflow's gates (brand/PRODUCTION_WORKFLOW.md):
   * approved: treatment (TREATMENT.md), three-column script (script_av.md), the owner's recording, music sample
-  * designed here: segment 4, the attack (Gate 3b pilot, scenes 18-26)
-  * segments 1-3 and 5-8: timing only for now (the narration, date, camera and mood of the first film's scenes,
+  * designed here: segment 4, the attack (Gate 3b pilot, scenes 18-26; approved 12 Dec 2026) and segment 1, the
+    shock (the opening line, hook.wav, as scene 0, then scenes 1-2; Gate 3c)
+  * segments 2-3 and 5-8: timing only for now (the narration, date, camera and mood of the first film's scenes,
     with no pictures); each is designed from script_av.md at Gate 3c and replaces its placeholder here.
 
 Facts and coordinates: research/FACTS.md (the first film's research, the same script). Narration text: the first
@@ -15,6 +16,7 @@ Honolulu follow the narration and are illustrative (meta.loss_note).
 """
 import copy
 import json
+import math
 import os
 import subprocess
 import sys
@@ -32,6 +34,7 @@ meta = copy.deepcopy(v1["meta"])
 for k in ("hook", "opening", "closing", "youtube", "hook_vo", "hook_sec"):
     meta.pop(k, None)                       # own opening and ending (treatment); designed with segments 1 and 8
 meta.update({
+    "open_in_motion": {"zoom": 1.08},       # no establishing glide: the film fades up already moving (segment 1)
     "title": "Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed",   # the owner's title, exactly
     "hud": "clean", "captions": True, "timeline_bar": False, "unit_legend": False,
     "voice": "import", "sound_style": "punchy", "fx_gain": 0.55,
@@ -247,10 +250,88 @@ segment4 = [
                 {"type": "ring", "at": "people", "coordinates": HONOLULU, "r": 70}]),
 ]
 
-beats = []
+# ------------------------------------------------------------------ segment 1: the shock (Gate 3c)
+AIRFIELDS = [201.90, 21.27, 202.30, 21.53]           # Wheeler, Hickam, Kaneohe and the harbor together
+CLOSE = [202.036, 21.3575, 202.064, 21.3755]          # the burning row, close; set north of the row so the tilt
+                                                      # puts the ships low and leaves the sky for the type
+NEVADA_AGROUND = NEVADA_RUN[-1]
+# the row after the attack: Arizona destroyed, Oklahoma keel-up, West Virginia and California settled and listing,
+# Nevada aground at Hospital Point
+AFTERMATH = ships({**AFTER_ROW, "California": {"fate": "list", "fate_at": -30}},
+                  only=["California", "Oklahoma", "West Virginia", "Arizona"], scale=1.1) + [
+    {"type": "warship", "name": "Nevada", "coordinates": NEVADA_AGROUND, "heading": 200, "faction": US, "scale": 1.1,
+     "fate": "list", "fate_at": -30}]
+# already burning when the film fades up (start -30 s: no ignition); not "persist", so the attack scenes later in
+# the film begin before the fires
+BURNING = [{"coordinates": SHIPS["Arizona"], "size": 1.5, "wind": 315, "smoke": "black", "start": -30},
+           {"coordinates": SHIPS["West Virginia"], "size": 1.0, "wind": 315, "smoke": "black", "start": -30},
+           {"coordinates": SHIPS["California"], "size": 0.7, "wind": 315, "smoke": "black", "start": -30}]
+# an oil slick drifting from the row (illustrative): a soft, irregular blob around Arizona and West Virginia
+OIL = [[round(202.0505 + 0.0036 * (1 + 0.18 * math.sin(3 * a) + 0.1 * math.cos(5 * a + 1)) * math.cos(a), 5),
+        round(21.3638 + 0.0026 * (1 + 0.18 * math.sin(3 * a) + 0.1 * math.cos(5 * a + 1)) * math.sin(a), 5)]
+       for a in [k * 2 * math.pi / 40 for k in range(40)]]
+SHOCK = dict(tilt=0.4, grade={"warm": 0.65, "dark": 0.3}, icons=AFTERMATH)
+
+hook_beat = {
+    "beat_id": 0, "datetime": "1941-12-07T10:00", "hide_time": True, "mood": "calm",
+    "narration_text": v1["meta"]["hook"]["narration"],     # the owner's opening line (hook.wav), read only
+    "camera_bbox": CLOSE, "hide_losses": True, "hero_until": "surprise", **SHOCK,
+    "fires": BURNING + [
+        {"coordinates": SHIPS["Arizona"], "size": 0.9, "wind": 315, "smoke": "black", "cue": "burning"},
+        {"coordinates": SHIPS["West Virginia"], "size": 0.7, "wind": 315, "smoke": "black", "cue": "burning"},
+        {"coordinates": WHEELER, "size": 0.7, "wind": 300, "smoke": "black", "cue": "destroyed"},
+        {"coordinates": HICKAM, "size": 0.7, "wind": 300, "smoke": "black", "cue": "destroyed"},
+        {"coordinates": KANEOHE, "size": 0.6, "wind": 300, "smoke": "black", "cue": "destroyed"}],
+    "camera_cues": [{"at": "Aircraft", "bbox": AIRFIELDS, "sec": 1.6},
+                    {"at": "escape", "bbox": CLOSE, "sec": 2.0}],
+    "sfx_cues": ["harbour_morning", "ship_alarm"],
+    "cues": [{"type": "fade_up", "sec": 1.4},
+             {"type": "fill", "at": -1.6, "area": OIL, "color": "#0B0907", "alpha_fill": 0.42, "edge": False},
+             # the three airfields once the camera has landed on the island ("airfields" is at 11.7 s)
+             {"type": "tag", "at": 11.6, "name": "Wheeler", "coordinates": WHEELER, "color": "red",
+              "side": "left", "until": "fought"},
+             {"type": "tag", "at": 11.9, "name": "Hickam", "coordinates": HICKAM, "color": "red",
+              "side": "down", "until": "fought"},
+             {"type": "tag", "at": 12.2, "name": "Kaneohe", "coordinates": KANEOHE, "color": "red",
+              "side": "right", "until": "fought"},
+             {"type": "number", "at": "2,403", "count_to": 2403, "count_sec": 1.2, "fmt": "{:,.0f}",
+              "sub": "Americans killed", "pos": [0.5, 0.74]}],
+}
+# small boats between the burning ships (illustrative: rescue launches, not a record of particular boats)
+for k, run in enumerate([[[202.0543, 21.3635], [202.0527, 21.3636], [202.0509, 21.364]], [[202.0539, 21.3673], [202.0521, 21.3662], [202.0507, 21.3653]], [[202.0509, 21.3615], [202.0496, 21.3622], [202.0484, 21.3631]]]):   # traced on the water (flat frame of the close view)
+    hook_beat["icons"] = hook_beat["icons"] + [
+        {"type": "warship", "name": f"launch {k + 1}", "coordinates": run[0], "heading": 150, "faction": US,
+         "scale": 0.42, "path": run, "path_cue": "rescue", "path_end_cue": "Americans"}]
+
+segment1 = [
+    # 1 · the three questions: the map dims, one question word at a time over the burning row
+    scene(0, datetime="1941-12-07T10:00", hide_time=True, camera_bbox=CLOSE, **SHOCK, fires=BURNING,
+          cues=[{"type": "fill", "at": -1.6, "area": OIL, "color": "#0B0907", "alpha_fill": 0.42, "edge": False},
+                {"type": "dim", "at": "why", "level": 0.6},
+                {"type": "title", "at": "why", "text": "Why?", "size": 120, "pos": [0.5, 0.50], "until": "What"},
+                {"type": "title", "at": "What", "text": "What for?", "size": 120, "pos": [0.5, 0.50],
+                 "until": "how"},
+                {"type": "title", "at": "how", "text": "How did it fail?", "size": 120, "pos": [0.5, 0.50]}]),
+    # 2 · the answers: a flash, the film's title rises over the harbor, its three words pin on their words, and the
+    # camera pulls up and away towards the Pacific (segment 2)
+    scene(1, datetime="1941-12-07T10:00", hide_time=True, camera_bbox=CLOSE, **SHOCK, fires=BURNING,
+          camera_cues=[{"at": "fundamental", "bbox": WIDE, "sec": 2.6}],
+          sfx_cues=["wind_open"],
+          cues=[{"type": "fill", "at": -1.6, "area": OIL, "color": "#0B0907", "alpha_fill": 0.42, "edge": False},
+                {"type": "dim", "at": -1.6, "level": 0.6, "hold_in": True, "until": "answers"},
+                {"type": "flash", "at": "answers"},
+                {"type": "title", "at": "answers", "text": "Pearl Harbor 1941",
+                 "sub": "Why Japan Struck — and Why the Gamble Failed", "size": 104, "pos": [0.5, 0.74],
+                 "words": [{"text": "resources", "at": "resources"}, {"text": "prepare", "at": "prepare"},
+                           {"text": "miscalculation", "at": "miscalculation"}]}]),
+]
+
+beats = [hook_beat]
 for i in range(len(v1["beats"])):
     if SEG_OF[i] == 4:
         beats.append(segment4[i - 17])
+    elif SEG_OF[i] == 1:
+        beats.append(segment1[i])
     else:
         beats.append(placeholder(i, SEG_OF[i]))
 
@@ -264,11 +345,13 @@ def _sec(path):
 
 for b in beats:
     lead = (LEAD_IN if "datetime" in b else 0.0) + float(b.get("tts_pause_before", 0.0))
-    b["duration_sec"] = round(max(4.5, lead + _sec(os.path.join(PROJ, "audio", "import", f"{b['beat_id']:02d}.wav"))
-                                  + 0.5), 2)
+    name = "hook.wav" if b["beat_id"] == 0 else f"{b['beat_id']:02d}.wav"
+    b["duration_sec"] = round(max(4.5, lead + _sec(os.path.join(PROJ, "audio", "import", name)) + 0.5), 2)
 
 story = {"meta": meta, "settlements": v1.get("settlements", []), "roads": v1.get("roads", []), "beats": beats}
 json.dump(story, open(os.path.join(PROJ, "story.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-seg4 = sum(b["duration_sec"] for b in beats[17:26])
-print(f"[Story] {len(beats)} scenes, {sum(b['duration_sec'] for b in beats) / 60:.1f} min; "
-      f"segment 4 (pilot) {seg4:.1f} s; designed: segment 4")
+# story.json indices: scene 0 is the opening line, so v1 scene i is beat i + 1 (segment 1 = beats 0-2, segment 4 =
+# beats 18-26); research/music.json uses the same indices
+seg = {s: sum(b["duration_sec"] for b in beats[(0 if s == 1 else r.start + 1):r.stop + 1]) for s, r in SEGMENTS.items()}
+print(f"[Story] {len(beats)} scenes, {sum(b['duration_sec'] for b in beats) / 60:.1f} min; designed: segments 1 "
+      f"({seg[1]:.1f} s, beats 0-2) and 4 ({seg[4]:.1f} s, beats 18-26)")

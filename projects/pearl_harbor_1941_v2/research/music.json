@@ -23,9 +23,8 @@
   {
    "name": "1 The shock",
    "beats": [
-    "intro",
     0,
-    1
+    2
    ],
    "styles": [
     "low sustained cellos and double basses",
@@ -43,8 +42,8 @@
   {
    "name": "2 Japan's gamble",
    "beats": [
-    2,
-    10
+    3,
+    11
    ],
    "styles": [
     "ticking pizzicato string ostinato like a clock",
@@ -59,8 +58,8 @@
   {
    "name": "3 The warnings",
    "beats": [
-    11,
-    16
+    12,
+    17
    ],
    "styles": [
     "a held low string drone that slowly rises in pitch and volume",
@@ -75,8 +74,8 @@
   {
    "name": "4 The attack",
    "beats": [
-    17,
-    25
+    18,
+    26
    ],
    "styles": [
     "full orchestral percussion and low brass",
@@ -92,8 +91,8 @@
   {
    "name": "5 The losses",
    "beats": [
-    26,
-    29
+    27,
+    30
    ],
    "styles": [
     "a solo cello, slow and mournful",
@@ -107,8 +106,8 @@
   {
    "name": "6 What survived",
    "beats": [
-    30,
-    34
+    31,
+    35
    ],
    "styles": [
     "strings lift from D minor to F major",
@@ -123,8 +122,8 @@
   {
    "name": "7 The fleet recovered",
    "beats": [
-    35,
-    39
+    36,
+    40
    ],
    "styles": [
     "a steady, building string ostinato",
@@ -139,8 +138,8 @@
   {
    "name": "8 Why the gamble failed",
    "beats": [
-    40,
-    46
+    41,
+    47
    ],
    "styles": [
     "broad orchestral resolution",
@@ -362,7 +361,7 @@
     }
    ],
    "source": "ElevenLabs Music (music_v1), paid plan",
-   "verdict": "segment 4 for the pilot: one pause in the take (4.2-5.2 s, -50 to -57 dB) cut out with an 80 ms crossfade -> audio/music/segment4_score.mp3 (owner rule: no sound break); checked every 0.5 s, softest point a -37 dB reverb tail at 2 s"
+   "verdict": "approved by the owner with the pilot, 12 Dec 2026: \"approved, go on to segment 1\""
   }
  ],
  "approved": {
@@ -370,5 +369,6 @@
   "owner_words": "approved",
   "sample": "audio/music/sample_0_with_voice.mp3 (segment 1 + 14 s of segment 2)",
   "next": "generate the whole score (python engine/music_gen.py --project pearl_harbor_1941_v2) once story.json exists, then set meta.music with these words"
- }
+ },
+ "note_beats": "Beat indices in story.json. Since 12 Dec 2026 (segment 1 design) the opening line (hook.wav) is scene 0, the film's first beat; before that the first section was [\"intro\", 0, 1]."
 }

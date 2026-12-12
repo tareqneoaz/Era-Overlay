@@ -281,6 +281,17 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
         zoomed = max(0.0, min(1.0, (move - C) / 0.08))
         zoom_k = max(0.0, min(1.0, (move - B) / (C - B)))         # the tint fades as the camera closes in
 
+    # Word-timed camera (beat key "camera_cues": [{at, bbox, sec}], resolved to seconds by engine/explainer.py):
+    # after the beat's own move, the camera eases to each view on its spoken word ("airfields" -> the island,
+    # "Sailors" -> back to the row); the next beat starts from the last one (build_full_video.previous_state)
+    for cc in cur.get("camera_cues", []):
+        if cc.get("_at") is None:
+            continue
+        sm = lambda v: v * v * (3.0 - 2.0 * v)
+        u = 1.0 if since is None or since >= 1e8 else sm(max(0.0, min(1.0, (since - cc["_at"]) / float(cc.get("sec", 1.8)))))
+        if u > 0.0:
+            s["camera_bbox"] = camera_path(s["camera_bbox"], cc["bbox"], u, story["_cam_limits"])
+
     prev_fac = {f["name"]: f for f in prev.get("factions", [])}
     for fac in s.get("factions", []):
         p = prev_fac.get(fac["name"], {})

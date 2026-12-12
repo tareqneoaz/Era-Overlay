@@ -74,6 +74,12 @@ def generate_elevenlabs_clip(text, api_key, voice_id, out_mp3):
 IMPORT_EXTS = (".wav", ".mp3", ".m4a", ".flac", ".ogg", ".aac")
 
 
+def scene_clip_names(b_id):
+    """File names the owner's recording for a scene may have; scene 0 is the opening line (`hook.wav`) when a film
+    opens in motion with it instead of a separate cold-open card."""
+    return [f"{b_id:02d}", f"{b_id:03d}", f"beat_{b_id:03d}"] + (["hook"] if b_id == 0 else [])
+
+
 def find_import_clip(import_dir, names):
     """The channel owner's own recording for a scene: `01.wav`, `beat_001.mp3`, `hook.wav`, ... (first match)."""
     if not os.path.isdir(import_dir):
@@ -127,7 +133,7 @@ def synthesize_voiceovers(project_slug, voice_mode="edge"):
             + (["hook"] if (story.get("meta", {}).get("hook") or {}).get("narration") else []))
     if voice_mode == "import":
         missing = [b["beat_id"] for b in story.get("beats", []) if b.get("narration_text", "").strip() and not
-                   find_import_clip(import_dir, [f"{b['beat_id']:02d}", f"{b['beat_id']:03d}", f"beat_{b['beat_id']:03d}"])]
+                   find_import_clip(import_dir, scene_clip_names(b["beat_id"]))]
         if missing:
             raise SystemExit(f"[Voiceover] Your recordings are missing for scenes {missing} in {import_dir} "
                              f"(name them 01.wav, 02.wav, ... to match the scene numbers in the script).")
@@ -141,7 +147,7 @@ def synthesize_voiceovers(project_slug, voice_mode="edge"):
         out_mp3 = os.path.join(vo_dir, f"beat_{b_id:03d}.mp3")
         if voice_mode == "import" and text:
             # The channel owner's own voiceover (e.g. Google AI Studio), one file per scene; no voice service is used
-            import_clip(find_import_clip(import_dir, [f"{b_id:02d}", f"{b_id:03d}", f"beat_{b_id:03d}"]), out_mp3)
+            import_clip(find_import_clip(import_dir, scene_clip_names(b_id)), out_mp3)
             dur = get_audio_duration(out_mp3)
             lead = (LEAD_IN if "datetime" in beat else 0.0) + float(beat.get("tts_pause_before", 0.0))
             beat["duration_sec"] = round(max(4.5, lead + dur + 0.5), 2)
@@ -256,9 +262,19 @@ def previous_state(story, i):
     """Where beat i's motion starts from. Beat 0 starts from a wide establishing shot with no armies yet
     (they fade in); later beats start from the previous beat as it looked at the end of its hold drift."""
     import copy
+    if i == 0 and story["meta"].get("open_in_motion"):
+        # the film opens already in motion on its first scene (no establishing glide): the same scene, a little
+        # wider, so the first seconds push in while the picture fades up (explainer cue "fade_up")
+        prev = copy.deepcopy(story["beats"][0])
+        prev["camera_bbox"] = scale_bbox(prev["camera_bbox"], float(story["meta"]["open_in_motion"].get("zoom", 1.08))
+                                         if isinstance(story["meta"]["open_in_motion"], dict) else 1.08)
+        prev["_opening"] = True
+        return prev
     if i == 0:
         return opening_state(story, story["meta"].get("intro_zoom", INTRO_ZOOM), scale_bbox)
     prev = copy.deepcopy(story["beats"][i - 1])
+    if prev.get("camera_cues"):                  # a scene whose camera moved on a word ends where the last move went
+        prev["camera_bbox"] = list(prev["camera_cues"][-1]["bbox"])
     prev["camera_bbox"] = scale_bbox(prev["camera_bbox"], 1.0 / HOLD_DRIFT)
     return prev
 
