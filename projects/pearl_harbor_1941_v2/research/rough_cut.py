@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Gate 4 rough cut for Pearl Harbor 1941 (v2): the full-quality segments joined in order, then the quiet end card.
+
+The segments are drawn and mixed one by one (engine/segment_render.py, each with its own part of the score and the
+owner's narration, -14 LUFS). Joining them:
+  * pictures are joined frame-exact (same size, 60 fps, H.264), sound re-encoded once;
+  * each join gets a 20 ms fade out/in on the sound so two mixes never meet in a click (no audible gap);
+  * the end card (treatment: "a quiet end card, Up next on the emptier side, no recap montage") is the last scene's
+    map, dimmed, with one framed UP NEXT panel over the open Pacific for YouTube's end-screen video, pushing in slowly,
+    over the score's last note (audio/music/sample_8.mp3, matched to the level the film ends on);
+  * one final two-pass loudness pass over the whole film (-14 LUFS, -1 dBTP), the picture copied untouched.
+
+    python projects/pearl_harbor_1941_v2/research/rough_cut.py [--endcard-only]
+Output: projects/pearl_harbor_1941_v2/output_master.mp4 (+ previews/endcard.mp4, previews/endcard.png)
+"""
+import copy
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJ = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(PROJ))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
+
+SEGMENTS = ["0-2", "3-11", "12-17", "18-26", "27-30", "31-35", "36-40", "41-47"]
+END_SEC = 16.0
+FPS = 60
+UP_NEXT = (660, 500, 1260, 838)            # the framed panel (16:9) over the open ocean, x0 y0 x1 y1 at 1080p
+
+
+def run(cmd):
+    subprocess.run(cmd, check=True)
+
+
+def probe(path, entry):
+    return subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0" if "frame" in entry else "a:0",
+                                    "-show_entries", entry, "-of", "csv=p=0", path]).decode().strip()
+
+
+def duration(path):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                          "csv=p=0", path]))
+
+
+def rms_db(path, start, dur):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", path, "-ac", "1",
+                          "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32)
+    return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+
+
+def end_map():
+    """The last scene's map (Japan's empire red, the United States blue) with no captions, type or dim."""
+    from engine.renderer import load_palette, render_beat_frame
+    from engine.timeline import prepare_story, state_at
+    story = json.load(open(os.path.join(PROJ, "story.json"), encoding="utf-8"))
+    st = copy.deepcopy(story)
+    st["meta"]["captions"] = False
+    b = st["beats"][-1]
+    b["cues"] = [c for c in b["cues"] if c.get("type") == "fill"]          # the date chip keeps "1941 – 1945"
+    prepare_story(st)
+    from engine import explainer
+    explainer.resolve(st, PROJ)
+    s = state_at(st, len(st["beats"]) - 1, st["beats"][-2], 1.0, 1.0, since=9.0)
+    out = os.path.join(PROJ, "previews", "_endcard_map.png")
+    render_beat_frame(st, s, load_palette(), out, gis_dir=os.path.join(PROJ, "gis"))
+    return Image.open(out).convert("RGB")
+
+
+def font(paths, size):
+    win = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
+    for p in paths:
+        p = p if os.path.isabs(p) else os.path.join(win, p)
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
+    return ImageFont.load_default(size)
+
+
+def end_card():
+    img = end_map().resize((1920, 1080), Image.LANCZOS)
+    img = Image.blend(Image.new("RGB", img.size, (4, 6, 10)), img, 0.45)
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = UP_NEXT
+    shade = Image.new("L", img.size, 0)
+    ImageDraw.Draw(shade).rounded_rectangle((x0 - 18, y0 - 18, x1 + 18, y1 + 18), 22, fill=150)
+    img = Image.composite(Image.new("RGB", img.size, (0, 0, 0)), img, shade.filter(ImageFilter.GaussianBlur(18)))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((x0, y0, x1, y1), 14, fill=(10, 14, 20), outline=(235, 231, 220), width=3)
+    sans = font(["seguisb.ttf", "segoeui.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"], 34)
+    serif = font(["GARA.TTF", "garamond.ttf", "/usr/share/fonts/opentype/ebgaramond/EBGaramond12-Italic.otf",
+                  "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"], 40)
+    d.text(((x0 + x1) / 2, y0 - 34), "UP NEXT", font=sans, fill=(232, 185, 74), anchor="ms")
+    d.text((960, 1000), "History mapped on its real clock, layer by layer.", font=serif, fill=(235, 231, 220),
+           anchor="ms")
+    path = os.path.join(PROJ, "previews", "endcard.png")
+    img.save(path)
+    return path
+
+
+def end_clip(still, last_seg):
+    """16 s: crossfade from the film's last frame onto the card, a slow push-in, the score's last note."""
+    out = os.path.join(PROJ, "previews", "endcard.mp4")
+    last = os.path.join(PROJ, "previews", "_last_frame.png")
+    run(["ffmpeg", "-y", "-v", "error", "-sseof", "-0.05", "-i", last_seg, "-frames:v", "1", "-update", "1", last])
+    note = os.path.join(PROJ, "audio", "music", "sample_8.mp3")
+    gain = rms_db(last_seg, duration(last_seg) - 2.0, 2.0) - rms_db(note, 0.0, 2.0)
+    gain = min(0.0, gain)                                         # never louder than the film's last seconds
+    n = int(END_SEC * FPS)
+    vf = (f"[1:v]scale=1920:1080,zoompan=z='1+0.04*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:"
+          f"s=1920x1080:fps={FPS},format=yuv420p[card];"
+          f"[0:v]scale=1920:1080,format=yuv420p[last];[last][card]xfade=transition=fade:duration=1.2:offset=0,"
+          f"fade=t=out:st={END_SEC - 1.5}:d=1.5[v]")
+    run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-t", f"{END_SEC}", "-i", last,
+         "-loop", "1", "-framerate", str(FPS), "-t", f"{END_SEC}", "-i", still, "-i", note,
+         "-filter_complex", vf + f";[2:a]volume={gain:.2f}dB,apad,atrim=0:{END_SEC},afade=t=in:d=0.02,"
+                            f"aformat=sample_rates=48000:channel_layouts=stereo[a]",
+         "-map", "[v]", "-map", "[a]", "-t", f"{END_SEC}", "-r", str(FPS), "-c:v", "libx264", "-crf", "18",
+         "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", out])
+    return out
+
+
+def join(parts):
+    """Frame-exact picture join, sound re-encoded with 20 ms fades at each join, then two-pass loudness."""
+    joined = os.path.join(PROJ, "previews", "_joined.mp4")
+    ins, flt = [], []
+    for k, p in enumerate(parts):
+        ins += ["-i", p]
+        d = duration(p)
+        flt.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.02,"
+                   f"afade=t=out:st={d - 0.02:.3f}:d=0.02[a{k}]")
+    flt.append("".join(f"[{k}:v][a{k}]" for k in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]")
+    run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(flt), "-map", "[v]", "-map", "[a]",
+         "-r", str(FPS), "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+         "-c:a", "pcm_s16le", joined.replace(".mp4", ".mkv")])
+    joined = joined.replace(".mp4", ".mkv")
+    m = subprocess.run(["ffmpeg", "-v", "info", "-i", joined, "-map", "0:a", "-af",
+                        "loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
+    ln = (f"loudnorm=I=-14:TP=-1:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
+          f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    out = os.path.join(PROJ, "output_master.mp4")
+    run(["ffmpeg", "-y", "-v", "error", "-i", joined, "-map", "0:v", "-map", "0:a", "-c:v", "copy", "-af", ln,
+         "-ar", "48000", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out])
+    os.remove(joined)
+    return out
+
+
+def main():
+    segs = [os.path.join(PROJ, "previews", f"segment_{t}.mp4") for t in SEGMENTS]
+    missing = [s for s in segs if not os.path.exists(s)]
+    if missing:
+        sys.exit(f"[Rough cut] missing segments: {missing}")
+    for s in segs:
+        fps = probe(s, "stream=r_frame_rate")
+        size = probe(s, "stream=width,height")
+        print(f"[Rough cut] {os.path.basename(s)}: {duration(s):.2f} s, {size}, {fps}")
+    card = end_clip(end_card(), segs[-1])
+    if "--endcard-only" in sys.argv:
+        print(f"[Rough cut] {card}")
+        return
+    out = join(segs + [card])
+    print(f"[Rough cut] {out}: {duration(out):.1f} s")
+
+
+if __name__ == "__main__":
+    main()
