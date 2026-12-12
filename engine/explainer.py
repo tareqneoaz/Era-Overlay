@@ -39,6 +39,12 @@ Story format
       fade_up   {sec}                                           the film's first picture fades up from black
       gauge     {coordinates | pos, label, level: [from, to], dur, color}   a tank gauge that drains (oil reserves)
       window    {from: bbox, to: bbox, dur, color}              two brackets close in round an area (a narrowing window)
+      radar     {coordinates, reach: [lon, lat], sweep_sec, color}   a radar scope: range rings and a turning sweep
+                                                                with a fading trail, reaching just past `reach`
+      blip      {coordinates, n, spread (px), grey: word}       a cluster of radar returns that pulse; on `grey`
+                                                                they turn grey (a warning set aside)
+    measure options: label (optional), color, style: "morse" (a dot-dash signal line), cut: true (a red X at the
+    far end: the line stops short), instant cues: give a negative `at` (seconds) to show a cue already drawn
   beat.camera_cues: [{at, bbox, sec}]  the camera eases to a new view on a spoken word, within the beat
   beat.hero_until: word        the big date steps aside on this word (default: the first element's word)
   vector.cue: word or seconds -> the arrow grows from that word over `grow` seconds (default 1.6)
@@ -64,7 +70,7 @@ from matplotlib.patches import Circle, FancyBboxPatch, PathPatch
 from matplotlib.path import Path
 
 COLORS = {"red": "#D9433E", "blue": "#2F6BE0", "gold": "#E8B94A", "navy": "#2F437E", "slate": "#5E6874",
-          "green": "#4FAF6A", "white": "#F5F3EE"}
+          "green": "#4FAF6A", "white": "#F5F3EE", "radar": "#62E08C"}
 RING = "#F2C14E"
 INK = "#F5F3EE"
 SHADOW = [pe.withSimplePatchShadow(offset=(2, -2), shadow_rgbFace="#000000", alpha=0.55),
@@ -220,6 +226,8 @@ def resolve(story, proj_dir):
             c["_until"] = when(c.get("until"), c.get("type"))
             for w in c.get("words", []):
                 w["_at"] = when(w.get("at", 0.0), "title word")
+            if c.get("grey") is not None:
+                c["_grey"] = when(c["grey"], "grey")
             if c.get("type") == "fade_up":
                 c["_at"] = 0.0                       # from the film's first frame, before the narration
         for v in b.get("vectors", []):
@@ -289,6 +297,8 @@ def apply_state(story, s, cur, prev, since, leave):
             alpha = 1.0 - _ramp(since, c["_until"], c["_until"] + 0.35)
         if alpha > 0.01:
             out.append(dict(c, t=t, alpha=alpha))
+            if c.get("_grey") is not None:
+                out[-1]["tg"] = 1e9 if held else since - c["_grey"]
     if prev is not cur:
         for c in prev.get("cues", []):
             if c.get("type") in ("dim", "flash"):
@@ -464,18 +474,62 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                      path_effects=[pe.withStroke(linewidth=7, foreground=to_rgba("#000000", 0.35 * a))])
         elif typ == "measure":
             (x0, y0), (x1, y1) = to_px(c["from"]), to_px(c["to"])
-            u = _smooth(t / 0.7)
+            u = _smooth(t / float(c.get("draw_sec", 0.7)))
             xe, ye = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
-            hud.plot([x0, xe], [y0, ye], color=to_rgba("#FFFFFF", a), linewidth=3.0, zorder=8, solid_capstyle="round",
-                     path_effects=[pe.withStroke(linewidth=6.5, foreground=to_rgba("#000000", 0.45 * a))])
+            col = _c(c.get("color"), "white")
+            kw = dict(linestyle=(0, (0.6, 2.4, 4.0, 2.4)), dash_capstyle="round", linewidth=3.4) \
+                if c.get("style") == "morse" else dict(linewidth=3.0, solid_capstyle="round")
+            hud.plot([x0, xe], [y0, ye], color=to_rgba(col, a), zorder=8,
+                     path_effects=[pe.withStroke(linewidth=6.5, foreground=to_rgba("#000000", 0.45 * a))], **kw)
             for xx, yy in ((x0, y0), (xe, ye)):
-                hud.add_patch(Circle((xx, yy), 5 * S, facecolor=to_rgba("#FFFFFF", a), edgecolor="none", zorder=8))
-            if u > 0.95:
+                hud.add_patch(Circle((xx, yy), 5 * S, facecolor=to_rgba(col, a), edgecolor="none", zorder=8))
+            if c.get("cut") and u > 0.95:                 # the line stops short: a red X where it breaks
+                k = _back((t - float(c.get("draw_sec", 0.7))) / 0.35) * 15 * S
+                if k > 0.5:
+                    for sx in (1, -1):
+                        hud.plot([x1 - k, x1 + k], [y1 - sx * k, y1 + sx * k], color=to_rgba(COLORS["red"], a),
+                                 linewidth=5.0, solid_capstyle="round", zorder=9,
+                                 path_effects=[pe.withStroke(linewidth=8.5, foreground=to_rgba("#000000", 0.45 * a))])
+            if u > 0.95 and c.get("label"):
                 k = _back((t - 0.65) / 0.35)
                 hud.text((x0 + x1) / 2, (y0 + y1) / 2 + 22 * S, c["label"], fontsize=_pt(30 * S) * max(0.2, k),
                          color=to_rgba("#FFFFFF", a), ha="center", va="bottom", fontweight="bold", family=_SANS[0],
                          zorder=10, bbox=dict(boxstyle="round,pad=0.32,rounding_size=0.25",
                                               facecolor=to_rgba(COLORS["red"], a), edgecolor="none"))
+        elif typ == "radar":
+            from matplotlib.patches import Wedge
+            x, y = to_px(c["coordinates"])
+            rx, ry = to_px(c["reach"]) if c.get("reach") else (x, y + 300 * S)
+            r = 1.12 * math.hypot(rx - x, ry - y) * min(1.0, 0.25 + _smooth(t / 0.8))
+            col = _c(c.get("color"), "green")
+            hud.add_patch(Circle((x, y), r, facecolor=to_rgba(col, 0.05 * a), edgecolor=to_rgba(col, 0.55 * a),
+                                 linewidth=2.2, zorder=7.9))
+            for f in (0.33, 0.66):
+                hud.add_patch(Circle((x, y), r * f, facecolor="none", edgecolor=to_rgba(col, 0.22 * a),
+                                     linewidth=1.4, zorder=7.9))
+            ang = 90.0 - 360.0 * (t % 1e4) / float(c.get("sweep_sec", 3.0))     # clockwise, from north
+            for k_ in range(14):                                                # the trail fades behind the beam
+                hud.add_patch(Wedge((x, y), r, ang + 3.2 * k_, ang + 3.2 * (k_ + 1), facecolor=to_rgba(col, 0.20 * a * (1 - k_ / 14)),
+                                    edgecolor="none", zorder=7.95))
+            hud.plot([x, x + r * math.cos(math.radians(ang))], [y, y + r * math.sin(math.radians(ang))],
+                     color=to_rgba(col, 0.85 * a), linewidth=2.4, zorder=8)
+        elif typ == "blip":
+            x, y = to_px(c["coordinates"])
+            n, sp = int(c.get("n", 7)), float(c.get("spread", 20)) * S
+            k = _back(t / 0.4)
+            g = _smooth(float(c.get("tg", -1.0)) / 0.8) if c.get("tg", -1.0) >= 0 else 0.0
+            base = np.array(to_rgba(_c(c.get("color"), "green")))
+            col = base * (1 - g) + np.array(to_rgba("#8E959E")) * g
+            pulse = 0.75 + 0.25 * math.sin(t * 5.0) if g < 0.5 else 0.6
+            rng = np.random.default_rng(7)
+            for _ in range(n):
+                dx, dy = rng.normal(0, sp * 0.6), rng.normal(0, sp * 0.45)
+                hud.add_patch(Circle((x + dx * k, y + dy * k), 7.5 * S * max(0.2, k), zorder=8.6,
+                                     facecolor=to_rgba(col[:3], a * pulse), edgecolor=to_rgba("#000000", 0.5 * a),
+                                     linewidth=1.0))
+            if g < 0.5:                                    # a soft halo while it is a live return
+                hud.add_patch(Circle((x, y), sp * 1.9 * max(0.2, k), facecolor=to_rgba(col[:3], 0.12 * a * pulse),
+                                     edgecolor="none", zorder=8.5))
         elif typ == "note":
             x, y = to_px(c["coordinates"]) if c.get("coordinates") else (c["pos"][0] * FW, c["pos"][1] * FH)
             dx, dy = c.get("offset", [0, 80])
@@ -757,7 +811,9 @@ def sound_events(beat):
             pan = max(-1.0, min(1.0, ((xy[0] - view[0]) / max(1e-6, view[2] - view[0])) * 2 - 1))
         cue = {"tag": "ui_pop", "ring": "ui_pop", "measure": "ui_pop", "note": "ui_pop", "ratio": "ui_pop",
                "number": "ui_hit", "flash": "ui_hit", "fill": "whoosh_1", "morph": "whoosh_2", "gauge": "ui_pop",
-               "window": "whoosh_2"}.get(c["type"])
+               "window": "whoosh_2", "blip": "ui_pop"}.get(c["type"])
+        if c["type"] == "measure" and c.get("style") == "morse":
+            cue = "morse_radio"
         if cue:
             ev.append((cue, at, 0.55 if cue == "ui_pop" else 0.7, pan))
     return ev

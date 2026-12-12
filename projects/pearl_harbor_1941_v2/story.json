@@ -61,6 +61,18 @@
             -10,
             2400000
           ]
+        },
+        {
+          "path": "data/sentinel2/win/S2B_4QEJ_20230113_wheeler.png",
+          "epsg": 32604,
+          "transform": [
+            10,
+            0,
+            592740,
+            0,
+            -10,
+            2381710
+          ]
         }
       ],
       "tiles": [
@@ -81,6 +93,19 @@
             21.695
           ],
           "res_deg": 0.00025
+        },
+        {
+          "bbox": [
+            201.91,
+            21.455,
+            202.01,
+            21.515
+          ],
+          "res_deg": 9e-05,
+          "scenes": [
+            2
+          ],
+          "max_view": 0.13
         }
       ]
     },
@@ -107,7 +132,7 @@
       "Sakamaki": "Sah-kah-mah-kee",
       "Yamamoto": "Yah-mah-moh-toh"
     },
-    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. The strike force's crossing from Hitokappu Bay is shown by moving carrier symbols (illustrative: the sources give its general course, not a track), and the oil gauge shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are illustrative. Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time.",
+    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. The strike force's crossing from Hitokappu Bay is shown by moving carrier symbols (illustrative: the sources give its general course, not a track), and the oil gauge shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are illustrative. In the warnings scenes the signal line, the radar sweep and its returns, the parked aircraft at Wheeler Field and the B-17s' path are illustrative (the sources give the radar contact's distance and the parking for fear of sabotage, not the picture). Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time.",
     "sentinel_prefer": true,
     "open_in_motion": {
       "zoom": 1.08
@@ -2319,17 +2344,75 @@
     {
       "datetime": "1941-11-27",
       "camera_bbox": [
-        201.66,
-        21.2,
-        202.42,
-        21.76
+        186.0,
+        4.0,
+        298.0,
+        60.0
       ],
       "narration_text": "The United States had reasons to expect trouble with Japan. Diplomatic relations had deteriorated, intelligence services had intercepted important Japanese diplomatic communications, and American military leaders had received warnings that war was possible.",
       "mood": "calm",
-      "clock_cut": true,
       "hide_time": true,
       "beat_id": 12,
-      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
+      "clock_cut": true,
+      "hero_until": "Diplomatic",
+      "cues": [
+        {
+          "type": "tag",
+          "at": "United",
+          "name": "Washington",
+          "coordinates": [
+            282.9631,
+            38.8951
+          ],
+          "color": "blue",
+          "side": "left"
+        },
+        {
+          "type": "tag",
+          "at": "Japan",
+          "name": "Pearl Harbor",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "color": "blue",
+          "side": "down"
+        },
+        {
+          "type": "measure",
+          "at": "intercepted",
+          "from": [
+            282.9631,
+            38.8951
+          ],
+          "to": [
+            202.05,
+            21.36
+          ],
+          "style": "morse",
+          "color": "gold",
+          "draw_sec": 2.4
+        },
+        {
+          "type": "note",
+          "at": "warnings",
+          "text": "war warning \u00b7 27 Nov",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "offset": [
+            250,
+            170
+          ]
+        }
+      ],
       "duration_sec": 17.12,
       "tts_input": "The United States had reasons to expect trouble with Japan. Diplomatic relations had deteriorated, intelligence services had intercepted important Japanese diplomatic communications, and American military leaders had received warnings that war was possible.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_012.mp3"
@@ -2337,16 +2420,90 @@
     {
       "datetime": "1941-12-06",
       "camera_bbox": [
-        201.66,
-        21.2,
-        202.42,
-        21.76
+        186.0,
+        4.0,
+        298.0,
+        60.0
       ],
       "narration_text": "But those intercepted messages did not provide an explicit warning that Pearl Harbor was the target. They were diplomatic communications, not Japanese naval operational orders.",
       "mood": "calm",
       "hide_time": true,
       "beat_id": 13,
-      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
+      "hero_until": "provide",
+      "cues": [
+        {
+          "type": "tag",
+          "at": -30,
+          "name": "Washington",
+          "coordinates": [
+            282.9631,
+            38.8951
+          ],
+          "color": "blue",
+          "side": "left"
+        },
+        {
+          "type": "tag",
+          "at": -30,
+          "name": "Pearl Harbor",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "color": "blue",
+          "side": "down"
+        },
+        {
+          "type": "measure",
+          "at": -30,
+          "until": "not",
+          "from": [
+            282.9631,
+            38.8951
+          ],
+          "to": [
+            202.05,
+            21.36
+          ],
+          "style": "morse",
+          "color": "gold"
+        },
+        {
+          "type": "measure",
+          "at": "not",
+          "from": [
+            282.9631,
+            38.8951
+          ],
+          "to": [
+            214.187,
+            23.99
+          ],
+          "style": "morse",
+          "color": "gold",
+          "cut": true,
+          "draw_sec": 0.05
+        },
+        {
+          "type": "note",
+          "at": "diplomatic",
+          "text": "diplomatic, not naval orders",
+          "coordinates": [
+            214.187,
+            23.99
+          ],
+          "offset": [
+            60,
+            190
+          ]
+        }
+      ],
       "duration_sec": 12.31,
       "tts_input": "But those intercepted messages did not provide an explicit warning that Pearl Harbor was the target. They were diplomatic communications, not Japanese naval operational orders.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_013.mp3"
@@ -2354,16 +2511,1074 @@
     {
       "datetime": "1941-12-06T18:00",
       "camera_bbox": [
-        201.66,
-        21.2,
-        202.42,
-        21.76
+        201.45,
+        21.18,
+        202.65,
+        21.92
       ],
       "narration_text": "On Oahu, preparations reflected competing fears. American commanders were concerned about sabotage, so aircraft at several airfields were parked close together to make them easier to guard. That arrangement created a serious vulnerability to an external attack.",
       "mood": "calm",
       "hide_time": true,
       "beat_id": 14,
-      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "tilt": 0.3,
+      "grade": {
+        "warm": 0.75,
+        "dark": 0.28
+      },
+      "hero_until": "commanders",
+      "highlight": [
+        {
+          "area": [
+            [
+              202.2932,
+              21.352
+            ],
+            [
+              202.3039,
+              21.3364
+            ],
+            [
+              202.3255,
+              21.3229
+            ],
+            [
+              202.3464,
+              21.3126
+            ],
+            [
+              202.3528,
+              21.3064
+            ],
+            [
+              202.3411,
+              21.2938
+            ],
+            [
+              202.3163,
+              21.2727
+            ],
+            [
+              202.3068,
+              21.2627
+            ],
+            [
+              202.2959,
+              21.2595
+            ],
+            [
+              202.2924,
+              21.2656
+            ],
+            [
+              202.2932,
+              21.275
+            ],
+            [
+              202.2847,
+              21.2818
+            ],
+            [
+              202.2579,
+              21.2755
+            ],
+            [
+              202.2362,
+              21.2731
+            ],
+            [
+              202.2181,
+              21.2646
+            ],
+            [
+              202.205,
+              21.2547
+            ],
+            [
+              202.1892,
+              21.2542
+            ],
+            [
+              202.182,
+              21.2576
+            ],
+            [
+              202.1771,
+              21.2664
+            ],
+            [
+              202.1693,
+              21.2773
+            ],
+            [
+              202.1363,
+              21.2904
+            ],
+            [
+              202.1199,
+              21.298
+            ],
+            [
+              202.1092,
+              21.3128
+            ],
+            [
+              202.105,
+              21.3223
+            ],
+            [
+              202.1051,
+              21.3317
+            ],
+            [
+              202.0979,
+              21.3284
+            ],
+            [
+              202.0848,
+              21.3165
+            ],
+            [
+              202.0948,
+              21.3056
+            ],
+            [
+              202.053,
+              21.3027
+            ],
+            [
+              202.0538,
+              21.3074
+            ],
+            [
+              202.0596,
+              21.3107
+            ],
+            [
+              202.0517,
+              21.3168
+            ],
+            [
+              202.0359,
+              21.3163
+            ],
+            [
+              202.0353,
+              21.3264
+            ],
+            [
+              202.0325,
+              21.3345
+            ],
+            [
+              202.0347,
+              21.3412
+            ],
+            [
+              202.0319,
+              21.3479
+            ],
+            [
+              202.0428,
+              21.3525
+            ],
+            [
+              202.0529,
+              21.357
+            ],
+            [
+              202.0638,
+              21.363
+            ],
+            [
+              202.0682,
+              21.3717
+            ],
+            [
+              202.056,
+              21.3805
+            ],
+            [
+              202.046,
+              21.3846
+            ],
+            [
+              202.0391,
+              21.3888
+            ],
+            [
+              202.0345,
+              21.3847
+            ],
+            [
+              202.0308,
+              21.372
+            ],
+            [
+              202.0222,
+              21.3761
+            ],
+            [
+              202.0144,
+              21.385
+            ],
+            [
+              202.0087,
+              21.3911
+            ],
+            [
+              202.0093,
+              21.3776
+            ],
+            [
+              202.0156,
+              21.3621
+            ],
+            [
+              202.0105,
+              21.3588
+            ],
+            [
+              201.9884,
+              21.3765
+            ],
+            [
+              201.9798,
+              21.3833
+            ],
+            [
+              201.9869,
+              21.3671
+            ],
+            [
+              202.0032,
+              21.3509
+            ],
+            [
+              202.0153,
+              21.3414
+            ],
+            [
+              202.0246,
+              21.3339
+            ],
+            [
+              202.0194,
+              21.3185
+            ],
+            [
+              202.0013,
+              21.3113
+            ],
+            [
+              201.9775,
+              21.3076
+            ],
+            [
+              201.9408,
+              21.2999
+            ],
+            [
+              201.922,
+              21.2981
+            ],
+            [
+              201.9057,
+              21.2936
+            ],
+            [
+              201.9011,
+              21.2954
+            ],
+            [
+              201.8966,
+              21.2993
+            ],
+            [
+              201.8847,
+              21.3051
+            ],
+            [
+              201.8758,
+              21.3387
+            ],
+            [
+              201.8653,
+              21.3657
+            ],
+            [
+              201.8518,
+              21.3812
+            ],
+            [
+              201.8426,
+              21.3947
+            ],
+            [
+              201.8239,
+              21.4035
+            ],
+            [
+              201.8192,
+              21.4304
+            ],
+            [
+              201.8129,
+              21.4445
+            ],
+            [
+              201.795,
+              21.4587
+            ],
+            [
+              201.7843,
+              21.4655
+            ],
+            [
+              201.7724,
+              21.483
+            ],
+            [
+              201.7719,
+              21.5038
+            ],
+            [
+              201.7707,
+              21.5326
+            ],
+            [
+              201.764,
+              21.5416
+            ],
+            [
+              201.7211,
+              21.5753
+            ],
+            [
+              201.7276,
+              21.5786
+            ],
+            [
+              201.7637,
+              21.5849
+            ],
+            [
+              201.8062,
+              21.5872
+            ],
+            [
+              201.8343,
+              21.5856
+            ],
+            [
+              201.8508,
+              21.5862
+            ],
+            [
+              201.8634,
+              21.5893
+            ],
+            [
+              201.8789,
+              21.5859
+            ],
+            [
+              201.8824,
+              21.5981
+            ],
+            [
+              201.8871,
+              21.6039
+            ],
+            [
+              201.9052,
+              21.6138
+            ],
+            [
+              201.9262,
+              21.629
+            ],
+            [
+              201.9342,
+              21.6356
+            ],
+            [
+              201.9328,
+              21.6414
+            ],
+            [
+              201.94,
+              21.6525
+            ],
+            [
+              201.9494,
+              21.6713
+            ],
+            [
+              201.9647,
+              21.6834
+            ],
+            [
+              201.9856,
+              21.7015
+            ],
+            [
+              202.0174,
+              21.7099
+            ],
+            [
+              202.0303,
+              21.7091
+            ],
+            [
+              202.0376,
+              21.705
+            ],
+            [
+              202.0433,
+              21.6989
+            ],
+            [
+              202.0498,
+              21.6906
+            ],
+            [
+              202.0661,
+              21.6779
+            ],
+            [
+              202.0667,
+              21.6672
+            ],
+            [
+              202.0753,
+              21.6631
+            ],
+            [
+              202.0759,
+              21.6543
+            ],
+            [
+              202.0845,
+              21.6455
+            ],
+            [
+              202.0798,
+              21.6275
+            ],
+            [
+              202.0927,
+              21.6106
+            ],
+            [
+              202.1062,
+              21.5984
+            ],
+            [
+              202.1125,
+              21.5809
+            ],
+            [
+              202.1233,
+              21.5754
+            ],
+            [
+              202.1261,
+              21.5693
+            ],
+            [
+              202.1288,
+              21.5579
+            ],
+            [
+              202.1364,
+              21.5598
+            ],
+            [
+              202.1465,
+              21.5563
+            ],
+            [
+              202.1541,
+              21.548
+            ],
+            [
+              202.1636,
+              21.534
+            ],
+            [
+              202.1637,
+              21.5186
+            ],
+            [
+              202.1636,
+              21.5113
+            ],
+            [
+              202.1556,
+              21.5114
+            ],
+            [
+              202.1505,
+              21.5054
+            ],
+            [
+              202.1524,
+              21.4886
+            ],
+            [
+              202.1545,
+              21.4778
+            ],
+            [
+              202.1579,
+              21.461
+            ],
+            [
+              202.1672,
+              21.4583
+            ],
+            [
+              202.1795,
+              21.4534
+            ],
+            [
+              202.1887,
+              21.4419
+            ],
+            [
+              202.1965,
+              21.4291
+            ],
+            [
+              202.2116,
+              21.4242
+            ],
+            [
+              202.2137,
+              21.4168
+            ],
+            [
+              202.2238,
+              21.4133
+            ],
+            [
+              202.2304,
+              21.4206
+            ],
+            [
+              202.24,
+              21.4332
+            ],
+            [
+              202.2249,
+              21.4428
+            ],
+            [
+              202.2265,
+              21.4542
+            ],
+            [
+              202.2374,
+              21.4588
+            ],
+            [
+              202.2619,
+              21.4558
+            ],
+            [
+              202.2743,
+              21.459
+            ],
+            [
+              202.2771,
+              21.4516
+            ],
+            [
+              202.2624,
+              21.4377
+            ],
+            [
+              202.2595,
+              21.4196
+            ],
+            [
+              202.2613,
+              21.4055
+            ],
+            [
+              202.2778,
+              21.3958
+            ],
+            [
+              202.2907,
+              21.3836
+            ],
+            [
+              202.2942,
+              21.3749
+            ],
+            [
+              202.2897,
+              21.3635
+            ],
+            [
+              202.2932,
+              21.352
+            ]
+          ],
+          "name": "Oahu",
+          "start": 1.8,
+          "fill_alpha": 0.1
+        }
+      ],
+      "camera_cues": [
+        {
+          "at": "aircraft",
+          "bbox": [
+            201.925,
+            21.4648,
+            201.995,
+            21.5014
+          ],
+          "sec": 2.0
+        }
+      ],
+      "icons": [
+        {
+          "type": "plane",
+          "name": "parked 0-0",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.95329,
+            21.48153
+          ],
+          "path": [
+            [
+              201.95329,
+              21.48153
+            ],
+            [
+              201.95864,
+              21.48081
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 0-1",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.95635,
+            21.48153
+          ],
+          "path": [
+            [
+              201.95635,
+              21.48153
+            ],
+            [
+              201.96017,
+              21.48081
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 0-2",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.95941,
+            21.48153
+          ],
+          "path": [
+            [
+              201.95941,
+              21.48153
+            ],
+            [
+              201.9617,
+              21.48081
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 0-3",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.96247,
+            21.48153
+          ],
+          "path": [
+            [
+              201.96247,
+              21.48153
+            ],
+            [
+              201.96323,
+              21.48081
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 0-4",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.96553,
+            21.48153
+          ],
+          "path": [
+            [
+              201.96553,
+              21.48153
+            ],
+            [
+              201.96476,
+              21.48081
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 0-5",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.96859,
+            21.48153
+          ],
+          "path": [
+            [
+              201.96859,
+              21.48153
+            ],
+            [
+              201.9663,
+              21.48081
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 0-6",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.97165,
+            21.48153
+          ],
+          "path": [
+            [
+              201.97165,
+              21.48153
+            ],
+            [
+              201.96783,
+              21.48081
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 0-7",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.97471,
+            21.48153
+          ],
+          "path": [
+            [
+              201.97471,
+              21.48153
+            ],
+            [
+              201.96936,
+              21.48081
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 1-0",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.95329,
+            21.47847
+          ],
+          "path": [
+            [
+              201.95329,
+              21.47847
+            ],
+            [
+              201.95864,
+              21.47919
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 1-1",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.95635,
+            21.47847
+          ],
+          "path": [
+            [
+              201.95635,
+              21.47847
+            ],
+            [
+              201.96017,
+              21.47919
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 1-2",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.95941,
+            21.47847
+          ],
+          "path": [
+            [
+              201.95941,
+              21.47847
+            ],
+            [
+              201.9617,
+              21.47919
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 1-3",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.96247,
+            21.47847
+          ],
+          "path": [
+            [
+              201.96247,
+              21.47847
+            ],
+            [
+              201.96323,
+              21.47919
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 1-4",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.96553,
+            21.47847
+          ],
+          "path": [
+            [
+              201.96553,
+              21.47847
+            ],
+            [
+              201.96476,
+              21.47919
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 1-5",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.96859,
+            21.47847
+          ],
+          "path": [
+            [
+              201.96859,
+              21.47847
+            ],
+            [
+              201.9663,
+              21.47919
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 1-6",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.97165,
+            21.47847
+          ],
+          "path": [
+            [
+              201.97165,
+              21.47847
+            ],
+            [
+              201.96783,
+              21.47919
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        },
+        {
+          "type": "plane",
+          "name": "parked 1-7",
+          "faction": "primary",
+          "scale": 0.55,
+          "heading": 90,
+          "keep_heading": true,
+          "coordinates": [
+            201.97471,
+            21.47847
+          ],
+          "path": [
+            [
+              201.97471,
+              21.47847
+            ],
+            [
+              201.96936,
+              21.47919
+            ]
+          ],
+          "path_cue": "parked",
+          "path_end_cue": "guard"
+        }
+      ],
+      "sfx_cues": [
+        "wind_open"
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "Oahu",
+          "name": "Oahu",
+          "coordinates": [
+            201.98,
+            21.47
+          ],
+          "color": "blue",
+          "side": "up",
+          "until": "aircraft"
+        },
+        {
+          "type": "tag",
+          "at": "airfields",
+          "name": "Wheeler Field",
+          "coordinates": [
+            201.96,
+            21.4831
+          ],
+          "color": "blue",
+          "side": "up"
+        },
+        {
+          "type": "ring",
+          "at": "vulnerability",
+          "coordinates": [
+            201.964,
+            21.48
+          ],
+          "r": 190,
+          "color": "red"
+        },
+        {
+          "type": "note",
+          "at": "sabotage",
+          "text": "fear of sabotage",
+          "pos": [
+            0.25,
+            0.7
+          ],
+          "arrow": false,
+          "until": "That"
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 17.51,
       "tts_input": "On Oh-ah-hoo, preparations reflected competing fears. American commanders were concerned about sabotage, so aircraft at several airfields were parked close together to make them easier to guard. That arrangement created a serious vulnerability to an external attack.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_014.mp3"
@@ -2371,15 +3586,85 @@
     {
       "datetime": "1941-12-07T07:02",
       "camera_bbox": [
-        201.7,
-        21.28,
-        202.34,
-        21.74
+        198.7,
+        20.6,
+        205.3,
+        24.2
       ],
       "narration_text": "There was also a warning from the island's radar network. Radar operators George Elliott and Joseph Lockard detected a large approaching aircraft formation.",
       "mood": "calm",
       "beat_id": 15,
-      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "warm": 0.85,
+        "dark": 0.05
+      },
+      "hero_until": "operators",
+      "cues": [
+        {
+          "type": "radar",
+          "at": "radar",
+          "coordinates": [
+            201.99,
+            21.6856
+          ],
+          "reach": [
+            201.99,
+            23.6
+          ],
+          "sweep_sec": 3.2,
+          "color": "radar"
+        },
+        {
+          "type": "tag",
+          "at": "network",
+          "name": "Opana radar site",
+          "coordinates": [
+            201.99,
+            21.6856
+          ],
+          "color": "blue",
+          "side": "down"
+        },
+        {
+          "type": "note",
+          "at": "George",
+          "text": "Elliott and Lockard",
+          "coordinates": [
+            201.99,
+            21.6856
+          ],
+          "offset": [
+            -330,
+            120
+          ]
+        },
+        {
+          "type": "blip",
+          "at": "detected",
+          "coordinates": [
+            201.99,
+            23.6
+          ],
+          "n": 9,
+          "spread": 26,
+          "color": "radar"
+        },
+        {
+          "type": "measure",
+          "at": "approaching",
+          "from": [
+            201.99,
+            21.6856
+          ],
+          "to": [
+            201.99,
+            23.48
+          ],
+          "label": "about 132 miles"
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 10.69,
       "tts_input": "There was also a warning from the island's radar network. Radar operators George Elliott and Joseph Lockard detected a large approaching aircraft formation.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_015.mp3"
@@ -2387,15 +3672,101 @@
     {
       "datetime": "1941-12-07T07:20",
       "camera_bbox": [
-        201.7,
-        21.28,
-        202.34,
-        21.74
+        198.7,
+        20.6,
+        205.3,
+        24.2
       ],
       "narration_text": "They reported what they saw to Lieutenant Kermit Tyler, who assumed the radar return represented an expected arrival of American B-17 bombers. The warning was therefore not treated as evidence of an imminent attack.",
       "mood": "calm",
       "beat_id": 16,
-      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "warm": 0.85,
+        "dark": 0.05
+      },
+      "hero_until": "Tyler",
+      "flights": [
+        {
+          "type": "plane",
+          "count": 4,
+          "formation": "vee",
+          "from": [
+            205.6,
+            23.1
+          ],
+          "to": [
+            202.6,
+            21.9
+          ],
+          "fly_sec": 6.0,
+          "faction": "primary",
+          "cue": "B-17"
+        }
+      ],
+      "cues": [
+        {
+          "type": "radar",
+          "at": -30,
+          "coordinates": [
+            201.99,
+            21.6856
+          ],
+          "reach": [
+            201.99,
+            23.6
+          ],
+          "sweep_sec": 3.2,
+          "color": "radar"
+        },
+        {
+          "type": "blip",
+          "at": -30,
+          "coordinates": [
+            201.99,
+            23.6
+          ],
+          "n": 9,
+          "spread": 26,
+          "color": "radar",
+          "grey": "not treated"
+        },
+        {
+          "type": "tag",
+          "at": "Tyler",
+          "name": "Fort Shafter (approx.)",
+          "coordinates": [
+            202.121,
+            21.347
+          ],
+          "color": "blue",
+          "side": "down"
+        },
+        {
+          "type": "measure",
+          "at": "reported",
+          "from": [
+            201.99,
+            21.6856
+          ],
+          "to": [
+            202.121,
+            21.347
+          ],
+          "draw_sec": 0.9
+        },
+        {
+          "type": "note",
+          "at": "B-17",
+          "text": "B-17s expected from California",
+          "pos": [
+            0.79,
+            0.8
+          ],
+          "arrow": false
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 13.86,
       "tts_input": "They reported what they saw to Lieutenant Kermit Tyler, who assumed the radar return represented an expected arrival of American B-17 bombers. The warning was therefore not treated as evidence of an imminent attack.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_016.mp3"
@@ -2403,15 +3774,46 @@
     {
       "datetime": "1941-12-07T07:45",
       "camera_bbox": [
-        201.985,
-        21.318,
-        202.112,
-        21.392
+        201.45,
+        21.18,
+        202.65,
+        21.92
       ],
       "narration_text": "The radar operators had done their job. The failure came in interpreting and responding to the information. The danger had been discussed. The warning signs existed. But the American forces at Pearl Harbor were not prepared for what was about to happen.",
       "mood": "calm",
       "beat_id": 17,
-      "_placeholder": "segment 3: designed at Gate 3c from script_av.md",
+      "tilt": 0.3,
+      "grade": {
+        "warm": 0.85,
+        "dark": 0.05
+      },
+      "hero_until": "information",
+      "flights": [
+        {
+          "type": "plane",
+          "count": 7,
+          "formation": "vee",
+          "from": [
+            202.03,
+            22.15
+          ],
+          "to": [
+            202.03,
+            21.62
+          ],
+          "fly_sec": 11.0,
+          "faction": "tertiary",
+          "cue": "failure"
+        }
+      ],
+      "cues": [
+        {
+          "type": "dim",
+          "at": "not prepared",
+          "level": 0.82
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 16.89,
       "tts_input": "The radar operators had done their job. The failure came in interpreting and responding to the information. The danger had been discussed. The warning signs existed. But the American forces at Pearl Harbor were not prepared for what was about to happen.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_017.mp3"

@@ -54,10 +54,19 @@ meta.update({
         "darkening under smoke are a grade, not a record of the light. The strike force's crossing from Hitokappu Bay is shown "
         "by moving carrier symbols (illustrative: the sources give its general course, not a track), and the oil gauge "
         "shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are "
-        "illustrative. Satellite imagery shows the modern "
+        "illustrative. In the warnings scenes the signal line, the radar sweep and its returns, the parked aircraft at "
+        "Wheeler Field and the B-17s' path are illustrative (the sources give the radar contact's distance and the "
+        "parking for fear of sabotage, not the picture). Satellite imagery shows the modern "
         "landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows "
         "Hawaii time."),
 })
+
+# Wheeler Field close-up (segment 3): a cloud-free 10 m tile from the 13 Jan 2023 scene, for close views only
+# (the 18 Jan scene has cloud over the central plain; max_view keeps the approved wide shots as they were)
+meta["sentinel"]["scenes"].append({"path": "data/sentinel2/win/S2B_4QEJ_20230113_wheeler.png", "epsg": 32604,
+                                   "transform": [10, 0, 592740, 0, -10, 2381710]})
+meta["sentinel"]["tiles"].append({"bbox": [201.91, 21.455, 202.01, 21.515], "res_deg": 9e-05,
+                                  "scenes": [len(meta["sentinel"]["scenes"]) - 1], "max_view": 0.13})
 
 # ------------------------------------------------------------------ places (FACTS.md section 6)
 SHIPS = {"California": [202.0452, 21.3600], "Oklahoma": [202.0476, 21.3624], "West Virginia": [202.0489, 21.3638],
@@ -454,6 +463,120 @@ segment2 = [
                {"type": "title", "at": "less", "text": "less willing, or less able?", "size": 76, "pos": [0.5, 0.42]}]),
 ]
 
+# ------------------------------------------------------------------ segment 3: The warnings (Gate 3c)
+# the intercepts on the cool flat map; then Oahu in a dusk, then morning grade; the radar scope; the map goes dark
+WASHINGTON = [282.9631, 38.8951]               # Washington, D.C. (Pacific mode: lon + 360)
+OPANA = [201.9900, 21.6856]                    # Opana radar site [W4]
+FORT_SHAFTER = [202.1210, 21.3470]             # approx.
+BLIP = [201.99, 23.60]                         # the formation about 132 miles north of Opana [W4] (212 km)
+US_HAWAII = [186.0, 4.0, 298.0, 60.0]          # Washington to Hawaii
+OAHU_N = [201.45, 21.18, 202.65, 21.92]        # Oahu with room to the north for the incoming formation
+RADAR_V = [198.7, 20.6, 205.3, 24.2]           # Opana and the formation 132 miles north
+WHEELER_V = [201.925, 21.4648, 201.995, 21.5014]   # Wheeler Field close
+BREAK = [round(WASHINGTON[0] + 0.85 * (PEARL[0] - WASHINGTON[0]), 3),
+         round(WASHINGTON[1] + 0.85 * (PEARL[1] - WASHINGTON[1]), 3)]   # the signal line stops short of Hawaii
+
+
+def oahu_outline():
+    """Oahu's coastline from the film's Natural Earth land layer (for the locate border draw-on)."""
+    g = json.load(open(os.path.join(HERE, "..", "gis", "natural_earth.geojson"), encoding="utf-8"))
+    for f in g["features"]:
+        if f["properties"].get("layer") != "land" or f["geometry"]["type"] not in ("Polygon", "MultiPolygon"):
+            continue
+        polys = [f["geometry"]["coordinates"]] if f["geometry"]["type"] == "Polygon" else f["geometry"]["coordinates"]
+        for poly in polys:
+            ring = poly[0]
+            xs, ys = [c[0] for c in ring], [c[1] for c in ring]
+            if 201.5 < min(xs) and max(xs) < 202.5 and 21.1 < min(ys) and max(ys) < 21.8:
+                return [[round(x, 4), round(y, 4)] for x, y in ring]
+    raise SystemExit("Oahu outline not found in gis/natural_earth.geojson")
+
+
+def parked(center, rows=2, cols=8, gap0=(0.00306, 0.00305), gap1=(0.00153, 0.00163)):
+    """Aircraft parked in rows at Wheeler Field (illustrative): spread out, then slid wingtip to wingtip on the
+    narration's words (path_cue / path_end_cue), noses kept pointing north."""
+    out = []
+    for r in range(rows):
+        for k in range(cols):
+            fx, fy = k - (cols - 1) / 2, r - (rows - 1) / 2
+            a = [round(center[0] + fx * gap0[0], 5), round(center[1] - fy * gap0[1], 5)]
+            b = [round(center[0] + fx * gap1[0], 5), round(center[1] - fy * gap1[1], 5)]
+            out.append({"type": "plane", "name": f"parked {r}-{k}", "faction": US, "scale": 0.55, "heading": 90,
+                        "keep_heading": True, "coordinates": a, "path": [a, b], "path_cue": "parked",
+                        "path_end_cue": "guard"})
+    return out
+
+
+WHEELER_ROW = [201.9640, 21.4800]              # the parked rows (illustrative placement on the field)
+DUSK = {"warm": 0.75, "dark": 0.28}
+MORNING = {"warm": 0.85, "dark": 0.05}
+
+segment3 = [
+    # 12 · 27 Nov: Washington and Hawaii; a dot-dash line runs on "intercepted"; the war warning pins at Pearl Harbor
+    seg2(11, datetime="1941-11-27", hide_time=True, clock_cut=True, camera_bbox=US_HAWAII, hero_until="Diplomatic",
+         cues=[{"type": "tag", "at": "United", "name": "Washington", "coordinates": WASHINGTON, "color": "blue",
+                "side": "left"},
+               {"type": "tag", "at": "Japan", "name": "Pearl Harbor", "coordinates": PEARL, "color": "blue",
+                "side": "down"},
+               {"type": "measure", "at": "intercepted", "from": WASHINGTON, "to": PEARL, "style": "morse",
+                "color": "gold", "draw_sec": 2.4},
+               {"type": "note", "at": "warnings", "text": "war warning · 27 Nov", "coordinates": PEARL,
+                "offset": [250, 170]}]),
+    # 13 · the line breaks before Hawaii on "not": diplomatic messages, not naval orders
+    seg2(12, datetime="1941-12-06", hide_time=True, camera_bbox=US_HAWAII, hero_until="provide",
+         cues=[{"type": "tag", "at": -30, "name": "Washington", "coordinates": WASHINGTON, "color": "blue",
+                "side": "left"},
+               {"type": "tag", "at": -30, "name": "Pearl Harbor", "coordinates": PEARL, "color": "blue",
+                "side": "down"},
+               {"type": "measure", "at": -30, "until": "not", "from": WASHINGTON, "to": PEARL, "style": "morse",
+                "color": "gold"},
+               {"type": "measure", "at": "not", "from": WASHINGTON, "to": BREAK, "style": "morse", "color": "gold",
+                "cut": True, "draw_sec": 0.05},
+               {"type": "note", "at": "diplomatic", "text": "diplomatic, not naval orders", "coordinates": BREAK,
+                "offset": [60, 190]}]),
+    # 14 · Oahu: the island's outline draws on; Wheeler Field close; the rows slide together; the red ring
+    scene(13, camera_bbox=OAHU_N, tilt=0.3, grade=DUSK, hero_until="commanders",
+          highlight=[{"area": oahu_outline(), "name": "Oahu", "start": 1.8, "fill_alpha": 0.10}],
+          camera_cues=[{"at": "aircraft", "bbox": WHEELER_V, "sec": 2.0}],
+          icons=parked(WHEELER_ROW),
+          sfx_cues=["wind_open"],
+          cues=[{"type": "tag", "at": "Oahu", "name": "Oahu", "coordinates": [201.98, 21.47], "color": "blue",
+                 "side": "up", "until": "aircraft"},
+                {"type": "tag", "at": "airfields", "name": "Wheeler Field", "coordinates": WHEELER,
+                 "color": "blue", "side": "up"},
+                {"type": "ring", "at": "vulnerability", "coordinates": WHEELER_ROW, "r": 190, "color": "red"},
+                {"type": "note", "at": "sabotage", "text": "fear of sabotage", "pos": [0.25, 0.70], "arrow": False,
+                 "until": "That"}]),
+    # 15 · 07:02: the Opana radar sweeps; on "detected" a formation 132 miles north; the distance is measured
+    scene(14, camera_bbox=RADAR_V, tilt=0.0, grade=MORNING, hero_until="operators",
+          cues=[{"type": "radar", "at": "radar", "coordinates": OPANA, "reach": BLIP, "sweep_sec": 3.2,
+                 "color": "radar"},
+                {"type": "tag", "at": "network", "name": "Opana radar site", "coordinates": OPANA, "color": "blue",
+                 "side": "down"},
+                {"type": "note", "at": "George", "text": "Elliott and Lockard", "coordinates": OPANA,
+                 "offset": [-330, 120]},
+                {"type": "blip", "at": "detected", "coordinates": BLIP, "n": 9, "spread": 26, "color": "radar"},
+                {"type": "measure", "at": "approaching", "from": OPANA, "to": [BLIP[0], BLIP[1] - 0.12],
+                 "label": "about 132 miles"}]),
+    # 16 · 07:20: reported to Fort Shafter; B-17s expected from California; the blip turns grey on "not treated"
+    scene(15, camera_bbox=RADAR_V, tilt=0.0, grade=MORNING, hero_until="Tyler",
+          flights=[{"type": "plane", "count": 4, "formation": "vee", "from": [205.6, 23.1], "to": [202.6, 21.9],
+                    "fly_sec": 6.0, "faction": US, "cue": "B-17"}],
+          cues=[{"type": "radar", "at": -30, "coordinates": OPANA, "reach": BLIP, "sweep_sec": 3.2, "color": "radar"},
+                {"type": "blip", "at": -30, "coordinates": BLIP, "n": 9, "spread": 26, "color": "radar",
+                 "grey": "not treated"},
+                {"type": "tag", "at": "Tyler", "name": "Fort Shafter (approx.)", "coordinates": FORT_SHAFTER,
+                 "color": "blue", "side": "down"},
+                {"type": "measure", "at": "reported", "from": OPANA, "to": FORT_SHAFTER, "draw_sec": 0.9},
+                {"type": "note", "at": "B-17", "text": "B-17s expected from California", "pos": [0.79, 0.80],
+                 "arrow": False}]),
+    # 17 · 07:45: the real formation, red, reaches the north coast as the sentence ends; the map goes nearly black
+    scene(16, camera_bbox=OAHU_N, tilt=0.3, grade=MORNING, hero_until="information",
+          flights=[{"type": "plane", "count": 7, "formation": "vee", "from": [202.03, 22.15], "to": [202.03, 21.62],
+                    "fly_sec": 11.0, "faction": JP, "cue": "failure"}],
+          cues=[{"type": "dim", "at": "not prepared", "level": 0.82}]),
+]
+
 beats = [hook_beat]
 for i in range(len(v1["beats"])):
     if SEG_OF[i] == 4:
@@ -462,6 +585,8 @@ for i in range(len(v1["beats"])):
         beats.append(segment1[i])
     elif SEG_OF[i] == 2:
         beats.append(segment2[i - 2])
+    elif SEG_OF[i] == 3:
+        beats.append(segment3[i - 11])
     else:
         beats.append(placeholder(i, SEG_OF[i]))
 

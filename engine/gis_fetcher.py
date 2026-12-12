@@ -367,8 +367,11 @@ def fetch_satellite_nasa(story, gis_dir):
 
 def fetch_satellite_sentinel(story, gis_dir):
     """Sharp 10 m tiles from locally downloaded Sentinel-2 true-colour images (meta "sentinel": {"scenes":
-    [{"path", "epsg", "transform"}], "tiles": [{"bbox", "res_deg"}], "year"}), reprojected from UTM to the
-    lon/lat grid and saved as satellite_s{k}.jpg/json; drawn over the coarser NASA base."""
+    [{"path", "epsg", "transform"}], "tiles": [{"bbox", "res_deg", "scenes"?, "max_view"?}], "year"}), reprojected
+    from UTM to the
+    lon/lat grid and saved as satellite_s{k}.jpg/json; drawn over the coarser NASA base. A tile's "scenes" lists the
+    scene indices it is made from (Wheeler Field: a cloud-free scene only); "max_view" (degrees of view width) keeps
+    a close-up tile for close views only, so wide shots made before it existed do not change."""
     cfg = story["meta"].get("sentinel")
     if not cfg:
         return
@@ -389,12 +392,15 @@ def fetch_satellite_sentinel(story, gis_dir):
         b, r = t["bbox"], t["res_deg"]
         outs[k] = np.zeros((int(round((b[3] - b[1]) / r)), int(round((b[2] - b[0]) / r)), 3), np.uint8)
     for si, sc in enumerate(cfg["scenes"]):
+        mine = [x for x in todo if si in x[1].get("scenes", range(len(cfg["scenes"])))]
+        if not mine:                    # a tile may name the scenes it is made from (a cloud-free one for a close-up)
+            continue
         print(f"[GIS] Sentinel-2: reading {os.path.basename(sc['path'])}...")
         img = np.asarray(Image.open(sc["path"]).convert("RGB"))
         has = (img.max(axis=2) > 0).astype(np.float32)      # where the scene has data (swath edges are empty)
         a, _, x0, _, e, y0 = sc["transform"][:6]
         tr = Transformer.from_crs("EPSG:4326", f"EPSG:{sc['epsg']}", always_xy=True)
-        for k, t, _, _ in todo:
+        for k, t, _, _ in mine:
             b, r = t["bbox"], t["res_deg"]
             out = outs[k]
             hgt, wid = out.shape[:2]
@@ -418,7 +424,7 @@ def fetch_satellite_sentinel(story, gis_dir):
             # scenes after the first fill only what is still empty, at the first scene's brightness: a gain per
             # channel from the overlap (Pearl Harbor, Dec 2026: a 2023 and a 2026 scene met in a visible seam)
             gain = [1.0, 1.0, 1.0]
-            if si > 0:
+            if si > min(t.get("scenes", [0])):
                 sums = np.zeros((2, 3))
                 for block, inside, vals in blocks():
                     for c in range(3):
@@ -438,7 +444,8 @@ def fetch_satellite_sentinel(story, gis_dir):
     for k, t, out_jpg, out_json in todo:
         Image.fromarray(outs[k]).save(out_jpg, quality=92)
         with open(out_json, "w", encoding="utf-8") as f:
-            json.dump({"extent": t["bbox"], "source": f"Copernicus Sentinel-2 {year} (modified)"}, f)
+            json.dump({"extent": t["bbox"], "source": f"Copernicus Sentinel-2 {year} (modified)",
+                       **({"max_view": t["max_view"]} if t.get("max_view") else {})}, f)
         print(f"[GIS] Sentinel-2 tile saved: {out_jpg} ({outs[k].shape[1]}x{outs[k].shape[0]} px)")
 
 

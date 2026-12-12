@@ -67,13 +67,20 @@
     17
    ],
    "styles": [
-    "a held low string drone that slowly rises in pitch and volume",
+    "one unbroken sustained pedal tone on low strings, held under everything from the first second to the last",
+    "slowly rising in pitch and volume through the whole piece",
     "uneasy",
-    "sparse high violin harmonics"
+    "sparse high violin harmonics over the drone",
+    "continuous to the very end, never thinning out"
    ],
    "avoid": [
     "melody",
-    "percussion"
+    "percussion",
+    "a quiet or sparse opening",
+    "silence",
+    "rests or gaps between phrases",
+    "fading out",
+    "pauses or breaks"
    ]
   },
   {
@@ -586,6 +593,276 @@
         "negative_local_styles": [
          "melody",
          "percussion"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_2",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_2.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_2_part1.mp3",
+     "song_id": "OsE0hxAFcem0oJ5MSgZp",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "2 Japan's gamble (end)",
+        "positive_local_styles": [
+         "the cello line and the pizzicato ostinato both playing from the very first second, at full level",
+         "ticking pizzicato string ostinato like a clock",
+         "a long cello line over it",
+         "tense and deliberate",
+         "slowly tightening",
+         "continuous to the very end, never thinning out"
+        ],
+        "negative_local_styles": [
+         "big percussion",
+         "a quiet or sparse opening",
+         "fading out",
+         "pauses or breaks"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "3 The warnings",
+        "positive_local_styles": [
+         "a held low string drone, clearly audible from the very first second",
+         "slowly rising in pitch and volume through the whole piece",
+         "uneasy",
+         "sparse high violin harmonics over the drone",
+         "continuous to the very end, never thinning out"
+        ],
+        "negative_local_styles": [
+         "melody",
+         "percussion",
+         "a quiet or sparse opening",
+         "silence",
+         "fading out",
+         "pauses or breaks"
+        ],
+        "duration_ms": 88380,
+        "lines": []
+       },
+       {
+        "section_name": "4 The attack (start)",
+        "positive_local_styles": [
+         "full orchestral percussion and low brass",
+         "the pizzicato ostinato at double pace",
+         "urgent and violent but controlled",
+         "a short dip to low strings in the middle, then the full weight returns",
+         "falls away in the last fifteen seconds"
+        ],
+        "negative_local_styles": [
+         "heroic fanfare"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "rejected by Claude: near-silent 52-67 s (-33 to -48 dB), a sound break; moved to rejected/sample_2_take1.mp3"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_2",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_2.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_2_part1.mp3",
+     "song_id": "MNJOB6P0Qebk7FAS5xfA",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "2 Japan's gamble (end)",
+        "positive_local_styles": [
+         "the cello line and the pizzicato ostinato both playing from the very first second, at full level",
+         "ticking pizzicato string ostinato like a clock",
+         "a long cello line over it",
+         "tense and deliberate",
+         "slowly tightening",
+         "continuous to the very end, never thinning out"
+        ],
+        "negative_local_styles": [
+         "big percussion",
+         "a quiet or sparse opening",
+         "fading out",
+         "pauses or breaks"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "3 The warnings",
+        "positive_local_styles": [
+         "a held low string drone, clearly audible from the very first second and never stopping",
+         "slowly rising in pitch and volume through the whole piece",
+         "uneasy",
+         "sparse high violin harmonics over the drone",
+         "continuous to the very end, never thinning out"
+        ],
+        "negative_local_styles": [
+         "melody",
+         "percussion",
+         "a quiet or sparse opening",
+         "silence",
+         "fading out",
+         "pauses or breaks"
+        ],
+        "duration_ms": 88380,
+        "lines": []
+       },
+       {
+        "section_name": "4 The attack (start)",
+        "positive_local_styles": [
+         "full orchestral percussion and low brass",
+         "the pizzicato ostinato at double pace",
+         "urgent and violent but controlled",
+         "a short dip to low strings in the middle, then the full weight returns",
+         "falls away in the last fifteen seconds"
+        ],
+        "negative_local_styles": [
+         "heroic fanfare"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "rejected by Claude: gaps at 25 s (-50 dB) and 43-45 s (-43 to -64 dB) inside the section; moved to rejected/sample_2_take2.mp3"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_2",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_2.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_2_part1.mp3",
+     "song_id": "dnTZzYyBFGJqf8vv9GS5",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "2 Japan's gamble (end)",
+        "positive_local_styles": [
+         "the cello line and the pizzicato ostinato both playing from the very first second, at full level",
+         "ticking pizzicato string ostinato like a clock",
+         "a long cello line over it",
+         "tense and deliberate",
+         "slowly tightening",
+         "continuous to the very end, never thinning out"
+        ],
+        "negative_local_styles": [
+         "big percussion",
+         "a quiet or sparse opening",
+         "fading out",
+         "pauses or breaks"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "3 The warnings",
+        "positive_local_styles": [
+         "one unbroken sustained pedal tone on low strings, held under everything from the first second to the last",
+         "slowly rising in pitch and volume through the whole piece",
+         "uneasy",
+         "sparse high violin harmonics over the drone",
+         "continuous to the very end, never thinning out"
+        ],
+        "negative_local_styles": [
+         "melody",
+         "percussion",
+         "a quiet or sparse opening",
+         "silence",
+         "rests or gaps between phrases",
+         "fading out",
+         "pauses or breaks"
+        ],
+        "duration_ms": 88380,
+        "lines": []
+       },
+       {
+        "section_name": "4 The attack (start)",
+        "positive_local_styles": [
+         "full orchestral percussion and low brass",
+         "the pizzicato ostinato at double pace",
+         "urgent and violent but controlled",
+         "a short dip to low strings in the middle, then the full weight returns",
+         "falls away in the last fifteen seconds"
+        ],
+        "negative_local_styles": [
+         "heroic fanfare"
         ],
         "duration_ms": 14000,
         "lines": []

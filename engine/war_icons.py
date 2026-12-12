@@ -232,7 +232,7 @@ def draw_beat_icons(ax, icons, faction_colors, palette):
             ll, dv, u = path_pos(ic, float(ic.get("since", 1e9)))
             p0 = ax.transData.transform(ll)
             d = ax.transData.transform(ll + dv * 1e-3) - p0
-            if np.hypot(*d) > 1e-6:
+            if np.hypot(*d) > 1e-6 and not ic.get("keep_heading"):   # parked aircraft slide sideways
                 h = math.atan2(d[1], d[0])
             fwd = np.array([math.cos(h), math.sin(h)])
             side = np.array([-fwd[1], fwd[0]])

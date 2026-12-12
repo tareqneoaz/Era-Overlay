@@ -85,7 +85,7 @@ def load_gis(gis_dir):
             if fn.startswith("satellite") and fn.endswith(".json") and os.path.exists(os.path.join(gis_dir, fn[:-5] + ".jpg")):
                 meta = json.load(open(os.path.join(gis_dir, fn), encoding="utf-8"))
                 tiles.append({"path": os.path.join(gis_dir, fn[:-5] + ".jpg"), "extent": meta["extent"],
-                              "source": meta.get("source", "")})
+                              "source": meta.get("source", ""), "max_view": meta.get("max_view")})
         if tiles:
             # coarse (largest) first, so finer tiles are drawn on top
             tiles.sort(key=lambda t: -(t["extent"][2] - t["extent"][0]) * (t["extent"][3] - t["extent"][1]))
@@ -444,6 +444,9 @@ def _draw_satellite(ax, view, palette, gis, style_view):
                     # NASA Oahu tile has clouds); the land mask keeps its edges out at sea, so no box shows
                     on_screen = (e2 - e0) / (max_lon - min_lon)
                     zoom_a = max(zoom_a, float(np.clip((on_screen - 0.08) / 0.12, 0, 1)))
+                if tile.get("max_view"):            # a close-up-only tile fades out on wider views
+                    mv = float(tile["max_view"])
+                    zoom_a *= float(np.clip((1.3 * mv - (max_lon - min_lon)) / (0.3 * mv), 0, 1))
                 if covers and base_ppd:
                     base_ppd = max(base_ppd, base_ppd + (ppd - base_ppd) * zoom_a)   # detail now under the whole view
                 if zoom_a <= 0.01:
