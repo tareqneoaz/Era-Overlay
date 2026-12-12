@@ -418,7 +418,7 @@ segment2 = [
                 "level": [0.9, 0.2], "dur": 10.0, "color": "gold"},
                {"type": "number", "at": "18", "text": "18–24", "sub": "months of oil (estimates)", "pos": [0.27, 0.66],
                 "until": "narrowing"},
-               {"type": "window", "at": "narrowing", "from": [92.0, -7.0, 150.0, 30.0], "to": [96.0, -5.0, 124.0, 21.0],
+               {"type": "window", "at": "narrowing", "from": [92.0, -7.0, 150.0, 30.0], "to": [96.0, 0.5, 124.0, 21.0],
                 "dur": 3.0}]),
     # 8 · Yamamoto at Tokyo; on "against" the camera pulls east across the Pacific to American industry
     seg2(7, datetime="1941-11-01", hide_time=True, clock_main="November 1941", clock_note="The plan", camera_bbox=JAPAN_V,
@@ -436,7 +436,7 @@ segment2 = [
                 "side": "down"}]),
     # 10 · 26 November: the six carriers leave Hitokappu Bay and cross to the launch point (illustrative)
     seg2(9, datetime="1941-11-26", hide_time=True, camera_bbox=NORTH_PACIFIC,
-         icons=[{"type": "warship", "name": f"carrier {k + 1}", "faction": JP, "scale": 0.55, "heading": 0,
+         icons=[{"type": "warship", "name": f"carrier {k + 1}", "faction": JP, "scale": 0.75, "heading": 0,
                  "coordinates": [HITOKAPPU[0] + dx, HITOKAPPU[1] + dy],
                  "path": [[x + dx, y + dy] for x, y in CROSSING], "path_cue": "central", "path_end_cue": "intervention"}
                 for k, (dx, dy) in enumerate(CARRIERS)],

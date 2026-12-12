@@ -107,7 +107,7 @@
       "Sakamaki": "Sah-kah-mah-kee",
       "Yamamoto": "Yah-mah-moh-toh"
     },
-    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time.",
+    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. The strike force's crossing from Hitokappu Bay is shown by moving carrier symbols (illustrative: the sources give its general course, not a track), and the oil gauge shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are illustrative. Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time.",
     "sentinel_prefer": true,
     "open_in_motion": {
       "zoom": 1.08
@@ -1758,7 +1758,7 @@
           ],
           "to": [
             96.0,
-            -5.0,
+            0.5,
             124.0,
             21.0
           ],
@@ -1932,7 +1932,7 @@
           "type": "warship",
           "name": "carrier 1",
           "faction": "tertiary",
-          "scale": 0.55,
+          "scale": 0.75,
           "heading": 0,
           "coordinates": [
             146.472,
@@ -1971,7 +1971,7 @@
           "type": "warship",
           "name": "carrier 2",
           "faction": "tertiary",
-          "scale": 0.55,
+          "scale": 0.75,
           "heading": 0,
           "coordinates": [
             147.672,
@@ -2010,7 +2010,7 @@
           "type": "warship",
           "name": "carrier 3",
           "faction": "tertiary",
-          "scale": 0.55,
+          "scale": 0.75,
           "heading": 0,
           "coordinates": [
             148.87199999999999,
@@ -2049,7 +2049,7 @@
           "type": "warship",
           "name": "carrier 4",
           "faction": "tertiary",
-          "scale": 0.55,
+          "scale": 0.75,
           "heading": 0,
           "coordinates": [
             146.472,
@@ -2088,7 +2088,7 @@
           "type": "warship",
           "name": "carrier 5",
           "faction": "tertiary",
-          "scale": 0.55,
+          "scale": 0.75,
           "heading": 0,
           "coordinates": [
             147.672,
@@ -2127,7 +2127,7 @@
           "type": "warship",
           "name": "carrier 6",
           "faction": "tertiary",
-          "scale": 0.55,
+          "scale": 0.75,
           "heading": 0,
           "coordinates": [
             148.87199999999999,
