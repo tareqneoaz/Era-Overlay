@@ -448,8 +448,12 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
 
     # ---- sum: voice on top; key effects about 6-8 dB under speech (owner rule, 11 Dec 2026: "the sound effect should
     # be realistic and loud enough to hear properly"; they sat ~14 dB under before); meta "fx_gain" tunes it per film
-    # after the owner hears the segment previews; battle bed lifts in the gaps
-    duck_fx = _duck_envelope(voice, 0.3)[:, None]
+    # after the owner hears the segment previews; battle bed lifts in the gaps.
+    # While the narrator speaks, effects dip further so every word stays clear (owner rule, 12 Dec 2026: "during
+    # voiceover if sound effect happend keep the sound effects volume bit lower so that voiceover can listen
+    # clearly"): meta "fx_duck" (default 0.55, about -7 dB under speech; it was 0.3, about -3 dB); in the pauses the
+    # effects play at their full level
+    duck_fx = _duck_envelope(voice, float(story.get("meta", {}).get("fx_duck", 0.55)))[:, None]
     duck_bed = _duck_envelope(voice, 0.5)[:, None]
     pulse = np.zeros((total, 2))
     if punch:

@@ -322,7 +322,7 @@ eight films.
 
 **Sound and voice**
 15. **One narrator for the channel** (Charon), calm and never triumphant, with a tone tag per scene (hushed at night, taut at the landings, grave where men die, reflective at the end).
-16. **Sound follows the picture.** A boom on each scene change, effects panned to where the action is, a battle bed only under fighting, a bell on the final toll, softer music under quotes; the score never breaks. Loudness −14 LUFS.
+16. **Sound follows the picture.** A boom on each scene change, effects panned to where the action is, a battle bed only under fighting, a bell on the final toll, softer music under quotes; the score never breaks. Effects dip about 7 dB while the narrator speaks and play at full level in the pauses, so every word is clear (owner, 12 Dec 2026; `meta.fx_duck`). Loudness −14 LUFS.
 
 **Ending and packaging**
 17. **End on the cost and a question.** The final scene states the sourced toll. The end card asks the viewer a specific, answerable question ("Which beach should we map minute by minute next?"), which drives comments.

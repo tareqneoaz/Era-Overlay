@@ -102,8 +102,9 @@ coloured and border-marked areas where the story points to a place, and realisti
 without them needs a reason the owner accepts.
 
 **Effects must be realistic and loud enough to hear properly**: taken from the effects library, placed on the
-action they belong to, with key effects about 6-8 dB under the narration (not the old 14 dB). The owner judges
-the level in each preview.
+action they belong to, with key effects about 6-8 dB under the narration (not the old 14 dB). **While the voice
+speaks, effects dip lower so every word is clear** (owner, 12 Dec 2026; about 7 dB, story `meta.fx_duck`), and
+play at full level in the pauses. The owner judges the level in each preview.
 
 ## Gate 4: Rough cut
 The approved full-quality segments joined into the film at 1080p. Claude first runs its own checks and only then
