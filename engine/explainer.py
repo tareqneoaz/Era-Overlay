@@ -256,6 +256,8 @@ def _resolve_motion(b, when, lead):
                 ic["path_sec"] = max(1.0, when(ic["path_end_cue"], "path end") - ic["path_at"])
         if "hit_cue" in ic:
             ic["hit_at"] = when(ic["hit_cue"], "hit")
+        if "appear_cue" in ic:                         # the symbol fades in on a word (e.g. once the camera is close)
+            ic["appear_at"] = when(ic["appear_cue"], "appear")
     named = {ic["name"]: ic for ic in b.get("icons", []) if ic.get("name")}
     for key in ("flights", "flak", "guns", "fires"):
         for el in b.get(key, []):

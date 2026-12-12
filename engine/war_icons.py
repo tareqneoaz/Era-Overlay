@@ -216,6 +216,8 @@ def draw_beat_icons(ax, icons, faction_colors, palette):
     inv = ax.transData.inverted()
     for ic in icons:
         a = float(ic.get("alpha", 1.0))
+        if ic.get("appear_at") is not None:                           # fades in on its word (icon "appear_cue")
+            a *= float(np.clip((float(ic.get("since", 1e9)) - float(ic["appear_at"])) / 0.5, 0.0, 1.0))
         if a <= 0.01:
             continue
         kind = ic["type"]

@@ -3166,6 +3166,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3190,6 +3191,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3214,6 +3216,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3238,6 +3241,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3262,6 +3266,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3286,6 +3291,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3310,6 +3316,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3334,6 +3341,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3358,6 +3366,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3382,6 +3391,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3406,6 +3416,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3430,6 +3441,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3454,6 +3466,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3478,6 +3491,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3502,6 +3516,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         },
         {
@@ -3526,6 +3541,7 @@
             ]
           ],
           "path_cue": "parked",
+          "appear_cue": "several",
           "path_end_cue": "guard"
         }
       ],

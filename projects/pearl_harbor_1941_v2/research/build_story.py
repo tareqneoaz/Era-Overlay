@@ -502,7 +502,7 @@ def parked(center, rows=2, cols=8, gap0=(0.00306, 0.00305), gap1=(0.00153, 0.001
             a = [round(center[0] + fx * gap0[0], 5), round(center[1] - fy * gap0[1], 5)]
             b = [round(center[0] + fx * gap1[0], 5), round(center[1] - fy * gap1[1], 5)]
             out.append({"type": "plane", "name": f"parked {r}-{k}", "faction": US, "scale": 0.55, "heading": 90,
-                        "keep_heading": True, "coordinates": a, "path": [a, b], "path_cue": "parked",
+                        "keep_heading": True, "coordinates": a, "path": [a, b], "path_cue": "parked", "appear_cue": "several",
                         "path_end_cue": "guard"})
     return out
 
