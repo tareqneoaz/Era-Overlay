@@ -442,10 +442,38 @@ def _tag(hud, x, y, text, color, k, alpha, side="up", size=30):
     off = {"up": (0, 24, "center", "bottom"), "down": (0, -24, "center", "top"),
            "right": (24, 0, "left", "center"), "left": (-24, 0, "right", "center")}[side]
     fg = "#1C1608" if color == "gold" else "#FFFFFF"
-    hud.text(x + off[0] * k, y + off[1] * k, text, fontsize=_pt(size) * max(0.2, k), color=to_rgba(fg, alpha),
-             ha=off[2], va=off[3], fontweight="bold", family=_SANS[0], zorder=10,
-             bbox=dict(boxstyle="round,pad=0.32,rounding_size=0.25", facecolor=to_rgba(_c(color), alpha),
-                       edgecolor="none"))
+    txt = hud.text(x + off[0] * k, y + off[1] * k, text, fontsize=_pt(size) * max(0.2, k), color=to_rgba(fg, alpha),
+                   ha=off[2], va=off[3], fontweight="bold", family=_SANS[0], zorder=10,
+                   bbox=dict(boxstyle="round,pad=0.32,rounding_size=0.25", facecolor=to_rgba(_c(color), alpha),
+                             edgecolor="none"))
+    _keep_in(hud, txt, pad=0.32)
+
+
+def _keep_in(hud, txt, pad=0.0, margin=14):
+    """Slides a label sideways so it (and its box) stays inside the frame; the ring stays on the place. Needed in
+    the narrow vertical frame of a Short (Pearl Harbor v2: "Lexington", "Fuel tank farms" ran off the edge)."""
+    r = hud.figure.canvas.get_renderer()
+    bb = txt.get_window_extent(r)
+    p = pad * txt.get_fontsize() * hud.figure.dpi / 72.0
+    W = hud.figure.bbox.width
+    dx = 0.0
+    if bb.x0 - p < margin:
+        dx = margin - (bb.x0 - p)
+    elif bb.x1 + p > W - margin:
+        dx = (W - margin) - (bb.x1 + p)
+    if dx:
+        inv = hud.transData.inverted()
+        txt.set_x(txt.get_position()[0] + (inv.transform((dx, 0))[0] - inv.transform((0, 0))[0]))
+
+
+def _fit_width(hud, txt, frac=0.92):
+    """Shrinks big type that would be wider than `frac` of the frame (hero date and titles in a Short)."""
+    r = hud.figure.canvas.get_renderer()
+    w = txt.get_window_extent(r).width
+    lim = frac * hud.figure.bbox.width
+    if w > lim:
+        txt.set_fontsize(txt.get_fontsize() * lim / w)
+    return txt
 
 
 def _bezier(p0, p2, bend=0.25, n=40):
@@ -646,7 +674,7 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                          color=to_rgba(INK, a * _ramp(t, 0.3, 0.6)), ha="center", va="top", fontweight="bold",
                          family=_SANS[0], zorder=11, path_effects=SHADOW)
         elif typ == "ledger":
-            _ledger(hud, c, t, a, FW, FH, S)
+            _ledger(hud, c, t, a, FW, FH, S, vertical)
         elif typ == "compare":
             _compare(hud, c, t, a, FW, FH, S)
         elif typ == "hull":
@@ -689,26 +717,34 @@ _BB = [np.array([(-0.50, 0.07), (-0.47, -0.035), (0.43, -0.035), (0.52, 0.08), (
        np.array([(-0.33, 0.07), (-0.19, 0.07), (-0.21, 0.115), (-0.31, 0.115)])]
 
 
-def _ledger(hud, c, t, a, FW, FH, S):
-    """The ship ledger (Pearl Harbor segment 5): battleships in profile along the bottom; each fate on its word."""
+def _ledger(hud, c, t, a, FW, FH, S, vertical=False):
+    """The ship ledger (Pearl Harbor segment 5): battleships in profile along the bottom; each fate on its word.
+    In a Short's narrow frame (vertical) the ships stand in two rows above the captions, names fitted to their
+    slot (Pearl Harbor v2 Shorts: one row of nine ran the names together)."""
     from matplotlib.patches import Polygon, Rectangle
     names = c["names"]
     n = len(names)
-    wy = float(c.get("y", 0.24)) * FH                       # the waterline
-    span = float(c.get("width", 0.82)) * FW
-    step = span / n
+    shown = n - len(c.get("hidden", []))
+    per_row = (shown + 1) // 2 if vertical else n
+    n_rows = -(-n // per_row) if vertical else 1
+    wy0 = (0.36 if vertical else float(c.get("y", 0.24))) * FH  # the waterline (bottom row)
+    span = (0.92 if vertical else float(c.get("width", 0.82))) * FW
+    step = span / per_row
     L = min(step * 0.80, 190 * S)
+    row_h = L * 0.62 + 46 * S
     x0 = FW / 2 - span / 2 + step / 2
     since = float(c.get("since", 1e9))
-    clip = Rectangle((0, wy), FW, FH, transform=hud.transData)
     band = _ramp(t, 0.0, 0.4)                                 # a soft dark band behind the row, for contrast
-    for j in range(6):
-        hh = (150 - 18 * j) * S
-        hud.add_patch(FancyBboxPatch((FW / 2 - span / 2 - 60 * S, wy - 0.42 * hh), span + 120 * S, hh,
-                                     boxstyle=f"round,pad=0,rounding_size={hh * 0.4}",
-                                     facecolor=to_rgba("#05080C", 0.12 * a * band), edgecolor="none", zorder=10.3))
-    hud.plot([FW / 2 - span / 2 - 20 * S, FW / 2 + span / 2 + 20 * S], [wy, wy], color=to_rgba("#9FCBE6", 0.55 * a),
-             linewidth=2.0, zorder=10.4)
+    row_of = lambda i: min(n_rows - 1, i // per_row) if vertical else 0
+    for r_ in range(n_rows if vertical else 1):
+        wy = wy0 + (n_rows - 1 - r_) * row_h
+        for j in range(6):
+            hh = (150 - 18 * j) * S
+            hud.add_patch(FancyBboxPatch((FW / 2 - span / 2 - 60 * S, wy - 0.42 * hh), span + 120 * S, hh,
+                                         boxstyle=f"round,pad=0,rounding_size={hh * 0.4}",
+                                         facecolor=to_rgba("#05080C", 0.12 * a * band), edgecolor="none", zorder=10.3))
+        hud.plot([FW / 2 - span / 2 - 20 * S, FW / 2 + span / 2 + 20 * S], [wy, wy], color=to_rgba("#9FCBE6", 0.55 * a),
+                 linewidth=2.0, zorder=10.4)
     for i, name in enumerate(names):
         k = _back((t - 0.07 * i) / 0.35)
         if k <= 0.01:
@@ -734,7 +770,9 @@ def _ledger(hud, c, t, a, FW, FH, S):
             rings = u if f["fate"] == "sink" else rings * (1 - u)
         if vis <= 0.01:
             continue
-        cx = x0 + step * i
+        cx = x0 + step * ((i % per_row) if vertical else i)
+        wy = wy0 + (n_rows - 1 - row_of(i)) * row_h if vertical else wy0
+        clip = Rectangle((0, wy), FW, FH, transform=hud.transData)
         av, L0, L = a * vis, L, L_i
         rot = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
         for j, part in enumerate(_BB):
@@ -752,8 +790,9 @@ def _ledger(hud, c, t, a, FW, FH, S):
                                          boxstyle=f"round,pad=0,rounding_size={3 * S}",
                                          facecolor=to_rgba("#CFE6F5", 0.35 * a * (1 - 0.6 * u)), edgecolor="none",
                                          zorder=10.6))
-        hud.text(cx, wy - 18 * S, name, fontsize=_pt(22 * S), color=to_rgba(INK, av * _ramp(t, 0.4, 0.8)),
-                 ha="center", va="top", family=_SANS[0], zorder=11, path_effects=SHADOW)
+        nm = hud.text(cx, wy - 18 * S, name, fontsize=_pt(22 * S), color=to_rgba(INK, av * _ramp(t, 0.4, 0.8)),
+                      ha="center", va="top", family=_SANS[0], zorder=11, path_effects=SHADOW)
+        _fit_width(hud, nm, 0.94 * step / FW)
         L = L0
 
 
@@ -841,8 +880,8 @@ def _title(hud, c, FW, FH, vertical=False):
     size = float(c.get("size", 92)) * (0.78 if vertical else 1.0)
     fx_shadow = [pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.65),
                  pe.withStroke(linewidth=7, foreground=to_rgba("#06090C", 0.55 * a * u))]
-    hud.text(fx * FW, y, c["text"], fontsize=_pt(size * S), color=to_rgba("#FFFFFF", a * u), ha="center",
-             va="bottom", fontweight="bold", zorder=22, path_effects=fx_shadow)
+    _fit_width(hud, hud.text(fx * FW, y, c["text"], fontsize=_pt(size * S), color=to_rgba("#FFFFFF", a * u),
+                             ha="center", va="bottom", fontweight="bold", zorder=22, path_effects=fx_shadow))
     below = y - 16 * S
     if c.get("sub"):
         k = _ramp(t, 0.35, 0.9)
@@ -910,9 +949,11 @@ def _hero_and_chip(hud, story, beat, FW, FH, vertical):
         k = 0.92 + 0.08 * _smooth(ht / 0.5)
         y = FH - (190 if not vertical else 430) * S
         hx = _hero_x(beat, FW, FH, y) if not vertical else FW / 2
-        hud.text(hx, y, big, fontsize=_pt(132 * S) * k, color=to_rgba("#FFFFFF", hero), ha="center", va="bottom",
-                 zorder=12, path_effects=[pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.6),
-                                          pe.withStroke(linewidth=6, foreground=to_rgba("#06090C", 0.5 * hero))])
+        _fit_width(hud, hud.text(hx, y, big, fontsize=_pt(132 * S) * k, color=to_rgba("#FFFFFF", hero), ha="center",
+                                 va="bottom", zorder=12,
+                                 path_effects=[pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.6),
+                                               pe.withStroke(linewidth=6, foreground=to_rgba("#06090C", 0.5 * hero))]),
+                   0.9)
         hud.text(hx, y - 10 * S, small, fontsize=_pt(28 * S), color=to_rgba("#F2C14E", hero), ha="center", va="top",
                  zorder=12, family=_SANS[0], fontweight="bold", path_effects=SHADOW)
     chip_a = 1.0 - hero

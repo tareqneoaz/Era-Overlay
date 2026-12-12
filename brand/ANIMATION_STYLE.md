@@ -278,6 +278,18 @@ or comes from real public-domain photographs.
   - **hook:** the cold open, into Omaha at H-hour, ending on a cliffhanger.
   - **moment:** Taylor's "two kinds of people", then the climb up the bluffs.
   - **loop:** the whole day in about 36 s, with eight new lines recorded in Charon via `research/gemini_tts.py loop`. The last line ("It all began the night before.") runs into the first, so it repeats without a seam.
+  - **Hybrid films (Pearl Harbor v2, 12 Dec 2026):** a living scene (aircraft, fires, ships' fates, word cues, the
+    clean HUD) is drawn on every vertical frame to its end, never as one held picture (`engine/shorts.frame_jobs`,
+    the same timing as the film's `beat_plan`). Word-timed camera moves get vertical views too (`vertical_story`
+    `cue_focus` = `{(beat, k): (cx, cy, w)}`). Where two places of one scene do not fit a phone frame, the Short
+    adds its own camera cue on the word (scene 9: Southeast Asia, then Pearl Harbor on "military") or leaves out a
+    tag that would sit off screen (Saratoga), in the project's `vertical_edits`; the film is unchanged. Tags slide
+    inside the frame, the hero date and titles shrink to fit, and the ship ledger stands in two rows above the
+    captions. Hook and moment are consecutive scenes played straight through (no cut inside the score); the
+    hook can be the film's own opening when the film opens in motion. The loop runs over one of the film's
+    approved segment scores (`loop_mix(score=...)`), its next 1.5 s crossfaded into its start, and its last line
+    plays the opening scene up to the frame where the first line's picture starts. Loop lines are the owner's
+    recordings (`audio/import/loop_XX.wav`), captions timed by offline Whisper.
 - **Upload kit:** `research/youtube.json`, containing:
   - the titles, description and chapters (11 chapters, by scene);
   - the sources, the three hashtags and tags (500 characters or fewer);

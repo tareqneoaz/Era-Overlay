@@ -369,9 +369,18 @@ def _decode(path):
     return np.frombuffer(raw, np.float32).astype(np.float64)
 
 
-def loop_mix(lines, gap, sfx_dir, tmp_dir, sfx=()):
+def _decode_stereo(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
+                         capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+
+
+def loop_mix(lines, gap, sfx_dir, tmp_dir, sfx=(), score=None, score_from=0.0, seam=1.5):
     """New narration lines one after another (line k starts at its offset) over a music bed cut to exactly one
-    pass of the progression, so the end runs straight back into the start. Returns (stereo audio, offsets)."""
+    pass of the progression, so the end runs straight back into the start. Returns (stereo audio, offsets).
+    score = path of one of the film's owner-approved score files (a film scored segment by segment, Pearl Harbor
+    v2), read from score_from seconds; a score file is cut to the loop's length and its next `seam` seconds are
+    crossfaded into its start, so the music runs on without a jump when the Short repeats."""
     from engine.sound_design import _process_voice
     from engine import voice_lock          # the loop's lines must be the owner's takes (owner rule, 11 Dec 2026)
     voice_lock.check_loop_lines(os.path.dirname(os.path.dirname(os.path.abspath(sfx_dir))), [l["mp3"] for l in lines])
@@ -387,10 +396,21 @@ def loop_mix(lines, gap, sfx_dir, tmp_dir, sfx=()):
     voice = _process_voice(voice / (np.max(np.abs(voice)) + 1e-9) * 0.89, tmp_dir)
     from engine.sound_design import approved_music
     proj = os.path.dirname(os.path.dirname(os.path.abspath(sfx_dir)))
-    with open(os.path.join(proj, "story.json"), encoding="utf-8") as f:
-        kind, score = approved_music(json.load(f).get("meta", {}))
-    bed = score if kind == "file" else music_loop(chord_seconds=total / len(PROGRESSION), mood="battle")
-    bed = bed[:n] if len(bed) >= n else np.pad(bed, ((0, n - len(bed)), (0, 0)), mode="wrap")
+    if score:
+        kind, sc = "file", _decode_stereo(score)[int(score_from * SR):]
+    else:
+        with open(os.path.join(proj, "story.json"), encoding="utf-8") as f:
+            kind, sc = approved_music(json.load(f).get("meta", {}))
+    if kind == "file":
+        m = int(seam * SR)
+        bed = sc[:n + m] if len(sc) >= n + m else np.pad(sc, ((0, n + m - len(sc)), (0, 0)), mode="wrap")
+        r = np.linspace(0, 1, m)[:, None] * np.pi / 2
+        head = bed[:n].copy()
+        head[:m] = bed[:m] * np.sin(r) + bed[n:n + m] * np.cos(r)     # the end runs on into the start
+        bed = head
+    else:
+        bed = music_loop(chord_seconds=total / len(PROGRESSION), mood="battle")
+        bed = bed[:n] if len(bed) >= n else np.pad(bed, ((0, n - len(bed)), (0, 0)), mode="wrap")
     env = np.convolve(np.abs(voice), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
     duck = 1.0 - 0.55 * np.clip(env / (env.max() + 1e-9) * 3, 0, 1)
     mix = voice[:, None] * 0.95 + bed * 0.30 * duck[:, None]
@@ -460,27 +480,40 @@ V_FPS = 30
 LAND = 1920 / 1080
 
 
-def vertical_story(story, focus, default_w=0.55):
-    """A copy of the story whose camera boxes are vertical views. focus = {beat: (cx_px, cy_px, w_px)} in the
-    film's 1920x1080 frame: the vertical view is centred there and about w_px of the film's width wide."""
-    import copy
+def _vbox(bbox, cx, cy, w):
+    """The vertical view centred at (cx, cy) and w px wide in the 1920x1080 frame that shows bbox."""
     from engine.geo import fit_aspect
+    land = fit_aspect(bbox, LAND)
+    lw, lh = land[2] - land[0], land[3] - land[1]
+    lon = land[0] + cx / 1920 * lw
+    lat = land[3] - cy / 1080 * lh
+    half_w = w / 1920 * lw / 2
+    k = math.cos(math.radians(lat))
+    half_h = half_w * k / (VW / VH)
+    return [lon - half_w, lat - half_h, lon + half_w, lat + half_h]
+
+
+def vertical_story(story, focus, default_w=0.55, cue_focus=None):
+    """A copy of the story whose camera boxes are vertical views. focus = {beat: (cx_px, cy_px, w_px)} in the
+    film's 1920x1080 frame: the vertical view is centred there and about w_px of the film's width wide.
+    Word-timed camera moves (beat camera_cues) get vertical views too: cue_focus = {(beat, k): (cx, cy, w)} in
+    the frame of the k-th cue's view, else that view's centre at the beat's width share (hybrid look, Dec 2026)."""
+    import copy
     sv = copy.deepcopy(story)
     for i, b in enumerate(sv["beats"]):
-        land = fit_aspect(b["camera_bbox"], LAND)
-        lw, lh = land[2] - land[0], land[3] - land[1]
         cx, cy, w = focus.get(i, (960, 540, default_w * 1920))
-        lon = land[0] + cx / 1920 * lw
-        lat = land[3] - cy / 1080 * lh
-        half_w = w / 1920 * lw / 2
-        k = math.cos(math.radians(lat))
-        half_h = half_w * k / (VW / VH)
-        b["camera_bbox"] = [lon - half_w, lat - half_h, lon + half_w, lat + half_h]
+        for k, cc in enumerate(b.get("camera_cues", [])):
+            cc["bbox"] = _vbox(cc["bbox"], *(cue_focus or {}).get((i, k), (960, 540, w)))
+        b["camera_bbox"] = _vbox(b["camera_bbox"], cx, cy, w)
     return sv
 
 
 def _beat_timing(story, i, prev):
+    """(duration, move, draw) seconds of beat i, as the film's build plans it (build_full_video.beat_plan): the
+    camera move, then either a held picture (draw == move) or, for living motion and word cues, every frame drawn
+    to the beat's end with the camera settled early (draw == duration). story must be prepared (prepare_story)."""
     import build_full_video as B
+    from engine.motion_fx import is_live
     b = story["beats"][i]
     duration = float(b.get("duration_sec", 5.0))
     if not B.beat_changes(prev, b):
@@ -489,20 +522,43 @@ def _beat_timing(story, i, prev):
         move = max(1.5, duration * 0.85)
     else:
         move = min(3.5, max(1.5, duration * 0.30))
-    return duration, move
+    draw = duration if is_live(story, i) else move
+    if draw == duration and move > 0:
+        move = min(move, float(b.get("move_sec", min(4.0, max(2.5, 0.3 * duration)))))
+    return duration, move, draw
+
+
+_PREP = {}
+
+
+def _prepared(story):
+    """The story as the renderer sees it (prepare_story on a copy, once): timing must match the drawing workers."""
+    if story.get("_timeline") is not None or story.get("_prepared"):
+        return story
+    key = id(story)
+    if key not in _PREP:
+        import copy
+        from engine.timeline import prepare_story
+        st = copy.deepcopy(story)
+        prepare_story(st)
+        _PREP[key] = st
+    return _PREP[key]
 
 
 def frame_jobs(story, picks):
-    """picks: [(beat, t_in_beat)] per output frame -> what to draw: ("move", beat, i) or ("hold", beat, zoom)."""
+    """picks: [(beat, t_in_beat)] per output frame -> what to draw: ("move", beat, i) or ("hold", beat, zoom).
+    A beat with living motion or word cues is drawn on every frame ("move" all the way): a held picture would
+    freeze its aircraft, fires and cues."""
     import build_full_video as B
+    story = _prepared(story)
     out, cache = [], {}
     for bi, t in picks:
         if bi not in cache:
             cache[bi] = _beat_timing(story, bi, B.previous_state(story, bi))
-        duration, move = cache[bi]
-        n_move = int(round(move * V_FPS))
-        if t < move and n_move > 0:
-            out.append(("move", bi, min(n_move - 1, int(t * V_FPS))))
+        duration, move, draw = cache[bi]
+        n_draw = int(round(draw * V_FPS))
+        if t < draw and n_draw > 0:
+            out.append(("move", bi, min(n_draw - 1, int(t * V_FPS))))
         else:
             hold = max(1e-6, duration - move)
             u = min(1.0, max(0.0, (t - move) / hold))
@@ -530,13 +586,20 @@ def _v_init(project_slug, story_path, frames_dir):
               base=R.load_base_mosaic(base_png) if os.path.exists(base_png) else None)
 
 
-def _v_state(story, bi, prev, x, n_move):
+def _v_state(story, bi, prev, x, n_move, n_draw=0):
+    import build_full_video as B
+    from engine.geo import scale_bbox
     from engine.timeline import state_at, LEAD_IN
     smooth = lambda v: v * v * (3.0 - 2.0 * v)
-    t = x / n_move
+    t = min(1.0, x / n_move)
     since = x / V_FPS
     clock = smooth(min(1.0, since / LEAD_IN)) if story.get("_timeline") else t
-    return state_at(story, bi, prev, smooth(t), clock, since=since), t
+    st = state_at(story, bi, prev, smooth(t), clock, since=since)
+    if n_draw > n_move and x > n_move:
+        # drawn to the end: the camera keeps pushing in slowly after it has arrived, as in the film
+        u = (x - n_move) / float(max(1, n_draw - n_move))
+        st["camera_bbox"] = scale_bbox(st["camera_bbox"], 1.0 / (1.0 + (B.HOLD_DRIFT - 1.0) * smooth(u)))
+    return st, t
 
 
 def _v_draw(job):
@@ -546,8 +609,9 @@ def _v_draw(job):
     kind, bi, x = job
     story = _V["story"]
     prev = B.previous_state(story, bi)
-    duration, move = _beat_timing(story, bi, prev)
+    duration, move, draw = _beat_timing(story, bi, prev)
     n_move = max(1, int(round(move * V_FPS)))
+    n_draw = int(round(draw * V_FPS))
     os.makedirs(_V["frames"], exist_ok=True)
     if kind == "move":
         out = os.path.join(_V["frames"], f"b{bi:02d}_m{x:04d}.png")
@@ -555,10 +619,10 @@ def _v_draw(job):
             return
         if x > 0 and _V.get("last") != (bi, x - 1):
             # warm the label memory on the previous frame so labels hold still across workers' chunks
-            st, t = _v_state(story, bi, prev, x - 1, n_move)
+            st, t = _v_state(story, bi, prev, x - 1, n_move, n_draw)
             R.render_beat_frame(story, st, _V["palette"], out + ".warm.png", progress=t, gis_dir=_V["gis"], base=_V["base"])
             os.remove(out + ".warm.png")
-        st, t = _v_state(story, bi, prev, x, n_move)
+        st, t = _v_state(story, bi, prev, x, n_move, n_draw)
         R.render_beat_frame(story, st, _V["palette"], out, progress=t, gis_dir=_V["gis"], base=_V["base"])
         _V["last"] = (bi, x)
     else:
@@ -591,6 +655,7 @@ def render_vertical_frames(project_slug, story_v, jobs, frames_dir, workers=3):
         b = st["beats"][i]
         views += [fit_aspect(b["camera_bbox"]), fit_aspect(scale_bbox(b["camera_bbox"], 1.0 / B.HOLD_DRIFT)),
                   fit_aspect(B.previous_state(st, i)["camera_bbox"])]
+        views += [fit_aspect(c["bbox"]) for c in b.get("camera_cues", [])]
     gis = os.path.join("projects", project_slug, "gis")
     prepare_satellite_tiles(gis, st["meta"].get("satellite_grade", "dark"))
     if st["meta"].get("base_mosaic", True):
