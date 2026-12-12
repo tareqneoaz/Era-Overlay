@@ -1,0 +1,60 @@
+====================================================================
+ERA OVERLAY (@EraOverlay) — YOUTUBE UPLOAD PACKAGE
+Pearl Harbor 1941 (v2), 11:43 including the end card
+====================================================================
+
+1. TITLE (the owner's title, exactly as given)
+   Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed   (63 characters)
+
+2. DESCRIPTION (copy everything between the lines)
+--------------------------------------------------------------------
+Pearl Harbor, 7 December 1941, on a real satellite map of the Pacific: why Japan struck (the war in China, the oil embargo, Yamamoto's plan), the warnings that were missed (the Opana radar), what the attack destroyed on Battleship Row and Oahu's airfields, and what Japan missed: the carriers that were not in harbor, the fuel and shipyards left intact, and the salvage that returned six of the eight battleships to service.
+
+CHAPTERS
+0:00 The shock
+0:48 Japan's strategic gamble
+1:51 Yamamoto's plan
+2:39 The warnings
+3:26 The Opana radar
+4:08 The attack
+4:52 USS Arizona
+6:07 The toll
+7:20 What survived
+8:46 The fleet recovered
+10:01 The Pacific offensive
+10:34 War declared
+10:47 Why the gamble failed
+11:27 End
+
+The film is told out of date order (background, the attack, a flash-forward to the 1942-44 salvage, back to December 1941), and the date on screen says so. Every number on screen is spoken in the narration and sourced; where sources differ (Japanese dead, civilian dead, oil reserves) the notes below give the range. Highlighted areas use modern borders.
+
+HOW THIS FILM IS MADE / NOTES
+Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. The strike force's crossing from Hitokappu Bay is shown by moving carrier symbols (illustrative: the sources give its general course, not a track), and the oil gauge shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are illustrative. In the warnings scenes the signal line, the radar sweep and its returns, the parked aircraft at Wheeler Field and the B-17s' path are illustrative (the sources give the radar contact's distance and the parking for fear of sabotage, not the picture). The midget submarines' positions off the harbor mouth are approximate; each aircraft symbol in the losses stands for 10 aircraft. The three US carriers' positions are approximate and the flights leaving them illustrative; the Japanese carriers' withdrawal course is illustrative. The salvage scenes (work boats, the hull's compartments) illustrate the narration, not a record of one ship. Japan's empire is shown in December 1941 as Japan, Korea and Taiwan in modern borders (occupied China and Indochina are not shaded). Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time. The narration is the channel's own recording, made with a synthetic voice (Google AI Studio). Music: an original score made for this film with ElevenLabs Music.
+
+SOURCES
+Wikipedia: "Attack on Pearl Harbor", "Events leading to the attack on Pearl Harbor", "Japanese invasion of French Indochina", "Opana Radar Site", "Radar warning of Pearl Harbor attack", "USS Arizona (BB-39)", "USS Oklahoma (BB-37)", "Battleship Row", "Pearl Harbor Navy Yard", "Dutch East Indies campaign", "Isoroku Yamamoto", "Empire of Japan"
+US National Park Service, Pearl Harbor National Memorial
+Naval History and Heritage Command (NHHC)
+Homer N. Wallin, Pearl Harbor: Why, How, Fleet Salvage and Final Appraisal (Naval History Division, 1968), as cited by Wikipedia
+Chester W. Nimitz on the tank farms (4.5 million barrels), as quoted by Wikipedia
+Maps: Natural Earth (public domain); NASA GIBS imagery: NASA Blue Marble and NASA/USGS Landsat WELD (public domain); contains modified Copernicus Sentinel data 2023
+
+#PearlHarbor #History #WW2
+--------------------------------------------------------------------
+
+3. TAGS (paste into the Tags box; 327 of 500 characters)
+pearl harbor, pearl harbor 1941, attack on pearl harbor, pearl harbor explained, why japan attacked pearl harbor, december 7 1941, uss arizona, battleship row, yamamoto, opana radar, pearl harbor salvage, pacific war, ww2 pacific, world war 2, history map, satellite map, oil embargo 1941, uss nevada, aircraft carriers, nagumo
+
+4. PINNED COMMENT (post and pin right after publishing)
+Every number on screen is spoken in the narration and sourced; where the sources differ (Japanese dead, civilian dead, oil reserves) the description gives the range. Japan hit the battleships. Was missing the carriers and the fuel its biggest mistake, or was the gamble lost from the start?
+
+5. YOUTUBE STUDIO SETTINGS
+   - Thumbnails: upload thumb_A.png, then add thumb_B.png and thumb_C.png under "Test & Compare"
+     (a thumbnail test under the one title; all three carry the owner's words "What Japan Missed").
+   - Category: Education.  Language: English.  Audience: not made for kids.
+   - "Altered or synthetic content": Yes (the narration is a synthetic voice).
+   - Video chapters: on (automatic from the timestamps in the description).
+   - End screen: start it at 11:28 and let it run to the end (14 s). Drag the video element
+     (best for viewer) exactly over the framed UP NEXT panel in the centre of the screen. No Subscribe button is
+     drawn on this card; if you add YouTube's Subscribe element, put it in the empty ocean to the left of the panel.
+   - Playlist: Wars explained on the map.

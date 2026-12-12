@@ -43,6 +43,10 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--preview", action="store_true", help="half-size frames encoded fast (a quick look only)")
     ap.add_argument("--sound-only", action="store_true", help="mix the sound again onto the segment already drawn")
+    ap.add_argument("--stems", action="store_true",
+                    help="for the film join: keep the score running across the segment's edges (it fades in only "
+                         "at the film's start), add 1.5 s of score after the end and save the score and the rest "
+                         "as stems (audio/segment_<tag>_music.npy / _rest.npy) so the join can crossfade the score")
     a = ap.parse_args()
     slug = a.project
     proj = os.path.join("projects", slug)
@@ -92,7 +96,10 @@ def mix(slug, idx, a, story, silent, tag, proj):
     moving = {k for k, i in enumerate(idx)
               if travels(B.previous_state(story, i)["camera_bbox"], story["beats"][i]["camera_bbox"])}
     wav = os.path.join(proj, "audio", f"segment_{tag}.wav")
-    build_soundtrack(slug, sub, wav, moving_beats=moving, vo_offset=LEAD_IN if story.get("_timeline") else 0.0)
+    edges = dict(music_edges=(idx[0] == 0, False), tail_sec=1.5,
+                 stems=os.path.join(proj, "audio", f"segment_{tag}")) if a.stems else {}
+    build_soundtrack(slug, sub, wav, moving_beats=moving, vo_offset=LEAD_IN if story.get("_timeline") else 0.0,
+                     **edges)
     os.makedirs(os.path.join(proj, "previews"), exist_ok=True)
     out = os.path.join(proj, "previews", f"segment_{tag}{'_preview' if a.preview else ''}.mp4")
     vf = ["-vf", "scale=960:540"] if a.preview else []

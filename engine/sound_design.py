@@ -273,9 +273,13 @@ def approved_music(meta, total_sec=None):
 
 
 def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.0, intro_sec=0.0, outro_sec=0.0,
-                     hook=None, title_sec=0.0, style=None):
+                     hook=None, title_sec=0.0, style=None, music_edges=(True, True), tail_sec=0.0, stems=None):
     """`intro_sec` covers everything before beat 1 (cold-open hook + title); `hook` = {"vo", "start", "sec",
-    "count_from", "count_to"} (seconds) when the film opens with a cold open; `title_sec` = title card length."""
+    "count_from", "count_to"} (seconds) when the film opens with a cold open; `title_sec` = title card length.
+    Segments of a film joined later (engine/segment_render.py --stems): `music_edges` = (fade in, fade out) of the
+    score at this mix's start and end (a segment keeps its score running across a join), `tail_sec` = seconds of
+    score after the end for the crossfade, `stems` = path prefix: the score and everything else are also saved,
+    at the mix's exact scale, as <stems>_music.npy and <stems>_rest.npy (float32, SR, stereo)."""
     # "punchy" (default; meta.sound_style "classic" gives the older, quieter mix): trailer booms on every scene change, a short silence before the big hits,
     # a clock-like rhythmic pulse, music that builds through battle beats and louder camera whooshes
     punch = (style or story.get("meta", {}).get("sound_style", "punchy")) == "punchy"
@@ -286,7 +290,7 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
     beats = story["beats"]
     starts = intro_sec + np.concatenate([[0.0], np.cumsum([float(b.get("duration_sec", 5.0)) for b in beats])])
     end = starts[-1] + outro_sec
-    total = int(end * SR) + SR
+    total = int(end * SR) + SR + int(tail_sec * SR)
     t = np.arange(total) / SR
     hook_sec = float(hook["sec"]) if hook else 0.0
     title_at = hook_sec                       # title card starts right after the cold open
@@ -337,7 +341,8 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
     smooth = int(1.5 * SR)
     music = sum(beds[m] * _moving_average(weight[m], smooth)[:, None] for m in beds)
     music *= _moving_average(level, int(2.0 * SR))[:, None]
-    music *= np.minimum(1, t / 1.0)[:, None] * np.clip((end - t) / 3.5, 0, 1)[:, None]
+    music *= ((np.minimum(1, t / 1.0) if music_edges[0] else np.ones_like(t))
+              * (np.clip((end - t) / 3.5, 0, 1) if music_edges[1] else 1.0))[:, None]
     low, mid, high = _bands(music)
     music = (low * _duck_envelope(voice, 0.55)[:, None] + mid * _duck_envelope(voice, 0.86)[:, None]
              + high * _duck_envelope(voice, 0.6)[:, None])
@@ -457,8 +462,13 @@ def build_soundtrack(project_slug, story, out_wav, moving_beats=(), vo_offset=0.
            + amb * 0.09 * duck_fx
            + bed * 0.20 * duck_bed
            + fx * float(story.get("meta", {}).get("fx_gain", 0.55)) * duck_fx)
-    mix /= max(1.0, np.max(np.abs(mix)) / 0.97)
+    norm = max(1.0, np.max(np.abs(mix)) / 0.97)
+    mix /= norm
     save_wav(out_wav, mix)
+    if stems:
+        mus = music * (0.25 if punch else 0.22) / norm
+        np.save(stems + "_music.npy", mus.astype(np.float32))
+        np.save(stems + "_rest.npy", (mix - mus).astype(np.float32))
     print(f"[Audio] Sound design: processed narration, dynamic score, panned effects and accents -> {out_wav}")
 
 

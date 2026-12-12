@@ -55,6 +55,7 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 
 | Film (slug) | Length | Style | Final titles (A / B / C) | Thumbnails | Shorts |
 |---|---|---|---|---|---|
+| Pearl Harbor 1941 (hybrid look, `pearl_harbor_1941_v2`) | 11:43 | hybrid look (motion library + explainer layer on the owner's spoken words): opens in motion over the burning row, clean screen with captions, hero dates, word-cued tags, numbers, fills and camera moves; flights, flak, fires, ships under way and the battleship ledger; NASA + Sentinel-2 satellite; the owner's Charon take; its own ElevenLabs score per segment, crossfaded at every join | "Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed" (the owner's title) | thumbnail test under the one title, the owner's words "What Japan Missed": A the burning row from above with the tank farms and Navy Yard ringed · B the burning row close · C the row with the six-blue, two-grey ledger | not yet (Gate 5) |
 | Pearl Harbor 1941: why Japan struck and why the gamble failed (`pearl_harbor_1941`) | 11:48 | documentary explainer on NASA satellite in the new `ocean` grade + a Sentinel-2 pass over Pearl Harbor (`sentinel_prefer`), archival photo cards, chapter cards ("WHAT SURVIVED", "THE FLEET RECOVERED"), loss tally panel, damage markers instead of attack routes, clock that jumps for background and flash-forward, owner's script and AI Studio voice (Charon) | A "Pearl Harbor 1941: Why Japan Struck, and Why the Gamble Failed" / B "Pearl Harbor on the Map: What Japan Missed on 7 December 1941" / C "Why Japan's Pearl Harbor Gamble Failed: Carriers, Fuel and Salvage" (title trio) | A "2,403 KILLED" (Arizona photo + Battleship Row) · B "0 CARRIERS" (the empty carrier berths) · C "6 OF 8 BACK" (West Virginia photo + the salvaged battleships ringed) | hook 45 s, moment 41 s, loop 44 s |
 | The Six-Day War, day by day (`six_day_war_1967`) | 11:00 | NASA satellite + Sentinel-2 close-ups (Jerusalem, the Golan), locate sequences, country and area highlights, jet salvos, torpedo boats and ships as war symbols, front-summary overview at 1 figure = 10,000, Nasser portrait card, owner's AI Studio voice (Charon) | A "The Six-Day War, Day by Day \| Satellite Map (June 1967)" / B "07:45, 5 June 1967: The Strike That Opened the Six-Day War" / C "Six Days That Redrew the Middle East Map (1967)" (title trio) | A "~100,000 MEN" (into Sinai at 07:50) · B "ALL BUT 12 JETS" (the first wave over the sea) · C "70,000 KM²" (every area taken, 11 June) | hook 65 s, moment 46 s, loop 39 s |
 | D-Day, hour by hour (`dday_1944`) | 8:29 | NASA satellite + Sentinel-2 close-ups, beach-sector highlights (Omaha lifted), locate sequences, landing craft, ships and aircraft as war symbols, portrait cards, owner's AI Studio voice (Charon) | A "D-Day, Hour by Hour \| Satellite Battle Map (6 June 1944)" / B "At Omaha Beach, Everything Went Wrong at Once (D-Day 1944)" / C "156,000 Men Landed on D-Day, and Caen Still Held" (title trio) | A "5 BEACHES 1 DAY" (all five beachheads at midnight) · B "27 TANKS SANK" (Dog Green, Omaha) · C "5 KM SHORT" (Caen still German at midnight) | hook 50 s, moment 36 s, loop 39 s |
@@ -66,6 +67,24 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 | Fredericksburg 1862 (`fredericksburg_1862`) | 5:50 | natural satellite | "Battle of Fredericksburg, Hour by Hour \| Satellite Battle Map (1862)" / "Fredericksburg: 14 Charges at Marye's Heights, Hour by Hour" / "Battle of Fredericksburg Explained on a Real Satellite Map (1862)" | A/B | none |
 | Gettysburg 1863 (`gettysburg_1863`) | 8:59 | parchment | "Battle of Gettysburg, Hour by Hour \| Animated Map (All 3 Days)" / "Gettysburg Day 1, 2 and 3 on an Animated Map, Hour by Hour" / "Pickett's Charge and All 3 Days of Gettysburg \| Animated Map" | A/B | none |
 | Waterloo 1815 demo (`example_waterloo_1815`) | 1:42 | parchment demo | "Battle of Waterloo, Hour by Hour \| Animated Map (18 June 1815)" / "Waterloo in Under 2 Minutes: The Whole Day on an Animated Map" / "How Napoleon Lost Waterloo, Hour by Hour \| Animated Map" | A/B | none |
+
+### Pearl Harbor 1941, hybrid look (`pearl_harbor_1941_v2`, rough cut 12 Dec 2026)
+- Made after the owner called v1 "AI slop": the first film through the gated workflow (`brand/PRODUCTION_WORKFLOW.md`).
+  Gate 0 libraries (motion, explainer, hybrid) approved; treatment and three-column script approved; pilot
+  (segment 4, the attack) approved 12 Dec, then segments 1-3 one by one (DIRECTIONS #43-#46). After segment 3 the
+  owner said "no need to show me. just complete full video as per our plan" (#47): segments 5-8 were designed,
+  checked and rendered without previews.
+- Master: 1080p60, 11:43 (the film 11:27 + a 16 s end card with one framed UP NEXT panel, centred), -14.1 LUFS,
+  -1.3 dBTP. Eight segments rendered on their own (`engine/segment_render.py`) and joined by `research/rough_cut.py`.
+- Title and thumbnail text exactly as the owner gave them. Thumbnails `research/thumbnails.py` (A/B/C, a thumbnail
+  test under the one title). Upload text `research/upload_text.py` (chapters from the clips, end screen at 11:28).
+- Gate 4 report: `projects/pearl_harbor_1941_v2/research/gate4_report.md`. Two fixes made in the gate: the motion
+  audit found the carrier map and the salvage ledger holding still for 4.5-7 s (camera moves on the spoken words
+  added); the joins dipped the score by 20-30 dB for about a second (each segment's mix faded its score at its
+  edges), now crossfaded from stems (`research/segment_stems.py`; `build_soundtrack(music_edges, tail_sec, stems)`).
+- **Not done / open:** the owner has not seen segments 5-8 or the joined film yet; Shorts (Gate 5) not made (the
+  owner's loop lines are in the take); no Europe view for Germany and Italy (a number card); Japan's reach shown as
+  Japan, Korea and Taiwan only; built with stand-in fonts in the cloud.
 
 ### Pearl Harbor 1941 (finished 11 Dec 2026)
 - The owner's own script, "Pearl Harbor 1941: Why Japan Struck, and Why the Gamble Failed", in 7 parts (the

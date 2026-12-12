@@ -4,13 +4,16 @@
 The segments are drawn and mixed one by one (engine/segment_render.py, each with its own part of the score and the
 owner's narration, -14 LUFS). Joining them:
   * pictures are joined frame-exact (same size, 60 fps, H.264), sound re-encoded once;
-  * each join gets a 20 ms fade out/in on the sound so two mixes never meet in a click (no audible gap);
+  * the sound is laid again from each segment's stems (research/segment_stems.py): voice and effects end to end with
+    20 ms edges, the score crossfaded over 1.5 s at every join and into the end card's note, so the music never
+    dips between segments (each segment's own mix fades its score at its edges; joined plainly, that left a
+    one-second dip at every join);
   * the end card (treatment: "a quiet end card, Up next on the emptier side, no recap montage") is the last scene's
     map, dimmed, with one framed UP NEXT panel over the open Pacific for YouTube's end-screen video, pushing in slowly,
     over the score's last note (audio/music/sample_8.mp3, matched to the level the film ends on);
   * one final two-pass loudness pass over the whole film (-14 LUFS, -1 dBTP), the picture copied untouched.
 
-    python projects/pearl_harbor_1941_v2/research/rough_cut.py [--endcard-only]
+    python projects/pearl_harbor_1941_v2/research/rough_cut.py [--endcard-only | --sound-only]
 Output: projects/pearl_harbor_1941_v2/output_master.mp4 (+ previews/endcard.mp4, previews/endcard.png)
 """
 import copy
@@ -152,6 +155,84 @@ def join(parts):
     return out
 
 
+XFADE = 1.5                                 # seconds the score of one segment crossfades into the next
+
+
+def _loudness(x, sr):
+    """Integrated loudness (LUFS) of a float stereo array."""
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-",
+                          "-af", "ebur128", "-f", "null", "-"], input=np.ascontiguousarray(x, np.float32).tobytes(),
+                         capture_output=True).stderr.decode()
+    return float(out[out.rindex("I:"):].split()[1])
+
+
+def _decode(path, sr):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-map", "0:a", "-ac", "2", "-ar", str(sr),
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+
+
+def join_stems(segs, card, video):
+    """The film's sound from the segment stems (research/segment_stems.py): each segment's mix level-matched,
+    everything but the score laid end to end with 20 ms edges, the score crossfaded over XFADE s at every join and
+    into the end card's last note, so the music never dips at a join (owner rule, 6 Dec 2026: "should not have a
+    sound break"); then one glue compressor and two-pass loudness over the whole film, muxed onto `video`'s
+    picture (copied untouched)."""
+    from engine.sfx_synth import SR
+    from engine.sound_design import MASTER_CHAIN, PEAK_GUARD
+    durs = [duration(p) for p in segs]
+    starts = np.concatenate([[0.0], np.cumsum(durs)])
+    total = int((starts[-1] + END_SEC) * SR)
+    film = np.zeros((total + SR, 2))
+    x, edge = int(XFADE * SR), int(0.02 * SR)
+    u = np.linspace(0, 1, x)[:, None]
+    for k, (tag, d) in enumerate(zip(SEGMENTS, durs)):
+        mus = np.load(os.path.join(PROJ, "audio", f"segment_{tag}_music.npy")).astype(np.float64)
+        rest = np.load(os.path.join(PROJ, "audio", f"segment_{tag}_rest.npy")).astype(np.float64)
+        n = int(round(d * SR))
+        g = 10 ** ((-16.0 - _loudness((mus + rest)[:n], SR)) / 20)      # each segment at the same loudness
+        r = rest[:n].copy()
+        r[:edge] *= np.linspace(0, 1, edge)[:, None]
+        r[-edge:] *= np.linspace(1, 0, edge)[:, None]
+        m = mus[:n + x].copy()
+        if k > 0:
+            m[:x] *= np.sin(u * np.pi / 2)                               # in while the last segment's score fades
+        m[n:n + x] *= np.cos(u[:len(m) - n] * np.pi / 2)                 # runs on past the join, fading out
+        i0 = int(round(starts[k] * SR))
+        film[i0:i0 + n] += r * g
+        film[i0:i0 + len(m)] += m * g
+    note = _decode(card, SR)[: int(END_SEC * SR)]
+    i0 = int(round(starts[-1] * SR))
+    tail = film[i0 - 2 * SR:i0]
+    gain = min(1.0, np.sqrt((tail ** 2).mean() / max(1e-12, (note[:2 * SR] ** 2).mean())))   # never louder
+    note = note * gain
+    note[:x] *= np.sin(u * np.pi / 2)
+    film[i0:i0 + len(note)] += note
+    film = film[:total]
+    film /= max(1.0, np.max(np.abs(film)) / 0.97)
+    wav = os.path.join(PROJ, "previews", "_film_sound.wav")
+    import wave
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((film * 32767).astype(np.int16).tobytes())
+    m = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af",
+                        MASTER_CHAIN + ",loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
+    ln = (MASTER_CHAIN + f",loudnorm=I=-14:TP=-1:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
+          f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}"
+          f":linear=true" + PEAK_GUARD)
+    out = os.path.join(PROJ, "output_master.mp4")
+    tmp = os.path.join(PROJ, "previews", "_master_new.mp4")
+    run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+         "-af", ln, "-ar", "48000", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", tmp])
+    os.replace(tmp, out)
+    os.remove(wav)
+    return out
+
+
 def main():
     segs = [os.path.join(PROJ, "previews", f"segment_{t}.mp4") for t in SEGMENTS]
     missing = [s for s in segs if not os.path.exists(s)]
@@ -165,7 +246,13 @@ def main():
     if "--endcard-only" in sys.argv:
         print(f"[Rough cut] {card}")
         return
-    out = join(segs + [card])
+    master = os.path.join(PROJ, "output_master.mp4")
+    if "--sound-only" not in sys.argv:
+        join(segs + [card])                     # the picture joined frame-exact (and a first, plain sound)
+    keep = os.path.join(PROJ, "previews", "_picture.mp4")
+    run(["ffmpeg", "-y", "-v", "error", "-i", master, "-map", "0:v", "-c", "copy", keep])
+    out = join_stems(segs, card, keep)          # the film's sound with the score crossfaded at every join
+    os.remove(keep)
     print(f"[Rough cut] {out}: {duration(out):.1f} s")
 
 
