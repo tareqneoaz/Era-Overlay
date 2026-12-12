@@ -7,7 +7,7 @@
   moment  what Japan missed: the three carriers were not in the harbor, why that mattered, and the shipyard, the
           submarine base and the fuel tanks that survived (scenes 31-33, played straight through, so the score never
           jumps)
-  loop    the whole story in about 40 s, in the owner's own recorded loop lines (audio/import/loop_01..10.wav,
+  loop    the whole story in about 47 s, in the owner's own recorded loop lines (audio/import/loop_01..10.wav,
           voice lock); the last line ("It had begun when Japan marched into southern Indochina") plays the
           Indochina scene up to the very frame where the first line's picture starts, and the score's next seconds
           are crossfaded into its start, so the Short repeats without a seam
@@ -89,8 +89,8 @@ SHORTS = {
 
 # Loop: (line, beat, where): the picture is beat `beat` from `start` seconds, or ending at `end` seconds
 LOOP = {
-    "kicker": "1941 · THE PACIFIC", "headline": "PEARL HARBOR IN 40 SECONDS", "accent": ["40"],
-    "title": "Pearl Harbor in 40 Seconds, on a Map #shorts",
+    "kicker": "1941 · THE PACIFIC", "headline": "PEARL HARBOR IN 47 SECONDS", "accent": ["47"],
+    "title": "Pearl Harbor in 47 Seconds, on a Map #shorts",
     "lines": [
         (1, "In the summer of 1941, America cut off Japan's oil.", 5, {"end": 13.5}),
         (2, "Japan planned to seize Southeast Asia's resources, and to cripple the fleet that could stop it.",
@@ -293,8 +293,8 @@ def upload_text(results):
                   "  Description: Why Japan struck Pearl Harbor, and why the gamble failed: the full film is linked "
                   "above. Sources and method notes (aircraft paths and counts are illustrative) are in the full "
                   "film's description.",
-                  "  Altered or synthetic content: Yes (animated reconstruction; AI-assisted narration voice and "
-                  "music).", ""]
+                  "  Altered or synthetic content: Yes (the narration is a synthetic voice and the music is "
+                  "AI-generated, as in the full film).", ""]
     with open(os.path.join(OUT, "shorts_upload.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
