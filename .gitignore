@@ -32,3 +32,5 @@ projects/explainer_demo/gis
 projects/hybrid_demo/gis
 assets/sfx/_demo/
 projects/pearl_harbor_1941_v2/gis
+projects/*/previews/_endcard_map.png
+projects/*/previews/_last_frame.png
