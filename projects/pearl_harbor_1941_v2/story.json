@@ -1346,11 +1346,74 @@
       ],
       "narration_text": "Japan had been fighting a prolonged war in China since 1937. Its military expansion placed enormous pressure on the country's access to fuel and industrial resources.",
       "mood": "calm",
+      "beat_id": 3,
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
       "clock_cut": true,
       "clock_main": "1937",
       "clock_note": "War in China",
-      "beat_id": 3,
-      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "highlight": [
+        {
+          "country": "China"
+        },
+        {
+          "country": "Japan",
+          "persist": true,
+          "fill_alpha": 0.12
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "Japan",
+          "name": "Japan",
+          "coordinates": [
+            139.6917,
+            35.6895
+          ],
+          "color": "red",
+          "side": "right"
+        },
+        {
+          "type": "tag",
+          "at": "China",
+          "name": "China",
+          "coordinates": [
+            111.0,
+            33.0
+          ],
+          "color": "red",
+          "side": "up"
+        },
+        {
+          "type": "note",
+          "at": "fuel",
+          "text": "fuel",
+          "coordinates": [
+            137.0,
+            34.0
+          ],
+          "offset": [
+            210,
+            -150
+          ]
+        },
+        {
+          "type": "note",
+          "at": "Its",
+          "text": "modern borders",
+          "pos": [
+            0.88,
+            0.16
+          ],
+          "size": 26,
+          "arrow": false
+        }
+      ],
       "duration_sec": 12.31,
       "tts_input": "Japan had been fighting a prolonged war in China since 1937. Its military expansion placed enormous pressure on the country's access to fuel and industrial resources.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_003.mp3"
@@ -1365,11 +1428,102 @@
       ],
       "narration_text": "Southeast Asia offered what Japan needed: oil, rubber and other strategic materials. But expansion into the region threatened the interests of Britain, the Netherlands and the United States.",
       "mood": "calm",
-      "clock_cut": true,
+      "beat_id": 4,
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
       "clock_main": "1941",
       "clock_note": "The road to war",
-      "beat_id": 4,
-      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "cues": [
+        {
+          "type": "tag",
+          "at": "oil",
+          "name": "Oil",
+          "coordinates": [
+            117.58,
+            3.3
+          ],
+          "color": "gold",
+          "side": "right",
+          "until": "But"
+        },
+        {
+          "type": "tag",
+          "at": "rubber",
+          "name": "Rubber",
+          "coordinates": [
+            102.0,
+            4.0
+          ],
+          "color": "gold",
+          "side": "left",
+          "until": "But"
+        },
+        {
+          "type": "fill",
+          "at": "Britain",
+          "country": "Malaysia",
+          "color": "gold",
+          "alpha_fill": 0.5,
+          "label": "BRITISH",
+          "label_at": [
+            101.6,
+            2.6
+          ]
+        },
+        {
+          "type": "fill",
+          "at": "Britain",
+          "country": "Singapore",
+          "color": "gold",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": "Netherlands",
+          "country": "Indonesia",
+          "color": "green",
+          "alpha_fill": 0.5,
+          "label": "DUTCH",
+          "label_at": [
+            113.8,
+            -1.2
+          ]
+        },
+        {
+          "type": "fill",
+          "at": "United",
+          "country": "Philippines",
+          "color": "blue",
+          "alpha_fill": 0.5,
+          "label": "US",
+          "label_at": [
+            122.4,
+            12.0
+          ]
+        },
+        {
+          "type": "fill",
+          "at": "United",
+          "country": "Guam",
+          "color": "blue",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "note",
+          "at": "Britain",
+          "text": "modern borders",
+          "pos": [
+            0.88,
+            0.16
+          ],
+          "size": 26,
+          "arrow": false
+        }
+      ],
       "duration_sec": 13.52,
       "tts_input": "Southeast Asia offered what Japan needed: oil, rubber and other strategic materials. But expansion into the region threatened the interests of Britain, the Netherlands and the United States.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_004.mp3"
@@ -1386,7 +1540,91 @@
       "mood": "calm",
       "hide_time": true,
       "beat_id": 5,
-      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
+      "clock_main": "July 1941",
+      "clock_note": "Southern Indochina",
+      "highlight": [
+        {
+          "country": "Vietnam",
+          "start": 4.1
+        },
+        {
+          "country": "Laos",
+          "start": 4.1
+        },
+        {
+          "country": "Cambodia",
+          "start": 4.1
+        }
+      ],
+      "camera_cues": [
+        {
+          "at": "United",
+          "bbox": [
+            92.0,
+            -10.0,
+            160.0,
+            48.0
+          ],
+          "sec": 1.6
+        }
+      ],
+      "sfx_cues": [
+        "morse_radio"
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "southern",
+          "name": "Southern Indochina, July 1941",
+          "coordinates": [
+            106.2,
+            12.6
+          ],
+          "color": "red",
+          "side": "right",
+          "until": "United"
+        },
+        {
+          "type": "ring",
+          "at": "freezing",
+          "coordinates": [
+            137.5,
+            36.5
+          ],
+          "r": 80,
+          "color": "gold"
+        },
+        {
+          "type": "measure",
+          "at": "embargo",
+          "from": [
+            124.0,
+            25.0
+          ],
+          "to": [
+            144.0,
+            25.0
+          ],
+          "label": "OIL EMBARGO"
+        },
+        {
+          "type": "note",
+          "at": "occupied",
+          "text": "modern borders",
+          "pos": [
+            0.88,
+            0.16
+          ],
+          "size": 26,
+          "arrow": false
+        }
+      ],
       "duration_sec": 13.59,
       "tts_input": "The crisis intensified in July 1941, when Japan occupied southern French Indochina. The United States responded by freezing Japanese assets and imposing an oil embargo.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_005.mp3"
@@ -1395,33 +1633,138 @@
       "datetime": "1941-08-01",
       "camera_bbox": [
         92.0,
-        -12.0,
-        162.0,
-        46.0
+        -10.0,
+        160.0,
+        48.0
       ],
       "narration_text": "Britain and the Dutch government-in-exile also joined the financial and economic restrictions, cutting off Japan's access to vital oil supplies.",
       "mood": "calm",
       "hide_time": true,
       "beat_id": 6,
-      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
+      "cues": [
+        {
+          "type": "ring",
+          "at": 0.0,
+          "coordinates": [
+            137.5,
+            36.5
+          ],
+          "r": 80,
+          "color": "gold"
+        },
+        {
+          "type": "ring",
+          "at": "Britain",
+          "coordinates": [
+            137.5,
+            36.5
+          ],
+          "r": 104,
+          "color": "gold"
+        },
+        {
+          "type": "ring",
+          "at": "Dutch",
+          "coordinates": [
+            137.5,
+            36.5
+          ],
+          "r": 128,
+          "color": "gold"
+        },
+        {
+          "type": "tag",
+          "at": "Dutch",
+          "name": "Dutch East Indies oil",
+          "coordinates": [
+            117.58,
+            3.3
+          ],
+          "color": "green",
+          "side": "right",
+          "until": "cutting"
+        },
+        {
+          "type": "fill",
+          "at": "cutting",
+          "country": "Indonesia",
+          "color": "#3A4550",
+          "alpha_fill": 0.45
+        }
+      ],
       "duration_sec": 10.17,
       "tts_input": "Britain and the Dutch government-in-exile also joined the financial and economic restrictions, cutting off Japan's access to vital oil supplies.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_006.mp3"
     },
     {
-      "datetime": "1941-08-01T12:00",
+      "datetime": "1941-08-01",
       "camera_bbox": [
         92.0,
-        -12.0,
-        162.0,
-        46.0
+        -10.0,
+        160.0,
+        48.0
       ],
       "narration_text": "Japan had perhaps 18 months to two years of oil reserves. Its military faced a narrowing window to secure alternative supplies before fuel shortages threatened its ability to continue the war.",
       "mood": "calm",
       "hide_time": true,
-      "clock_note": "August 1941",
       "beat_id": 7,
-      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
+      "cues": [
+        {
+          "type": "gauge",
+          "at": "Japan",
+          "coordinates": [
+            146.5,
+            30.0
+          ],
+          "label": "oil reserves",
+          "level": [
+            0.9,
+            0.2
+          ],
+          "dur": 10.0,
+          "color": "gold"
+        },
+        {
+          "type": "number",
+          "at": "18",
+          "text": "18\u201324",
+          "sub": "months of oil (estimates)",
+          "pos": [
+            0.27,
+            0.66
+          ],
+          "until": "narrowing"
+        },
+        {
+          "type": "window",
+          "at": "narrowing",
+          "from": [
+            92.0,
+            -7.0,
+            150.0,
+            30.0
+          ],
+          "to": [
+            96.0,
+            -5.0,
+            124.0,
+            21.0
+          ],
+          "dur": 3.0
+        }
+      ],
       "duration_sec": 13.49,
       "tts_input": "Japan had perhaps 18 months to two years of oil reserves. Its military faced a narrowing window to secure alternative supplies before fuel shortages threatened its ability to continue the war.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_007.mp3"
@@ -1429,72 +1772,546 @@
     {
       "datetime": "1941-11-01",
       "camera_bbox": [
-        128.0,
-        8.0,
-        214.0,
-        48.0
+        124.0,
+        22.0,
+        158.0,
+        46.0
       ],
       "narration_text": "Admiral Isoroku Yamamoto, commander-in-chief of Japan's Combined Fleet, understood the danger of a prolonged war against American industrial power.",
       "mood": "calm",
-      "clock_cut": true,
-      "clock_main": "1941",
-      "clock_note": "The plan",
       "beat_id": 8,
-      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
+      "hide_time": true,
+      "clock_main": "November 1941",
+      "clock_note": "The plan",
+      "camera_cues": [
+        {
+          "at": "against",
+          "bbox": [
+            126.0,
+            -2.0,
+            256.0,
+            56.0
+          ],
+          "sec": 2.0
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "Yamamoto",
+          "name": "Admiral Yamamoto",
+          "coordinates": [
+            139.6917,
+            35.6895
+          ],
+          "color": "red",
+          "side": "right",
+          "until": "danger"
+        },
+        {
+          "type": "note",
+          "at": "Combined",
+          "text": "Combined Fleet",
+          "coordinates": [
+            139.6917,
+            35.6895
+          ],
+          "offset": [
+            150,
+            -170
+          ]
+        },
+        {
+          "type": "fill",
+          "at": "industrial",
+          "country": "United States of America",
+          "color": "blue",
+          "alpha_fill": 0.42,
+          "label": "UNITED STATES",
+          "label_at": [
+            243.0,
+            41.0
+          ]
+        }
+      ],
       "duration_sec": 10.82,
       "tts_input": "Admiral Isoroku Yah-mah-moh-toh, commander-in-chief of Japan's Combined Fleet, understood the danger of a prolonged war against American industrial power.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_008.mp3"
     },
     {
-      "datetime": "1941-11-05",
+      "datetime": "1941-11-01",
       "camera_bbox": [
-        96.0,
+        90.0,
         -12.0,
-        246.0,
+        240.0,
         52.0
       ],
       "narration_text": "Japan's leadership therefore pursued a high-risk strategy. It intended to secure resource-rich territories across Southeast Asia while weakening the military power that might prevent those conquests.",
       "mood": "calm",
-      "clock_main": "1941",
-      "clock_note": "The plan",
       "beat_id": 9,
-      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
+      "hide_time": true,
+      "cues": [
+        {
+          "type": "ring",
+          "at": "resource-rich",
+          "coordinates": [
+            117.58,
+            3.3
+          ],
+          "r": 55,
+          "color": "gold"
+        },
+        {
+          "type": "ring",
+          "at": "territories",
+          "coordinates": [
+            102.0,
+            4.0
+          ],
+          "r": 55,
+          "color": "gold"
+        },
+        {
+          "type": "ring",
+          "at": "military",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "r": 60,
+          "color": "red"
+        },
+        {
+          "type": "tag",
+          "at": "power",
+          "name": "Pearl Harbor",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "color": "blue",
+          "side": "down"
+        }
+      ],
       "duration_sec": 14.46,
       "tts_input": "Japan's leadership therefore pursued a high-risk strategy. It intended to secure resource-rich territories across Southeast Asia while weakening the military power that might prevent those conquests.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_009.mp3"
     },
     {
-      "datetime": "1941-11-15",
+      "datetime": "1941-11-26",
       "camera_bbox": [
-        197.2,
-        17.6,
-        207.2,
-        23.6
+        134.0,
+        14.0,
+        214.0,
+        52.0
       ],
       "narration_text": "Pearl Harbor was central to that calculation. Japan hoped to damage the American Pacific Fleet badly enough to delay effective American intervention.",
       "mood": "calm",
-      "clock_main": "1941",
-      "clock_note": "The plan",
       "beat_id": 10,
-      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
+      "hide_time": true,
+      "icons": [
+        {
+          "type": "warship",
+          "name": "carrier 1",
+          "faction": "tertiary",
+          "scale": 0.55,
+          "heading": 0,
+          "coordinates": [
+            146.472,
+            45.765
+          ],
+          "path": [
+            [
+              146.472,
+              45.765
+            ],
+            [
+              156.8,
+              44.3
+            ],
+            [
+              170.8,
+              42.8
+            ],
+            [
+              184.8,
+              39.8
+            ],
+            [
+              194.8,
+              32.8
+            ],
+            [
+              200.8,
+              25.5
+            ]
+          ],
+          "path_cue": "central",
+          "path_end_cue": "intervention"
+        },
+        {
+          "type": "warship",
+          "name": "carrier 2",
+          "faction": "tertiary",
+          "scale": 0.55,
+          "heading": 0,
+          "coordinates": [
+            147.672,
+            45.765
+          ],
+          "path": [
+            [
+              147.672,
+              45.765
+            ],
+            [
+              158.0,
+              44.3
+            ],
+            [
+              172.0,
+              42.8
+            ],
+            [
+              186.0,
+              39.8
+            ],
+            [
+              196.0,
+              32.8
+            ],
+            [
+              202.0,
+              25.5
+            ]
+          ],
+          "path_cue": "central",
+          "path_end_cue": "intervention"
+        },
+        {
+          "type": "warship",
+          "name": "carrier 3",
+          "faction": "tertiary",
+          "scale": 0.55,
+          "heading": 0,
+          "coordinates": [
+            148.87199999999999,
+            45.765
+          ],
+          "path": [
+            [
+              148.87199999999999,
+              45.765
+            ],
+            [
+              159.2,
+              44.3
+            ],
+            [
+              173.2,
+              42.8
+            ],
+            [
+              187.2,
+              39.8
+            ],
+            [
+              197.2,
+              32.8
+            ],
+            [
+              203.2,
+              25.5
+            ]
+          ],
+          "path_cue": "central",
+          "path_end_cue": "intervention"
+        },
+        {
+          "type": "warship",
+          "name": "carrier 4",
+          "faction": "tertiary",
+          "scale": 0.55,
+          "heading": 0,
+          "coordinates": [
+            146.472,
+            44.165000000000006
+          ],
+          "path": [
+            [
+              146.472,
+              44.165000000000006
+            ],
+            [
+              156.8,
+              42.7
+            ],
+            [
+              170.8,
+              41.2
+            ],
+            [
+              184.8,
+              38.2
+            ],
+            [
+              194.8,
+              31.2
+            ],
+            [
+              200.8,
+              23.9
+            ]
+          ],
+          "path_cue": "central",
+          "path_end_cue": "intervention"
+        },
+        {
+          "type": "warship",
+          "name": "carrier 5",
+          "faction": "tertiary",
+          "scale": 0.55,
+          "heading": 0,
+          "coordinates": [
+            147.672,
+            44.165000000000006
+          ],
+          "path": [
+            [
+              147.672,
+              44.165000000000006
+            ],
+            [
+              158.0,
+              42.7
+            ],
+            [
+              172.0,
+              41.2
+            ],
+            [
+              186.0,
+              38.2
+            ],
+            [
+              196.0,
+              31.2
+            ],
+            [
+              202.0,
+              23.9
+            ]
+          ],
+          "path_cue": "central",
+          "path_end_cue": "intervention"
+        },
+        {
+          "type": "warship",
+          "name": "carrier 6",
+          "faction": "tertiary",
+          "scale": 0.55,
+          "heading": 0,
+          "coordinates": [
+            148.87199999999999,
+            44.165000000000006
+          ],
+          "path": [
+            [
+              148.87199999999999,
+              44.165000000000006
+            ],
+            [
+              159.2,
+              42.7
+            ],
+            [
+              173.2,
+              41.2
+            ],
+            [
+              187.2,
+              38.2
+            ],
+            [
+              197.2,
+              31.2
+            ],
+            [
+              203.2,
+              23.9
+            ]
+          ],
+          "path_cue": "central",
+          "path_end_cue": "intervention"
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": 0.0,
+          "name": "Hitokappu Bay",
+          "coordinates": [
+            147.672,
+            44.965
+          ],
+          "color": "red",
+          "side": "down",
+          "until": "damage"
+        },
+        {
+          "type": "tag",
+          "at": "Pacific",
+          "name": "US Pacific Fleet",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "color": "blue",
+          "side": "down"
+        }
+      ],
       "duration_sec": 10.62,
       "tts_input": "Pearl Harbor was central to that calculation. Japan hoped to damage the American Pacific Fleet badly enough to delay effective American intervention.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_010.mp3"
     },
     {
-      "datetime": "1941-11-20",
+      "datetime": "1941-11-26",
       "camera_bbox": [
-        128.0,
-        8.0,
+        190.0,
+        15.0,
         214.0,
-        48.0
+        31.0
       ],
       "narration_text": "The plan depended on one enormous assumption: that a sudden military disaster would make the United States less willing or less able to fight a long war.",
       "mood": "calm",
-      "clock_main": "1941",
-      "clock_note": "The plan",
       "beat_id": 11,
-      "_placeholder": "segment 2: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.08
+      },
+      "hide_losses": true,
+      "hide_time": true,
+      "icons": [
+        {
+          "type": "warship",
+          "name": "carrier 1",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": -90,
+          "coordinates": [
+            201.4,
+            25.18
+          ],
+          "drift": 14
+        },
+        {
+          "type": "warship",
+          "name": "carrier 2",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": -90,
+          "coordinates": [
+            202.0,
+            25.18
+          ],
+          "drift": 14
+        },
+        {
+          "type": "warship",
+          "name": "carrier 3",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": -90,
+          "coordinates": [
+            202.6,
+            25.18
+          ],
+          "drift": 14
+        },
+        {
+          "type": "warship",
+          "name": "carrier 4",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": -90,
+          "coordinates": [
+            201.4,
+            24.22
+          ],
+          "drift": 14
+        },
+        {
+          "type": "warship",
+          "name": "carrier 5",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": -90,
+          "coordinates": [
+            202.0,
+            24.22
+          ],
+          "drift": 14
+        },
+        {
+          "type": "warship",
+          "name": "carrier 6",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": -90,
+          "coordinates": [
+            202.6,
+            24.22
+          ],
+          "drift": 14
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": 0.0,
+          "name": "Oahu",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "color": "blue",
+          "side": "down"
+        },
+        {
+          "type": "dim",
+          "at": "assumption",
+          "level": 0.55
+        },
+        {
+          "type": "title",
+          "at": "less",
+          "text": "less willing, or less able?",
+          "size": 76,
+          "pos": [
+            0.5,
+            0.42
+          ]
+        }
+      ],
       "duration_sec": 12.0,
       "tts_input": "The plan depended on one enormous assumption: that a sudden military disaster would make the United States less willing or less able to fight a long war.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_011.mp3"

@@ -4,7 +4,8 @@ Built segment by segment through the workflow's gates (brand/PRODUCTION_WORKFLOW
   * approved: treatment (TREATMENT.md), three-column script (script_av.md), the owner's recording, music sample
   * designed here: segment 4, the attack (Gate 3b pilot, scenes 18-26; approved 12 Dec 2026) and segment 1, the
     shock (the opening line, hook.wav, as scene 0, then scenes 1-2; Gate 3c)
-  * segments 2-3 and 5-8: timing only for now (the narration, date, camera and mood of the first film's scenes,
+  * segment 2, Japan's gamble (beats 3-11; Gate 3c): flat map, cool slate grade
+  * segments 3 and 5-8: timing only for now (the narration, date, camera and mood of the first film's scenes,
     with no pictures); each is designed from script_av.md at Gate 3c and replaces its placeholder here.
 
 Facts and coordinates: research/FACTS.md (the first film's research, the same script). Narration text: the first
@@ -50,7 +51,10 @@ meta.update({
         "shells falling into Honolulu follow the narration and the sources' account of what happened, not a "
         "minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, "
         "Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the "
-        "darkening under smoke are a grade, not a record of the light. Satellite imagery shows the modern "
+        "darkening under smoke are a grade, not a record of the light. The strike force's crossing from Hitokappu Bay is shown "
+        "by moving carrier symbols (illustrative: the sources give its general course, not a track), and the oil gauge "
+        "shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are "
+        "illustrative. Satellite imagery shows the modern "
         "landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows "
         "Hawaii time."),
 })
@@ -326,12 +330,138 @@ segment1 = [
                            {"text": "miscalculation", "at": "miscalculation"}]}]),
 ]
 
+# ------------------------------------------------------------------ segment 2: Japan's gamble (Gate 3c)
+# flat map in the cool slate grade: the background chapters are told off the morning's warm light (treatment)
+COOL = dict(tilt=0.0, grade={"cool": 1.0, "dark": 0.08})
+TOKYO = [139.6917, 35.6895]
+TARAKAN = [117.58, 3.30]                      # Dutch East Indies oil (Borneo), approx. [W9]
+MALAYA = [102.0, 4.0]                         # caption point for Malaya's rubber (approx.)
+INDOCHINA_S = [106.2, 12.6]                   # caption point (FACTS section 6)
+HITOKAPPU = [147.672, 44.965]                 # Hitokappu (Kasatka) Bay, Etorofu/Iturup [W]
+LAUNCH = [202.0, 24.7]                        # the carriers at launch, north of Oahu, approx. (FACTS section 6)
+PEARL = [202.05, 21.36]
+EAST_ASIA = [97.0, 16.0, 150.0, 47.0]
+SE_ASIA = [92.0, -11.0, 150.0, 27.0]
+INDOCHINA_V = [95.0, 3.5, 119.0, 24.5]
+ASIA_JAPAN = [92.0, -10.0, 160.0, 48.0]        # Southeast Asia and Japan together
+JAPAN_V = [124.0, 22.0, 158.0, 46.0]
+PACIFIC_US = [126.0, -2.0, 256.0, 56.0]       # across the Pacific to the US West Coast
+PACIFIC = [90.0, -12.0, 240.0, 52.0]
+NORTH_PACIFIC = [134.0, 14.0, 214.0, 52.0]    # Hitokappu Bay to Oahu
+APPROACH = [190.0, 15.0, 214.0, 31.0]         # the carriers north of Oahu
+# the strike force's crossing, 26 Nov - 7 Dec (illustrative: east across the North Pacific, then south-east to the
+# launch point; no route line is drawn, only the carriers with their wakes)
+CROSSING = [HITOKAPPU, [158.0, 43.5], [172.0, 42.0], [186.0, 39.0], [196.0, 32.0], LAUNCH]
+CARRIERS = [(-1.2, 0.8), (0.0, 0.8), (1.2, 0.8), (-1.2, -0.8), (0.0, -0.8), (1.2, -0.8)]   # six, in two columns
+
+
+def seg2(i, **kw):
+    """A segment-2 scene: the first film's timing, with the date card only where the treatment wants a big date."""
+    b = scene(i, **COOL)
+    for k in ("clock_main", "clock_note", "clock_cut"):
+        b.pop(k, None)
+    b.update(kw)
+    return b
+
+
+def fill(at, country, color, label=None, label_at=None, alpha=0.5):
+    c = {"type": "fill", "at": at, "country": country, "color": color, "alpha_fill": alpha}
+    if label:
+        c.update(label=label, label_at=label_at)
+    return c
+
+
+MODERN = {"type": "note", "at": 0.0, "text": "modern borders", "pos": [0.88, 0.16], "size": 26, "arrow": False}
+
+segment2 = [
+    # 3 · 1937: back in time; China draws on and fills; Japan outlined; "fuel" points into Japan from the sea
+    seg2(2, datetime="1937-07-07", clock_cut=True, clock_main="1937", clock_note="War in China", camera_bbox=EAST_ASIA,
+         highlight=[{"country": "China"}, {"country": "Japan", "persist": True, "fill_alpha": 0.12}],
+         cues=[{"type": "tag", "at": "Japan", "name": "Japan", "coordinates": TOKYO, "color": "red", "side": "right"},
+               {"type": "tag", "at": "China", "name": "China", "coordinates": [111.0, 33.0], "color": "red",
+                "side": "up"},
+               {"type": "note", "at": "fuel", "text": "fuel", "coordinates": [137.0, 34.0], "offset": [210, -150]},
+               dict(MODERN, at="Its")]),
+    # 4 · what Southeast Asia offered, and whose it was: tags on their words, then each power's colonies fill
+    seg2(3, datetime="1941-07-01", clock_main="1941", clock_note="The road to war", camera_bbox=SE_ASIA,
+         cues=[{"type": "tag", "at": "oil", "name": "Oil", "coordinates": TARAKAN, "color": "gold", "side": "right",
+                "until": "But"},
+               {"type": "tag", "at": "rubber", "name": "Rubber", "coordinates": MALAYA, "color": "gold",
+                "side": "left", "until": "But"},
+               fill("Britain", "Malaysia", "gold", "BRITISH", [101.6, 2.6]),
+               fill("Britain", "Singapore", "gold"),
+               fill("Netherlands", "Indonesia", "green", "DUTCH", [113.8, -1.2]),
+               fill("United", "Philippines", "blue", "US", [122.4, 12.0]),
+               fill("United", "Guam", "blue"),
+               dict(MODERN, at="Britain")]),
+    # 5 · July 1941: southern Indochina occupied; the camera widens to Japan; ring on "freezing", the embargo line
+    seg2(4, datetime="1941-07-28", hide_time=True, clock_main="July 1941", clock_note="Southern Indochina", camera_bbox=INDOCHINA_V,
+         highlight=[{"country": c, "start": 4.1} for c in ("Vietnam", "Laos", "Cambodia")],
+         camera_cues=[{"at": "United", "bbox": ASIA_JAPAN, "sec": 1.6}],
+         sfx_cues=["morse_radio"],
+         cues=[{"type": "tag", "at": "southern", "name": "Southern Indochina, July 1941", "coordinates": INDOCHINA_S,
+                "color": "red", "side": "right", "until": "United"},
+               {"type": "ring", "at": "freezing", "coordinates": [137.5, 36.5], "r": 80, "color": "gold"},
+               {"type": "measure", "at": "embargo", "from": [124.0, 25.0], "to": [144.0, 25.0], "label": "OIL EMBARGO"},
+               dict(MODERN, at="occupied")]),
+    # 6 · Britain and the Dutch join: two more rings; the Dutch oil fades on "cutting off"
+    seg2(5, datetime="1941-08-01", hide_time=True, camera_bbox=ASIA_JAPAN,
+         cues=[{"type": "ring", "at": 0.0, "coordinates": [137.5, 36.5], "r": 80, "color": "gold"},
+               {"type": "ring", "at": "Britain", "coordinates": [137.5, 36.5], "r": 104, "color": "gold"},
+               {"type": "ring", "at": "Dutch", "coordinates": [137.5, 36.5], "r": 128, "color": "gold"},
+               {"type": "tag", "at": "Dutch", "name": "Dutch East Indies oil", "coordinates": TARAKAN,
+                "color": "green", "side": "right", "until": "cutting"},
+               fill("cutting", "Indonesia", "#3A4550", alpha=0.45)]),
+    # 7 · the oil running out: a gauge drains; 18-24 months lands; the window closes on Southeast Asia
+    seg2(6, datetime="1941-08-01", hide_time=True, camera_bbox=ASIA_JAPAN,
+         cues=[{"type": "gauge", "at": "Japan", "coordinates": [146.5, 30.0], "label": "oil reserves",
+                "level": [0.9, 0.2], "dur": 10.0, "color": "gold"},
+               {"type": "number", "at": "18", "text": "18–24", "sub": "months of oil (estimates)", "pos": [0.27, 0.66],
+                "until": "narrowing"},
+               {"type": "window", "at": "narrowing", "from": [92.0, -7.0, 150.0, 30.0], "to": [96.0, -5.0, 124.0, 21.0],
+                "dur": 3.0}]),
+    # 8 · Yamamoto at Tokyo; on "against" the camera pulls east across the Pacific to American industry
+    seg2(7, datetime="1941-11-01", hide_time=True, clock_main="November 1941", clock_note="The plan", camera_bbox=JAPAN_V,
+         camera_cues=[{"at": "against", "bbox": PACIFIC_US, "sec": 2.0}],
+         cues=[{"type": "tag", "at": "Yamamoto", "name": "Admiral Yamamoto", "coordinates": TOKYO, "color": "red",
+                "side": "right", "until": "danger"},
+               {"type": "note", "at": "Combined", "text": "Combined Fleet", "coordinates": TOKYO, "offset": [150, -170]},
+               fill("industrial", "United States of America", "blue", "UNITED STATES", [243.0, 41.0], alpha=0.42)]),
+    # 9 · the strategy: resource rings in Southeast Asia, then the fleet at Pearl Harbor far to the east
+    seg2(8, datetime="1941-11-01", hide_time=True, camera_bbox=PACIFIC,
+         cues=[{"type": "ring", "at": "resource-rich", "coordinates": TARAKAN, "r": 55, "color": "gold"},
+               {"type": "ring", "at": "territories", "coordinates": MALAYA, "r": 55, "color": "gold"},
+               {"type": "ring", "at": "military", "coordinates": PEARL, "r": 60, "color": "red"},
+               {"type": "tag", "at": "power", "name": "Pearl Harbor", "coordinates": PEARL, "color": "blue",
+                "side": "down"}]),
+    # 10 · 26 November: the six carriers leave Hitokappu Bay and cross to the launch point (illustrative)
+    seg2(9, datetime="1941-11-26", hide_time=True, camera_bbox=NORTH_PACIFIC,
+         icons=[{"type": "warship", "name": f"carrier {k + 1}", "faction": JP, "scale": 0.55, "heading": 0,
+                 "coordinates": [HITOKAPPU[0] + dx, HITOKAPPU[1] + dy],
+                 "path": [[x + dx, y + dy] for x, y in CROSSING], "path_cue": "central", "path_end_cue": "intervention"}
+                for k, (dx, dy) in enumerate(CARRIERS)],
+         cues=[{"type": "tag", "at": 0.0, "name": "Hitokappu Bay", "coordinates": HITOKAPPU, "color": "red",
+                "side": "down", "until": "damage"},
+               {"type": "tag", "at": "Pacific", "name": "US Pacific Fleet", "coordinates": PEARL, "color": "blue",
+                "side": "down"}]),
+    # 11 · the assumption: the map dims, one question in serif; the carriers keep steaming south
+    seg2(10, datetime="1941-11-26", hide_time=True, camera_bbox=APPROACH,
+         icons=[{"type": "warship", "name": f"carrier {k + 1}", "faction": JP, "scale": 0.8, "heading": -90,
+                 "coordinates": [LAUNCH[0] + dx * 0.5, LAUNCH[1] + dy * 0.6], "drift": 14} for k, (dx, dy) in
+                enumerate(CARRIERS)],
+         cues=[{"type": "tag", "at": 0.0, "name": "Oahu", "coordinates": PEARL, "color": "blue", "side": "down"},
+               {"type": "dim", "at": "assumption", "level": 0.55},
+               {"type": "title", "at": "less", "text": "less willing, or less able?", "size": 76, "pos": [0.5, 0.42]}]),
+]
+
 beats = [hook_beat]
 for i in range(len(v1["beats"])):
     if SEG_OF[i] == 4:
         beats.append(segment4[i - 17])
     elif SEG_OF[i] == 1:
         beats.append(segment1[i])
+    elif SEG_OF[i] == 2:
+        beats.append(segment2[i - 2])
     else:
         beats.append(placeholder(i, SEG_OF[i]))
 
@@ -354,4 +484,4 @@ json.dump(story, open(os.path.join(PROJ, "story.json"), "w", encoding="utf-8"), 
 # beats 18-26); research/music.json uses the same indices
 seg = {s: sum(b["duration_sec"] for b in beats[(0 if s == 1 else r.start + 1):r.stop + 1]) for s, r in SEGMENTS.items()}
 print(f"[Story] {len(beats)} scenes, {sum(b['duration_sec'] for b in beats) / 60:.1f} min; designed: segments 1 "
-      f"({seg[1]:.1f} s, beats 0-2) and 4 ({seg[4]:.1f} s, beats 18-26)")
+      f"({seg[1]:.1f} s, beats 0-2), 2 ({seg[2]:.1f} s, beats 3-11) and 4 ({seg[4]:.1f} s, beats 18-26)")

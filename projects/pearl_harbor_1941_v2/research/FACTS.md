@@ -144,6 +144,8 @@ None on screen as quotes; the narration is the owner's own script. Tyler's "Don'
 | Southern / northern Indochina labels | 106.2, 12.6 / 105.8, 21.0 | | caption points only |
 | Enterprise (7 Dec) | 199.0000, 21.1833 | −161.00 | TF 8 at about 21°11′N 161°00′W, approx. |
 | Lexington (7 Dec) | 188.2000, 23.0000 | −171.8 | about 500 mi SE of Midway, approx. |
+| Hitokappu (Kasatka) Bay, Etorofu (Iturup) | 147.672, 44.965 | | `[W]` "Kasatka Bay" (the strike force sailed from here on 26 Nov) |
+| Malaya (rubber caption point) | 102.0, 4.0 | | caption point only |
 | Japanese carriers (Kido Butai, at launch) | 202.0000, 24.7000 | −158.0 | north of Oahu, approx. (about 230 mi north at launch per `[W1]`; the film gives no distance) |
 | San Diego (Saratoga) | 242.8350, 32.7157 | −117.165 | |
 
@@ -167,6 +169,9 @@ photographs out of copyright), recorded with licence, date and credit in `photos
 - Japanese dead: 64 (55 airmen and 9 midget-submarine crew) as in the script; some counts give about 129–130.
 - Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians.
 - Oil reserves: estimates run from about 18 months to less than two years; the film says "perhaps 18 months to two years".
+- Hybrid film (v2): the strike force's crossing from Hitokappu Bay to the launch point is drawn as six carrier symbols
+  moving east across the North Pacific and then south-east (illustrative; no route line); the oil gauge shows the
+  narration's point, not a measured level.
 - No attack routes or tactical movements are drawn: the sources do not give the paths precisely enough, and the owner chose to
   show places and damage only. Carrier positions on 7 Dec are approximate; ship symbols show the kind of ship, not size.
 - Damage markers sit at the ships' berths on Battleship Row as recorded; berth positions are approximate.

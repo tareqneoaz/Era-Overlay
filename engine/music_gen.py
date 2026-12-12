@@ -19,6 +19,9 @@ after it); the full score is generated again from the real story once the scenes
 
     python engine/music_gen.py --project <slug> --sample 1 --run-on 14   # Gate 3a: one section and the start of
                                                                           # the next, under the owner's voice
+    python engine/music_gen.py --project <slug> --sample 1 --run-on 14 --run-in 12   # a segment's part (Gate 3c):
+                                                                          # starts inside the previous section, as in
+                                                                          # the score, so it never opens quietly
     python engine/music_gen.py --project <slug>                 # the whole score, after the sample is approved
 
 Every sample is also laid under the owner's own lines for that section (read only, ducked, -14 LUFS):
@@ -197,7 +200,7 @@ def voice_mix(music, voice, t0, t1, out):
     return out
 
 
-def make_score(slug, sample=None, intro_sec=None, outro_sec=None, run_on=0.0):
+def make_score(slug, sample=None, intro_sec=None, outro_sec=None, run_on=0.0, run_in=0.0):
     proj = os.path.join(ROOT, "projects", slug)
     story_path = os.path.join(proj, "story.json")
     voice = None
@@ -229,6 +232,14 @@ def make_score(slug, sample=None, intro_sec=None, outro_sec=None, run_on=0.0):
         reqs[-1].append({"section_name": nxt["name"] + " (start)", "positive_local_styles": nxt["styles"],
                          "negative_local_styles": nxt.get("avoid", []), "duration_ms": int(run_on * 1000),
                          "lines": []})
+    run_in = float(run_in or 0.0) if sample is not None and sample > 0 else 0.0
+    if run_in:
+        # ...and starts inside the previous section, as it will in the score: a request's first section otherwise
+        # opens like the start of a piece (quiet and sparse); the run-in is cut off again after joining
+        prv = sheet["sections"][sample - 1]
+        reqs[0].insert(0, {"section_name": prv["name"] + " (end)", "positive_local_styles": prv["styles"],
+                           "negative_local_styles": prv.get("avoid", []), "duration_ms": int(run_in * 1000),
+                           "lines": []})
     music_dir = os.path.join(proj, "audio", "music")
     os.makedirs(music_dir, exist_ok=True)
     tag = f"sample_{sample}" if sample is not None else "score"
@@ -244,7 +255,13 @@ def make_score(slug, sample=None, intro_sec=None, outro_sec=None, run_on=0.0):
         log.append({"file": os.path.relpath(part, ROOT), "song_id": song_id, "plan": plan})
     total = sum(durations[sample:sample + 1] if sample is not None else durations) + run_on
     out = os.path.join(music_dir, f"{tag}.mp3")
-    _join(parts, out, total)
+    if run_in:
+        full = os.path.join(music_dir, f"{tag}_with_run_in.mp3")
+        _join(parts, full, total + run_in)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{run_in:.3f}", "-i", full, "-af", "afade=t=in:d=0.4",
+                        "-c:a", "libmp3lame", "-b:a", "320k", out], check=True)
+    else:
+        _join(parts, out, total)
     sheet.setdefault("generated", []).append({"when": datetime.date.today().isoformat(), "what": tag,
                                               "file": os.path.relpath(out, ROOT), "requests": log,
                                               "source": "ElevenLabs Music (music_v1), paid plan"})
@@ -269,5 +286,8 @@ if __name__ == "__main__":
     ap.add_argument("--outro", type=float)
     ap.add_argument("--run-on", type=float, default=0.0,
                     help="with --sample: seconds of the next section to carry on into (judge the hand-off, no ending)")
+    ap.add_argument("--run-in", type=float, default=0.0,
+                    help="with --sample: seconds of the previous section to start inside (no quiet opening); cut off "
+                         "again, so the file starts where the section starts")
     a = ap.parse_args()
-    make_score(a.project, a.sample, a.intro, a.outro, a.run_on)
+    make_score(a.project, a.sample, a.intro, a.outro, a.run_on, a.run_in)

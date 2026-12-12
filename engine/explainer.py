@@ -37,6 +37,8 @@ Story format
                                                                 title over the map, a question word); the words
                                                                 pin under it one by one on their own spoken words
       fade_up   {sec}                                           the film's first picture fades up from black
+      gauge     {coordinates | pos, label, level: [from, to], dur, color}   a tank gauge that drains (oil reserves)
+      window    {from: bbox, to: bbox, dur, color}              two brackets close in round an area (a narrowing window)
   beat.camera_cues: [{at, bbox, sec}]  the camera eases to a new view on a spoken word, within the beat
   beat.hero_until: word        the big date steps aside on this word (default: the first element's word)
   vector.cue: word or seconds -> the arrow grows from that word over `grow` seconds (default 1.6)
@@ -481,7 +483,7 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             text = c["text"]
             n = int(round(len(text) * _ramp(t, 0.0, 0.05 * len(text) ** 0.5 + 0.45)))
             if n > 0:
-                hud.text(tx, ty, text[:n], fontsize=_pt(44 * S), style="italic", color=to_rgba(INK, a), ha="center",
+                hud.text(tx, ty, text[:n], fontsize=_pt(float(c.get("size", 44)) * S), style="italic", color=to_rgba(INK, a), ha="center",
                          va="center", zorder=10, path_effects=SHADOW)
             if c.get("arrow", True) and c.get("coordinates"):
                 u = _smooth((t - 0.35) / 0.6)
@@ -528,6 +530,34 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             if c.get("label"):
                 hud.text(fx * FW, fy * FH - 18 * S, c["label"], fontsize=_pt(36 * S), color=to_rgba(INK, a * _ramp(t, 0.5, 0.8)),
                          ha="center", va="top", fontweight="bold", family=_SANS[0], zorder=11, path_effects=SHADOW)
+        elif typ == "gauge":
+            x, y = to_px(c["coordinates"]) if c.get("coordinates") else (c["pos"][0] * FW, c["pos"][1] * FH)
+            w, h = 54 * S, 170 * S
+            k = _back(t / 0.4)
+            lv0, lv1 = c.get("level", [1.0, 0.3])
+            lv = lv0 + (lv1 - lv0) * _smooth(t / float(c.get("dur", 8.0)))
+            col = _c(c.get("color"), "gold")
+            hud.add_patch(FancyBboxPatch((x - w / 2, y), w, h * k, boxstyle=f"round,pad=0,rounding_size={10 * S}",
+                                         facecolor=to_rgba("#0B1016", 0.72 * a), edgecolor=to_rgba(INK, a),
+                                         linewidth=2.4, zorder=10))
+            if k > 0.9:
+                hud.add_patch(FancyBboxPatch((x - w / 2 + 6 * S, y + 6 * S), w - 12 * S, max(0.0, (h - 12 * S) * lv),
+                                             boxstyle=f"round,pad=0,rounding_size={6 * S}",
+                                             facecolor=to_rgba(col, 0.95 * a), edgecolor="none", zorder=10.5))
+            if c.get("label"):
+                hud.text(x, y - 12 * S, c["label"], fontsize=_pt(28 * S), color=to_rgba(INK, a * _ramp(t, 0.2, 0.5)),
+                         ha="center", va="top", fontweight="bold", family=_SANS[0], zorder=11, path_effects=SHADOW)
+        elif typ == "window":
+            u = _smooth(t / float(c.get("dur", 2.5)))
+            b0, b1 = c["from"], c["to"]
+            bb = [b0[j] + (b1[j] - b0[j]) * u for j in range(4)]
+            (x0, y0), (x1, y1) = to_px([bb[0], bb[1]]), to_px([bb[2], bb[3]])
+            col = to_rgba(_c(c.get("color"), "white"), a * min(1.0, t / 0.25))
+            arm = 0.16 * abs(y1 - y0)
+            for xe, d in ((x0, 1), (x1, -1)):
+                hud.plot([xe + d * arm * 0.6, xe, xe, xe + d * arm * 0.6], [y0, y0, y1, y1], color=col, linewidth=4.2,
+                         solid_capstyle="round", solid_joinstyle="round", zorder=9,
+                         path_effects=[pe.withStroke(linewidth=8, foreground=to_rgba("#000000", 0.4 * a))])
         elif typ == "fill" and c.get("label"):
             k = _back((t - 0.3) / 0.4)
             if k > 0.01:
@@ -726,7 +756,8 @@ def sound_events(beat):
         if xy and view:
             pan = max(-1.0, min(1.0, ((xy[0] - view[0]) / max(1e-6, view[2] - view[0])) * 2 - 1))
         cue = {"tag": "ui_pop", "ring": "ui_pop", "measure": "ui_pop", "note": "ui_pop", "ratio": "ui_pop",
-               "number": "ui_hit", "flash": "ui_hit", "fill": "whoosh_1", "morph": "whoosh_2"}.get(c["type"])
+               "number": "ui_hit", "flash": "ui_hit", "fill": "whoosh_1", "morph": "whoosh_2", "gauge": "ui_pop",
+               "window": "whoosh_2"}.get(c["type"])
         if cue:
             ev.append((cue, at, 0.55 if cue == "ui_pop" else 0.7, pan))
     return ev

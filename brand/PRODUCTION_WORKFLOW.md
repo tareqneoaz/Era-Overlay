@@ -153,7 +153,7 @@ the owner's files only read, -14 LUFS). Before the story exists the sections are
 with the build's spacing. Claude checks every sample second by second for dips and breaks before sending it (the
 first Pearl Harbor v2 take dropped almost to silence for a second and was not sent). Only after the owner's yes is the whole score made (crossfaded into one
 continuous track of exactly the film's length) and `meta.music` set to it with the owner's words. Needs a paid
-ElevenLabs plan: the Music API refuses free accounts, and paid plans carry the commercial licence.
+ElevenLabs plan: the Music API refuses free accounts, and paid plans carry the commercial licence. A segment's part of the score for its preview (Gate 3c) adds `--run-in 12`: the request starts 12 s inside the previous section and that run-in is cut off again, because a request's first section otherwise opens like the start of a piece (near silent for 10-15 s, Pearl Harbor segment 2, two takes). Check every part for dips before rendering (per-second level; nothing under about -40 dB inside the segment).
 
 The built-in score (`engine/sfx_synth.py`, `music_loop`) is one piece with one progression. It is a fallback
 only, used when the owner says so. The options were (kept for reference):

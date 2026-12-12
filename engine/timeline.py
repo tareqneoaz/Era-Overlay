@@ -252,7 +252,7 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     lerp = lambda a, b, t: a + (b - a) * t
 
     if "_cam_limits" not in story:
-        boxes = [b["camera_bbox"] for b in beats]
+        boxes = [b["camera_bbox"] for b in beats] + [c["bbox"] for b in beats for c in b.get("camera_cues", [])]
         story["_cam_limits"] = [min(b[0] for b in boxes), min(b[1] for b in boxes),
                                 max(b[2] for b in boxes), max(b[3] for b in boxes)]
     s["camera_bbox"] = camera_path(prev["camera_bbox"], cur["camera_bbox"], move, story["_cam_limits"])
@@ -260,7 +260,7 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     s["_tilt"] = lerp(float(prev.get("tilt", 0.0) or 0.0), float(cur.get("tilt", 0.0) or 0.0), move)
     # colour grade (warm morning, darkening under smoke) eases from the previous scene's with the camera
     g0, g1 = prev.get("grade") or {}, cur.get("grade") or {}
-    s["_grade"] = {k: lerp(float(g0.get(k, 0.0)), float(g1.get(k, 0.0)), move) for k in ("warm", "dark")}
+    s["_grade"] = {k: lerp(float(g0.get(k, 0.0)), float(g1.get(k, 0.0)), move) for k in ("warm", "dark", "cool")}
     # "Locate" (beat key "locate": {"country": name or list, "wide": bbox}; owner request, 1 Dec 2026): the camera
     # pulls out to a wide view of the country, its border draws itself on with the glow, then the camera zooms in
     # on the place, where the stamp and captions pop in once it has landed.

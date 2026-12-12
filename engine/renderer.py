@@ -935,6 +935,9 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
     if float(gr.get("dark", 0.0)) > 0.005:
         ax.add_patch(Rectangle((min_lon, min_lat), dx, dy, facecolor="#0B0907", edgecolor="none",
                                alpha=0.55 * float(gr["dark"]), zorder=0.93))
+    if float(gr.get("cool", 0.0)) > 0.005:          # the cool slate wash of the background chapters
+        ax.add_patch(Rectangle((min_lon, min_lat), dx, dy, facecolor="#24323F", edgecolor="none",
+                               alpha=0.30 * float(gr["cool"]), zorder=0.925))
 
     # Collision-free label placement: HUD cards, scale bar/credits and river names are already taken
     profile_on = beat.get("profile") and beat.get("profile_alpha", 1.0) > 0.05
