@@ -541,7 +541,11 @@ ERA OVERLAY (@EraOverlay) — YOUTUBE UPLOAD PACKAGE
 5. YOUTUBE STUDIO SETTINGS
    - Thumbnails: {thumb_line}.
    - Category: {yt.get("category", "Education")}.  Language: English.  Audience: not made for kids.
-   - "Altered or synthetic content": Yes (the narration is a synthetic voice).
+   - "AI use": answer each of YouTube's four cases: a real person shown or voiced, footage of a real event or
+     place altered by AI, a realistic-looking scene generated, AI music as the main focus. For a code-drawn map
+     film with the channel's synthetic narrator and a background score, none applies: No. Say Yes if a case
+     applies (for example a cloned real voice or AI-generated realistic footage); the description always says
+     the narration is a synthetic voice.
    - Video chapters: on (automatic from the timestamps in the description).
    - End screen: start it at {_fmt_time(es)}. Drag the video element (best for viewer) exactly over the framed
      UP NEXT panel on the {up_next_side(story, proj_dir)}, and the Subscribe element just right of the red SUBSCRIBE button.
@@ -609,7 +613,8 @@ Watch the attrition bars in the bottom-right corner closely: notice how the deci
 
 4. YOUTUBE STUDIO CHECKLIST:
    - Upload `thumb_A.png` and `thumb_B.png` into YouTube "Test & Compare".
-   - Tick "Altered or synthetic content -> Yes" if AI voiceover was used.
+   - "AI use": Yes only if one of YouTube's four cases applies (a real person shown or voiced, real footage altered
+     by AI, a realistic scene generated, AI music as the main focus); the channel's synthetic narrator alone is No.
 {end_note}"""
     out_txt = os.path.join(proj_dir, "youtube_upload.txt")
     with open(out_txt, "w", encoding="utf-8") as f:

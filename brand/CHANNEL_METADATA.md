@@ -74,7 +74,7 @@ Sources and method notes for this film are listed above. Corrections with a sour
 Map data: Natural Earth; OpenStreetMap contributors (ODbL); Mapzen Terrain Tiles.
 ```
 - **Tags:** animated battle map, battle map, military history, history documentary, hour by hour, Era Overlay
-- **Altered or synthetic content:** the narration is a synthetic voice. Disclosure is only required for realistic content that could pass as real people or events; ticking "Yes" is the cautious choice.
+- **AI use (YouTube Studio's question, owner decision 12 Dec 2026):** answer the four cases as asked: a real person shown or made to say something, footage of a real event or place altered by AI, a realistic-looking scene generated, AI music as the main focus. The channel's films (code-drawn maps, the channel's own synthetic narrator, a background score) meet none of them: **No**. Answer Yes when one does (a cloned real person's voice, AI-generated realistic footage, a music-led video). The description always says the narration is a synthetic voice and names the music source.
 
 ## 8. Channel-level checklist
 - [ ] Verify the channel (Settings → Channel → Feature eligibility) so you can use custom thumbnails, longer videos and chapters.

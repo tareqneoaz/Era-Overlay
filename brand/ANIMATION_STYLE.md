@@ -294,7 +294,7 @@ or comes from real public-domain photographs.
   - the titles, description and chapters (11 chapters, by scene);
   - the sources, the three hashtags and tags (500 characters or fewer);
   - the pinned comment and playlist.
-- **Disclose:** a synthetic narrator voice, the Copernicus Sentinel and OpenStreetMap credits, and the illustrative positions.
+- **Disclose:** a synthetic narrator voice, the Copernicus Sentinel and OpenStreetMap credits, and the illustrative positions (in the description). YouTube's "AI use" question: No unless one of its four cases applies (`brand/CHANNEL_METADATA.md`).
 
 ## 12. Best practices that make an Era Overlay film stand out
 These come from the reference films studied (`brand/STYLE_REFERENCE.md`), the owner's feedback and the lessons of

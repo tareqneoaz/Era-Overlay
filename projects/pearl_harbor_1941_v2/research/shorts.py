@@ -293,8 +293,9 @@ def upload_text(results):
                   "  Description: Why Japan struck Pearl Harbor, and why the gamble failed: the full film is linked "
                   "above. Sources and method notes (aircraft paths and counts are illustrative) are in the full "
                   "film's description.",
-                  "  Altered or synthetic content: Yes (the narration is a synthetic voice and the music is "
-                  "AI-generated, as in the full film).", ""]
+                  "  AI use: No (none of YouTube's four cases applies, as for the full film: no real person, no "
+                  "altered real footage, an animated map, background music). The full film's description says the "
+                  "narration is a synthetic voice.", ""]
     with open(os.path.join(OUT, "shorts_upload.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 

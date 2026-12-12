@@ -76,7 +76,12 @@ SOURCES
    - Thumbnails: upload thumb_A.png, then add thumb_B.png and thumb_C.png under "Test & Compare"
      (a thumbnail test under the one title; all three carry the owner's words "What Japan Missed").
    - Category: {yt.get("category", "Education")}.  Language: English.  Audience: not made for kids.
-   - "Altered or synthetic content": Yes (the narration is a synthetic voice).
+   - "AI use" ("Was AI used to generate or edit your content..."): No. None of the four cases applies: no real
+     person is shown or made to say anything (the narrator is the channel's own synthetic voice, not anyone's
+     likeness); no footage of a real event or place is altered by AI (maps and animation are drawn by code over
+     unaltered satellite imagery and archival photographs); no realistic-looking scene is generated (an animated
+     map); the AI-made score is background music, not the focus. The description still says the narration is a
+     synthetic voice and the score is made with ElevenLabs Music (owner, 12 Dec 2026).
    - Video chapters: on (automatic from the timestamps in the description).
    - End screen: start it at {fmt(es)} and let it run to the end ({int(film_end + END_SEC - es)} s). Drag the video element
      (best for viewer) exactly over the framed UP NEXT panel in the centre of the screen. No Subscribe button is
