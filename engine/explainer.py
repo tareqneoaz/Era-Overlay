@@ -574,7 +574,8 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                 hud.add_patch(Circle((x, y), sp * 1.9 * max(0.2, k), facecolor=to_rgba(col[:3], 0.12 * a * pulse),
                                      edgecolor="none", zorder=8.5))
         elif typ == "note":
-            x, y = to_px(c["coordinates"]) if c.get("coordinates") else (c["pos"][0] * FW, c["pos"][1] * FH)
+            x, y = to_px(c["coordinates"]) if c.get("coordinates") else (
+                c["pos"][0] * FW, (min(0.68, max(0.36, c["pos"][1])) if vertical else c["pos"][1]) * FH)
             dx, dy = c.get("offset", [0, 80])
             tx, ty = x + dx * S, y + dy * S
             text = c["text"]
@@ -599,6 +600,8 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                                      linewidth=2.6, zorder=10, solid_capstyle="round")
         elif typ == "number":
             fx, fy = c.get("pos", [0.5, 0.30])
+            if vertical:                     # a Short: clear of the headline, clock card and captions
+                fy = min(0.64, max(0.36, fy))
             k = _back(t / 0.42, 1.2)
             if c.get("count_to") is not None:
                 v = float(c["count_to"]) * _smooth(t / float(c.get("count_sec", 1.1)))
@@ -628,7 +631,8 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                 hud.text(fx * FW, fy * FH - 18 * S, c["label"], fontsize=_pt(36 * S), color=to_rgba(INK, a * _ramp(t, 0.5, 0.8)),
                          ha="center", va="top", fontweight="bold", family=_SANS[0], zorder=11, path_effects=SHADOW)
         elif typ == "gauge":
-            x, y = to_px(c["coordinates"]) if c.get("coordinates") else (c["pos"][0] * FW, c["pos"][1] * FH)
+            x, y = to_px(c["coordinates"]) if c.get("coordinates") else (
+                c["pos"][0] * FW, (min(0.68, max(0.36, c["pos"][1])) if vertical else c["pos"][1]) * FH)
             w, h = 54 * S, 170 * S
             k = _back(t / 0.4)
             lv0, lv1 = c.get("level", [1.0, 0.3])
