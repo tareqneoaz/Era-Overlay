@@ -36,4 +36,5 @@ moving elements (planes, fire and smoke, ships sinking). The owner approves; eve
 - Replace the owner's title or thumbnail words.
 
 ## After any change to this workflow
-Claude updates the files and sends the owner a new download (`EraOverlay_reference_pack.zip`).
+Claude updates the files and the download (`EraOverlay_reference_pack.zip`), and sends the owner the zip only
+once, the final one, after the film is complete.

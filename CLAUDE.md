@@ -6,8 +6,9 @@
 > the owner's yes. Check `brand/DIRECTIONS.md` (every owner direction, with how it is checked) at every
 > gate. The owner's voice files are never changed or replaced, and no narration is generated unless the owner asked
 > for that line. Where anything below says to build first and show afterwards, the workflow wins. **Whenever the
-> workflow, the engine or these instructions change, run `python make_reference_pack.py` and send the owner the
-> new `EraOverlay_reference_pack.zip` (owner rule, 11 Dec 2026).**
+> workflow, the engine or these instructions change, run `python make_reference_pack.py` to keep the pack current,
+> but send the owner `EraOverlay_reference_pack.zip` only once per film: the final zip, after the film is complete
+> (owner rule, 12 Dec 2026, replacing the 11 Dec rule of sending it after every change).**
 
 ## 1. Brand Identity & Core Philosophy
 - **Channel Name:** Era Overlay (`@EraOverlay`)
