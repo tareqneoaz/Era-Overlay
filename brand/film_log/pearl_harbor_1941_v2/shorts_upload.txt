@@ -1,0 +1,23 @@
+ERA OVERLAY (@EraOverlay) — SHORTS UPLOAD
+============================================================
+
+Drafts for the owner (workflow Gate 5). Each Short links to the full film with YouTube's
+"Related video" field.
+
+short_hook.mp4  (37 s)
+  Title: Pearl Harbor: Why Did Japan Strike? #shorts
+  Related video: Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed (the full film)
+  Description: Why Japan struck Pearl Harbor, and why the gamble failed: the full film is linked above. Sources and method notes (aircraft paths and counts are illustrative) are in the full film's description.
+  Altered or synthetic content: Yes (the narration is a synthetic voice and the music is AI-generated, as in the full film).
+
+short_moment.mp4  (54 s)
+  Title: What Japan Missed at Pearl Harbor #shorts
+  Related video: Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed (the full film)
+  Description: Why Japan struck Pearl Harbor, and why the gamble failed: the full film is linked above. Sources and method notes (aircraft paths and counts are illustrative) are in the full film's description.
+  Altered or synthetic content: Yes (the narration is a synthetic voice and the music is AI-generated, as in the full film).
+
+short_loop.mp4  (47 s)
+  Title: Pearl Harbor in 47 Seconds, on a Map #shorts
+  Related video: Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed (the full film)
+  Description: Why Japan struck Pearl Harbor, and why the gamble failed: the full film is linked above. Sources and method notes (aircraft paths and counts are illustrative) are in the full film's description.
+  Altered or synthetic content: Yes (the narration is a synthetic voice and the music is AI-generated, as in the full film).
