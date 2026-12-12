@@ -16,6 +16,7 @@ Beat keys (timed from the moment the clock arrives at the beat; "start" delays a
       tracer streaks rising from those gun positions.
   fires:   [{"coordinates": [lon, lat], "size": 1.0, "wind": 300 (degrees the smoke drifts to, 0 = east),
              "smoke": "black" | "grey", "start", "persist": true (keeps burning in later beats)}]
+           beat "fires_out": true drops every fire inherited from earlier beats (a later date: the fires are out)
       Flickering flames with a glow and a smoke plume that rolls downwind, growing and thinning.
   guns:    [{"from": [[lon, lat], ...], "to": [lon, lat], "spread": 50 (px), "every": 1.6 (s per gun),
              "shell_sec": 1.1, "arc": 0.22, "start", "faction"}]

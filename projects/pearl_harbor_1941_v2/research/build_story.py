@@ -58,10 +58,23 @@ meta.update({
         "illustrative. In the warnings scenes the signal line, the radar sweep and its returns, the parked aircraft at "
         "Wheeler Field and the B-17s' path are illustrative (the sources give the radar contact's distance and the "
         "parking for fear of sabotage, not the picture). The midget submarines' positions off the harbor mouth "
-        "are approximate; each aircraft symbol in the losses stands for 10 aircraft. Satellite imagery shows the modern "
+        "are approximate; each aircraft symbol in the losses stands for 10 aircraft. The three US carriers' positions are "
+        "approximate and the flights leaving them illustrative; the Japanese carriers' withdrawal course is illustrative. "
+        "The salvage scenes (work boats, the hull's compartments) illustrate the narration, not a record of one ship. "
+        "Japan's empire is shown in December 1941 as Japan, Korea and Taiwan in modern borders (occupied China and "
+        "Indochina are not shaded). Satellite imagery shows the modern "
         "landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows "
         "Hawaii time."),
 })
+
+# segment 8 goes east to Washington: the base tile ends at 265.5 E (the US West), so one more NASA tile covers the
+# eastern US for every view (`always`: drawn on wide views too); the country outlines reach the US East Coast
+meta["satellite_tiles"] = meta["satellite_tiles"] + [{"bbox": [255.0, -45.0, 320.0, 62.0], "px": 2400, "always": True},
+                                                     {"bbox": [100.0, 55.0, 320.0, 85.0], "px": 3600, "always": True}]
+meta["minimap_bbox"] = [90.0, -15.0, 300.0, 60.0]
+
+# the upload kit (the owner's title, exactly as given; the owner's thumbnail text goes on the thumbnails)
+meta["youtube"] = json.load(open(os.path.join(HERE, "youtube.json"), encoding="utf-8"))
 
 # Wheeler Field close-up (segment 3): a cloud-free 10 m tile from the 13 Jan 2023 scene, for close views only
 # (the 18 Jan scene has cloud over the central plain; max_view keeps the approved wide shots as they were)
@@ -636,6 +649,248 @@ segment5 = [
                  "side": "right"}]),
 ]
 
+# ------------------------------------------------------------------ segment 6: What survived (Gate 3c; previews waived, #47)
+# afternoon light; the three absent carriers on the open Pacific; the harbor's untouched yards and tanks; Nagumo turns away
+AFTERNOON = {"warm": 0.55, "dark": 0.12}
+ENTERPRISE = [199.0000, 21.1833]                       # TF 8, about 200 miles west of Oahu, approx. [W1]
+LEXINGTON = [188.2000, 23.0000]                        # TF 12, about 500 miles south-east of Midway, approx. [W1]
+SAN_DIEGO = [242.8350, 32.7157]                        # Saratoga at San Diego [W1]
+MIDWAY = [182.6372, 28.2072]
+SUB_BASE = [202.0545, 21.3575]                         # approx. (FACTS section 6)
+US_CARRIERS = [("USS Enterprise", ENTERPRISE, 0), ("USS Lexington", LEXINGTON, 160), ("USS Saratoga", SAN_DIEGO, 180)]
+KIDO = [{"type": "warship", "name": f"carrier {k + 1}", "faction": JP, "scale": 0.8, "heading": 90,
+         "coordinates": [LAUNCH[0] + dx * 0.5, LAUNCH[1] + dy * 0.6]} for k, (dx, dy) in enumerate(CARRIERS)]
+NAGUMO_V = [196.5, 18.5, 208.5, 28.5]
+NAGUMO_AT = [LAUNCH[0] + 0.9, LAUNCH[1]]              # the tag beside the carrier group, not over it
+CARRIERS_V = [174.0, 9.0, 252.0, 43.0]                 # Lexington to San Diego with room at the edges
+TANK_RING = {"type": "ring", "at": -30, "coordinates": TANKS, "r": 70, "color": "gold"}
+
+
+def us_carriers(drift=10, planes_cue=None, scale=0.8, appear=None):
+    out = []
+    for name, xy, hdg in US_CARRIERS:
+        moving = name != "USS Saratoga"                  # Saratoga lay at San Diego
+        ic = {"type": "warship", "name": name, "coordinates": xy, "heading": hdg, "faction": US, "scale": scale,
+              "drift": drift if moving else 0}
+        if appear:
+            ic["appear_cue"] = appear
+        out.append(ic)
+        if planes_cue and moving:                        # aircraft on the deck of the two ferrying carriers
+            for k in (-1, 1):
+                out.append({"type": "plane", "name": f"{name} aircraft {k}", "faction": US, "scale": 0.32,
+                            "heading": hdg, "keep_heading": True, "drift": drift, "appear_cue": planes_cue,
+                            "coordinates": [xy[0] + 0.55 * k * math.cos(math.radians(hdg)),
+                                            xy[1] + 0.55 * k * math.sin(math.radians(hdg))]})
+    return out
+
+
+segment6 = [
+    # 31 · the open Pacific: the three carriers tagged on their names, each under way; aircraft on two decks
+    scene(30, camera_bbox=CARRIERS_V, tilt=0.0, grade=AFTERNOON, hero_until="Several",
+          icons=us_carriers(planes_cue="aircraft-ferrying"),
+          sfx_cues=["warship_underway"],
+          cues=[{"type": "tag", "at": 0.0, "name": "Pearl Harbor", "coordinates": PEARL, "color": "blue",
+                 "side": "down"},
+                {"type": "tag", "at": "Enterprise", "name": "Enterprise (approx.)", "coordinates": ENTERPRISE,
+                 "color": "blue", "side": "down"},
+                {"type": "tag", "at": "Lexington", "name": "Lexington (approx.)", "coordinates": LEXINGTON,
+                 "color": "blue", "side": "up"},
+                {"type": "tag", "at": "Saratoga", "name": "Saratoga · San Diego", "coordinates": SAN_DIEGO,
+                 "color": "blue", "side": "left"},
+                {"type": "note", "at": "aircraft-ferrying", "text": "ferrying aircraft", "coordinates": LEXINGTON,
+                 "offset": [-40, -170]}]),
+    # 32 · on "project air power" a flight leaves each ferrying carrier and a range ring opens round all three
+    scene(31, camera_bbox=CARRIERS_V, tilt=0.0, grade=AFTERNOON,
+          icons=us_carriers(),
+          flights=[{"type": "plane", "count": 3, "formation": "vee", "from": ENTERPRISE, "to": [193.0, 30.0],
+                    "fly_sec": 5.0, "faction": US, "cue": "project"},
+                   {"type": "plane", "count": 3, "formation": "vee", "from": LEXINGTON, "to": [181.0, 16.0],
+                    "fly_sec": 5.0, "faction": US, "cue": "project"},
+                   {"type": "plane", "count": 3, "formation": "vee", "from": SAN_DIEGO, "to": [233.0, 24.0],
+                    "fly_sec": 5.0, "faction": US, "cue": "project"}],
+          cues=[{"type": "tag", "at": -30, "name": "Enterprise", "coordinates": ENTERPRISE, "color": "blue",
+                 "side": "down"},
+                {"type": "tag", "at": -30, "name": "Lexington", "coordinates": LEXINGTON, "color": "blue",
+                 "side": "up"},
+                {"type": "tag", "at": -30, "name": "Saratoga", "coordinates": SAN_DIEGO, "color": "blue",
+                 "side": "left"},
+                {"type": "ring", "at": "air", "coordinates": ENTERPRISE, "r": 150, "color": "blue"},
+                {"type": "ring", "at": "power", "coordinates": LEXINGTON, "r": 150, "color": "blue"},
+                {"type": "ring", "at": "across", "coordinates": SAN_DIEGO, "r": 150, "color": "blue"},
+                {"type": "note", "at": "central", "text": "the carrier age", "pos": [0.5, 0.80], "arrow": False,
+                 "until": "Their#2"}]),
+    # 33 · back to the harbor: the yard, the submarine base and the tank farms tagged on their words; 4 million+
+    scene(32, tilt=0.3, grade=AFTERNOON,
+          cues=[{"type": "tag", "at": "shipyard", "name": "Navy Yard", "coordinates": NAVY_YARD, "color": "gold",
+                 "side": "left"},
+                {"type": "ring", "at": "repair", "coordinates": NAVY_YARD, "r": 60, "color": "gold"},
+                {"type": "tag", "at": "submarine", "name": "Submarine base", "coordinates": SUB_BASE,
+                 "color": "gold", "side": "up"},
+                {"type": "tag", "at": "fuel-storage", "name": "Fuel tank farms", "coordinates": TANKS,
+                 "color": "gold", "side": "right"},
+                dict(TANK_RING, at="fuel-storage"),
+                {"type": "number", "at": "four", "text": "4 million+", "sub": "barrels of fuel oil",
+                 "pos": [0.5, 0.30]}]),
+    # 34 · the Kido Butai north of Oahu; Nagumo; three short notes; flak over Oahu; a "?" for the US carriers
+    scene(33, camera_bbox=NAGUMO_V, tilt=0.0, grade=AFTERNOON, hero_until="Nagumo",
+          icons=KIDO,
+          flak=[{"coordinates": PEARL, "radius": 70, "rate": 5, "cue": "defenses"}],
+          cues=[{"type": "tag", "at": "Nagumo", "name": "Vice Admiral Nagumo", "coordinates": NAGUMO_AT,
+                 "color": "red", "side": "right"},
+                {"type": "tag", "at": 0.0, "name": "Oahu", "coordinates": PEARL, "color": "blue", "side": "down"},
+                {"type": "note", "at": "surprise", "text": "surprise: gone", "pos": [0.78, 0.66], "arrow": False},
+                {"type": "note", "at": "defenses", "text": "defenses: firing", "pos": [0.78, 0.58], "arrow": False},
+                {"type": "number", "at": "carriers", "text": "?", "sub": "the US carriers", "pos": [0.20, 0.42]}]),
+    # 35 · on "withdrew" the six carriers steam north-west off the map; the harbor and a carrier pulse once
+    scene(34, camera_bbox=NAGUMO_V, tilt=0.0, grade=AFTERNOON,
+          icons=[dict(ic, path=[ic["coordinates"], [ic["coordinates"][0] - 7.0, ic["coordinates"][1] + 6.0]],
+                      path_cue="withdrew", path_sec=8.0, heading=140) for ic in KIDO]
+                + [{"type": "warship", "name": "USS Enterprise", "coordinates": ENTERPRISE, "heading": 0,
+                    "faction": US, "scale": 0.8, "drift": 10, "appear_cue": "infrastructure"}],
+          sfx_cues=["warship_underway"],
+          cues=[{"type": "tag", "at": -30, "name": "Vice Admiral Nagumo", "coordinates": NAGUMO_AT, "color": "red",
+                 "side": "right", "until": "withdrew"},
+                {"type": "tag", "at": -30, "name": "Oahu", "coordinates": PEARL, "color": "blue", "side": "down"},
+                {"type": "ring", "at": "infrastructure", "coordinates": PEARL, "r": 70, "color": "gold"},
+                {"type": "ring", "at": "carriers#2", "coordinates": ENTERPRISE, "r": 70, "color": "blue"},
+                {"type": "tag", "at": "carriers#2", "name": "Enterprise (approx.)", "coordinates": ENTERPRISE,
+                 "color": "blue", "side": "down"}]),
+]
+
+# ------------------------------------------------------------------ segment 7: The fleet recovered (flash-forward)
+# slate grade, flat; the ship ledger again: six of eight rise and turn blue on their names; the salvage
+SLATE = dict(tilt=0.0, grade={"cool": 1.0, "dark": 0.22}, fires_out=True)
+LEDGER9 = LEDGER + ["Utah"]
+AFTER_ATTACK = [{"at": -30, "ships": [0, 1, 2, 3], "fate": "sink"}, {"at": -30, "ships": [4], "fate": "beach"},
+                {"at": -30, "ships": [5, 6, 7], "fate": "damaged"}]
+RESTORED = AFTER_ATTACK + [{"at": -30, "ships": [2, 3, 4, 5, 6, 7], "fate": "restore"},
+                           {"at": -30, "ships": [0, 1], "fate": "grey"}]
+RESTORED9 = RESTORED + [{"at": -30, "ships": [8], "fate": "appear"}, {"at": -30, "ships": [8], "fate": "grey"}]
+
+
+def ledger(at, fates, y=0.27):
+    return {"type": "ledger", "at": at, "names": LEDGER9, "y": y, "width": 0.88, "hidden": [8],
+            "scales": [1.0] * 8 + [0.78], "fates": fates}
+
+
+YARD_BOATS = [[202.0450, 21.3505], [202.0470, 21.3510], [202.0430, 21.3515], [202.0490, 21.3520]]
+WRECKS = [SHIPS["Arizona"], SHIPS["Oklahoma"], SHIPS["California"], SHIPS["West Virginia"]]
+
+segment7 = [
+    # 36 · the clock jumps ahead; the ledger returns as the attack left it; "6 of 8" lands
+    scene(35, **SLATE, hero_until="Six",
+          cues=[TANK_RING, ledger(0.0, AFTER_ATTACK),
+                {"type": "number", "at": "Six", "text": "6 of 8", "sub": "battleships returned to service",
+                 "pos": [0.5, 0.62]}]),
+    # 37 · each raised and repaired ship rises and turns blue on its name
+    scene(36, **SLATE,
+          cues=[TANK_RING, ledger(-30, AFTER_ATTACK + [
+              {"at": "Nevada", "ships": [4], "fate": "restore", "sec": 2.0},
+              {"at": "California", "ships": [2], "fate": "restore", "sec": 2.0},
+              {"at": "West", "ships": [3], "fate": "restore", "sec": 2.0},
+              {"at": "Pennsylvania", "ships": [5], "fate": "restore", "sec": 1.2},
+              {"at": "Tennessee", "ships": [7], "fate": "restore", "sec": 1.2},
+              {"at": "Maryland", "ships": [6], "fate": "restore", "sec": 1.2}])]),
+    # 38 · Arizona and Oklahoma stay wrecks (grey); the Utah, a ninth and smaller hull, greys beside the row;
+    # on the map the Arizona's berth keeps its oil
+    scene(37, **SLATE,
+          cues=[{"type": "fill", "at": -1.6, "area": OIL, "color": "#0B0907", "alpha_fill": 0.42, "edge": False},
+                {"type": "tag", "at": "permanent", "name": "USS Arizona wreck", "coordinates": SHIPS["Arizona"],
+                 "color": "red", "side": "up"},
+                ledger(-30, AFTER_ATTACK + [{"at": -30, "ships": [2, 3, 4, 5, 6, 7], "fate": "restore"},
+                                            {"at": "Arizona", "ships": [0], "fate": "grey"},
+                                            {"at": "Oklahoma", "ships": [1], "fate": "grey"},
+                                            {"at": "Utah", "ships": [8], "fate": "appear", "sec": 0.8},
+                                            {"at": "Utah", "ships": [8], "fate": "grey"}]),
+                {"type": "note", "at": "former", "text": "Utah: a former battleship, by 1941 a target ship",
+                 "pos": [0.5, 0.80], "arrow": False}]),
+    # 39 · Wallin and the salvage crews: work boats gather at the wrecks; a hull's compartments are sealed one by one
+    scene(38, **SLATE,
+          icons=[{"type": "landing_craft", "name": f"work boat {k + 1}", "faction": "neutral", "scale": 0.9,
+                  "coordinates": YARD_BOATS[k], "path": [YARD_BOATS[k], [WRECKS[k][0] - 0.0012, WRECKS[k][1] - 0.0010]],
+                  "path_cue": "crews", "path_end_cue": "remove"} for k in range(4)],
+          cues=[TANK_RING,
+                {"type": "tag", "at": "Wallin", "name": "Capt. Homer N. Wallin · salvage", "coordinates": NAVY_YARD,
+                 "color": "gold", "side": "left", "until": "seal"},
+                {"type": "hull", "at": "seal", "pos": [0.5, 0.56], "length": 980, "n": 7, "each": 0.32,
+                 "order": [3, 2, 4, 1, 5, 0, 6]}]),
+    # 40 · the ledger with six blue ships; the screen dims on the dead; the dry docks glow on "rebuild"
+    scene(39, **SLATE,
+          cues=[TANK_RING, ledger(-30, RESTORED9),
+                {"type": "dim", "at": "could", "until": "But", "level": 0.72},
+                {"type": "ring", "at": "rebuild", "coordinates": NAVY_YARD, "r": 70, "color": "gold"},
+                {"type": "tag", "at": "rebuild", "name": "Dry docks", "coordinates": NAVY_YARD, "color": "gold",
+                 "side": "left"}]),
+]
+
+# ------------------------------------------------------------------ segment 8: Why the gamble failed
+# the whole Pacific, flat: the offensive's targets ring at once; January 1942; the United States; the end
+PACIFIC_WIDE = [100.0, -10.0, 300.0, 62.0]               # Southeast Asia to the US East Coast
+US_V = [228.0, 18.0, 298.0, 54.0]
+MIDWEST = [272.0, 40.0]                                  # caption point for American industry
+STRUCK = [("Kota Bharu (Malaya)", [102.2386, 6.1254], "right"), ("Hong Kong", [114.1694, 22.3193], "up"),
+          ("Philippines", [120.9842, 14.5995], "right"), ("Guam", [144.7937, 13.4443], "down"),
+          ("Wake", [166.6406, 19.2833], "up")]
+REACH = [fill(-30, c, "red", alpha=0.5) for c in ("Japan", "North Korea", "South Korea", "Taiwan")]
+END = dict(tilt=0.0, grade={"cool": 0.6, "dark": 0.18})
+
+segment8 = [
+    # 41 · back to 7-8 December: the offensive's targets ring at the same moment, each with a distant blast
+    scene(40, **END, camera_bbox=[90.0, -12.0, 250.0, 54.0], hero_until="immediately",
+          cues=[{"type": "tag", "at": "Pearl", "name": "Pearl Harbor", "coordinates": PEARL, "color": "red",
+                 "side": "down"}]
+          + [c for k, (name, xy, side) in enumerate(STRUCK) for c in (
+              {"type": "ring", "at": 7.0 + 0.45 * k, "coordinates": xy, "r": 34, "color": "red",
+               "sfx": "explosion_distant", "sfx_gain": 0.45},
+              {"type": "tag", "at": 7.1 + 0.45 * k, "name": name, "coordinates": xy, "color": "red", "side": side,
+               "sfx": None})]),
+    # 42 · January 1942: the Dutch East Indies (modern Indonesia) draw on and fill red; Tarakan
+    scene(41, **END,
+          highlight=[{"country": "Indonesia", "color": "#D9433E", "fill_alpha": 0.32}],
+          cues=[{"type": "tag", "at": "first", "name": "Tarakan (approx.) · 11 Jan 1942", "coordinates": TARAKAN,
+                 "color": "red", "side": "up"},
+                dict(MODERN, at="Dutch")]),
+    # 43 · across to the United States: divided (grey), then on "Afterward" one blue
+    scene(42, **END, camera_cues=[{"at": "transformed", "bbox": US_V, "sec": 2.6}],
+          cues=[fill("divided", "United States of America", "#8E959E", alpha=0.45),
+                {"type": "note", "at": "divided", "text": "divided over entering the war", "pos": [0.5, 0.78],
+                 "arrow": False, "until": "Afterward"},
+                fill("Afterward", "United States of America", "blue", alpha=0.5)]),
+    # 44 · Washington; 8 December lands; Germany and Italy three days later (a note: the map stays on the US)
+    scene(43, **END, camera_bbox=US_V,
+          cues=[fill(-30, "United States of America", "blue", alpha=0.5),
+                {"type": "tag", "at": "Roosevelt", "name": "Washington", "coordinates": WASHINGTON, "color": "blue",
+                 "side": "left"},
+                {"type": "number", "at": "approved", "text": "8 December 1941", "sub": "war declared on Japan",
+                 "pos": [0.5, 0.36], "until": "Germany"},
+                {"type": "number", "at": "Germany", "text": "11 December 1941",
+                 "sub": "Germany and Italy declare war on the US", "pos": [0.5, 0.36]}]),
+    # 45 · the whole Pacific: Japan's empire in red; on "American power" the United States glows blue
+    scene(44, **END, camera_bbox=PACIFIC_WIDE,
+          cues=REACH + [fill("American", "United States of America", "blue", alpha=0.55),
+                        {"type": "tag", "at": "opening", "name": "Japan", "coordinates": TOKYO, "color": "red",
+                         "side": "left"},
+                        dict(MODERN, at=0.0)]),
+    # 46 · the ending begins: from the harbor out to the whole Pacific; what America kept, tagged on its words
+    scene(45, **END, fires_out=True, camera_cues=[{"at": "retained", "bbox": PACIFIC_WIDE, "sec": 3.2}],
+          icons=us_carriers(drift=0, scale=0.7, appear="carriers"),
+          cues=[TANK_RING] + REACH + [fill(-30, "United States of America", "blue", alpha=0.5),
+                {"type": "tag", "at": "industrial", "name": "Industrial capacity", "coordinates": MIDWEST,
+                 "color": "blue", "side": "up"},
+                {"type": "tag", "at": "naval", "name": "Naval infrastructure", "coordinates": PEARL,
+                 "color": "gold", "side": "down"},
+                {"type": "tag", "at": "carriers", "name": "Carriers", "coordinates": LEXINGTON, "color": "blue",
+                 "side": "up"},
+                ledger("battleships", RESTORED, y=0.22)]),
+    # 47 · a ring closes round Japan on "time"; the map dims; the last line stands alone
+    scene(46, **END, camera_bbox=PACIFIC_WIDE,
+          cues=REACH + [fill(-30, "United States of America", "blue", alpha=0.5),
+                        {"type": "ring", "at": "time", "coordinates": [138.0, 36.5], "r": 120, "color": "gold"},
+                        {"type": "dim", "at": "That", "level": 0.8},
+                        {"type": "title", "at": "That", "text": "That calculation failed.", "size": 84,
+                         "pos": [0.5, 0.5]}]),
+]
+
 beats = [hook_beat]
 for i in range(len(v1["beats"])):
     if SEG_OF[i] == 4:
@@ -648,6 +903,12 @@ for i in range(len(v1["beats"])):
         beats.append(segment3[i - 11])
     elif SEG_OF[i] == 5:
         beats.append(segment5[i - 26])
+    elif SEG_OF[i] == 6:
+        beats.append(segment6[i - 30])
+    elif SEG_OF[i] == 7:
+        beats.append(segment7[i - 35])
+    elif SEG_OF[i] == 8:
+        beats.append(segment8[i - 40])
     else:
         beats.append(placeholder(i, SEG_OF[i]))
 

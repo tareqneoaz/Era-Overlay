@@ -133,10 +133,15 @@
     "strings lift from D minor to F major",
     "quiet hope",
     "warm violas and cellos",
-    "gentle forward motion"
+    "gentle forward motion",
+    "playing continuously from the first second to the last, never thinning out"
    ],
    "avoid": [
-    "triumphant brass"
+    "triumphant brass",
+    "silence",
+    "rests or gaps between phrases",
+    "a quiet or sparse opening",
+    "pauses or breaks"
    ]
   },
   {
@@ -149,10 +154,15 @@
     "a steady, building string ostinato",
     "determined work rhythm",
     "low brass enters late",
-    "F major turning back to D minor"
+    "F major turning back to D minor",
+    "playing continuously from the first second to the last, never thinning out"
    ],
    "avoid": [
-    "fanfare"
+    "fanfare",
+    "silence",
+    "rests or gaps between phrases",
+    "a quiet or sparse opening",
+    "pauses or breaks"
    ]
   },
   {
@@ -162,14 +172,17 @@
     47
    ],
    "styles": [
-    "broad orchestral resolution",
+    "broad orchestral resolution, playing continuously with no breaks",
     "full strings and low brass",
     "weighty and final",
-    "resolves and thins in the last twenty seconds to one low sustained note"
+    "in the last twenty seconds the orchestra thins gradually to one low sustained string note, still sounding at the very end"
    ],
    "avoid": [
     "triumphant ending",
-    "cymbal crash at the end"
+    "cymbal crash at the end",
+    "rests or gaps between phrases",
+    "a quiet or sparse opening",
+    "pauses or breaks"
    ]
   },
   {
@@ -1139,6 +1152,429 @@
    ],
    "source": "ElevenLabs Music (music_v1), paid plan",
    "verdict": "passed Claude's check (quietest second -35.5 dB at 46 s, a soft cello passage; no silence); used for the segment 5 preview"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_5",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_5.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_5_part1.mp3",
+     "song_id": "r83tGZUCpeFQyEnGgpMA",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "5 The losses (end)",
+        "positive_local_styles": [
+         "a solo cello playing one long, unbroken, mournful line from the first second to the last",
+         "a sustained low string pad that never stops, under the cello from the first second to the last",
+         "grave and respectful",
+         "slow",
+         "continuous to the very end, never thinning out"
+        ],
+        "negative_local_styles": [
+         "percussion",
+         "brass",
+         "a quiet or sparse opening",
+         "silence",
+         "rests or gaps between phrases",
+         "fading out",
+         "pauses or breaks"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "6 What survived",
+        "positive_local_styles": [
+         "strings lift from D minor to F major",
+         "quiet hope",
+         "warm violas and cellos",
+         "gentle forward motion",
+         "playing continuously from the first second to the last, never thinning out"
+        ],
+        "negative_local_styles": [
+         "triumphant brass",
+         "silence",
+         "rests or gaps between phrases",
+         "a quiet or sparse opening",
+         "pauses or breaks"
+        ],
+        "duration_ms": 85890,
+        "lines": []
+       },
+       {
+        "section_name": "7 The fleet recovered (start)",
+        "positive_local_styles": [
+         "a steady, building string ostinato",
+         "determined work rhythm",
+         "low brass enters late",
+         "F major turning back to D minor",
+         "playing continuously from the first second to the last, never thinning out"
+        ],
+        "negative_local_styles": [
+         "fanfare",
+         "silence",
+         "rests or gaps between phrases",
+         "a quiet or sparse opening",
+         "pauses or breaks"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "passed Claude's check (quietest second -31 dB at 3 s; no silence inside the segment); segment 6 score"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_6",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_6.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_6_part1.mp3",
+     "song_id": "FhJ15dDgnRGpT17e4ySl",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "6 What survived (end)",
+        "positive_local_styles": [
+         "strings lift from D minor to F major",
+         "quiet hope",
+         "warm violas and cellos",
+         "gentle forward motion",
+         "playing continuously from the first second to the last, never thinning out"
+        ],
+        "negative_local_styles": [
+         "triumphant brass",
+         "silence",
+         "rests or gaps between phrases",
+         "a quiet or sparse opening",
+         "pauses or breaks"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "7 The fleet recovered",
+        "positive_local_styles": [
+         "a steady, building string ostinato",
+         "determined work rhythm",
+         "low brass enters late",
+         "F major turning back to D minor",
+         "playing continuously from the first second to the last, never thinning out"
+        ],
+        "negative_local_styles": [
+         "fanfare",
+         "silence",
+         "rests or gaps between phrases",
+         "a quiet or sparse opening",
+         "pauses or breaks"
+        ],
+        "duration_ms": 75150,
+        "lines": []
+       },
+       {
+        "section_name": "8 Why the gamble failed (start)",
+        "positive_local_styles": [
+         "broad orchestral resolution",
+         "full strings and low brass",
+         "weighty and final",
+         "resolves and thins in the last twenty seconds to one low sustained note"
+        ],
+        "negative_local_styles": [
+         "triumphant ending",
+         "cymbal crash at the end",
+         "rests or gaps between phrases",
+         "a quiet or sparse opening",
+         "pauses or breaks"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "passed Claude's check (quietest second -31 dB at 57 s; no silence inside the segment); segment 7 score"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_7",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/rejected/sample_7_take1.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_7_part1.mp3",
+     "song_id": "n8gFzRDKoBOZBP9oMpOK",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "7 The fleet recovered (end)",
+        "positive_local_styles": [
+         "a steady, building string ostinato",
+         "determined work rhythm",
+         "low brass enters late",
+         "F major turning back to D minor",
+         "playing continuously from the first second to the last, never thinning out"
+        ],
+        "negative_local_styles": [
+         "fanfare",
+         "silence",
+         "rests or gaps between phrases",
+         "a quiet or sparse opening",
+         "pauses or breaks"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "8 Why the gamble failed",
+        "positive_local_styles": [
+         "broad orchestral resolution",
+         "full strings and low brass",
+         "weighty and final",
+         "resolves and thins in the last twenty seconds to one low sustained note"
+        ],
+        "negative_local_styles": [
+         "triumphant ending",
+         "cymbal crash at the end",
+         "rests or gaps between phrases",
+         "a quiet or sparse opening",
+         "pauses or breaks"
+        ],
+        "duration_ms": 85770,
+        "lines": []
+       },
+       {
+        "section_name": "End card (start)",
+        "positive_local_styles": [
+         "one low string note fading slowly to silence"
+        ],
+        "negative_local_styles": [
+         "melody",
+         "percussion"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "rejected by Claude's check: a one-second dropout at 43 s (-50 dB), and no thinning to the low note at the end"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_7",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_7.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_7_part1.mp3",
+     "song_id": "dTcbT1gBex4JcpR8Rw4H",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "7 The fleet recovered (end)",
+        "positive_local_styles": [
+         "a steady, building string ostinato",
+         "determined work rhythm",
+         "low brass enters late",
+         "F major turning back to D minor",
+         "playing continuously from the first second to the last, never thinning out"
+        ],
+        "negative_local_styles": [
+         "fanfare",
+         "silence",
+         "rests or gaps between phrases",
+         "a quiet or sparse opening",
+         "pauses or breaks"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "8 Why the gamble failed",
+        "positive_local_styles": [
+         "broad orchestral resolution, playing continuously with no breaks",
+         "full strings and low brass",
+         "weighty and final",
+         "in the last twenty seconds the orchestra thins gradually to one low sustained string note, still sounding at the very end"
+        ],
+        "negative_local_styles": [
+         "triumphant ending",
+         "cymbal crash at the end",
+         "rests or gaps between phrases",
+         "a quiet or sparse opening",
+         "pauses or breaks"
+        ],
+        "duration_ms": 85770,
+        "lines": []
+       },
+       {
+        "section_name": "End card (start)",
+        "positive_local_styles": [
+         "one low string note fading slowly to silence"
+        ],
+        "negative_local_styles": [
+         "melody",
+         "percussion"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "passed Claude's check (take 2: quietest second -30 dB at 64 s; no silence inside the segment); segment 8 score, the last 8 s eased down 9 dB in segment8_score.mp3 so the score thins under the last line"
+  },
+  {
+   "when": "2026-12-12",
+   "what": "sample_8",
+   "file": "projects/pearl_harbor_1941_v2/audio/music/sample_8.mp3",
+   "requests": [
+    {
+     "file": "projects/pearl_harbor_1941_v2/audio/music/sample_8_part1.mp3",
+     "song_id": "uceXrDWQTe76D7IqPV7D",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "live orchestral strings and low brass",
+       "instrumental",
+       "grave, restrained and respectful",
+       "D minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "choir",
+       "piano",
+       "synth pads",
+       "electronic beats",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare"
+      ],
+      "sections": [
+       {
+        "section_name": "8 Why the gamble failed (end)",
+        "positive_local_styles": [
+         "broad orchestral resolution, playing continuously with no breaks",
+         "full strings and low brass",
+         "weighty and final",
+         "in the last twenty seconds the orchestra thins gradually to one low sustained string note, still sounding at the very end"
+        ],
+        "negative_local_styles": [
+         "triumphant ending",
+         "cymbal crash at the end",
+         "rests or gaps between phrases",
+         "a quiet or sparse opening",
+         "pauses or breaks"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "End card",
+        "positive_local_styles": [
+         "one low string note fading slowly to silence"
+        ],
+        "negative_local_styles": [
+         "melody",
+         "percussion"
+        ],
+        "duration_ms": 16000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan",
+   "verdict": "end card: one low note that fades to silence over 13 s (the treatment's quiet end)"
   }
  ],
  "approved": {

@@ -1117,7 +1117,12 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
     # Living motion (engine/motion_fx.py): fires and smoke, artillery, flak, aircraft formations and attacks
     if beat.get("fires") or beat.get("guns") or beat.get("flak") or beat.get("flights"):
         from engine import motion_fx as _mfx
-        _mfx.draw_fires(ax, beat.get("fires", []), palette)
+        # a fire is drawn at a fixed pixel size, so on views much wider than its harbor it would read as a huge
+        # blast: fires fade out between 1.5 and 3 degrees of view width (Pearl Harbor, the Pacific-wide scenes)
+        far = min(1.0, max(0.0, (3.0 - (view[2] - view[0])) / 1.5))
+        if far > 0.01:
+            _mfx.draw_fires(ax, [dict(f, alpha=float(f.get("alpha", 1.0)) * far) for f in beat.get("fires", [])]
+                            if far < 1.0 else beat.get("fires", []), palette)
         _mfx.draw_guns(ax, beat.get("guns", []), faction_colors, palette)
         _mfx.draw_flak(ax, beat.get("flak", []), palette)
         _mfx.draw_flights(ax, beat.get("flights", []), faction_colors, palette)

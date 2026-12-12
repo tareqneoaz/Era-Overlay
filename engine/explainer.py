@@ -40,15 +40,19 @@ Story format
       gauge     {coordinates | pos, label, level: [from, to], dur, color}   a tank gauge that drains (oil reserves)
       window    {from: bbox, to: bbox, dur, color}              two brackets close in round an area (a narrowing window)
       planes    {n, per, color, pos: [fx, fy], cols, label}     aircraft pictograms in a grid (1 symbol = `per`)
-      ledger    {names: [...], fates: [{at, ships: [i..], fate: sink|beach|damaged}], y, width}
+      ledger    {names: [...], fates: [{at, ships: [i..], fate: sink|beach|damaged|
+                restore|grey|appear}], y, width, hidden: [i..], scales: [..]}
                                                                 battleships in profile in a row along the bottom; on
                                                                 each fate's word they go under, beach or turn amber
+      hull      {pos, length (px), n, order, each (s), from_label, to_label}   a hull cut into compartments that
+                                                                turn from flooded to sealed one by one
       compare   {heads: [{text, color}, {text, color}], rows: [[label, a, b], ...], pos: [fx, fy]}
                                                                 two ledgers side by side in a dark panel
       radar     {coordinates, reach: [lon, lat], sweep_sec, color}   a radar scope: range rings and a turning sweep
                                                                 with a fading trail, reaching just past `reach`
       blip      {coordinates, n, spread (px), grey: word}       a cluster of radar returns that pulse; on `grey`
                                                                 they turn grey (a warning set aside)
+    any cue: sfx (a library effect id in place of its default sound), sfx_gain
     measure options: label (optional), color, style: "morse" (a dot-dash signal line), cut: true (a red X at the
     far end: the line stops short), instant cues: give a negative `at` (seconds) to show a cue already drawn
   beat.camera_cues: [{at, bbox, sec}]  the camera eases to a new view on a spoken word, within the beat
@@ -645,6 +649,8 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             _ledger(hud, c, t, a, FW, FH, S)
         elif typ == "compare":
             _compare(hud, c, t, a, FW, FH, S)
+        elif typ == "hull":
+            _hull(hud, c, t, a, FW, FH, S)
         elif typ == "fill" and c.get("label"):
             k = _back((t - 0.3) / 0.4)
             if k > 0.01:
@@ -707,36 +713,91 @@ def _ledger(hud, c, t, a, FW, FH, S):
         k = _back((t - 0.07 * i) / 0.35)
         if k <= 0.01:
             continue
-        fate, u = None, 0.0
+        # fates apply in order, each easing from the state the ship was left in (restore lifts a sunk ship back)
+        L_i = L * (c.get("scales") or [1.0] * n)[i]
+        ang, dy, col, vis, beach, rings = 0.0, 0.0, np.array(to_rgba(INK)), 0.0 if i in c.get("hidden", []) else 1.0, 0.0, 0.0
         for f in c.get("fates", []):
-            if i in f["ships"] and since >= f["_at"]:
-                fate, u = f["fate"], _smooth((since - f["_at"]) / float(f.get("sec", 1.6)))
+            if i not in f["ships"] or since < f["_at"]:
+                continue
+            u = _smooth((since - f["_at"]) / float(f.get("sec", 1.6)))
+            tgt = {"sink": (7.0, -0.16, "#6F7A86", 0.35), "beach": (-6.0, 0.03, None, 0), "damaged": (None, None, "#E8A33A", 1),
+                   "restore": (0.0, 0.0, "#4D8DFF", 1), "grey": (4.0, -0.08, "#6F7A86", 0.8),
+                   "appear": (None, None, None, 0)}[f["fate"]]
+            if tgt[0] is not None:
+                ang += (math.radians(tgt[0]) - ang) * u
+                dy += (tgt[1] * L_i - dy) * u
+            if tgt[2] is not None:
+                col = col + (np.array(to_rgba(tgt[2])) - col) * u * tgt[3]
+            if f["fate"] == "appear":
+                vis += (1.0 - vis) * u
+            beach = beach + ((1.0 if f["fate"] == "beach" else 0.0) - beach) * u
+            rings = u if f["fate"] == "sink" else rings * (1 - u)
+        if vis <= 0.01:
+            continue
         cx = x0 + step * i
-        ang, dy, col = 0.0, 0.0, np.array(to_rgba(INK))
-        if fate == "sink":
-            ang, dy = math.radians(7.0) * u, -0.34 * L * u
-            col = col * (1 - 0.35 * u) + np.array(to_rgba("#6F7A86")) * 0.35 * u
-        elif fate == "beach":
-            ang, dy = math.radians(-6.0) * u, 0.03 * L * u
-        elif fate == "damaged":
-            col = col * (1 - u) + np.array(to_rgba("#E8A33A")) * u
+        av, L0, L = a * vis, L, L_i
         rot = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
         for j, part in enumerate(_BB):
             pts = (part * L * k) @ rot.T + (cx, wy + dy)
-            poly = Polygon(pts, closed=True, facecolor=to_rgba(col[:3], a), edgecolor=to_rgba("#0A0F18", 0.9 * a),
+            poly = Polygon(pts, closed=True, facecolor=to_rgba(col[:3], av), edgecolor=to_rgba("#0A0F18", 0.9 * av),
                            linewidth=1.4, zorder=10.5 + 0.01 * j)
             hud.add_patch(poly)
             poly.set_clip_path(clip)
-        if fate == "beach" and u > 0.05:                     # the shore she was put on
-            hud.plot([cx - 0.62 * L, cx + 0.62 * L], [wy - 0.06 * L, wy + 0.07 * L * u],
-                     color=to_rgba("#D9C9A8", a * u), linewidth=4.0, solid_capstyle="round", zorder=10.45)
-        if fate == "sink" and u > 0.05:                      # rings on the water where she went down
+        if beach > 0.05:                                     # the shore she was put on
+            hud.plot([cx - 0.62 * L, cx + 0.62 * L], [wy - 0.06 * L, wy + 0.07 * L * beach],
+                     color=to_rgba("#D9C9A8", a * beach), linewidth=4.0, solid_capstyle="round", zorder=10.45)
+        if rings > 0.05:                                     # rings on the water where she went down
+            u = rings
             hud.add_patch(FancyBboxPatch((cx - 0.4 * L * u, wy - 3 * S), 0.8 * L * u, 6 * S,
                                          boxstyle=f"round,pad=0,rounding_size={3 * S}",
                                          facecolor=to_rgba("#CFE6F5", 0.35 * a * (1 - 0.6 * u)), edgecolor="none",
                                          zorder=10.6))
-        hud.text(cx, wy - 18 * S, name, fontsize=_pt(22 * S), color=to_rgba(INK, a * _ramp(t, 0.4, 0.8)),
+        hud.text(cx, wy - 18 * S, name, fontsize=_pt(22 * S), color=to_rgba(INK, av * _ramp(t, 0.4, 0.8)),
                  ha="center", va="top", family=_SANS[0], zorder=11, path_effects=SHADOW)
+        L = L0
+
+
+def _hull(hud, c, t, a, FW, FH, S):
+    """A battleship hull in profile, cut into compartments that turn from flooded (dark water) to sealed and
+    pumped dry (light), one after another (the salvage, Pearl Harbor segment 7)."""
+    from matplotlib.patches import Polygon, Rectangle
+    fx, fy = c.get("pos", [0.5, 0.5])
+    L = float(c.get("length", 900)) * S
+    n = int(c.get("n", 7))
+    k = _ramp(t, 0.0, 0.5)
+    cx, wy = fx * FW, fy * FH
+    hull = _BB[0] * np.array([L, L * 2.6]) + (cx, wy)            # the hull drawn deeper, so its inside reads
+    hx0, hx1, hy0, hy1 = hull[:, 0].min(), hull[:, 0].max(), hull[:, 1].min(), hull[:, 1].max()
+    hud.add_patch(FancyBboxPatch((hx0 - 50 * S, hy0 - 40 * S), hx1 - hx0 + 100 * S, hy1 - hy0 + 120 * S,
+                                 boxstyle=f"round,pad=0,rounding_size={18 * S}", facecolor=to_rgba("#070B10", 0.72 * a * k),
+                                 edgecolor="none", zorder=10.5))
+    shape = Polygon(hull, closed=True, facecolor="none", edgecolor=to_rgba(INK, 0.95 * a * k), linewidth=3.0,
+                    zorder=10.8)
+    hud.add_patch(shape)
+    x0, x1 = hull[:, 0].min(), hull[:, 0].max()
+    y0, y1 = hull[:, 1].min(), hull[:, 1].max()
+    w = (x1 - x0) / n
+    order = c.get("order") or list(range(n))
+    sec = float(c.get("each", 0.45))
+    for j in range(n):
+        u = _smooth((t - 0.6 - order.index(j) * sec) / 0.6)
+        col = np.array(to_rgba("#16324C")) * (1 - u) + np.array(to_rgba("#DCE7EF")) * u
+        r = Rectangle((x0 + j * w + 1.5 * S, y0), w - 3 * S, y1 - y0, facecolor=to_rgba(col[:3], 0.92 * a * k),
+                      edgecolor="none", zorder=10.6)
+        hud.add_patch(r)
+        r.set_clip_path(shape)
+        if j:
+            hud.plot([x0 + j * w] * 2, [y0, y1], color=to_rgba(INK, 0.7 * a * k), linewidth=1.6, zorder=10.7,
+                     clip_path=shape)
+    sw = 26 * S                                                  # a legend: the two states as swatches
+    lx = cx - 300 * S
+    for txt, col in ((c.get("from_label", "flooded"), "#16324C"), (c.get("to_label", "sealed and pumped out"), "#DCE7EF")):
+        hud.add_patch(FancyBboxPatch((lx, y1 + 30 * S), sw, sw, boxstyle=f"round,pad=0,rounding_size={5 * S}",
+                                     facecolor=to_rgba(col, a * k), edgecolor=to_rgba(INK, 0.8 * a * k), linewidth=1.4,
+                                     zorder=11))
+        hud.text(lx + sw + 12 * S, y1 + 30 * S + sw / 2, txt, fontsize=_pt(28 * S), color=to_rgba(INK, a * k),
+                 ha="left", va="center", fontweight="bold", family=_SANS[0], zorder=11, path_effects=SHADOW)
+        lx += 330 * S
 
 
 def _compare(hud, c, t, a, FW, FH, S):
@@ -940,14 +1001,16 @@ def sound_events(beat):
         cue = {"tag": "ui_pop", "ring": "ui_pop", "measure": "ui_pop", "note": "ui_pop", "ratio": "ui_pop",
                "number": "ui_hit", "flash": "ui_hit", "fill": "whoosh_1", "morph": "whoosh_2", "gauge": "ui_pop",
                "window": "whoosh_2", "blip": "ui_pop", "planes": "ui_pop", "ledger": "ui_pop",
-               "compare": "whoosh_1"}.get(c["type"])
+               "compare": "whoosh_1", "hull": "ui_pop"}.get(c["type"])
+        cue = c.get("sfx", cue)                           # a cue may name its own library effect
         if c["type"] == "measure" and c.get("style") == "morse":
             cue = "morse_radio"
         if cue:
-            ev.append((cue, at, 0.55 if cue == "ui_pop" else 0.7, pan))
+            ev.append((cue, at, float(c.get("sfx_gain", 0.55 if cue == "ui_pop" else 0.7)), pan))
         for f in c.get("fates", []):                     # the ledger: a soft sound as each ship's fate lands
             if f.get("_at") is not None:
-                ev.append(({"sink": "whoosh_2", "beach": "whoosh_1"}.get(f["fate"], "ui_pop"), f["_at"], 0.4, 0.0))
+                ev.append(({"sink": "whoosh_2", "beach": "whoosh_1", "restore": "whoosh_1"}.get(f["fate"], "ui_pop"),
+                           f["_at"], 0.4, 0.0))
     return ev
 
 

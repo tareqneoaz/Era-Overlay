@@ -350,7 +350,8 @@ def _nasa_tile(bbox, px):
 
 def fetch_satellite_nasa(story, gis_dir):
     """Several imagery tiles: one over the whole film, plus finer ones where the camera goes close
-    (story meta "satellite_tiles": [{"bbox": [...], "px": 5000}, ...])."""
+    (story meta "satellite_tiles": [{"bbox": [...], "px": 5000, "always"?}, ...]; `always`: a tile that extends the
+    base beyond its edge, drawn on every view, not only close ones)."""
     tiles = [{"bbox": project_extent(story), "px": 6000}] + list(story["meta"].get("satellite_tiles", []))
     for k, t in enumerate(tiles):
         out_jpg, out_json = os.path.join(gis_dir, f"satellite_{k}.jpg"), os.path.join(gis_dir, f"satellite_{k}.json")
@@ -360,7 +361,7 @@ def fetch_satellite_nasa(story, gis_dir):
         img = _nasa_tile(t["bbox"], t["px"])
         img.save(out_jpg, quality=92)
         with open(out_json, "w", encoding="utf-8") as f:
-            json.dump({"extent": t["bbox"], "order": k,
+            json.dump({"extent": t["bbox"], "order": k, "always": bool(t.get("always")),
                        "source": "NASA Blue Marble Next Generation; NASA/USGS Landsat WELD (public domain), via NASA GIBS"}, f)
     print("[GIS] NASA imagery ready")
 

@@ -456,6 +456,8 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
                   if f.get("persist")]
     if prev is not cur:
         s["fires"] += [dict(f, t=burning, alpha=0.9 if f.get("persist") else leave) for f in prev.get("fires", [])]
+    if cur.get("fires_out"):                       # the fires are out (a flash-forward, days later): none inherited
+        s["fires"] = []
     s["fires"] += [dict(f, t=el_t(f), alpha=1.0) for f in cur.get("fires", [])]
     s["_frame_seed"] = 0.0 if since >= 1e8 else since
     s["_move"], s["_since"] = move, since          # photo cards push in with the move; chapter cards run on seconds

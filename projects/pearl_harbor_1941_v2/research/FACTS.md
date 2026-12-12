@@ -42,6 +42,7 @@ Wikipedia articles were read as plain-text extracts through the MediaWiki API on
 | `[W8]` | "Pearl Harbor Navy Yard" |
 | `[W9]` | "Dutch East Indies campaign" |
 | `[W10]` | "Isoroku Yamamoto" |
+| `[W11]` | "Empire of Japan" |
 | `[NPS]` | US National Park Service, Pearl Harbor National Memorial pages (via search result text, 11 Dec 2026: 49 civilian dead; George Elliott) |
 | `[NHHC]` | Naval History and Heritage Command photo records, as quoted on the Commons file pages `[CM]` |
 | `[CM]` | Wikimedia Commons file pages (licence templates, captions, dates), read through the API on 11 Dec 2026 |
@@ -156,6 +157,8 @@ image shows the feature (runways, dry docks, tank farms, Ford Island).
 
 - Country highlights use Natural Earth admin-0 (modern borders): Japan, China, French Indochina as Vietnam + Laos + Cambodia,
   the Dutch East Indies as Indonesia (modern borders). The minimap and region label say "modern borders".
+- Japan's empire in December 1941 (segment 8): Japan, Korea (annexed 1910) and Taiwan (ceded 1895), shaded in modern
+  borders; occupied parts of China and French Indochina are not shaded (their December 1941 extent is not traced here) `[W11]`.
 - No routes are drawn for the attack (owner's rule). The 8 Dec offensive is shown by stamps/markers at the places struck, not arrows.
 
 ## 8. Images and licences

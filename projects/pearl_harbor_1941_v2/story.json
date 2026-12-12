@@ -33,6 +33,26 @@
           21.8
         ],
         "px": 3000
+      },
+      {
+        "bbox": [
+          255.0,
+          -45.0,
+          320.0,
+          62.0
+        ],
+        "px": 2400,
+        "always": true
+      },
+      {
+        "bbox": [
+          100.0,
+          55.0,
+          320.0,
+          85.0
+        ],
+        "px": 3600,
+        "always": true
       }
     ],
     "sentinel": {
@@ -113,8 +133,8 @@
     "minimap_bbox": [
       90.0,
       -15.0,
-      250.0,
-      55.0
+      300.0,
+      60.0
     ],
     "clock": "hours",
     "clock_suffix": "Hawaii time",
@@ -132,7 +152,7 @@
       "Sakamaki": "Sah-kah-mah-kee",
       "Yamamoto": "Yah-mah-moh-toh"
     },
-    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. The strike force's crossing from Hitokappu Bay is shown by moving carrier symbols (illustrative: the sources give its general course, not a track), and the oil gauge shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are illustrative. In the warnings scenes the signal line, the radar sweep and its returns, the parked aircraft at Wheeler Field and the B-17s' path are illustrative (the sources give the radar contact's distance and the parking for fear of sabotage, not the picture). The midget submarines' positions off the harbor mouth are approximate; each aircraft symbol in the losses stands for 10 aircraft. Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time.",
+    "loss_note": "Japanese dead: 64 (55 airmen and nine midget-submarine crew), as in the script; some counts give about 129-130. Civilian dead: at least 49 (US National Park Service) and possibly 68; the total of 2,403 counts 68 civilians. Oil reserves: estimates run from about 18 months to less than two years. The attack scenes are animated: the aircraft formations, the number of aircraft drawn, their paths, the moment each bomb or torpedo lands, the anti-aircraft fire, USS Nevada's route down the channel and the shells falling into Honolulu follow the narration and the sources' account of what happened, not a minute-by-minute record; symbols show the kind of aircraft or ship, not number or size. Berths, airfields, Hospital Point, the Navy Yard and Honolulu are placed approximately. The warm morning colour and the darkening under smoke are a grade, not a record of the light. The strike force's crossing from Hitokappu Bay is shown by moving carrier symbols (illustrative: the sources give its general course, not a track), and the oil gauge shows the narration's point, not a measured level. The rescue boats and the oil slick in the opening are illustrative. In the warnings scenes the signal line, the radar sweep and its returns, the parked aircraft at Wheeler Field and the B-17s' path are illustrative (the sources give the radar contact's distance and the parking for fear of sabotage, not the picture). The midget submarines' positions off the harbor mouth are approximate; each aircraft symbol in the losses stands for 10 aircraft. The three US carriers' positions are approximate and the flights leaving them illustrative; the Japanese carriers' withdrawal course is illustrative. The salvage scenes (work boats, the hull's compartments) illustrate the narration, not a record of one ship. Japan's empire is shown in December 1941 as Japan, Korea and Taiwan in modern borders (occupied China and Indochina are not shaded). Satellite imagery shows the modern landscape (NASA GIBS, public domain; contains modified Copernicus Sentinel data 2023). The clock shows Hawaii time.",
     "sentinel_prefer": true,
     "open_in_motion": {
       "zoom": 1.08
@@ -145,6 +165,104 @@
       "path": "projects/pearl_harbor_1941_v2/audio/music/score.mp3",
       "owner_words": "approved (Gate 3a sample, 11 Dec 2026)",
       "cue_sheet": "projects/pearl_harbor_1941_v2/research/music.json"
+    },
+    "youtube": {
+      "titles": [
+        "Pearl Harbor 1941: Why Japan Struck \u2014 and Why the Gamble Failed"
+      ],
+      "test": "thumbnails",
+      "description_top": "Pearl Harbor, 7 December 1941, on a real satellite map of the Pacific: why Japan struck (the war in China, the oil embargo, Yamamoto's plan), the warnings that were missed (the Opana radar), what the attack destroyed on Battleship Row and Oahu's airfields, and what Japan missed: the carriers that were not in harbor, the fuel and shipyards left intact, and the salvage that returned six of the eight battleships to service.",
+      "chapter_intro": "The shock",
+      "chapters": [
+        [
+          3,
+          "Japan's strategic gamble"
+        ],
+        [
+          8,
+          "Yamamoto's plan"
+        ],
+        [
+          12,
+          "The warnings"
+        ],
+        [
+          15,
+          "The Opana radar"
+        ],
+        [
+          18,
+          "The attack"
+        ],
+        [
+          21,
+          "USS Arizona"
+        ],
+        [
+          27,
+          "The toll"
+        ],
+        [
+          31,
+          "What survived"
+        ],
+        [
+          36,
+          "The fleet recovered"
+        ],
+        [
+          41,
+          "The Pacific offensive"
+        ],
+        [
+          44,
+          "War declared"
+        ],
+        [
+          45,
+          "Why the gamble failed"
+        ]
+      ],
+      "chapter_outro": "End",
+      "description_body": "The film is told out of date order (background, the attack, a flash-forward to the 1942-44 salvage, back to December 1941), and the date on screen says so. Every number on screen is spoken in the narration and sourced; where sources differ (Japanese dead, civilian dead, oil reserves) the notes below give the range. Highlighted areas use modern borders.",
+      "sources": [
+        "Wikipedia: \"Attack on Pearl Harbor\", \"Events leading to the attack on Pearl Harbor\", \"Japanese invasion of French Indochina\", \"Opana Radar Site\", \"Radar warning of Pearl Harbor attack\", \"USS Arizona (BB-39)\", \"USS Oklahoma (BB-37)\", \"Battleship Row\", \"Pearl Harbor Navy Yard\", \"Dutch East Indies campaign\", \"Isoroku Yamamoto\", \"Empire of Japan\"",
+        "US National Park Service, Pearl Harbor National Memorial",
+        "Naval History and Heritage Command (NHHC)",
+        "Homer N. Wallin, Pearl Harbor: Why, How, Fleet Salvage and Final Appraisal (Naval History Division, 1968), as cited by Wikipedia",
+        "Chester W. Nimitz on the tank farms (4.5 million barrels), as quoted by Wikipedia",
+        "Maps: Natural Earth (public domain); NASA GIBS imagery: NASA Blue Marble and NASA/USGS Landsat WELD (public domain); contains modified Copernicus Sentinel data 2023"
+      ],
+      "hashtags": [
+        "#PearlHarbor",
+        "#History",
+        "#WW2"
+      ],
+      "tags": [
+        "pearl harbor",
+        "pearl harbor 1941",
+        "attack on pearl harbor",
+        "pearl harbor explained",
+        "why japan attacked pearl harbor",
+        "december 7 1941",
+        "uss arizona",
+        "battleship row",
+        "yamamoto",
+        "opana radar",
+        "pearl harbor salvage",
+        "pacific war",
+        "ww2 pacific",
+        "world war 2",
+        "history map",
+        "satellite map",
+        "oil embargo 1941",
+        "uss nevada",
+        "aircraft carriers",
+        "nagumo"
+      ],
+      "pinned_comment": "Every number on screen is spoken in the narration and sourced; where the sources differ (Japanese dead, civilian dead, oil reserves) the description gives the range. Japan hit the battleships. Was missing the carriers and the fuel its biggest mistake, or was the gamble lost from the start?",
+      "category": "Education",
+      "playlist": "Wars explained on the map"
     }
   },
   "settlements": [
@@ -5531,16 +5649,178 @@
     {
       "datetime": "1941-12-07T12:04",
       "camera_bbox": [
-        176.0,
-        12.0,
-        248.0,
-        40.0
+        174.0,
+        9.0,
+        252.0,
+        43.0
       ],
       "narration_text": "Several of America's most valuable naval assets were absent from Pearl Harbor. The aircraft carriers USS Enterprise, USS Lexington and USS Saratoga were not in the harbor during the attack. Enterprise and Lexington were involved in aircraft-ferrying missions in the Pacific, while Saratoga was on the American West Coast.",
       "mood": "calm",
       "hide_time": true,
       "beat_id": 31,
-      "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "warm": 0.55,
+        "dark": 0.12
+      },
+      "hero_until": "Several",
+      "icons": [
+        {
+          "type": "warship",
+          "name": "USS Enterprise",
+          "coordinates": [
+            199.0,
+            21.1833
+          ],
+          "heading": 0,
+          "faction": "primary",
+          "scale": 0.8,
+          "drift": 10
+        },
+        {
+          "type": "plane",
+          "name": "USS Enterprise aircraft -1",
+          "faction": "primary",
+          "scale": 0.32,
+          "heading": 0,
+          "keep_heading": true,
+          "drift": 10,
+          "appear_cue": "aircraft-ferrying",
+          "coordinates": [
+            198.45,
+            21.1833
+          ]
+        },
+        {
+          "type": "plane",
+          "name": "USS Enterprise aircraft 1",
+          "faction": "primary",
+          "scale": 0.32,
+          "heading": 0,
+          "keep_heading": true,
+          "drift": 10,
+          "appear_cue": "aircraft-ferrying",
+          "coordinates": [
+            199.55,
+            21.1833
+          ]
+        },
+        {
+          "type": "warship",
+          "name": "USS Lexington",
+          "coordinates": [
+            188.2,
+            23.0
+          ],
+          "heading": 160,
+          "faction": "primary",
+          "scale": 0.8,
+          "drift": 10
+        },
+        {
+          "type": "plane",
+          "name": "USS Lexington aircraft -1",
+          "faction": "primary",
+          "scale": 0.32,
+          "heading": 160,
+          "keep_heading": true,
+          "drift": 10,
+          "appear_cue": "aircraft-ferrying",
+          "coordinates": [
+            188.71683094143225,
+            22.811888921170883
+          ]
+        },
+        {
+          "type": "plane",
+          "name": "USS Lexington aircraft 1",
+          "faction": "primary",
+          "scale": 0.32,
+          "heading": 160,
+          "keep_heading": true,
+          "drift": 10,
+          "appear_cue": "aircraft-ferrying",
+          "coordinates": [
+            187.68316905856773,
+            23.188111078829117
+          ]
+        },
+        {
+          "type": "warship",
+          "name": "USS Saratoga",
+          "coordinates": [
+            242.835,
+            32.7157
+          ],
+          "heading": 180,
+          "faction": "primary",
+          "scale": 0.8,
+          "drift": 0
+        }
+      ],
+      "sfx_cues": [
+        "warship_underway"
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": 0.0,
+          "name": "Pearl Harbor",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "color": "blue",
+          "side": "down"
+        },
+        {
+          "type": "tag",
+          "at": "Enterprise",
+          "name": "Enterprise (approx.)",
+          "coordinates": [
+            199.0,
+            21.1833
+          ],
+          "color": "blue",
+          "side": "down"
+        },
+        {
+          "type": "tag",
+          "at": "Lexington",
+          "name": "Lexington (approx.)",
+          "coordinates": [
+            188.2,
+            23.0
+          ],
+          "color": "blue",
+          "side": "up"
+        },
+        {
+          "type": "tag",
+          "at": "Saratoga",
+          "name": "Saratoga \u00b7 San Diego",
+          "coordinates": [
+            242.835,
+            32.7157
+          ],
+          "color": "blue",
+          "side": "left"
+        },
+        {
+          "type": "note",
+          "at": "aircraft-ferrying",
+          "text": "ferrying aircraft",
+          "coordinates": [
+            188.2,
+            23.0
+          ],
+          "offset": [
+            -40,
+            -170
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 21.17,
       "tts_input": "Several of America's most valuable naval assets were absent from Pearl Harbor. The aircraft carriers USS Enterprise, USS Lexington and USS Saratoga were not in the harbor during the attack. Enterprise and Lexington were involved in aircraft-ferrying missions in the Pacific, while Saratoga was on the American West Coast.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_031.mp3"
@@ -5548,16 +5828,185 @@
     {
       "datetime": "1941-12-07T12:05",
       "camera_bbox": [
-        176.0,
-        12.0,
-        248.0,
-        40.0
+        174.0,
+        9.0,
+        252.0,
+        43.0
       ],
       "narration_text": "Their survival mattered enormously. Aircraft carriers were becoming central to modern naval warfare. Their ability to project air power across vast ocean distances would shape the Pacific conflict.",
       "mood": "calm",
       "hide_time": true,
       "beat_id": 32,
-      "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "warm": 0.55,
+        "dark": 0.12
+      },
+      "icons": [
+        {
+          "type": "warship",
+          "name": "USS Enterprise",
+          "coordinates": [
+            199.0,
+            21.1833
+          ],
+          "heading": 0,
+          "faction": "primary",
+          "scale": 0.8,
+          "drift": 10
+        },
+        {
+          "type": "warship",
+          "name": "USS Lexington",
+          "coordinates": [
+            188.2,
+            23.0
+          ],
+          "heading": 160,
+          "faction": "primary",
+          "scale": 0.8,
+          "drift": 10
+        },
+        {
+          "type": "warship",
+          "name": "USS Saratoga",
+          "coordinates": [
+            242.835,
+            32.7157
+          ],
+          "heading": 180,
+          "faction": "primary",
+          "scale": 0.8,
+          "drift": 0
+        }
+      ],
+      "flights": [
+        {
+          "type": "plane",
+          "count": 3,
+          "formation": "vee",
+          "from": [
+            199.0,
+            21.1833
+          ],
+          "to": [
+            193.0,
+            30.0
+          ],
+          "fly_sec": 5.0,
+          "faction": "primary",
+          "cue": "project"
+        },
+        {
+          "type": "plane",
+          "count": 3,
+          "formation": "vee",
+          "from": [
+            188.2,
+            23.0
+          ],
+          "to": [
+            181.0,
+            16.0
+          ],
+          "fly_sec": 5.0,
+          "faction": "primary",
+          "cue": "project"
+        },
+        {
+          "type": "plane",
+          "count": 3,
+          "formation": "vee",
+          "from": [
+            242.835,
+            32.7157
+          ],
+          "to": [
+            233.0,
+            24.0
+          ],
+          "fly_sec": 5.0,
+          "faction": "primary",
+          "cue": "project"
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": -30,
+          "name": "Enterprise",
+          "coordinates": [
+            199.0,
+            21.1833
+          ],
+          "color": "blue",
+          "side": "down"
+        },
+        {
+          "type": "tag",
+          "at": -30,
+          "name": "Lexington",
+          "coordinates": [
+            188.2,
+            23.0
+          ],
+          "color": "blue",
+          "side": "up"
+        },
+        {
+          "type": "tag",
+          "at": -30,
+          "name": "Saratoga",
+          "coordinates": [
+            242.835,
+            32.7157
+          ],
+          "color": "blue",
+          "side": "left"
+        },
+        {
+          "type": "ring",
+          "at": "air",
+          "coordinates": [
+            199.0,
+            21.1833
+          ],
+          "r": 150,
+          "color": "blue"
+        },
+        {
+          "type": "ring",
+          "at": "power",
+          "coordinates": [
+            188.2,
+            23.0
+          ],
+          "r": 150,
+          "color": "blue"
+        },
+        {
+          "type": "ring",
+          "at": "across",
+          "coordinates": [
+            242.835,
+            32.7157
+          ],
+          "r": 150,
+          "color": "blue"
+        },
+        {
+          "type": "note",
+          "at": "central",
+          "text": "the carrier age",
+          "pos": [
+            0.5,
+            0.8
+          ],
+          "arrow": false,
+          "until": "Their#2"
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 13.62,
       "tts_input": "Their survival mattered enormously. Aircraft carriers were becoming central to modern naval warfare. Their ability to project air power across vast ocean distances would shape the Pacific conflict.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_032.mp3"
@@ -5574,7 +6023,77 @@
       "mood": "calm",
       "hide_time": true,
       "beat_id": 33,
-      "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
+      "tilt": 0.3,
+      "grade": {
+        "warm": 0.55,
+        "dark": 0.12
+      },
+      "cues": [
+        {
+          "type": "tag",
+          "at": "shipyard",
+          "name": "Navy Yard",
+          "coordinates": [
+            202.045,
+            21.3505
+          ],
+          "color": "gold",
+          "side": "left"
+        },
+        {
+          "type": "ring",
+          "at": "repair",
+          "coordinates": [
+            202.045,
+            21.3505
+          ],
+          "r": 60,
+          "color": "gold"
+        },
+        {
+          "type": "tag",
+          "at": "submarine",
+          "name": "Submarine base",
+          "coordinates": [
+            202.0545,
+            21.3575
+          ],
+          "color": "gold",
+          "side": "up"
+        },
+        {
+          "type": "tag",
+          "at": "fuel-storage",
+          "name": "Fuel tank farms",
+          "coordinates": [
+            202.058,
+            21.356
+          ],
+          "color": "gold",
+          "side": "right"
+        },
+        {
+          "type": "ring",
+          "at": "fuel-storage",
+          "coordinates": [
+            202.058,
+            21.356
+          ],
+          "r": 70,
+          "color": "gold"
+        },
+        {
+          "type": "number",
+          "at": "four",
+          "text": "4 million+",
+          "sub": "barrels of fuel oil",
+          "pos": [
+            0.5,
+            0.3
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 19.39,
       "tts_input": "The attack had also left essential infrastructure intact. The naval shipyard, repair facilities, submarine base and major fuel-storage installations survived. The tank farms held more than four million barrels of fuel oil, preserving a vital logistical resource for the Pacific Fleet.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_033.mp3"
@@ -5591,7 +6110,146 @@
       "mood": "calm",
       "hide_time": true,
       "beat_id": 34,
-      "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "warm": 0.55,
+        "dark": 0.12
+      },
+      "hero_until": "Nagumo",
+      "icons": [
+        {
+          "type": "warship",
+          "name": "carrier 1",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 90,
+          "coordinates": [
+            201.4,
+            25.18
+          ]
+        },
+        {
+          "type": "warship",
+          "name": "carrier 2",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 90,
+          "coordinates": [
+            202.0,
+            25.18
+          ]
+        },
+        {
+          "type": "warship",
+          "name": "carrier 3",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 90,
+          "coordinates": [
+            202.6,
+            25.18
+          ]
+        },
+        {
+          "type": "warship",
+          "name": "carrier 4",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 90,
+          "coordinates": [
+            201.4,
+            24.22
+          ]
+        },
+        {
+          "type": "warship",
+          "name": "carrier 5",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 90,
+          "coordinates": [
+            202.0,
+            24.22
+          ]
+        },
+        {
+          "type": "warship",
+          "name": "carrier 6",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 90,
+          "coordinates": [
+            202.6,
+            24.22
+          ]
+        }
+      ],
+      "flak": [
+        {
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "radius": 70,
+          "rate": 5,
+          "cue": "defenses"
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "Nagumo",
+          "name": "Vice Admiral Nagumo",
+          "coordinates": [
+            202.9,
+            24.7
+          ],
+          "color": "red",
+          "side": "right"
+        },
+        {
+          "type": "tag",
+          "at": 0.0,
+          "name": "Oahu",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "color": "blue",
+          "side": "down"
+        },
+        {
+          "type": "note",
+          "at": "surprise",
+          "text": "surprise: gone",
+          "pos": [
+            0.78,
+            0.66
+          ],
+          "arrow": false
+        },
+        {
+          "type": "note",
+          "at": "defenses",
+          "text": "defenses: firing",
+          "pos": [
+            0.78,
+            0.58
+          ],
+          "arrow": false
+        },
+        {
+          "type": "number",
+          "at": "carriers",
+          "text": "?",
+          "sub": "the US carriers",
+          "pos": [
+            0.2,
+            0.42
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 16.0,
       "tts_input": "Japanese commander Vice Admiral Chuichi Nah-goo-moh faced a difficult decision about continuing the operation. The element of surprise had disappeared, American defenses were more active, and the location of the American carriers was uncertain.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_034.mp3"
@@ -5608,7 +6266,224 @@
       "mood": "calm",
       "hide_time": true,
       "beat_id": 35,
-      "_placeholder": "segment 6: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "warm": 0.55,
+        "dark": 0.12
+      },
+      "icons": [
+        {
+          "type": "warship",
+          "name": "carrier 1",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 140,
+          "coordinates": [
+            201.4,
+            25.18
+          ],
+          "path": [
+            [
+              201.4,
+              25.18
+            ],
+            [
+              194.4,
+              31.18
+            ]
+          ],
+          "path_cue": "withdrew",
+          "path_sec": 8.0
+        },
+        {
+          "type": "warship",
+          "name": "carrier 2",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 140,
+          "coordinates": [
+            202.0,
+            25.18
+          ],
+          "path": [
+            [
+              202.0,
+              25.18
+            ],
+            [
+              195.0,
+              31.18
+            ]
+          ],
+          "path_cue": "withdrew",
+          "path_sec": 8.0
+        },
+        {
+          "type": "warship",
+          "name": "carrier 3",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 140,
+          "coordinates": [
+            202.6,
+            25.18
+          ],
+          "path": [
+            [
+              202.6,
+              25.18
+            ],
+            [
+              195.6,
+              31.18
+            ]
+          ],
+          "path_cue": "withdrew",
+          "path_sec": 8.0
+        },
+        {
+          "type": "warship",
+          "name": "carrier 4",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 140,
+          "coordinates": [
+            201.4,
+            24.22
+          ],
+          "path": [
+            [
+              201.4,
+              24.22
+            ],
+            [
+              194.4,
+              30.22
+            ]
+          ],
+          "path_cue": "withdrew",
+          "path_sec": 8.0
+        },
+        {
+          "type": "warship",
+          "name": "carrier 5",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 140,
+          "coordinates": [
+            202.0,
+            24.22
+          ],
+          "path": [
+            [
+              202.0,
+              24.22
+            ],
+            [
+              195.0,
+              30.22
+            ]
+          ],
+          "path_cue": "withdrew",
+          "path_sec": 8.0
+        },
+        {
+          "type": "warship",
+          "name": "carrier 6",
+          "faction": "tertiary",
+          "scale": 0.8,
+          "heading": 140,
+          "coordinates": [
+            202.6,
+            24.22
+          ],
+          "path": [
+            [
+              202.6,
+              24.22
+            ],
+            [
+              195.6,
+              30.22
+            ]
+          ],
+          "path_cue": "withdrew",
+          "path_sec": 8.0
+        },
+        {
+          "type": "warship",
+          "name": "USS Enterprise",
+          "coordinates": [
+            199.0,
+            21.1833
+          ],
+          "heading": 0,
+          "faction": "primary",
+          "scale": 0.8,
+          "drift": 10,
+          "appear_cue": "infrastructure"
+        }
+      ],
+      "sfx_cues": [
+        "warship_underway"
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": -30,
+          "name": "Vice Admiral Nagumo",
+          "coordinates": [
+            202.9,
+            24.7
+          ],
+          "color": "red",
+          "side": "right",
+          "until": "withdrew"
+        },
+        {
+          "type": "tag",
+          "at": -30,
+          "name": "Oahu",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "color": "blue",
+          "side": "down"
+        },
+        {
+          "type": "ring",
+          "at": "infrastructure",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "r": 70,
+          "color": "gold"
+        },
+        {
+          "type": "ring",
+          "at": "carriers#2",
+          "coordinates": [
+            199.0,
+            21.1833
+          ],
+          "r": 70,
+          "color": "blue"
+        },
+        {
+          "type": "tag",
+          "at": "carriers#2",
+          "name": "Enterprise (approx.)",
+          "coordinates": [
+            199.0,
+            21.1833
+          ],
+          "color": "blue",
+          "side": "down"
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 15.71,
       "tts_input": "Further operations could risk Japan's irreplaceable carriers against an unseen American counterstrike. Nah-goo-moh withdrew. The surviving American infrastructure and carriers would become critical advantages in the months ahead.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_035.mp3"
@@ -5627,7 +6502,95 @@
       "clock_main": "1942 \u2013 1944",
       "clock_note": "Flash-forward",
       "beat_id": 36,
-      "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.22
+      },
+      "fires_out": true,
+      "hero_until": "Six",
+      "cues": [
+        {
+          "type": "ring",
+          "at": -30,
+          "coordinates": [
+            202.058,
+            21.356
+          ],
+          "r": 70,
+          "color": "gold"
+        },
+        {
+          "type": "ledger",
+          "at": 0.0,
+          "names": [
+            "Arizona",
+            "Oklahoma",
+            "California",
+            "West Virginia",
+            "Nevada",
+            "Pennsylvania",
+            "Maryland",
+            "Tennessee",
+            "Utah"
+          ],
+          "y": 0.27,
+          "width": 0.88,
+          "hidden": [
+            8
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.78
+          ],
+          "fates": [
+            {
+              "at": -30,
+              "ships": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fate": "sink"
+            },
+            {
+              "at": -30,
+              "ships": [
+                4
+              ],
+              "fate": "beach"
+            },
+            {
+              "at": -30,
+              "ships": [
+                5,
+                6,
+                7
+              ],
+              "fate": "damaged"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "at": "Six",
+          "text": "6 of 8",
+          "sub": "battleships returned to service",
+          "pos": [
+            0.5,
+            0.62
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 10.46,
       "tts_input": "The battleships left behind in Pearl Harbor were not all permanent losses. Six of the eight American battleships eventually returned to service.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_036.mp3"
@@ -5645,7 +6608,132 @@
       "clock_main": "1942 \u2013 1944",
       "clock_note": "Flash-forward",
       "beat_id": 37,
-      "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.22
+      },
+      "fires_out": true,
+      "cues": [
+        {
+          "type": "ring",
+          "at": -30,
+          "coordinates": [
+            202.058,
+            21.356
+          ],
+          "r": 70,
+          "color": "gold"
+        },
+        {
+          "type": "ledger",
+          "at": -30,
+          "names": [
+            "Arizona",
+            "Oklahoma",
+            "California",
+            "West Virginia",
+            "Nevada",
+            "Pennsylvania",
+            "Maryland",
+            "Tennessee",
+            "Utah"
+          ],
+          "y": 0.27,
+          "width": 0.88,
+          "hidden": [
+            8
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.78
+          ],
+          "fates": [
+            {
+              "at": -30,
+              "ships": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fate": "sink"
+            },
+            {
+              "at": -30,
+              "ships": [
+                4
+              ],
+              "fate": "beach"
+            },
+            {
+              "at": -30,
+              "ships": [
+                5,
+                6,
+                7
+              ],
+              "fate": "damaged"
+            },
+            {
+              "at": "Nevada",
+              "ships": [
+                4
+              ],
+              "fate": "restore",
+              "sec": 2.0
+            },
+            {
+              "at": "California",
+              "ships": [
+                2
+              ],
+              "fate": "restore",
+              "sec": 2.0
+            },
+            {
+              "at": "West",
+              "ships": [
+                3
+              ],
+              "fate": "restore",
+              "sec": 2.0
+            },
+            {
+              "at": "Pennsylvania",
+              "ships": [
+                5
+              ],
+              "fate": "restore",
+              "sec": 1.2
+            },
+            {
+              "at": "Tennessee",
+              "ships": [
+                7
+              ],
+              "fate": "restore",
+              "sec": 1.2
+            },
+            {
+              "at": "Maryland",
+              "ships": [
+                6
+              ],
+              "fate": "restore",
+              "sec": 1.2
+            }
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 18.58,
       "tts_input": "The USS Nevada, after being deliberately grounded and later sunk in shallow water, was raised and repaired. The USS California and USS West Virginia were also salvaged and restored. Pennsylvania, Tennessee and Maryland returned to service after repairs.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_037.mp3"
@@ -5663,7 +6751,305 @@
       "clock_main": "1942 \u2013 1944",
       "clock_note": "Flash-forward",
       "beat_id": 38,
-      "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.22
+      },
+      "fires_out": true,
+      "cues": [
+        {
+          "type": "fill",
+          "at": -1.6,
+          "area": [
+            [
+              202.05429,
+              21.3638
+            ],
+            [
+              202.05427,
+              21.36423
+            ],
+            [
+              202.05413,
+              21.36465
+            ],
+            [
+              202.05396,
+              21.36507
+            ],
+            [
+              202.05375,
+              21.36551
+            ],
+            [
+              202.05342,
+              21.36591
+            ],
+            [
+              202.05291,
+              21.3662
+            ],
+            [
+              202.05225,
+              21.36628
+            ],
+            [
+              202.05155,
+              21.36614
+            ],
+            [
+              202.05096,
+              21.3659
+            ],
+            [
+              202.0505,
+              21.36571
+            ],
+            [
+              202.05008,
+              21.36571
+            ],
+            [
+              202.04957,
+              21.36588
+            ],
+            [
+              202.04888,
+              21.3661
+            ],
+            [
+              202.04809,
+              21.3662
+            ],
+            [
+              202.04738,
+              21.36605
+            ],
+            [
+              202.04693,
+              21.36567
+            ],
+            [
+              202.04679,
+              21.36517
+            ],
+            [
+              202.04687,
+              21.36465
+            ],
+            [
+              202.047,
+              21.3642
+            ],
+            [
+              202.04709,
+              21.3638
+            ],
+            [
+              202.04716,
+              21.36342
+            ],
+            [
+              202.04729,
+              21.36305
+            ],
+            [
+              202.04755,
+              21.36271
+            ],
+            [
+              202.04793,
+              21.36245
+            ],
+            [
+              202.04833,
+              21.36223
+            ],
+            [
+              202.04868,
+              21.36199
+            ],
+            [
+              202.04898,
+              21.36164
+            ],
+            [
+              202.04933,
+              21.3612
+            ],
+            [
+              202.04983,
+              21.36077
+            ],
+            [
+              202.0505,
+              21.36051
+            ],
+            [
+              202.05121,
+              21.36057
+            ],
+            [
+              202.05179,
+              21.36093
+            ],
+            [
+              202.05215,
+              21.36147
+            ],
+            [
+              202.05232,
+              21.36199
+            ],
+            [
+              202.05247,
+              21.36238
+            ],
+            [
+              202.05276,
+              21.36262
+            ],
+            [
+              202.05321,
+              21.3628
+            ],
+            [
+              202.05371,
+              21.36305
+            ],
+            [
+              202.05411,
+              21.36339
+            ]
+          ],
+          "color": "#0B0907",
+          "alpha_fill": 0.42,
+          "edge": false
+        },
+        {
+          "type": "tag",
+          "at": "permanent",
+          "name": "USS Arizona wreck",
+          "coordinates": [
+            202.0499,
+            21.3648
+          ],
+          "color": "red",
+          "side": "up"
+        },
+        {
+          "type": "ledger",
+          "at": -30,
+          "names": [
+            "Arizona",
+            "Oklahoma",
+            "California",
+            "West Virginia",
+            "Nevada",
+            "Pennsylvania",
+            "Maryland",
+            "Tennessee",
+            "Utah"
+          ],
+          "y": 0.27,
+          "width": 0.88,
+          "hidden": [
+            8
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.78
+          ],
+          "fates": [
+            {
+              "at": -30,
+              "ships": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fate": "sink"
+            },
+            {
+              "at": -30,
+              "ships": [
+                4
+              ],
+              "fate": "beach"
+            },
+            {
+              "at": -30,
+              "ships": [
+                5,
+                6,
+                7
+              ],
+              "fate": "damaged"
+            },
+            {
+              "at": -30,
+              "ships": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "fate": "restore"
+            },
+            {
+              "at": "Arizona",
+              "ships": [
+                0
+              ],
+              "fate": "grey"
+            },
+            {
+              "at": "Oklahoma",
+              "ships": [
+                1
+              ],
+              "fate": "grey"
+            },
+            {
+              "at": "Utah",
+              "ships": [
+                8
+              ],
+              "fate": "appear",
+              "sec": 0.8
+            },
+            {
+              "at": "Utah",
+              "ships": [
+                8
+              ],
+              "fate": "grey"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "at": "former",
+          "text": "Utah: a former battleship, by 1941 a target ship",
+          "pos": [
+            0.5,
+            0.8
+          ],
+          "arrow": false
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 15.32,
       "tts_input": "The USS Arizona and USS Oklahoma never returned to the fleet. Arizona remained a permanent wreck, while Oklahoma was raised but not rebuilt. The former battleship USS Utah also remained a permanent loss.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_038.mp3"
@@ -5681,7 +7067,147 @@
       "clock_main": "1942 \u2013 1944",
       "clock_note": "Flash-forward",
       "beat_id": 39,
-      "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.22
+      },
+      "fires_out": true,
+      "icons": [
+        {
+          "type": "landing_craft",
+          "name": "work boat 1",
+          "faction": "neutral",
+          "scale": 0.9,
+          "coordinates": [
+            202.045,
+            21.3505
+          ],
+          "path": [
+            [
+              202.045,
+              21.3505
+            ],
+            [
+              202.0487,
+              21.363799999999998
+            ]
+          ],
+          "path_cue": "crews",
+          "path_end_cue": "remove"
+        },
+        {
+          "type": "landing_craft",
+          "name": "work boat 2",
+          "faction": "neutral",
+          "scale": 0.9,
+          "coordinates": [
+            202.047,
+            21.351
+          ],
+          "path": [
+            [
+              202.047,
+              21.351
+            ],
+            [
+              202.04639999999998,
+              21.3614
+            ]
+          ],
+          "path_cue": "crews",
+          "path_end_cue": "remove"
+        },
+        {
+          "type": "landing_craft",
+          "name": "work boat 3",
+          "faction": "neutral",
+          "scale": 0.9,
+          "coordinates": [
+            202.043,
+            21.3515
+          ],
+          "path": [
+            [
+              202.043,
+              21.3515
+            ],
+            [
+              202.04399999999998,
+              21.358999999999998
+            ]
+          ],
+          "path_cue": "crews",
+          "path_end_cue": "remove"
+        },
+        {
+          "type": "landing_craft",
+          "name": "work boat 4",
+          "faction": "neutral",
+          "scale": 0.9,
+          "coordinates": [
+            202.049,
+            21.352
+          ],
+          "path": [
+            [
+              202.049,
+              21.352
+            ],
+            [
+              202.0477,
+              21.3628
+            ]
+          ],
+          "path_cue": "crews",
+          "path_end_cue": "remove"
+        }
+      ],
+      "cues": [
+        {
+          "type": "ring",
+          "at": -30,
+          "coordinates": [
+            202.058,
+            21.356
+          ],
+          "r": 70,
+          "color": "gold"
+        },
+        {
+          "type": "tag",
+          "at": "Wallin",
+          "name": "Capt. Homer N. Wallin \u00b7 salvage",
+          "coordinates": [
+            202.045,
+            21.3505
+          ],
+          "color": "gold",
+          "side": "left",
+          "until": "seal"
+        },
+        {
+          "type": "hull",
+          "at": "seal",
+          "pos": [
+            0.5,
+            0.56
+          ],
+          "length": 980,
+          "n": 7,
+          "each": 0.32,
+          "order": [
+            3,
+            2,
+            4,
+            1,
+            5,
+            0,
+            6
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 14.87,
       "tts_input": "Captain Homer N. Wallin became one of the leading figures in the salvage operation. His crews worked through hazardous conditions to inspect damaged hulls, remove wreckage, seal flooded compartments and prepare vessels for recovery.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_039.mp3"
@@ -5699,7 +7225,145 @@
       "clock_main": "1942 \u2013 1944",
       "clock_note": "Flash-forward",
       "beat_id": 40,
-      "_placeholder": "segment 7: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 1.0,
+        "dark": 0.22
+      },
+      "fires_out": true,
+      "cues": [
+        {
+          "type": "ring",
+          "at": -30,
+          "coordinates": [
+            202.058,
+            21.356
+          ],
+          "r": 70,
+          "color": "gold"
+        },
+        {
+          "type": "ledger",
+          "at": -30,
+          "names": [
+            "Arizona",
+            "Oklahoma",
+            "California",
+            "West Virginia",
+            "Nevada",
+            "Pennsylvania",
+            "Maryland",
+            "Tennessee",
+            "Utah"
+          ],
+          "y": 0.27,
+          "width": 0.88,
+          "hidden": [
+            8
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.78
+          ],
+          "fates": [
+            {
+              "at": -30,
+              "ships": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fate": "sink"
+            },
+            {
+              "at": -30,
+              "ships": [
+                4
+              ],
+              "fate": "beach"
+            },
+            {
+              "at": -30,
+              "ships": [
+                5,
+                6,
+                7
+              ],
+              "fate": "damaged"
+            },
+            {
+              "at": -30,
+              "ships": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "fate": "restore"
+            },
+            {
+              "at": -30,
+              "ships": [
+                0,
+                1
+              ],
+              "fate": "grey"
+            },
+            {
+              "at": -30,
+              "ships": [
+                8
+              ],
+              "fate": "appear"
+            },
+            {
+              "at": -30,
+              "ships": [
+                8
+              ],
+              "fate": "grey"
+            }
+          ]
+        },
+        {
+          "type": "dim",
+          "at": "could",
+          "until": "But",
+          "level": 0.72
+        },
+        {
+          "type": "ring",
+          "at": "rebuild",
+          "coordinates": [
+            202.045,
+            21.3505
+          ],
+          "r": 70,
+          "color": "gold"
+        },
+        {
+          "type": "tag",
+          "at": "rebuild",
+          "name": "Dry docks",
+          "coordinates": [
+            202.045,
+            21.3505
+          ],
+          "color": "gold",
+          "side": "left"
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 15.92,
       "tts_input": "This was an extraordinary engineering effort. The recovery could not bring back the dead. But it restored a substantial part of the American battleship force. Japan had damaged the fleet. It had not eliminated America's ability to rebuild it.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_040.mp3"
@@ -5707,10 +7371,10 @@
     {
       "datetime": "1941-12-08",
       "camera_bbox": [
-        96.0,
+        90.0,
         -12.0,
-        246.0,
-        52.0
+        250.0,
+        54.0
       ],
       "narration_text": "Pearl Harbor was one part of a coordinated Japanese offensive across the Pacific and Southeast Asia. Japanese forces immediately struck American and British positions.",
       "mood": "calm",
@@ -5719,7 +7383,146 @@
       "clock_main": "7\u20138 December 1941",
       "clock_note": "Local dates \u00b7 back to 1941",
       "beat_id": 41,
-      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 0.6,
+        "dark": 0.18
+      },
+      "hero_until": "immediately",
+      "cues": [
+        {
+          "type": "tag",
+          "at": "Pearl",
+          "name": "Pearl Harbor",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "color": "red",
+          "side": "down"
+        },
+        {
+          "type": "ring",
+          "at": 7.0,
+          "coordinates": [
+            102.2386,
+            6.1254
+          ],
+          "r": 34,
+          "color": "red",
+          "sfx": "explosion_distant",
+          "sfx_gain": 0.45
+        },
+        {
+          "type": "tag",
+          "at": 7.1,
+          "name": "Kota Bharu (Malaya)",
+          "coordinates": [
+            102.2386,
+            6.1254
+          ],
+          "color": "red",
+          "side": "right",
+          "sfx": null
+        },
+        {
+          "type": "ring",
+          "at": 7.45,
+          "coordinates": [
+            114.1694,
+            22.3193
+          ],
+          "r": 34,
+          "color": "red",
+          "sfx": "explosion_distant",
+          "sfx_gain": 0.45
+        },
+        {
+          "type": "tag",
+          "at": 7.55,
+          "name": "Hong Kong",
+          "coordinates": [
+            114.1694,
+            22.3193
+          ],
+          "color": "red",
+          "side": "up",
+          "sfx": null
+        },
+        {
+          "type": "ring",
+          "at": 7.9,
+          "coordinates": [
+            120.9842,
+            14.5995
+          ],
+          "r": 34,
+          "color": "red",
+          "sfx": "explosion_distant",
+          "sfx_gain": 0.45
+        },
+        {
+          "type": "tag",
+          "at": 8.0,
+          "name": "Philippines",
+          "coordinates": [
+            120.9842,
+            14.5995
+          ],
+          "color": "red",
+          "side": "right",
+          "sfx": null
+        },
+        {
+          "type": "ring",
+          "at": 8.35,
+          "coordinates": [
+            144.7937,
+            13.4443
+          ],
+          "r": 34,
+          "color": "red",
+          "sfx": "explosion_distant",
+          "sfx_gain": 0.45
+        },
+        {
+          "type": "tag",
+          "at": 8.45,
+          "name": "Guam",
+          "coordinates": [
+            144.7937,
+            13.4443
+          ],
+          "color": "red",
+          "side": "down",
+          "sfx": null
+        },
+        {
+          "type": "ring",
+          "at": 8.8,
+          "coordinates": [
+            166.6406,
+            19.2833
+          ],
+          "r": 34,
+          "color": "red",
+          "sfx": "explosion_distant",
+          "sfx_gain": 0.45
+        },
+        {
+          "type": "tag",
+          "at": 8.9,
+          "name": "Wake",
+          "coordinates": [
+            166.6406,
+            19.2833
+          ],
+          "color": "red",
+          "side": "up",
+          "sfx": null
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 12.08,
       "tts_input": "Pearl Harbor was one part of a coordinated Japanese offensive across the Pacific and Southeast Asia. Japanese forces immediately struck American and British positions.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_041.mp3"
@@ -5738,7 +7541,43 @@
       "hide_time": true,
       "clock_note": "Ahead to January 1942",
       "beat_id": 42,
-      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 0.6,
+        "dark": 0.18
+      },
+      "highlight": [
+        {
+          "country": "Indonesia",
+          "color": "#D9433E",
+          "fill_alpha": 0.32
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "first",
+          "name": "Tarakan (approx.) \u00b7 11 Jan 1942",
+          "coordinates": [
+            117.58,
+            3.3
+          ],
+          "color": "red",
+          "side": "up"
+        },
+        {
+          "type": "note",
+          "at": "Dutch",
+          "text": "modern borders",
+          "pos": [
+            0.88,
+            0.16
+          ],
+          "size": 26,
+          "arrow": false
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 6.59,
       "tts_input": "Japan's first landings in the Dutch East Indies followed in January 1942.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_042.mp3"
@@ -5757,7 +7596,51 @@
       "hide_time": true,
       "clock_note": "Back to December 1941",
       "beat_id": 43,
-      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 0.6,
+        "dark": 0.18
+      },
+      "camera_cues": [
+        {
+          "at": "transformed",
+          "bbox": [
+            228.0,
+            18.0,
+            298.0,
+            54.0
+          ],
+          "sec": 2.6
+        }
+      ],
+      "cues": [
+        {
+          "type": "fill",
+          "at": "divided",
+          "country": "United States of America",
+          "color": "#8E959E",
+          "alpha_fill": 0.45
+        },
+        {
+          "type": "note",
+          "at": "divided",
+          "text": "divided over entering the war",
+          "pos": [
+            0.5,
+            0.78
+          ],
+          "arrow": false,
+          "until": "Afterward"
+        },
+        {
+          "type": "fill",
+          "at": "Afterward",
+          "country": "United States of America",
+          "color": "blue",
+          "alpha_fill": 0.5
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 14.22,
       "tts_input": "The attack on Hawaii transformed American public opinion. Before Pearl Harbor, the United States was divided over direct entry into the war. Afterward, the political situation changed dramatically.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_043.mp3"
@@ -5765,16 +7648,62 @@
     {
       "datetime": "1941-12-08T12:30",
       "camera_bbox": [
-        96.0,
-        -12.0,
-        246.0,
-        52.0
+        228.0,
+        18.0,
+        298.0,
+        54.0
       ],
       "narration_text": "President Franklin D. Roosevelt asked Congress to declare war on Japan. The declaration was approved on December 8, 1941. Germany and Italy declared war on the United States three days later.",
       "mood": "calm",
       "hide_time": true,
       "beat_id": 44,
-      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 0.6,
+        "dark": 0.18
+      },
+      "cues": [
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "United States of America",
+          "color": "blue",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "tag",
+          "at": "Roosevelt",
+          "name": "Washington",
+          "coordinates": [
+            282.9631,
+            38.8951
+          ],
+          "color": "blue",
+          "side": "left"
+        },
+        {
+          "type": "number",
+          "at": "approved",
+          "text": "8 December 1941",
+          "sub": "war declared on Japan",
+          "pos": [
+            0.5,
+            0.36
+          ],
+          "until": "Germany"
+        },
+        {
+          "type": "number",
+          "at": "Germany",
+          "text": "11 December 1941",
+          "sub": "Germany and Italy declare war on the US",
+          "pos": [
+            0.5,
+            0.36
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 13.8,
       "tts_input": "President Franklin D. Roosevelt asked Congress to declare war on Japan. The declaration was approved on December 8, 1941. Germany and Italy declared war on the United States three days later.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_044.mp3"
@@ -5782,10 +7711,10 @@
     {
       "datetime": "1941-12-11",
       "camera_bbox": [
-        96.0,
-        -12.0,
-        246.0,
-        52.0
+        100.0,
+        -10.0,
+        300.0,
+        62.0
       ],
       "narration_text": "Japan had achieved a devastating opening victory. But its strategy depended on preventing American power from becoming decisive. That was the gamble's fatal weakness.",
       "mood": "calm",
@@ -5793,7 +7722,71 @@
       "clock_main": "December 1941",
       "clock_note": "The gamble's weakness",
       "beat_id": 45,
-      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 0.6,
+        "dark": 0.18
+      },
+      "cues": [
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "Japan",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "North Korea",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "South Korea",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "Taiwan",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": "American",
+          "country": "United States of America",
+          "color": "blue",
+          "alpha_fill": 0.55
+        },
+        {
+          "type": "tag",
+          "at": "opening",
+          "name": "Japan",
+          "coordinates": [
+            139.6917,
+            35.6895
+          ],
+          "color": "red",
+          "side": "left"
+        },
+        {
+          "type": "note",
+          "at": 0.0,
+          "text": "modern borders",
+          "pos": [
+            0.88,
+            0.16
+          ],
+          "size": 26,
+          "arrow": false
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 13.12,
       "tts_input": "Japan had achieved a devastating opening victory. But its strategy depended on preventing American power from becoming decisive. That was the gamble's fatal weakness.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_045.mp3"
@@ -5812,7 +7805,225 @@
       "clock_main": "December 1941",
       "clock_note": "What America kept",
       "beat_id": 46,
-      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 0.6,
+        "dark": 0.18
+      },
+      "fires_out": true,
+      "camera_cues": [
+        {
+          "at": "retained",
+          "bbox": [
+            100.0,
+            -10.0,
+            300.0,
+            62.0
+          ],
+          "sec": 3.2
+        }
+      ],
+      "icons": [
+        {
+          "type": "warship",
+          "name": "USS Enterprise",
+          "coordinates": [
+            199.0,
+            21.1833
+          ],
+          "heading": 0,
+          "faction": "primary",
+          "scale": 0.7,
+          "drift": 0,
+          "appear_cue": "carriers"
+        },
+        {
+          "type": "warship",
+          "name": "USS Lexington",
+          "coordinates": [
+            188.2,
+            23.0
+          ],
+          "heading": 160,
+          "faction": "primary",
+          "scale": 0.7,
+          "drift": 0,
+          "appear_cue": "carriers"
+        },
+        {
+          "type": "warship",
+          "name": "USS Saratoga",
+          "coordinates": [
+            242.835,
+            32.7157
+          ],
+          "heading": 180,
+          "faction": "primary",
+          "scale": 0.7,
+          "drift": 0,
+          "appear_cue": "carriers"
+        }
+      ],
+      "cues": [
+        {
+          "type": "ring",
+          "at": -30,
+          "coordinates": [
+            202.058,
+            21.356
+          ],
+          "r": 70,
+          "color": "gold"
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "Japan",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "North Korea",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "South Korea",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "Taiwan",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "United States of America",
+          "color": "blue",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "tag",
+          "at": "industrial",
+          "name": "Industrial capacity",
+          "coordinates": [
+            272.0,
+            40.0
+          ],
+          "color": "blue",
+          "side": "up"
+        },
+        {
+          "type": "tag",
+          "at": "naval",
+          "name": "Naval infrastructure",
+          "coordinates": [
+            202.05,
+            21.36
+          ],
+          "color": "gold",
+          "side": "down"
+        },
+        {
+          "type": "tag",
+          "at": "carriers",
+          "name": "Carriers",
+          "coordinates": [
+            188.2,
+            23.0
+          ],
+          "color": "blue",
+          "side": "up"
+        },
+        {
+          "type": "ledger",
+          "at": "battleships",
+          "names": [
+            "Arizona",
+            "Oklahoma",
+            "California",
+            "West Virginia",
+            "Nevada",
+            "Pennsylvania",
+            "Maryland",
+            "Tennessee",
+            "Utah"
+          ],
+          "y": 0.22,
+          "width": 0.88,
+          "hidden": [
+            8
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.78
+          ],
+          "fates": [
+            {
+              "at": -30,
+              "ships": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fate": "sink"
+            },
+            {
+              "at": -30,
+              "ships": [
+                4
+              ],
+              "fate": "beach"
+            },
+            {
+              "at": -30,
+              "ships": [
+                5,
+                6,
+                7
+              ],
+              "fate": "damaged"
+            },
+            {
+              "at": -30,
+              "ships": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "fate": "restore"
+            },
+            {
+              "at": -30,
+              "ships": [
+                0,
+                1
+              ],
+              "fate": "grey"
+            }
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 15.66,
       "tts_input": "The United States retained its industrial capacity, important naval infrastructure and surviving carriers. Its damaged battleships could be salvaged, its forces rebuilt, and its economy mobilized for a prolonged conflict.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_046.mp3"
@@ -5820,10 +8031,10 @@
     {
       "datetime": "1941-12-13",
       "camera_bbox": [
-        96.0,
-        -12.0,
-        246.0,
-        52.0
+        100.0,
+        -10.0,
+        300.0,
+        62.0
       ],
       "narration_text": "Yamamoto's gamble had bought Japan time. It had not removed the power that would eventually confront it. That calculation failed.",
       "mood": "calm",
@@ -5831,7 +8042,74 @@
       "clock_main": "1941 \u2013 1945",
       "clock_note": "The long war",
       "beat_id": 47,
-      "_placeholder": "segment 8: designed at Gate 3c from script_av.md",
+      "tilt": 0.0,
+      "grade": {
+        "cool": 0.6,
+        "dark": 0.18
+      },
+      "cues": [
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "Japan",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "North Korea",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "South Korea",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "Taiwan",
+          "color": "red",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "fill",
+          "at": -30,
+          "country": "United States of America",
+          "color": "blue",
+          "alpha_fill": 0.5
+        },
+        {
+          "type": "ring",
+          "at": "time",
+          "coordinates": [
+            138.0,
+            36.5
+          ],
+          "r": 120,
+          "color": "gold"
+        },
+        {
+          "type": "dim",
+          "at": "That",
+          "level": 0.8
+        },
+        {
+          "type": "title",
+          "at": "That",
+          "text": "That calculation failed.",
+          "size": 84,
+          "pos": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "hide_losses": true,
       "duration_sec": 10.3,
       "tts_input": "Yah-mah-moh-toh's gamble had bought Japan time. It had not removed the power that would eventually confront it. That calculation failed.",
       "vo_file": "projects/pearl_harbor_1941_v2/audio/vo/beat_047.mp3"
