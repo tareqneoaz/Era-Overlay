@@ -663,6 +663,7 @@ KIDO = [{"type": "warship", "name": f"carrier {k + 1}", "faction": JP, "scale": 
 NAGUMO_V = [196.5, 18.5, 208.5, 28.5]
 NAGUMO_AT = [LAUNCH[0] + 0.9, LAUNCH[1]]              # the tag beside the carrier group, not over it
 CARRIERS_V = [174.0, 9.0, 252.0, 43.0]                 # Lexington to San Diego with room at the edges
+FERRY_V = [180.0, 11.5, 208.0, 28.5]                   # closer on Lexington and Enterprise, Oahu between them
 TANK_RING = {"type": "ring", "at": -30, "coordinates": TANKS, "r": 70, "color": "gold"}
 
 
@@ -686,16 +687,22 @@ def us_carriers(drift=10, planes_cue=None, scale=0.8, appear=None):
 
 segment6 = [
     # 31 · the open Pacific: the three carriers tagged on their names, each under way; aircraft on two decks
+    # (Gate 4 motion audit: the camera closes on the two ferrying carriers on their names, then pulls back out
+    # to Saratoga at San Diego, so the map never holds still for more than a few seconds)
     scene(30, camera_bbox=CARRIERS_V, tilt=0.0, grade=AFTERNOON, hero_until="Several",
+          camera_cues=[{"at": "Enterprise#2", "bbox": FERRY_V, "sec": 4.5},
+                       {"at": "Saratoga#2", "bbox": CARRIERS_V, "sec": 3.2}],
           icons=us_carriers(planes_cue="aircraft-ferrying"),
           sfx_cues=["warship_underway"],
           cues=[{"type": "tag", "at": 0.0, "name": "Pearl Harbor", "coordinates": PEARL, "color": "blue",
-                 "side": "down"},
+                 "side": "down", "until": "Enterprise"},
                 {"type": "tag", "at": "Enterprise", "name": "Enterprise (approx.)", "coordinates": ENTERPRISE,
                  "color": "blue", "side": "down"},
                 {"type": "tag", "at": "Lexington", "name": "Lexington (approx.)", "coordinates": LEXINGTON,
                  "color": "blue", "side": "up"},
                 {"type": "tag", "at": "Saratoga", "name": "Saratoga · San Diego", "coordinates": SAN_DIEGO,
+                 "color": "blue", "side": "left", "until": "Enterprise#2"},
+                {"type": "tag", "at": "Saratoga#2", "name": "Saratoga · San Diego", "coordinates": SAN_DIEGO,
                  "color": "blue", "side": "left"},
                 {"type": "note", "at": "aircraft-ferrying", "text": "ferrying aircraft", "coordinates": LEXINGTON,
                  "offset": [-40, -170]}]),
@@ -773,6 +780,8 @@ def ledger(at, fates, y=0.27):
             "scales": [1.0] * 8 + [0.78], "fates": fates}
 
 
+DOCKS_V = [202.018, 21.332, 202.072, 21.362]
+ROW_LOW = [202.022, 21.344, 202.072, 21.372]          # Battleship Row with the tank-farm ring kept above the ledger          # the Navy Yard and its dry docks, the ledger below
 YARD_BOATS = [[202.0450, 21.3505], [202.0470, 21.3510], [202.0430, 21.3515], [202.0490, 21.3520]]
 WRECKS = [SHIPS["Arizona"], SHIPS["Oklahoma"], SHIPS["California"], SHIPS["West Virginia"]]
 
@@ -783,7 +792,11 @@ segment7 = [
                 {"type": "number", "at": "Six", "text": "6 of 8", "sub": "battleships returned to service",
                  "pos": [0.5, 0.62]}]),
     # 37 · each raised and repaired ship rises and turns blue on its name
+    # (Gate 4 motion audit: the camera moves slowly in on Battleship Row while Nevada, California and West Virginia
+    # are named, then across to the Navy Yard's dry docks for the three repaired ships)
     scene(36, **SLATE,
+          camera_cues=[{"at": "Nevada", "bbox": ROW_LOW, "sec": 9.0},
+                       {"at": "Pennsylvania", "bbox": DOCKS_V, "sec": 5.0}],
           cues=[TANK_RING, ledger(-30, AFTER_ATTACK + [
               {"at": "Nevada", "ships": [4], "fate": "restore", "sec": 2.0},
               {"at": "California", "ships": [2], "fate": "restore", "sec": 2.0},
@@ -815,7 +828,9 @@ segment7 = [
                 {"type": "hull", "at": "seal", "pos": [0.5, 0.56], "length": 980, "n": 7, "each": 0.32,
                  "order": [3, 2, 4, 1, 5, 0, 6]}]),
     # 40 · the ledger with six blue ships; the screen dims on the dead; the dry docks glow on "rebuild"
+    # (Gate 4 motion audit: on "But" the camera glides in on the dry docks, arriving as they glow on "rebuild")
     scene(39, **SLATE,
+          camera_cues=[{"at": "But", "bbox": DOCKS_V, "sec": 5.5}],
           cues=[TANK_RING, ledger(-30, RESTORED9),
                 {"type": "dim", "at": "could", "until": "But", "level": 0.72},
                 {"type": "ring", "at": "rebuild", "coordinates": NAVY_YARD, "r": 70, "color": "gold"},

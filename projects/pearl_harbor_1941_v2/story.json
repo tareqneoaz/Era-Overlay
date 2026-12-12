@@ -5664,6 +5664,28 @@
         "dark": 0.12
       },
       "hero_until": "Several",
+      "camera_cues": [
+        {
+          "at": "Enterprise#2",
+          "bbox": [
+            180.0,
+            11.5,
+            208.0,
+            28.5
+          ],
+          "sec": 4.5
+        },
+        {
+          "at": "Saratoga#2",
+          "bbox": [
+            174.0,
+            9.0,
+            252.0,
+            43.0
+          ],
+          "sec": 3.2
+        }
+      ],
       "icons": [
         {
           "type": "warship",
@@ -5771,7 +5793,8 @@
             21.36
           ],
           "color": "blue",
-          "side": "down"
+          "side": "down",
+          "until": "Enterprise"
         },
         {
           "type": "tag",
@@ -5798,6 +5821,18 @@
         {
           "type": "tag",
           "at": "Saratoga",
+          "name": "Saratoga \u00b7 San Diego",
+          "coordinates": [
+            242.835,
+            32.7157
+          ],
+          "color": "blue",
+          "side": "left",
+          "until": "Enterprise#2"
+        },
+        {
+          "type": "tag",
+          "at": "Saratoga#2",
           "name": "Saratoga \u00b7 San Diego",
           "coordinates": [
             242.835,
@@ -6614,6 +6649,28 @@
         "dark": 0.22
       },
       "fires_out": true,
+      "camera_cues": [
+        {
+          "at": "Nevada",
+          "bbox": [
+            202.022,
+            21.344,
+            202.072,
+            21.372
+          ],
+          "sec": 9.0
+        },
+        {
+          "at": "Pennsylvania",
+          "bbox": [
+            202.018,
+            21.332,
+            202.072,
+            21.362
+          ],
+          "sec": 5.0
+        }
+      ],
       "cues": [
         {
           "type": "ring",
@@ -7231,6 +7288,18 @@
         "dark": 0.22
       },
       "fires_out": true,
+      "camera_cues": [
+        {
+          "at": "But",
+          "bbox": [
+            202.018,
+            21.332,
+            202.072,
+            21.362
+          ],
+          "sec": 5.5
+        }
+      ],
       "cues": [
         {
           "type": "ring",
