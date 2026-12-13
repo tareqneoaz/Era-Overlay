@@ -39,7 +39,7 @@ import matplotlib.patheffects as pe
 DEEP = np.array(to_rgb("#0B1F33"))
 MID = np.array(to_rgb("#143A55"))
 SHALLOW = np.array(to_rgb("#2A7488"))
-SAND_UNDER = np.array(to_rgb("#BFAE7C"))
+SAND_UNDER = np.array(to_rgb("#9CC3B4"))      # sand seen through clear shallow water
 LAND = "#BCA57A"
 LAND_EDGE = "#F3E7C6"
 TYRE_RED = "#C83E3B"
@@ -93,17 +93,29 @@ def _load(story, gis_dir):
     stages = cfg.get("stages", ["bc332", "bc332_road", "today"])
     sdf = []
     for name in stages:
-        m = st[name].astype(bool)
+        m = st[name].astype(bool).copy()
+        e = 3                                          # the masks' outermost cells are unreliable (a land rim from
+        m[:e], m[-e:] = m[e], m[-e - 1]                # the water-mask clean-up): continue the next row/column
+        m[:, :e], m[:, -e:] = m[:, e:e + 1], m[:, -e - 1:-e]
         f = distance_transform_edt(~m) - distance_transform_edt(m) + 0.5   # < 0 on land (cells)
         sdf.append(gaussian_filter(f, 1.6).astype(np.float32))            # rounded, not stair-stepped, coasts
     today = np.load(os.path.join(gis_dir, cfg.get("today", "chart_today.npz")))
     with open(os.path.join(gis_dir, cfg.get("lines", "shore_lines.json")), encoding="utf-8") as f:
         lines = json.load(f)
+    # The grid is padded outward with its edge values (the coast runs on straight, the sea stays sea), so a view
+    # wider than the grid shows no box edge; the photo keeps its own extent (feathered edges)
+    P = int(cfg.get("pad_cells", 400))
+    res = float(st["res"]) if "res" in st else (lon1 - lon0) / (sdf[0].shape[1] - 1)
+    pad = lambda a, mode="edge": np.pad(a, P, mode=mode)
+    photo_bbox = (lon0, lat0, lon1, lat1)
+    strait = gaussian_filter((sdf[-1] < 0).astype(np.float32), 7.0)
+    sdf = [pad(f) for f in sdf]
+    lon0, lat0, lon1, lat1 = lon0 - P * res, lat0 - P * res, lon1 + P * res, lat1 + P * res
     h, w = sdf[0].shape
-    d = dict(bbox=(lon0, lat0, lon1, lat1), sdf=sdf, bank=gaussian_filter(st["bank"].astype(np.float32), 9.0),
-             tci=today["tci"], shallow=today["shallow"].astype(np.float32), lines=lines, cfg=cfg,
-             strait=gaussian_filter((sdf[-1] < 0).astype(np.float32), 7.0),
-             lon=np.linspace(lon0, lon1, w), lat=np.linspace(lat1, lat0, h))
+    d = dict(bbox=(lon0, lat0, lon1, lat1), photo_bbox=photo_bbox, sdf=sdf,
+             bank=pad(gaussian_filter(st["bank"].astype(np.float32), 9.0), "constant"),
+             tci=today["tci"], shallow=pad(today["shallow"].astype(np.float32)), lines=lines, cfg=cfg,
+             strait=pad(strait, "constant"), lon=np.linspace(lon0, lon1, w), lat=np.linspace(lat1, lat0, h))
     _CACHE.clear()
     _CACHE[key] = d
     return d
@@ -171,7 +183,7 @@ def draw_chart(ax, view, beat, story, gis_dir, palette, gis=None):
     bank = d["bank"][rs, cs] * float(s["bank"])
     rgb = rgb * (1 - bank[..., None] * 0.6) + SAND_UNDER * bank[..., None] * 0.6
     # a slow swell: broad light bands drifting shoreward (low frequency, so it never reads as hatching)
-    swell = 0.008 * np.sin((lon[None, :] - lon[0]) * 700 + (lat[:, None] - lat[-1]) * 500 - since * 0.6)
+    swell = 0.005 * np.sin((lon[None, :] - lon[0]) * 700 + (lat[:, None] - lat[-1]) * 500 - since * 0.6)
     rgb = np.clip(rgb + swell[..., None] * water[..., None], 0, 1)
     ax.imshow(rgb, extent=ext, origin="upper", interpolation="bilinear", zorder=0.4, aspect="auto")
     # Land of this moment: smooth vector edges from the signed distance
@@ -181,8 +193,14 @@ def draw_chart(ax, view, beat, story, gis_dir, palette, gis=None):
     cs_.set_path_effects([pe.withStroke(linewidth=4.5, foreground=to_rgba("#06121D", 0.45))])
     # The satellite photograph (only in the "today" moments)
     if s["photo"] > 0.01:
-        lo0, la0, lo1, la1 = d["bbox"]
-        ax.imshow(d["tci"], extent=[lo0, lo1, la0, la1], origin="upper", interpolation="bilinear",
+        lo0, la0, lo1, la1 = d["photo_bbox"]
+        if "tci_rgba" not in d:                  # the photo's edges feathered, so no hard frame shows on wide views
+            h, w = d["tci"].shape[:2]
+            ry = np.minimum(np.arange(h), np.arange(h)[::-1]) / 40.0
+            rx = np.minimum(np.arange(w), np.arange(w)[::-1]) / 40.0
+            a = np.clip(np.minimum(ry[:, None], rx[None, :]), 0, 1)
+            d["tci_rgba"] = np.dstack([d["tci"].astype(np.float32) / 255.0, a]).astype(np.float32)
+        ax.imshow(d["tci_rgba"], extent=[lo0, lo1, la0, la1], origin="upper", interpolation="bilinear",
                   alpha=float(min(1.0, s["photo"])), zorder=0.7, aspect="auto")
     _draw_island(ax, d, s, gx, gy, rs, cs)
     _draw_haul(ax, d, s, since)

@@ -235,6 +235,136 @@
    "use": "celebrations, declarations",
    "prompt": "A large crowd in a city square cheering and shouting in the distance, realistic field recording, no music, no voices",
    "source": "ElevenLabs sound effects (generated for Era Overlay, 11 Dec 2026, paid plan: commercial use)"
+  },
+  {
+   "id": "sea_surf_shore",
+   "kind": "ancient",
+   "seconds": 8,
+   "file": "assets/sfx/sea_surf_shore.mp3",
+   "use": "a coast, an island, calm sea under the map",
+   "prompt": "Mediterranean waves breaking gently on a rocky shore and a sandy beach, steady unhurried surf rhythm, light breeze, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "gulls_coast",
+   "kind": "ancient",
+   "seconds": 8,
+   "file": "assets/sfx/gulls_coast.mp3",
+   "use": "harbours and coasts, quiet openings",
+   "prompt": "Seagulls calling over a calm sea coast, light breeze, small waves in the distance, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "stone_work",
+   "kind": "ancient",
+   "seconds": 8,
+   "file": "assets/sfx/stone_work.mp3",
+   "use": "building a causeway, a wall or a dam",
+   "prompt": "Ancient builders at work by the sea: heavy stones dropped and dragged, stone blocks knocking together, wooden mallets driving stakes, rubble tipped into shallow water with splashes, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "tower_creak",
+   "kind": "ancient",
+   "seconds": 7,
+   "file": "assets/sfx/tower_creak.mp3",
+   "use": "siege towers, wooden works under strain",
+   "prompt": "A tall wooden siege tower creaking and groaning in the wind, ropes straining, heavy timber joints cracking under load, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "oars_rowing",
+   "kind": "ancient",
+   "seconds": 8,
+   "file": "assets/sfx/oars_rowing.mp3",
+   "use": "galleys under oar (triremes, quinqueremes)",
+   "prompt": "An ancient wooden warship rowed fast by many oarsmen: oar blades splashing into the water together in a steady rhythm, wooden oars knocking in their ports, water rushing past the hull, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "splash_heavy",
+   "kind": "ancient",
+   "seconds": 3,
+   "file": "assets/sfx/splash_heavy.mp3",
+   "use": "stones going into the water, a ship's ram, a sinking",
+   "prompt": "A large heavy stone block dropped into the sea from a height, one deep splash, then water settling, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "chain_rattle",
+   "kind": "ancient",
+   "seconds": 4,
+   "file": "assets/sfx/chain_rattle.mp3",
+   "use": "anchors, chains, cranes",
+   "prompt": "A heavy iron anchor chain rattling and dragging over the side of a wooden ship, clanking links, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "arrow_volley",
+   "kind": "ancient",
+   "seconds": 4,
+   "file": "assets/sfx/arrow_volley.mp3",
+   "use": "archers shooting from walls or ships",
+   "prompt": "A volley of many arrows released by archers: bowstrings twanging together, arrows whooshing through the air and thudding into wood, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "battle_shouts_distant",
+   "kind": "ancient",
+   "seconds": 6,
+   "file": "assets/sfx/battle_shouts_distant.mp3",
+   "use": "an assault, a charge, a sally",
+   "prompt": "Hundreds of soldiers shouting a battle cry together far away across water, no words can be made out, echo off stone walls, realistic field recording, no music",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "battering_ram",
+   "kind": "ancient",
+   "seconds": 6,
+   "file": "assets/sfx/battering_ram.mp3",
+   "use": "rams and engines against a wall",
+   "prompt": "A heavy wooden battering ram striking a thick stone city wall again and again, deep booming thuds, stone cracking, timber groaning, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "wall_collapse",
+   "kind": "ancient",
+   "seconds": 6,
+   "file": "assets/sfx/wall_collapse.mp3",
+   "use": "a breach, a wall coming down",
+   "prompt": "A long section of an ancient stone city wall collapsing: cracking, a rumbling roar of falling masonry, then dust and rubble settling, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "catapult_release",
+   "kind": "ancient",
+   "seconds": 4,
+   "file": "assets/sfx/catapult_release.mp3",
+   "use": "stone-throwers and bolt-throwers",
+   "prompt": "An ancient torsion catapult released: rope creak, the wooden arm snaps forward with a loud thwack, a stone whistles away, realistic field recording, no music, no voices",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
+  },
+  {
+   "id": "melee_ancient",
+   "kind": "ancient",
+   "seconds": 6,
+   "file": "assets/sfx/melee_ancient.mp3",
+   "use": "hand-to-hand fighting on walls and breaches",
+   "prompt": "Close fighting in an ancient battle: swords and spears clashing on bronze shields, men shouting, footsteps on stone rubble, realistic field recording, no music",
+   "source": "ElevenLabs sound effects (generated for Era Overlay, 13 Dec 2026, paid plan: commercial use)",
+   "status": "awaiting owner approval (Gate 0 demo)"
   }
  ]
 }

@@ -335,6 +335,8 @@ def apply_state(story, s, cur, prev, since, leave):
     # the hero date rolls to the new moment while the clock runs, holds, then steps aside to a small chip
     changed = prev is not cur and (prev.get("_opening") or prev.get("datetime") != cur.get("datetime")
                                    or bool(cur.get("clock_main")))
+    if cur.get("hero") is False:          # beat key "hero": false: no big date for this scene, the chip only
+        changed = False
     s["_hero_t"] = since if (changed and not held) else None
     # the big date steps aside as soon as the first element arrives (one hero piece of type at a time)
     firsts = [c.get("_at", 0.0) for c in cur.get("cues", []) if c.get("type") not in ("label", "fade_up")]

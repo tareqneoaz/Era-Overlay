@@ -1,0 +1,1117 @@
+{
+ "meta": {
+  "title": "Siege of Tyre: Gate 0 demo",
+  "map_style": "chart",
+  "base_mosaic": false,
+  "hud": "clean",
+  "captions": false,
+  "timeline_bar": false,
+  "unit_legend": false,
+  "master_bbox": [
+   35.17,
+   33.25,
+   35.228,
+   33.29
+  ],
+  "minimap_bbox": [
+   35.17,
+   33.25,
+   35.228,
+   33.29
+  ],
+  "palette": {
+   "faction_primary_navy": "#C83E3B",
+   "faction_secondary_crimson": "#F5F3EE"
+  },
+  "chart": {
+   "states": "shore_states.npz",
+   "stages": [
+    "bc332",
+    "bc332_road",
+    "today"
+   ],
+   "today": "chart_today.npz",
+   "lines": "shore_lines.json",
+   "island_box": [
+    35.189,
+    33.2655,
+    35.2018,
+    33.2775
+   ],
+   "breach": [
+    35.1965,
+    33.2671
+   ],
+   "drift": [
+    [
+     [
+      35.15,
+      33.302
+     ],
+     [
+      35.178,
+      33.29
+     ],
+     [
+      35.196,
+      33.281
+     ],
+     [
+      35.2045,
+      33.2728
+     ]
+    ],
+    [
+     [
+      35.162,
+      33.25
+     ],
+     [
+      35.183,
+      33.258
+     ],
+     [
+      35.198,
+      33.265
+     ],
+     [
+      35.2045,
+      33.2698
+     ]
+    ]
+   ],
+   "haul": [
+    [
+     35.2175,
+     33.2735
+    ],
+    [
+     35.2125,
+     33.2716
+    ]
+   ]
+  },
+  "loss_note": "Demonstration only. The 332 BC coastline, sand bank and causeway line are provisional reconstructions; ships show the kind of vessel, not numbers or exact routes. Today's coast: contains modified Copernicus Sentinel data 2026."
+ },
+ "beats": [
+  {
+   "beat_id": 1,
+   "duration_sec": 4.5,
+   "camera_bbox": [
+    35.17,
+    33.25,
+    35.228,
+    33.29
+   ],
+   "chart": {
+    "shore": 2.0,
+    "bank": 0.0,
+    "photo": 1.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0
+   },
+   "cues": [],
+   "sfx": [
+    [
+     "sea_surf_shore",
+     0.0,
+     0.9
+    ],
+    [
+     "gulls_coast",
+     1.0,
+     0.7
+    ]
+   ],
+   "datetime": "1900-01-01",
+   "clock_main": "TODAY",
+   "clock_note": "Tyre, Lebanon"
+  },
+  {
+   "beat_id": 2,
+   "duration_sec": 8.0,
+   "camera_bbox": [
+    35.17,
+    33.25,
+    35.228,
+    33.29
+   ],
+   "cues": [
+    {
+     "type": "chart",
+     "at": -1.2,
+     "dur": 1.6,
+     "to": {
+      "photo": 0
+     }
+    },
+    {
+     "type": "chart",
+     "at": 0.0,
+     "dur": 3.2,
+     "to": {
+      "shore": 0
+     }
+    },
+    {
+     "type": "chart",
+     "at": 2.8,
+     "dur": 1.4,
+     "to": {
+      "island": 1,
+      "walls": 1
+     }
+    },
+    {
+     "type": "tag",
+     "at": 3.6,
+     "name": "TYRE",
+     "coordinates": [
+      35.1958,
+      33.2716
+     ],
+     "color": "red",
+     "side": "up"
+    },
+    {
+     "type": "tag",
+     "at": 4.2,
+     "name": "MAINLAND",
+     "coordinates": [
+      35.2185,
+      33.2745
+     ],
+     "color": "slate",
+     "side": "up"
+    }
+   ],
+   "sfx": [
+    [
+     "sea_surf_shore",
+     0.5,
+     0.8
+    ]
+   ],
+   "datetime": "1900-01-01",
+   "clock_main": "332 BC",
+   "clock_note": "Tyre, an island off the coast",
+   "chart": {
+    "shore": 2.0,
+    "bank": 0.0,
+    "photo": 1.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0
+   }
+  },
+  {
+   "beat_id": 3,
+   "duration_sec": 10.0,
+   "camera_bbox": [
+    35.186,
+    33.257,
+    35.22,
+    33.285
+   ],
+   "cues": [
+    {
+     "type": "chart",
+     "at": -1.0,
+     "dur": 1.0,
+     "to": {
+      "haul": 1
+     }
+    },
+    {
+     "type": "chart",
+     "at": -0.8,
+     "dur": 7.5,
+     "to": {
+      "road": 0.6
+     }
+    },
+    {
+     "type": "chart",
+     "at": 3.2,
+     "dur": 2.4,
+     "to": {
+      "bank": 1
+     }
+    },
+    {
+     "type": "note",
+     "at": 3.8,
+     "text": "sand bank, 1\u20132 m down",
+     "coordinates": [
+      35.205,
+      33.2735
+     ],
+     "offset": [
+      -40,
+      150
+     ],
+     "size": 38
+    }
+   ],
+   "sfx": [
+    [
+     "stone_work",
+     0.4,
+     1.0
+    ],
+    [
+     "splash_heavy",
+     2.2,
+     0.8
+    ],
+    [
+     "stone_work",
+     4.6,
+     0.9
+    ],
+    [
+     "splash_heavy",
+     6.8,
+     0.8
+    ],
+    [
+     "sea_surf_shore",
+     0.0,
+     0.35
+    ]
+   ],
+   "datetime": "1900-01-01",
+   "clock_main": "332 BC",
+   "clock_note": "Tyre, an island off the coast",
+   "hero": false,
+   "chart": {
+    "shore": 0.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 1.0,
+    "walls": 1.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0
+   }
+  },
+  {
+   "beat_id": 4,
+   "duration_sec": 9.0,
+   "camera_bbox": [
+    35.193,
+    33.262,
+    35.215,
+    33.281
+   ],
+   "cues": [
+    {
+     "type": "chart",
+     "at": -1.3,
+     "dur": 2.5,
+     "to": {
+      "road": 0.8,
+      "haul": 0
+     }
+    },
+    {
+     "type": "chart",
+     "at": 2.2,
+     "dur": 1.6,
+     "to": {
+      "towers": 1
+     }
+    }
+   ],
+   "icons": [
+    {
+     "type": "galley",
+     "coordinates": [
+      35.1975,
+      33.279
+     ],
+     "path": [
+      [
+       35.1975,
+       33.279
+      ],
+      [
+       35.2,
+       33.276
+      ],
+      [
+       35.203,
+       33.2728
+      ]
+     ],
+     "path_at": 1.0,
+     "path_sec": 4.0,
+     "faction": "primary",
+     "scale": 1.0
+    },
+    {
+     "type": "galley",
+     "coordinates": [
+      35.1955,
+      33.28
+     ],
+     "path": [
+      [
+       35.1955,
+       33.28
+      ],
+      [
+       35.199,
+       33.2775
+      ],
+      [
+       35.202,
+       33.2737
+      ]
+     ],
+     "path_at": 1.6,
+     "path_sec": 4.0,
+     "faction": "primary",
+     "scale": 1.0
+    },
+    {
+     "type": "galley",
+     "coordinates": [
+      35.199,
+      33.265
+     ],
+     "path": [
+      [
+       35.199,
+       33.265
+      ],
+      [
+       35.201,
+       33.2675
+      ],
+      [
+       35.2035,
+       33.27
+      ]
+     ],
+     "path_at": 2.2,
+     "path_sec": 4.0,
+     "faction": "primary",
+     "scale": 1.0
+    }
+   ],
+   "sfx": [
+    [
+     "oars_rowing",
+     0.8,
+     0.9
+    ],
+    [
+     "arrow_volley",
+     4.6,
+     0.9
+    ],
+    [
+     "tower_creak",
+     4.0,
+     0.8
+    ],
+    [
+     "arrow_volley",
+     6.6,
+     0.8
+    ],
+    [
+     "stone_work",
+     0.2,
+     0.5
+    ]
+   ],
+   "datetime": "1900-01-01",
+   "clock_main": "332 BC",
+   "clock_note": "Tyre, an island off the coast",
+   "hero": false,
+   "chart": {
+    "shore": 0.0,
+    "bank": 1.0,
+    "photo": 0.0,
+    "road": 0.6,
+    "road_w": 1.0,
+    "island": 1.0,
+    "walls": 1.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 1.0
+   }
+  },
+  {
+   "beat_id": 5,
+   "duration_sec": 14.0,
+   "camera_bbox": [
+    35.193,
+    33.262,
+    35.215,
+    33.281
+   ],
+   "cues": [
+    {
+     "type": "diagram",
+     "kind": "fireship",
+     "at": -1.3,
+     "until": 4.8,
+     "side": "right"
+    },
+    {
+     "type": "chart",
+     "at": 9.4,
+     "dur": 2.5,
+     "to": {
+      "burnt": 1
+     }
+    }
+   ],
+   "icons": [
+    {
+     "type": "galley",
+     "coordinates": [
+      35.1945,
+      33.2795
+     ],
+     "path": [
+      [
+       35.1945,
+       33.2795
+      ],
+      [
+       35.1985,
+       33.2765
+      ]
+     ],
+     "path_at": 6.6,
+     "path_sec": 3.0,
+     "faction": "primary",
+     "scale": 0.9
+    },
+    {
+     "type": "fireship",
+     "coordinates": [
+      35.1955,
+      33.2785
+     ],
+     "path": [
+      [
+       35.1955,
+       33.2785
+      ],
+      [
+       35.1995,
+       33.2752
+      ],
+      [
+       35.2024,
+       33.2718
+      ]
+     ],
+     "path_at": 6.6,
+     "path_sec": 4.2,
+     "faction": "primary",
+     "scale": 1.0,
+     "burning_at": 7.4,
+     "wind": 10
+    }
+   ],
+   "fires": [
+    {
+     "coordinates": [
+      35.2012,
+      33.2716
+     ],
+     "size": 1.0,
+     "wind": 20,
+     "smoke": "black",
+     "cue": 9.2,
+     "persist": false
+    }
+   ],
+   "sfx": [
+    [
+     "tower_creak",
+     0.5,
+     0.6
+    ],
+    [
+     "oars_rowing",
+     6.4,
+     0.8
+    ],
+    [
+     "fire_large",
+     7.4,
+     0.8
+    ],
+    [
+     "fire_large",
+     10.6,
+     1.0
+    ],
+    [
+     "battle_shouts_distant",
+     11.0,
+     0.6
+    ],
+    [
+     "splash_heavy",
+     11.8,
+     0.6
+    ]
+   ],
+   "datetime": "1900-01-01",
+   "clock_main": "332 BC",
+   "clock_note": "Tyre, an island off the coast",
+   "hero": false,
+   "chart": {
+    "shore": 0.0,
+    "bank": 1.0,
+    "photo": 0.0,
+    "road": 0.8,
+    "road_w": 1.0,
+    "island": 1.0,
+    "walls": 1.0,
+    "breach": 0.0,
+    "towers": 1.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0
+   }
+  },
+  {
+   "beat_id": 6,
+   "duration_sec": 10.0,
+   "camera_bbox": [
+    35.17,
+    33.25,
+    35.228,
+    33.29
+   ],
+   "cues": [
+    {
+     "type": "number",
+     "at": 3.9,
+     "count_to": 200,
+     "count_sec": 1.4,
+     "fmt": "more than {:,.0f}",
+     "sub": "ships with Alexander",
+     "pos": [
+      0.78,
+      0.7
+     ]
+    }
+   ],
+   "icons": [
+    {
+     "type": "galley",
+     "coordinates": [
+      35.18,
+      33.3
+     ],
+     "path": [
+      [
+       35.18,
+       33.3
+      ],
+      [
+       35.186,
+       33.289
+      ],
+      [
+       35.19,
+       33.282
+      ]
+     ],
+     "path_at": 0.5,
+     "path_sec": 5.0,
+     "faction": "secondary",
+     "scale": 0.8
+    },
+    {
+     "type": "galley",
+     "coordinates": [
+      35.172,
+      33.298
+     ],
+     "path": [
+      [
+       35.172,
+       33.298
+      ],
+      [
+       35.178,
+       33.287
+      ],
+      [
+       35.183,
+       33.28
+      ]
+     ],
+     "path_at": 0.9,
+     "path_sec": 5.0,
+     "faction": "secondary",
+     "scale": 0.8
+    },
+    {
+     "type": "galley",
+     "coordinates": [
+      35.166,
+      33.293
+     ],
+     "path": [
+      [
+       35.166,
+       33.293
+      ],
+      [
+       35.172,
+       33.282
+      ],
+      [
+       35.178,
+       33.276
+      ]
+     ],
+     "path_at": 1.3,
+     "path_sec": 5.0,
+     "faction": "secondary",
+     "scale": 0.8
+    },
+    {
+     "type": "galley",
+     "coordinates": [
+      35.168,
+      33.248
+     ],
+     "path": [
+      [
+       35.168,
+       33.248
+      ],
+      [
+       35.176,
+       33.256
+      ],
+      [
+       35.183,
+       33.262
+      ]
+     ],
+     "path_at": 1.0,
+     "path_sec": 5.0,
+     "faction": "secondary",
+     "scale": 0.8
+    },
+    {
+     "type": "galley",
+     "coordinates": [
+      35.16,
+      33.252
+     ],
+     "path": [
+      [
+       35.16,
+       33.252
+      ],
+      [
+       35.17,
+       33.26
+      ],
+      [
+       35.178,
+       33.266
+      ]
+     ],
+     "path_at": 1.6,
+     "path_sec": 5.0,
+     "faction": "secondary",
+     "scale": 0.8
+    },
+    {
+     "type": "galley",
+     "coordinates": [
+      35.1978,
+      33.2772
+     ],
+     "path": [
+      [
+       35.1978,
+       33.2772
+      ],
+      [
+       35.1978,
+       33.2772
+      ]
+     ],
+     "path_at": 0,
+     "path_sec": 1,
+     "faction": "primary",
+     "scale": 0.8,
+     "heading": 90
+    },
+    {
+     "type": "galley",
+     "coordinates": [
+      35.1962,
+      33.2655
+     ],
+     "path": [
+      [
+       35.1962,
+       33.2655
+      ],
+      [
+       35.1962,
+       33.2655
+      ]
+     ],
+     "path_at": 0,
+     "path_sec": 1,
+     "faction": "primary",
+     "scale": 0.8,
+     "heading": -90
+    }
+   ],
+   "sfx": [
+    [
+     "oars_rowing",
+     0.4,
+     0.9
+    ],
+    [
+     "oars_rowing",
+     4.0,
+     0.7
+    ],
+    [
+     "chain_rattle",
+     7.0,
+     0.8
+    ],
+    [
+     "sea_surf_shore",
+     0.0,
+     0.4
+    ]
+   ],
+   "datetime": "1900-01-01",
+   "clock_main": "332 BC",
+   "clock_note": "Tyre, an island off the coast",
+   "hero": false,
+   "chart": {
+    "shore": 0.0,
+    "bank": 1.0,
+    "photo": 0.0,
+    "road": 0.8,
+    "road_w": 1.0,
+    "island": 1.0,
+    "walls": 1.0,
+    "breach": 0.0,
+    "towers": 1.0,
+    "burnt": 1.0,
+    "drift": 0.0,
+    "haul": 0.0
+   }
+  },
+  {
+   "beat_id": 7,
+   "duration_sec": 10.0,
+   "camera_bbox": [
+    35.181,
+    33.255,
+    35.21,
+    33.279
+   ],
+   "cues": [
+    {
+     "type": "chart",
+     "at": 3.0,
+     "dur": 1.4,
+     "to": {
+      "breach": 1
+     }
+    },
+    {
+     "type": "tag",
+     "at": 4.0,
+     "name": "BREACH",
+     "coordinates": [
+      35.1965,
+      33.2671
+     ],
+     "color": "red",
+     "side": "down"
+    }
+   ],
+   "icons": [
+    {
+     "type": "galley",
+     "coordinates": [
+      35.195,
+      33.2618
+     ],
+     "path": [
+      [
+       35.195,
+       33.2618
+      ],
+      [
+       35.1958,
+       33.2648
+      ]
+     ],
+     "path_at": 0.4,
+     "path_sec": 3.0,
+     "faction": "secondary",
+     "scale": 1.0,
+     "rowing": true
+    },
+    {
+     "type": "galley",
+     "coordinates": [
+      35.1985,
+      33.2615
+     ],
+     "path": [
+      [
+       35.1985,
+       33.2615
+      ],
+      [
+       35.1978,
+       33.2647
+      ]
+     ],
+     "path_at": 0.8,
+     "path_sec": 3.0,
+     "faction": "secondary",
+     "scale": 1.0,
+     "rowing": true
+    }
+   ],
+   "sfx": [
+    [
+     "oars_rowing",
+     0.2,
+     0.7
+    ],
+    [
+     "battering_ram",
+     2.6,
+     1.0
+    ],
+    [
+     "wall_collapse",
+     4.6,
+     1.1
+    ],
+    [
+     "melee_ancient",
+     6.6,
+     0.9
+    ],
+    [
+     "battle_shouts_distant",
+     6.2,
+     0.7
+    ],
+    [
+     "catapult_release",
+     1.6,
+     0.7
+    ]
+   ],
+   "datetime": "1900-01-01",
+   "clock_main": "332 BC",
+   "clock_note": "Tyre, an island off the coast",
+   "hero": false,
+   "chart": {
+    "shore": 0.0,
+    "bank": 1.0,
+    "photo": 0.0,
+    "road": 0.8,
+    "road_w": 1.0,
+    "island": 1.0,
+    "walls": 1.0,
+    "breach": 0.0,
+    "towers": 1.0,
+    "burnt": 1.0,
+    "drift": 0.0,
+    "haul": 0.0
+   }
+  },
+  {
+   "beat_id": 8,
+   "duration_sec": 11.0,
+   "camera_bbox": [
+    35.17,
+    33.25,
+    35.228,
+    33.29
+   ],
+   "cues": [
+    {
+     "type": "chart",
+     "at": -1.3,
+     "dur": 1.2,
+     "to": {
+      "drift": 1,
+      "island": 0.5,
+      "walls": 0,
+      "towers": 0,
+      "haul": 0,
+      "burnt": 0,
+      "road": 1
+     }
+    },
+    {
+     "type": "chart",
+     "at": 0.2,
+     "dur": 3.4,
+     "to": {
+      "road_w": 2.4
+     }
+    },
+    {
+     "type": "chart",
+     "at": 3.4,
+     "dur": 5.0,
+     "to": {
+      "shore": 2
+     }
+    },
+    {
+     "type": "chart",
+     "at": 8.0,
+     "dur": 1.0,
+     "to": {
+      "drift": 0
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "sea_surf_shore",
+     0.0,
+     0.8
+    ],
+    [
+     "wind_open",
+     2.0,
+     0.4
+    ],
+    [
+     "sea_surf_shore",
+     7.0,
+     0.7
+    ]
+   ],
+   "datetime": "1900-01-01",
+   "clock_main": "332 BC",
+   "clock_note": "Tyre, an island off the coast",
+   "hero": false,
+   "chart": {
+    "shore": 0.0,
+    "bank": 1.0,
+    "photo": 0.0,
+    "road": 0.8,
+    "road_w": 1.0,
+    "island": 1.0,
+    "walls": 1.0,
+    "breach": 1.0,
+    "towers": 1.0,
+    "burnt": 1.0,
+    "drift": 0.0,
+    "haul": 0.0
+   }
+  },
+  {
+   "beat_id": 9,
+   "duration_sec": 6.0,
+   "camera_bbox": [
+    35.17,
+    33.25,
+    35.228,
+    33.29
+   ],
+   "cues": [
+    {
+     "type": "chart",
+     "at": -1.6,
+     "dur": 2.2,
+     "to": {
+      "photo": 1,
+      "island": 0
+     }
+    },
+    {
+     "type": "tag",
+     "at": 1.0,
+     "name": "TYRE TODAY",
+     "coordinates": [
+      35.204,
+      33.272
+     ],
+     "color": "slate",
+     "side": "up"
+    }
+   ],
+   "sfx": [
+    [
+     "gulls_coast",
+     0.0,
+     0.8
+    ],
+    [
+     "sea_surf_shore",
+     1.5,
+     0.6
+    ]
+   ],
+   "datetime": "1900-01-01",
+   "clock_main": "TODAY",
+   "clock_note": "Tyre, Lebanon",
+   "chart": {
+    "shore": 2.0,
+    "bank": 1.0,
+    "photo": 0.0,
+    "road": 1.0,
+    "road_w": 2.4,
+    "island": 0.5,
+    "walls": 0.0,
+    "breach": 1.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0
+   }
+  }
+ ],
+ "settlements": [],
+ "corps": []
+}

@@ -55,11 +55,27 @@ CATALOG = [
     ("wind_open", "atmosphere", 8, "Strong wind blowing across open empty land, gusts", "deserts, plains, mountains"),
     ("morse_radio", "atmosphere", 6, "Old military radio, morse code beeps through static and crackle", "warnings, intercepted messages"),
     ("crowd_cheer_distant", "atmosphere", 6, "A large crowd in a city square cheering and shouting in the distance", "celebrations, declarations"),
+    # ancient sieges and the sea (Siege of Tyre, added 13 Dec 2026 for its Gate 0 demo; owner approval pending)
+    ("sea_surf_shore", "ancient", 8, "Mediterranean waves breaking gently on a rocky shore and a sandy beach, steady unhurried surf rhythm, light breeze", "a coast, an island, calm sea under the map"),
+    ("gulls_coast", "ancient", 8, "Seagulls calling over a calm sea coast, light breeze, small waves in the distance", "harbours and coasts, quiet openings"),
+    ("stone_work", "ancient", 8, "Ancient builders at work by the sea: heavy stones dropped and dragged, stone blocks knocking together, wooden mallets driving stakes, rubble tipped into shallow water with splashes", "building a causeway, a wall or a dam"),
+    ("tower_creak", "ancient", 7, "A tall wooden siege tower creaking and groaning in the wind, ropes straining, heavy timber joints cracking under load", "siege towers, wooden works under strain"),
+    ("oars_rowing", "ancient", 8, "An ancient wooden warship rowed fast by many oarsmen: oar blades splashing into the water together in a steady rhythm, wooden oars knocking in their ports, water rushing past the hull", "galleys under oar (triremes, quinqueremes)"),
+    ("splash_heavy", "ancient", 3, "A large heavy stone block dropped into the sea from a height, one deep splash, then water settling", "stones going into the water, a ship's ram, a sinking"),
+    ("chain_rattle", "ancient", 4, "A heavy iron anchor chain rattling and dragging over the side of a wooden ship, clanking links", "anchors, chains, cranes"),
+    ("arrow_volley", "ancient", 4, "A volley of many arrows released by archers: bowstrings twanging together, arrows whooshing through the air and thudding into wood", "archers shooting from walls or ships"),
+    ("battle_shouts_distant", "ancient", 6, "Hundreds of soldiers shouting a battle cry together far away across water, no words can be made out, echo off stone walls", "an assault, a charge, a sally", "realistic field recording, no music"),
+    ("battering_ram", "ancient", 6, "A heavy wooden battering ram striking a thick stone city wall again and again, deep booming thuds, stone cracking, timber groaning", "rams and engines against a wall"),
+    ("wall_collapse", "ancient", 6, "A long section of an ancient stone city wall collapsing: cracking, a rumbling roar of falling masonry, then dust and rubble settling", "a breach, a wall coming down"),
+    ("catapult_release", "ancient", 4, "An ancient torsion catapult released: rope creak, the wooden arm snaps forward with a loud thwack, a stone whistles away", "stone-throwers and bolt-throwers"),
+    ("melee_ancient", "ancient", 6, "Close fighting in an ancient battle: swords and spears clashing on bronze shields, men shouting, footsteps on stone rubble", "hand-to-hand fighting on walls and breaches", "realistic field recording, no music"),
 ]
+PENDING = {"sea_surf_shore", "gulls_coast", "stone_work", "tower_creak", "oars_rowing", "splash_heavy", "chain_rattle",
+           "arrow_volley", "battle_shouts_distant", "battering_ram", "wall_collapse", "catapult_release", "melee_ancient"}
 
 
-def _generate(eid, seconds, prompt, out_mp3):
-    body = json.dumps({"text": f"{prompt}, {REAL}", "duration_seconds": seconds, "prompt_influence": 0.5}).encode()
+def _generate(eid, seconds, prompt, out_mp3, real=REAL):
+    body = json.dumps({"text": f"{prompt}, {real}", "duration_seconds": seconds, "prompt_influence": 0.5}).encode()
     headers = {"Content-Type": "application/json"}
     key = os.environ.get("ELEVENLABS_API_KEY", "")
     if key:
@@ -96,7 +112,11 @@ def generate(force=False):
     """force: makes every effect again (same prompts), e.g. after the ElevenLabs plan is upgraded."""
     os.makedirs(os.path.join(LIB, "raw"), exist_ok=True)
     entries = []
-    for eid, kind, sec, prompt, use in CATALOG:
+    cat = os.path.join(LIB, "catalog.json")
+    old = json.load(open(cat, encoding="utf-8")) if os.path.exists(cat) else {}
+    old_by_id = {e["id"]: e for e in old.get("effects", [])}
+    for eid, kind, sec, prompt, use, *suffix in CATALOG:
+        real = suffix[0] if suffix else REAL
         raw = os.path.join(LIB, "raw", f"{eid}.mp3")
         out = os.path.join(LIB, f"{eid}.mp3")
         if force:
@@ -105,15 +125,18 @@ def generate(force=False):
                     os.remove(f)
         if not os.path.exists(raw):
             print(f"[SFX] generating {eid} ({sec} s)")
-            _generate(eid, sec, prompt, raw)
+            _generate(eid, sec, prompt, raw, real)
         if not os.path.exists(out):
             _level(raw, out)
+        old_e = old_by_id.get(eid)
+        if old_e and not force:                       # keep what is recorded for effects already made
+            entries.append(old_e)
+            continue
         entries.append({"id": eid, "kind": kind, "seconds": sec, "file": f"assets/sfx/{eid}.mp3", "use": use,
-                        "prompt": f"{prompt}, {REAL}",
-                        "source": "ElevenLabs sound effects (generated for Era Overlay, Dec 2026); commercial use "
-                                  "depends on the owner's ElevenLabs plan"})
-    cat = os.path.join(LIB, "catalog.json")
-    old = json.load(open(cat, encoding="utf-8")) if os.path.exists(cat) else {}
+                        "prompt": f"{prompt}, {real}",
+                        "source": f"ElevenLabs sound effects (generated for Era Overlay, {time.strftime('%d %b %Y')}, "
+                                  "paid plan: commercial use)",
+                        **({"status": "awaiting owner approval (Gate 0 demo)"} if eid in PENDING else {})})
     licence = old.get("licence", "")
     if force:
         licence = (f"Regenerated {time.strftime('%d %b %Y')}; set the ElevenLabs plan here (paid plans include "
@@ -162,7 +185,7 @@ def demo(out=None):
         return ImageFont.load_default()
 
     parts = []
-    for k, (eid, kind, sec, prompt, use) in enumerate(CATALOG, 1):
+    for k, (eid, kind, sec, prompt, use, *_) in enumerate(CATALOG, 1):
         img = Image.new("RGB", (1280, 720), (24, 30, 40))
         d = ImageDraw.Draw(img)
         d.text((80, 200), f"{k} / {len(CATALOG)}   {kind.upper()}", font=font(30), fill=(212, 168, 79))
