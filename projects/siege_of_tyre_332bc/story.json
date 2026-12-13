@@ -1,0 +1,932 @@
+{
+  "meta": {
+    "title": "Siege of Tyre: How an Island Became Mainland",
+    "map_style": "chart",
+    "base_mosaic": false,
+    "hud": "clean",
+    "captions": true,
+    "timeline_bar": false,
+    "unit_legend": false,
+    "master_bbox": [
+      35.17,
+      33.25,
+      35.228,
+      33.29
+    ],
+    "minimap_bbox": [
+      35.17,
+      33.25,
+      35.228,
+      33.29
+    ],
+    "voice": "import",
+    "sound_style": "punchy",
+    "fx_gain": 0.55,
+    "palette": {
+      "faction_primary_navy": "#C83E3B",
+      "faction_secondary_crimson": "#F5F3EE"
+    },
+    "music": {
+      "source": "file",
+      "path": "projects/siege_of_tyre_332bc/audio/music/score.mp3",
+      "owner_words": "music sample approved, go ahead (Gate 3a, 13 Dec 2026)",
+      "cue_sheet": "projects/siege_of_tyre_332bc/research/music.json"
+    },
+    "chart": {
+      "states": "shore_states.npz",
+      "stages": [
+        "bc332",
+        "bc332_road",
+        "today"
+      ],
+      "today": "chart_today.npz",
+      "lines": "shore_lines.json",
+      "island_box": [
+        35.189,
+        33.2655,
+        35.2018,
+        33.2775
+      ],
+      "breach": [
+        35.1965,
+        33.2671
+      ],
+      "drift": [
+        [
+          [
+            35.15,
+            33.302
+          ],
+          [
+            35.178,
+            33.29
+          ],
+          [
+            35.196,
+            33.281
+          ],
+          [
+            35.2045,
+            33.2728
+          ]
+        ],
+        [
+          [
+            35.162,
+            33.25
+          ],
+          [
+            35.183,
+            33.258
+          ],
+          [
+            35.198,
+            33.265
+          ],
+          [
+            35.2045,
+            33.2698
+          ]
+        ]
+      ],
+      "haul": [
+        [
+          35.2175,
+          33.2735
+        ],
+        [
+          35.2125,
+          33.2716
+        ]
+      ]
+    },
+    "loss_note": "The coastline of 332 BC, the sand bank and the line of the causeway are an approximate reconstruction (after Marriner et al. 2007 and Brocard et al. 2024); today's coast is measured from Copernicus Sentinel-2 imagery (contains modified Copernicus Sentinel data 2026). The fire ship's diagram is illustrative, after Arrian 2.19. Ships show the kind of vessel, not their number or size; their routes, the archers, the small boats, the swimmers, the towers' places and the moment each thing happens follow the narration and the ancient accounts, not a record. Ancient numbers are estimates and are given as ranges where the writers disagree."
+  },
+  "settlements": [],
+  "roads": [],
+  "corps": [],
+  "beats": [
+    {
+      "beat_id": 1,
+      "datetime": "1900-01-01",
+      "narration_text": "This was an island. Watch the water. Today, you can drive straight across it. This is Tyre, in Lebanon, and in three thirty-two BC that strip of sea kept Alexander the Great outside its walls. So he built a road, about sixty metres wide. Now look how wide the land is today. Where did the rest come from?",
+      "hide_losses": true,
+      "camera_bbox": [
+        35.17,
+        33.25,
+        35.228,
+        33.29
+      ],
+      "chart": {
+        "shore": 2.0,
+        "bank": 0.0,
+        "photo": 1.0,
+        "road": 0.0,
+        "road_w": 1.0,
+        "island": 0.0,
+        "walls": 0.0,
+        "breach": 0.0,
+        "towers": 0.0,
+        "burnt": 0.0,
+        "drift": 0.0,
+        "haul": 0.0
+      },
+      "clock_main": "TODAY",
+      "mood": "calm",
+      "cues": [
+        {
+          "type": "chart",
+          "at": 1.0,
+          "dur": 3.0,
+          "to": {
+            "photo": 0,
+            "shore": 0
+          }
+        },
+        {
+          "type": "chart",
+          "at": 5.0,
+          "dur": 1.5,
+          "to": {
+            "island": 1
+          }
+        }
+      ],
+      "_placeholder": "segment 1 (An island you can drive to): designed at Gate 3c from script_av.md",
+      "clock_note": "Tyre, Lebanon",
+      "duration_sec": 24.2,
+      "tts_input": "This was an island. Watch the water. Today, you can drive straight across it. This is Tyre, in Lebanon, and in three thirty-two BC that strip of sea kept Alexander the Great outside its walls. So he built a road, about sixty metres wide. Now look how wide the land is today. Where did the rest come from?",
+      "vo_file": "projects/siege_of_tyre_332bc/audio/vo/beat_001.mp3"
+    },
+    {
+      "beat_id": 2,
+      "datetime": "1900-01-01",
+      "narration_text": "Alexander is twenty-three. He has just beaten the Persian king at Issus, and he is marching south toward Egypt. Tyre sends envoys and offers to cooperate, up to a point. Alexander asks to sacrifice to Heracles inside the island city. The Tyrians tell him to use the old temple on the mainland instead. He cannot simply walk past. Tyre serves the Persian navy, and leaving it behind him would be dangerous. But he cannot reach it either. Tyre has ships. Here, he has none. Its walls rise from the sea, and on the side facing land, one ancient writer puts them at about forty-five metres. So Alexander chooses something that sounds impossible. He will turn the sea into a road. And under this water lies something that will help him.",
+      "hide_losses": true,
+      "camera_bbox": [
+        35.186,
+        33.257,
+        35.22,
+        33.285
+      ],
+      "clock_main": "332 BC",
+      "mood": "calm",
+      "cues": [
+        {
+          "type": "chart",
+          "at": 30.0,
+          "dur": 2.0,
+          "to": {
+            "walls": 1
+          }
+        },
+        {
+          "type": "chart",
+          "at": 44.0,
+          "dur": 2.0,
+          "to": {
+            "bank": 0.15
+          }
+        }
+      ],
+      "_placeholder": "segment 2 (A city you cannot walk to): designed at Gate 3c from script_av.md",
+      "clock_note": "Tyre, an island off the coast",
+      "chart": {
+        "shore": 0.0,
+        "bank": 0.0,
+        "photo": 0.0,
+        "road": 0.0,
+        "road_w": 1.0,
+        "island": 1.0,
+        "walls": 0.0,
+        "breach": 0.0,
+        "towers": 0.0,
+        "burnt": 0.0,
+        "drift": 0.0,
+        "haul": 0.0
+      },
+      "duration_sec": 49.12,
+      "tts_input": "Alexander is twenty-three. He has just beaten the Persian king at Issus, and he is marching south toward Egypt. Tyre sends envoys and offers to cooperate, up to a point. Alexander asks to sacrifice to Heracles inside the island city. The Tyrians tell him to use the old temple on the mainland instead. He cannot simply walk past. Tyre serves the Persian navy, and leaving it behind him would be dangerous. But he cannot reach it either. Tyre has ships. Here, he has none. Its walls rise from the sea, and on the side facing land, one ancient writer puts them at about forty-five metres. So Alexander chooses something that sounds impossible. He will turn the sea into a road. And under this water lies something that will help him.",
+      "vo_file": "projects/siege_of_tyre_332bc/audio/vo/beat_002.mp3"
+    },
+    {
+      "beat_id": 3,
+      "datetime": "1900-01-01",
+      "narration_text": "His men pull down the old city on the shore and carry its stone to the water. Stakes go into the mud. Rubble goes between them. The road starts to creep toward the island. At first it goes fast. The water near the mainland is shallow and muddy, and Alexander is there himself, urging the workers on. Then the work nears the city. Here the channel is deeper, about five and a half metres. Every load of stone vanishes for longer. And the workers are now close enough to be shot from the walls. Tyrian ships slide alongside and attack men dressed to build, not to fight. Alexander answers with two wooden towers at the head of the road, covered in hides against fire. For a while, it works.",
+      "hide_losses": true,
+      "camera_bbox": [
+        35.193,
+        33.262,
+        35.215,
+        33.281
+      ],
+      "clock_main": "332 BC",
+      "hero": false,
+      "mood": "battle",
+      "cues": [
+        {
+          "type": "chart",
+          "at": 1.0,
+          "dur": 2.0,
+          "to": {
+            "haul": 1
+          }
+        },
+        {
+          "type": "chart",
+          "at": 4.0,
+          "dur": 20.0,
+          "to": {
+            "road": 0.8
+          }
+        },
+        {
+          "type": "chart",
+          "at": 26.0,
+          "dur": 1.0,
+          "to": {
+            "haul": 0
+          }
+        },
+        {
+          "type": "chart",
+          "at": 33.0,
+          "dur": 2.0,
+          "to": {
+            "towers": 1
+          }
+        }
+      ],
+      "_placeholder": "segment 3 (Easy at first): designed at Gate 3c from script_av.md",
+      "clock_note": "Tyre, an island off the coast",
+      "chart": {
+        "shore": 0.0,
+        "bank": 0.15,
+        "photo": 0.0,
+        "road": 0.0,
+        "road_w": 1.0,
+        "island": 1.0,
+        "walls": 1.0,
+        "breach": 0.0,
+        "towers": 0.0,
+        "burnt": 0.0,
+        "drift": 0.0,
+        "haul": 0.0
+      },
+      "duration_sec": 42.33,
+      "tts_input": "His men pull down the old city on the shore and carry its stone to the water. Stakes go into the mud. Rubble goes between them. The road starts to creep toward the island. At first it goes fast. The water near the mainland is shallow and muddy, and Alexander is there himself, urging the workers on. Then the work nears the city. Here the channel is deeper, about five and a half metres. Every load of stone vanishes for longer. And the workers are now close enough to be shot from the walls. Tyrian ships slide alongside and attack men dressed to build, not to fight. Alexander answers with two wooden towers at the head of the road, covered in hides against fire. For a while, it works.",
+      "vo_file": "projects/siege_of_tyre_332bc/audio/vo/beat_003.mp3"
+    },
+    {
+      "beat_id": 4,
+      "datetime": "1900-01-01",
+      "narration_text": "The Tyrians study those towers, and they find an answer. They take an old ship built to carry horses. They pack it with dry twigs, pitch and brimstone. From its masts they hang cauldrons of things that burn. Then they weigh down the back, so the front rises high out of the water. They wait for a wind blowing toward the road. Warships tow the hulk in, set it alight and drive it up onto the works. The crew swim away. Flames climb the towers. Archers on their warships keep anyone from putting them out. Men in small boats land and burn what is left. All that work is burning. Alexander does not give up. He orders the road made wider, with room for more towers. But stone alone will not take this city. He needs ships.",
+      "hide_losses": true,
+      "camera_bbox": [
+        35.193,
+        33.262,
+        35.215,
+        33.281
+      ],
+      "mood": "battle",
+      "climax": true,
+      "clock_main": "332 BC",
+      "hero": false,
+      "camera_cues": [
+        {
+          "at": "Warships",
+          "bbox": [
+            35.1935,
+            33.264,
+            35.2115,
+            33.279
+          ],
+          "sec": 2.4
+        },
+        {
+          "at": "ships",
+          "bbox": [
+            35.186,
+            33.257,
+            35.22,
+            33.285
+          ],
+          "sec": 3.0
+        }
+      ],
+      "cues": [
+        {
+          "type": "diagram",
+          "kind": "fireship",
+          "at": "old ship",
+          "until": "wind",
+          "side": "right",
+          "title": "A HORSE TRANSPORT",
+          "labels": [
+            "Stern weighed down",
+            "Wood, pitch, sulphur",
+            "Cauldrons on the yards"
+          ],
+          "steps": {
+            "hull": "horses",
+            "heap": "dry",
+            "rig": "cauldrons",
+            "ballast": "weigh",
+            "tip": "front"
+          },
+          "sfx": "tower_creak",
+          "sfx_gain": 0.5
+        },
+        {
+          "type": "sfx",
+          "at": "pack",
+          "sfx": "stone_work",
+          "sfx_gain": 0.35
+        },
+        {
+          "type": "note",
+          "at": "wind",
+          "text": "wind",
+          "coordinates": [
+            35.203,
+            33.2748
+          ],
+          "offset": [
+            190,
+            150
+          ],
+          "until": "crew",
+          "sfx": "wind_open",
+          "sfx_gain": 0.8
+        },
+        {
+          "type": "sfx",
+          "at": "works",
+          "sfx": "battering_ram",
+          "sfx_gain": 0.75
+        },
+        {
+          "type": "sfx",
+          "at": "works",
+          "sfx": "battle_shouts_distant",
+          "sfx_gain": 0.5
+        },
+        {
+          "type": "swim",
+          "at": "crew",
+          "from": [
+            35.2018,
+            33.272
+          ],
+          "to": [
+            35.1985,
+            33.2745
+          ],
+          "n": 6,
+          "sec": 5.5,
+          "spread": 26
+        },
+        {
+          "type": "chart",
+          "at": "Flames",
+          "dur": 3.0,
+          "to": {
+            "burnt": 1
+          }
+        },
+        {
+          "type": "tag",
+          "at": "Flames",
+          "name": "TWO TOWERS",
+          "coordinates": [
+            35.2016,
+            33.2718
+          ],
+          "color": "red",
+          "side": "up",
+          "until": "Archers"
+        },
+        {
+          "type": "sfx",
+          "at": "Men in small",
+          "sfx": "battle_shouts_distant",
+          "sfx_gain": 0.6
+        },
+        {
+          "type": "chart",
+          "at": "wider",
+          "dur": 2.5,
+          "to": {
+            "road_w": 1.6
+          }
+        },
+        {
+          "type": "chart",
+          "at": "more towers",
+          "dur": 1.5,
+          "to": {
+            "burnt": 0
+          }
+        },
+        {
+          "type": "tag",
+          "at": "wider",
+          "name": "WIDER ROAD",
+          "coordinates": [
+            35.206,
+            33.2712
+          ],
+          "color": "gold",
+          "side": "down",
+          "until": "stone alone"
+        },
+        {
+          "type": "sfx",
+          "at": "wider",
+          "sfx": "stone_work",
+          "sfx_gain": 0.6
+        }
+      ],
+      "icons": [
+        {
+          "type": "fireship",
+          "coordinates": [
+            35.2004,
+            33.278
+          ],
+          "path": [
+            [
+              35.2004,
+              33.278
+            ],
+            [
+              35.201,
+              33.2752
+            ],
+            [
+              35.2018,
+              33.272
+            ]
+          ],
+          "faction": "primary",
+          "scale": 1.0,
+          "path_cue": "Warships tow",
+          "path_end_cue": "works",
+          "burning_cue": "alight",
+          "wind": 10,
+          "fate": "sink",
+          "fate_cue": "does not give"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.2016,
+            33.2774
+          ],
+          "path": [
+            [
+              35.2016,
+              33.2774
+            ],
+            [
+              35.2022,
+              33.2748
+            ],
+            [
+              35.2036,
+              33.2752
+            ]
+          ],
+          "faction": "primary",
+          "scale": 1.0,
+          "path_cue": "Warships tow",
+          "path_end_cue": "crew"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1993,
+            33.2772
+          ],
+          "path": [
+            [
+              35.1993,
+              33.2772
+            ],
+            [
+              35.1999,
+              33.2747
+            ],
+            [
+              35.1988,
+              33.2742
+            ]
+          ],
+          "faction": "primary",
+          "scale": 1.0,
+          "path_cue": "Warships tow",
+          "path_end_cue": "crew"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1956,
+            33.2782
+          ],
+          "path": [
+            [
+              35.1956,
+              33.2782
+            ],
+            [
+              35.1996,
+              33.2752
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.9,
+          "path_cue": "Archers",
+          "path_end_cue": "Men in small",
+          "appear_cue": "Archers"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.199000000000005,
+            33.2768
+          ],
+          "path": [
+            [
+              35.199000000000005,
+              33.2768
+            ],
+            [
+              35.203,
+              33.2738
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.9,
+          "path_cue": "Archers",
+          "path_end_cue": "Men in small",
+          "appear_cue": "Archers"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.2,
+            33.2658
+          ],
+          "path": [
+            [
+              35.2,
+              33.2658
+            ],
+            [
+              35.204,
+              33.2688
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.9,
+          "path_cue": "Archers",
+          "path_end_cue": "Men in small",
+          "appear_cue": "Archers"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1985,
+            33.2665
+          ],
+          "path": [
+            [
+              35.1985,
+              33.2665
+            ],
+            [
+              35.2,
+              33.2685
+            ],
+            [
+              35.203,
+              33.2702
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.6,
+          "path_cue": "small boats",
+          "path_end_cue": "burning",
+          "appear_cue": "Men in small"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1975,
+            33.2672
+          ],
+          "path": [
+            [
+              35.1975,
+              33.2672
+            ],
+            [
+              35.1995,
+              33.269
+            ],
+            [
+              35.2042,
+              33.2703
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.6,
+          "path_cue": "small boats",
+          "path_end_cue": "burning",
+          "appear_cue": "Men in small"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.201,
+            33.266
+          ],
+          "path": [
+            [
+              35.201,
+              33.266
+            ],
+            [
+              35.203,
+              33.268
+            ],
+            [
+              35.2055,
+              33.2702
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.6,
+          "path_cue": "small boats",
+          "path_end_cue": "burning",
+          "appear_cue": "Men in small"
+        }
+      ],
+      "guns": [
+        {
+          "kind": "arrows",
+          "from": [
+            [
+              35.1996,
+              33.2752
+            ],
+            [
+              35.203,
+              33.2738
+            ],
+            [
+              35.204,
+              33.2688
+            ]
+          ],
+          "to": [
+            35.2014,
+            33.2712
+          ],
+          "spread": 26,
+          "every": 1.5,
+          "shell_sec": 1.3,
+          "arc": 0.35,
+          "faction": "primary",
+          "cue": "keep anyone",
+          "dur": 9.0
+        }
+      ],
+      "fires": [
+        {
+          "coordinates": [
+            35.2014,
+            33.2712
+          ],
+          "size": 1.0,
+          "wind": 20,
+          "smoke": "black",
+          "cue": "works",
+          "end_cue": "does not give"
+        },
+        {
+          "coordinates": [
+            35.2016,
+            33.2718
+          ],
+          "size": 0.8,
+          "wind": 20,
+          "smoke": "black",
+          "cue": "Flames",
+          "end_cue": "does not give"
+        },
+        {
+          "coordinates": [
+            35.2016,
+            33.2706
+          ],
+          "size": 0.8,
+          "wind": 20,
+          "smoke": "black",
+          "cue": "Flames",
+          "end_cue": "does not give"
+        },
+        {
+          "coordinates": [
+            35.2034,
+            33.2713
+          ],
+          "size": 0.7,
+          "wind": 20,
+          "smoke": "grey",
+          "cue": "burn what",
+          "end_cue": "does not give"
+        },
+        {
+          "coordinates": [
+            35.205,
+            33.2711
+          ],
+          "size": 0.6,
+          "wind": 20,
+          "smoke": "grey",
+          "cue": "burning",
+          "end_cue": "does not give"
+        }
+      ],
+      "clock_note": "Tyre, an island off the coast",
+      "chart": {
+        "shore": 0.0,
+        "bank": 0.15,
+        "photo": 0.0,
+        "road": 0.8,
+        "road_w": 1.0,
+        "island": 1.0,
+        "walls": 1.0,
+        "breach": 0.0,
+        "towers": 1.0,
+        "burnt": 0.0,
+        "drift": 0.0,
+        "haul": 0.0
+      },
+      "duration_sec": 52.36,
+      "tts_input": "The Tyrians study those towers, and they find an answer. They take an old ship built to carry horses. They pack it with dry twigs, pitch and brimstone. From its masts they hang cauldrons of things that burn. Then they weigh down the back, so the front rises high out of the water. They wait for a wind blowing toward the road. Warships tow the hulk in, set it alight and drive it up onto the works. The crew swim away. Flames climb the towers. Archers on their warships keep anyone from putting them out. Men in small boats land and burn what is left. All that work is burning. Alexander does not give up. He orders the road made wider, with room for more towers. But stone alone will not take this city. He needs ships.",
+      "vo_file": "projects/siege_of_tyre_332bc/audio/vo/beat_004.mp3"
+    },
+    {
+      "beat_id": 5,
+      "datetime": "1900-01-01",
+      "narration_text": "Now his earlier victories pay off. The rulers of cities along this coast have a new master, and their squadrons leave Persian service to join him. Ships arrive from Aradus, Byblos and Sidon. Then about a hundred and twenty more sail in from Cyprus. In all, Alexander now has more than two hundred. The Tyrians see how badly they are outnumbered. They pull back and block their harbour mouths. The help they hoped for from Carthage has not come. But the island still has tricks. Great stones lie in the sea below the walls, so ships cannot come close. Divers cut their anchor ropes, so the ropes are replaced with chains. Then the stones are looped and lifted out with cranes. Then, one midday, while Alexander rests and many sailors are away, thirteen Tyrian warships slip out and strike. They sink three Cypriot warships, one of them a king's. He rushes back and catches them near the harbour mouth.",
+      "hide_losses": true,
+      "camera_bbox": [
+        35.17,
+        33.25,
+        35.228,
+        33.29
+      ],
+      "clock_main": "332 BC",
+      "hero": false,
+      "mood": "battle",
+      "_placeholder": "segment 5 (The ring closes): designed at Gate 3c from script_av.md",
+      "clock_note": "Tyre, an island off the coast",
+      "chart": {
+        "shore": 0.0,
+        "bank": 0.15,
+        "photo": 0.0,
+        "road": 0.8,
+        "road_w": 1.6,
+        "island": 1.0,
+        "walls": 1.0,
+        "breach": 0.0,
+        "towers": 1.0,
+        "burnt": 0.0,
+        "drift": 0.0,
+        "haul": 0.0
+      },
+      "duration_sec": 59.67,
+      "tts_input": "Now his earlier victories pay off. The rulers of cities along this coast have a new master, and their squadrons leave Persian service to join him. Ships arrive from Aradus, Byblos and Sidon. Then about a hundred and twenty more sail in from Cyprus. In all, Alexander now has more than two hundred. The Tyrians see how badly they are outnumbered. They pull back and block their harbour mouths. The help they hoped for from Carthage has not come. But the island still has tricks. Great stones lie in the sea below the walls, so ships cannot come close. Divers cut their anchor ropes, so the ropes are replaced with chains. Then the stones are looped and lifted out with cranes. Then, one midday, while Alexander rests and many sailors are away, thirteen Tyrian warships slip out and strike. They sink three Cypriot warships, one of them a king's. He rushes back and catches them near the harbour mouth.",
+      "vo_file": "projects/siege_of_tyre_332bc/audio/vo/beat_005.mp3"
+    },
+    {
+      "beat_id": 6,
+      "datetime": "1900-01-01",
+      "narration_text": "Now Alexander hunts for a weak point. And it is not at the end of his road. He finds it on the side facing south, toward Egypt, where engines carried on ships can hammer the wall. The first try fails. The Tyrians drive his men back. On the third day, the sea is calm. A long stretch of wall comes down. Ships lower bridges onto the rubble. The first man up is an officer named Admetus. A spear kills him while he calls his men forward. Alexander follows, and the wall is taken. At the same moment his fleets force both harbours. What comes next is terrible. Ancient writers put the dead between six and eight thousand, and some say two thousand men were executed on the shore. Between thirteen and thirty thousand people are sold into slavery. Some families had reached safety in Carthage. Thousands had not. A few, including the king of Tyre, find refuge in the temple of Heracles.",
+      "hide_losses": true,
+      "camera_bbox": [
+        35.186,
+        33.257,
+        35.22,
+        33.285
+      ],
+      "clock_main": "332 BC",
+      "hero": false,
+      "mood": "battle",
+      "cues": [
+        {
+          "type": "chart",
+          "at": 20.0,
+          "dur": 1.5,
+          "to": {
+            "breach": 1
+          }
+        }
+      ],
+      "_placeholder": "segment 6 (The wall breaks): designed at Gate 3c from script_av.md",
+      "clock_note": "Tyre, an island off the coast",
+      "chart": {
+        "shore": 0.0,
+        "bank": 0.15,
+        "photo": 0.0,
+        "road": 0.8,
+        "road_w": 1.6,
+        "island": 1.0,
+        "walls": 1.0,
+        "breach": 0.0,
+        "towers": 1.0,
+        "burnt": 0.0,
+        "drift": 0.0,
+        "haul": 0.0
+      },
+      "duration_sec": 59.39,
+      "tts_input": "Now Alexander hunts for a weak point. And it is not at the end of his road. He finds it on the side facing south, toward Egypt, where engines carried on ships can hammer the wall. The first try fails. The Tyrians drive his men back. On the third day, the sea is calm. A long stretch of wall comes down. Ships lower bridges onto the rubble. The first man up is an officer named Admetus. A spear kills him while he calls his men forward. Alexander follows, and the wall is taken. At the same moment his fleets force both harbours. What comes next is terrible. Ancient writers put the dead between six and eight thousand, and some say two thousand men were executed on the shore. Between thirteen and thirty thousand people are sold into slavery. Some families had reached safety in Carthage. Thousands had not. A few, including the king of Tyre, find refuge in the temple of Heracles.",
+      "vo_file": "projects/siege_of_tyre_332bc/audio/vo/beat_006.mp3"
+    },
+    {
+      "beat_id": 7,
+      "datetime": "1900-01-01",
+      "narration_text": "The army marches on. The road does not. And now the sea begins to do something no general ordered. Go back to the beginning. Long before Alexander, this island worked like a shield. It broke the force of the waves, and in the calm water behind it, sand slowly settled. By his time, a bank of sand reached out under the water, its top only a metre or two down. His engineers made clever use of it. Much of their road could follow this natural bank. That is a big part of why a road across the sea was possible. Then the road changes the water around it. Sand used to drift along this coast. Now a solid wall stands in its way, so sand piles up against both sides. In one core drilled from the ground, sediment builds about six times faster than before. Year after year, the thin road grows fat. Water becomes beach. Beach becomes land. Land becomes streets. Now look again. Here is the island of three thirty-two BC. Here is Tyre today. People still live here, and in twenty twenty-six, war hit this city hard. Homes and streets now cover most of the old causeway. Somewhere beneath them lies Alexander's road, and beneath that, the sand that helped him build it. He set out to take one city. His road changed the map, and the sea never took it back. Some battlefields changed the other way. At Thermopylae, where three hundred Spartans made their stand, the sea is now kilometres away. That story is next.",
+      "hide_losses": true,
+      "camera_bbox": [
+        35.17,
+        33.25,
+        35.228,
+        33.29
+      ],
+      "clock_main": "TODAY",
+      "mood": "calm",
+      "cues": [
+        {
+          "type": "chart",
+          "at": 20.0,
+          "dur": 2.0,
+          "to": {
+            "bank": 1
+          }
+        },
+        {
+          "type": "chart",
+          "at": 40.0,
+          "dur": 2.0,
+          "to": {
+            "drift": 1,
+            "road": 1,
+            "towers": 0,
+            "walls": 0
+          }
+        },
+        {
+          "type": "chart",
+          "at": 55.0,
+          "dur": 8.0,
+          "to": {
+            "road_w": 2.4,
+            "shore": 2
+          }
+        },
+        {
+          "type": "chart",
+          "at": 70.0,
+          "dur": 3.0,
+          "to": {
+            "photo": 1,
+            "island": 0
+          }
+        }
+      ],
+      "_placeholder": "segment 7 (The road that stayed): designed at Gate 3c from script_av.md",
+      "clock_note": "Tyre, Lebanon",
+      "chart": {
+        "shore": 0.0,
+        "bank": 0.15,
+        "photo": 0.0,
+        "road": 0.8,
+        "road_w": 1.6,
+        "island": 1.0,
+        "walls": 1.0,
+        "breach": 1.0,
+        "towers": 1.0,
+        "burnt": 0.0,
+        "drift": 0.0,
+        "haul": 0.0
+      },
+      "duration_sec": 98.44,
+      "tts_input": "The army marches on. The road does not. And now the sea begins to do something no general ordered. Go back to the beginning. Long before Alexander, this island worked like a shield. It broke the force of the waves, and in the calm water behind it, sand slowly settled. By his time, a bank of sand reached out under the water, its top only a metre or two down. His engineers made clever use of it. Much of their road could follow this natural bank. That is a big part of why a road across the sea was possible. Then the road changes the water around it. Sand used to drift along this coast. Now a solid wall stands in its way, so sand piles up against both sides. In one core drilled from the ground, sediment builds about six times faster than before. Year after year, the thin road grows fat. Water becomes beach. Beach becomes land. Land becomes streets. Now look again. Here is the island of three thirty-two BC. Here is Tyre today. People still live here, and in twenty twenty-six, war hit this city hard. Homes and streets now cover most of the old causeway. Somewhere beneath them lies Alexander's road, and beneath that, the sand that helped him build it. He set out to take one city. His road changed the map, and the sea never took it back. Some battlefields changed the other way. At Thermopylae, where three hundred Spartans made their stand, the sea is now kilometres away. That story is next.",
+      "vo_file": "projects/siege_of_tyre_332bc/audio/vo/beat_007.mp3"
+    }
+  ]
+}
