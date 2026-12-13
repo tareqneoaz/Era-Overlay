@@ -1,0 +1,475 @@
+"""Drawn sea chart with a shoreline that changes through time (Siege of Tyre, Dec 2026; owner's choice of 13 Dec
+2026: "drawn chart"). The coast is the film's main character: it is redrawn on every frame from dated shorelines,
+so the sea can flood back over today's land, a causeway can grow across a strait, and a thin road can fatten into
+an isthmus. The real satellite photograph appears only where the story says "today".
+
+Story format
+  meta.map_style: "chart"          this module draws the map instead of the satellite or parchment base
+  meta.base_mosaic: false          the map is drawn per frame (the coast moves)
+  meta.chart: {
+      "states": "shore_states.npz",   in gis/: land masks on one lon/lat grid, one per dated stage, plus "bank"
+      "stages": ["bc332", "bc332_road", "today"],   stage 0, 1, 2 ... (beat chart "shore" moves between them)
+      "today": "chart_today.npz",     in gis/: the satellite photo ("tci") and a shallow-water proxy ("shallow")
+      "lines": "shore_lines.json",    in gis/: "causeway" (mainland -> island), "island_east_332"
+      "island_box": [lon0, lat0, lon1, lat1],   the ancient island (its wall line and red tint are cut to it)
+      "breach": [lon, lat],           where the wall falls
+      "drift": [[[lon, lat], ...], ...],   sand-drift streams, each ending at the causeway
+      "haul": [[lon, lat], ...]       the stone route from the old town on the shore to the causeway's head }
+  beat.chart: the state at the start of the beat (any of):
+      shore 0..n-1 (float; between two stages the coast morphs through the signed distance of both),
+      bank 0..1 (the sand bank seen through clear water; 0.15 a faint pale shape), photo 0..1 (the satellite
+      photograph over the drawing), road 0..1 (built length, from the mainland), road_w (width factor; 1 = 60 m),
+      island 0..1 (Tyre's red tint), walls 0..1 (the walls rise), breach 0..1 (the south wall falls),
+      towers 0..1, burnt 0..1 (the towers char), drift 0..1 (sand flows and stops at the road), haul 0..1
+  beat cue {"type": "chart", "at": word, "to": {field: value, ...}, "dur": seconds}: on the spoken word the fields
+      ease to their new values (the coast floods back on "island", the road grows on "creep", the bank appears
+      on "sand"). The build carries each beat's end state into the next beat's `chart`.
+Everything reconstructed (the 332 BC coast, the bank, the causeway line, wall heights) is approximate and said to
+be so in meta.loss_note; the today coast is measured from Copernicus Sentinel-2.
+"""
+import json
+import math
+import os
+
+import numpy as np
+from matplotlib.colors import to_rgb, to_rgba
+from matplotlib.patches import Polygon
+import matplotlib.patheffects as pe
+
+DEEP = np.array(to_rgb("#0B1F33"))
+MID = np.array(to_rgb("#143A55"))
+SHALLOW = np.array(to_rgb("#2A7488"))
+SAND_UNDER = np.array(to_rgb("#BFAE7C"))
+LAND = "#BCA57A"
+LAND_EDGE = "#F3E7C6"
+TYRE_RED = "#C83E3B"
+GOLD = "#E8B94A"
+GOLD_DARK = "#8A6A1E"
+FIELDS = ("shore", "bank", "photo", "road", "road_w", "island", "walls", "breach", "towers", "burnt", "drift", "haul")
+DEFAULT = dict(shore=0.0, bank=0.0, photo=0.0, road=0.0, road_w=1.0, island=0.0, walls=0.0, breach=0.0,
+               towers=0.0, burnt=0.0, drift=0.0, haul=0.0)
+
+_CACHE = {}
+
+
+def _smooth(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+# ------------------------------------------------------------------ state
+def state(beat):
+    """The chart fields at this frame: the beat's starting state eased toward each `chart` cue that has begun."""
+    s = dict(DEFAULT)
+    s.update(beat.get("chart") or {})
+    for c in sorted((c for c in beat.get("cues", []) if c.get("type") == "chart"), key=lambda c: c.get("_at", 0)):
+        t = float(c.get("t", 1e9))
+        if t < 0:
+            continue
+        u = _smooth(t / max(0.05, float(c.get("dur", 2.0))))
+        for k, v in c.get("to", {}).items():
+            s[k] = s[k] + (float(v) - s[k]) * u
+    return s
+
+
+def end_state(beat):
+    """The state once every cue of the beat has run (the next beat starts from it)."""
+    s = dict(DEFAULT)
+    s.update(beat.get("chart") or {})
+    for c in sorted((c for c in beat.get("cues", []) if c.get("type") == "chart"), key=lambda c: c.get("_at", 0)):
+        s.update({k: float(v) for k, v in c.get("to", {}).items()})
+    return s
+
+
+# ------------------------------------------------------------------ data
+def _load(story, gis_dir):
+    key = gis_dir
+    if key in _CACHE:
+        return _CACHE[key]
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    cfg = story["meta"].get("chart", {})
+    st = np.load(os.path.join(gis_dir, cfg.get("states", "shore_states.npz")))
+    lon0, lat0, lon1, lat1 = [float(v) for v in st["bbox"]]
+    stages = cfg.get("stages", ["bc332", "bc332_road", "today"])
+    sdf = []
+    for name in stages:
+        m = st[name].astype(bool)
+        f = distance_transform_edt(~m) - distance_transform_edt(m) + 0.5   # < 0 on land (cells)
+        sdf.append(gaussian_filter(f, 1.6).astype(np.float32))            # rounded, not stair-stepped, coasts
+    today = np.load(os.path.join(gis_dir, cfg.get("today", "chart_today.npz")))
+    with open(os.path.join(gis_dir, cfg.get("lines", "shore_lines.json")), encoding="utf-8") as f:
+        lines = json.load(f)
+    h, w = sdf[0].shape
+    d = dict(bbox=(lon0, lat0, lon1, lat1), sdf=sdf, bank=gaussian_filter(st["bank"].astype(np.float32), 9.0),
+             tci=today["tci"], shallow=today["shallow"].astype(np.float32), lines=lines, cfg=cfg,
+             strait=gaussian_filter((sdf[-1] < 0).astype(np.float32), 7.0),
+             lon=np.linspace(lon0, lon1, w), lat=np.linspace(lat1, lat0, h))
+    _CACHE.clear()
+    _CACHE[key] = d
+    return d
+
+
+def _field(d, shore):
+    n = len(d["sdf"])
+    shore = min(n - 1.0, max(0.0, shore))
+    i = min(n - 2, int(math.floor(shore)))
+    u = shore - i
+    return d["sdf"][i] * (1 - u) + d["sdf"][i + 1] * u
+
+
+def _crop(d, view, pad=0.2):
+    """Index window of the grid covering the view (plus a margin) and a stride keeping it near screen size."""
+    lon0, lat0, lon1, lat1 = d["bbox"]
+    x0, y0, x1, y1 = view
+    px, py = (x1 - x0) * pad, (y1 - y0) * pad
+    lon, lat = d["lon"], d["lat"]
+    c0 = max(0, int(np.searchsorted(lon, x0 - px)) - 1)
+    c1 = min(len(lon), int(np.searchsorted(lon, x1 + px)) + 1)
+    r0 = max(0, int(np.searchsorted(-lat, -(y1 + py))) - 1)
+    r1 = min(len(lat), int(np.searchsorted(-lat, -(y0 - py))) + 1)
+    stride = max(1, int((c1 - c0) / 900))
+    return slice(r0, r1, stride), slice(c0, c1, stride)
+
+
+# ------------------------------------------------------------------ drawing
+def draw_chart(ax, view, beat, story, gis_dir, palette, gis=None):
+    """The whole map layer: regional land, the sea's depth tint, the sand bank, the land of this moment, the
+    satellite photo, the causeway, Tyre's red island and walls, towers, sand drift and the haul of stones."""
+    d = _load(story, gis_dir)
+    s = state(beat)
+    since = float(beat.get("_since", 1e9) or 0.0)
+    since = 30.0 if since >= 1e8 else since
+    x0, y0, x1, y1 = view
+    ax.set_facecolor(tuple(DEEP))
+    ax.add_patch(Polygon([(x0 - 1, y0 - 1), (x1 + 1, y0 - 1), (x1 + 1, y1 + 1), (x0 - 1, y1 + 1)],
+                         facecolor=tuple(DEEP), edgecolor="none", zorder=0.0))
+    # Regional land (Natural Earth) outside the detailed grid: wide views of the coast, Cyprus, Issus
+    if gis and gis.get("ne_land"):
+        from shapely.geometry import box
+        vb = box(x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5)
+        for g in gis["ne_land"]:
+            gg = g.intersection(vb)
+            for p in getattr(gg, "geoms", [gg]):
+                if p.is_empty or p.geom_type != "Polygon":
+                    continue
+                ax.add_patch(Polygon(np.asarray(p.exterior.coords), facecolor=LAND, edgecolor=LAND_EDGE,
+                                     linewidth=0.8, zorder=0.3))
+    lon0, lat0, lon1, lat1 = d["bbox"]
+    if x1 < lon0 or x0 > lon1 or y1 < lat0 or y0 > lat1:
+        return
+    rs, cs = _crop(d, view)
+    lon, lat = d["lon"][cs], d["lat"][rs]
+    ext = [lon[0], lon[-1], lat[-1], lat[0]]
+    f = _field(d, s["shore"])[rs, cs]
+    water = np.clip(f / 3.0, 0, 1)                                     # 0 on the coast, 1 three cells out
+    # Sea: deep blue far out, teal over today's shallows and over the strait of the time
+    sh = d["shallow"][rs, cs]
+    sh = np.maximum(sh, 0.5 * d["strait"][rs, cs])                     # the old strait: a few metres deep
+    near = np.exp(-np.clip(f, 0, None) / 18.0)                          # lighter water close to any shore
+    tone = np.clip(0.75 * sh + 0.35 * near, 0, 1)[..., None]
+    rgb = DEEP * (1 - tone) + np.where(tone > 0.5, SHALLOW, MID) * tone
+    bank = d["bank"][rs, cs] * float(s["bank"])
+    rgb = rgb * (1 - bank[..., None] * 0.6) + SAND_UNDER * bank[..., None] * 0.6
+    # a slow swell: broad light bands drifting shoreward (low frequency, so it never reads as hatching)
+    swell = 0.008 * np.sin((lon[None, :] - lon[0]) * 700 + (lat[:, None] - lat[-1]) * 500 - since * 0.6)
+    rgb = np.clip(rgb + swell[..., None] * water[..., None], 0, 1)
+    ax.imshow(rgb, extent=ext, origin="upper", interpolation="bilinear", zorder=0.4, aspect="auto")
+    # Land of this moment: smooth vector edges from the signed distance
+    gx, gy = np.meshgrid(lon, lat)
+    ax.contourf(gx, gy, f, levels=[-1e9, 0.0], colors=[LAND], zorder=0.6, antialiased=True)
+    cs_ = ax.contour(gx, gy, f, levels=[0.0], colors=[LAND_EDGE], linewidths=1.4, zorder=0.65)
+    cs_.set_path_effects([pe.withStroke(linewidth=4.5, foreground=to_rgba("#06121D", 0.45))])
+    # The satellite photograph (only in the "today" moments)
+    if s["photo"] > 0.01:
+        lo0, la0, lo1, la1 = d["bbox"]
+        ax.imshow(d["tci"], extent=[lo0, lo1, la0, la1], origin="upper", interpolation="bilinear",
+                  alpha=float(min(1.0, s["photo"])), zorder=0.7, aspect="auto")
+    _draw_island(ax, d, s, gx, gy, rs, cs)
+    _draw_haul(ax, d, s, since)
+    _draw_road(ax, d, s)
+    _draw_drift(ax, d, s, since)
+    _draw_towers(ax, d, s)
+
+
+def _metres(ax, m):
+    """Pixels per metre at the view's latitude (lon/lat axes)."""
+    x0, x1 = ax.get_xlim()
+    y0, y1 = ax.get_ylim()
+    px_per_deg_lat = ax.bbox.height / (y1 - y0)
+    return m / 111320.0 * px_per_deg_lat
+
+
+def _causeway(d):
+    return np.asarray(d["lines"]["causeway"], float)
+
+
+def _cut(route, frac):
+    seg = np.hypot(*np.diff(route, axis=0).T)
+    total = seg.sum()
+    if frac <= 0 or total <= 0:
+        return route[:1]
+    want, out = total * min(1.0, frac), [route[0]]
+    for a, b, l in zip(route[:-1], route[1:], seg):
+        if want <= l:
+            out.append(a + (b - a) * (want / l))
+            break
+        out.append(b)
+        want -= l
+    return np.asarray(out)
+
+
+def _strip(ax, line, width_px):
+    """A polygon `width_px` wide along a lon/lat polyline (in screen space, back to data)."""
+    p = ax.transData.transform(line)
+    if len(p) < 2 or np.hypot(*(p[-1] - p[0])) < 0.5:
+        return None
+    left, right = [], []
+    for k in range(len(p)):
+        a = p[max(0, k - 1)]
+        b = p[min(len(p) - 1, k + 1)]
+        t = b - a
+        t = t / (np.hypot(*t) + 1e-9)
+        nrm = np.array([-t[1], t[0]]) * width_px / 2
+        left.append(p[k] + nrm)
+        right.append(p[k] - nrm)
+    poly = np.vstack([left, right[::-1]])
+    return ax.transData.inverted().transform(poly)
+
+
+def _draw_road(ax, d, s):
+    if s["road"] <= 0.005:
+        return
+    line = _cut(_causeway(d), s["road"])
+    w = max(3.0, _metres(ax, 60.0 * s["road_w"]))
+    poly = _strip(ax, line, w)
+    if poly is None:
+        return
+    ax.add_patch(Polygon(poly, facecolor=GOLD, edgecolor=GOLD_DARK, linewidth=1.2, zorder=1.5,
+                         path_effects=[pe.withStroke(linewidth=6, foreground=to_rgba(GOLD, 0.25))]))
+    # block courses across the road, so it reads as built of stone
+    p = ax.transData.transform(line)
+    seg = np.hypot(*np.diff(p, axis=0).T)
+    step = max(10.0, w * 0.9)
+    inv = ax.transData.inverted()
+    dist = 0.0
+    for a, b, l in zip(p[:-1], p[1:], seg):
+        t = (b - a) / (l + 1e-9)
+        nrm = np.array([-t[1], t[0]]) * w * 0.42
+        k = step - (dist % step)
+        while k < l:
+            q = a + t * k
+            ax.plot(*inv.transform(np.array([q + nrm, q - nrm])).T, color=GOLD_DARK, linewidth=0.8, alpha=0.6,
+                    zorder=1.55)
+            k += step
+        dist += l
+    if s["road"] < 0.999:                       # the working head: a pale splash where stone goes in
+        tip = p[-1]
+        ax.plot(*inv.transform(tip), marker="o", markersize=w * 0.9, markerfacecolor="none",
+                markeredgecolor="#FFFFFF", markeredgewidth=1.2, alpha=0.55, zorder=1.6)
+
+
+def _island_mask_sdf(d, gx, gy, rs, cs):
+    box = d["cfg"].get("island_box")
+    f0 = d["sdf"][0][rs, cs]
+    if not box:
+        return f0
+    inside = (gx >= box[0]) & (gx <= box[2]) & (gy >= box[1]) & (gy <= box[3])
+    return np.where(inside, f0, np.abs(f0) + 5)
+
+
+def _draw_island(ax, d, s, gx, gy, rs, cs):
+    if s["island"] <= 0.01 and s["walls"] <= 0.01:
+        return
+    fi = _island_mask_sdf(d, gx, gy, rs, cs)
+    if s["island"] > 0.01:
+        ax.contourf(gx, gy, fi, levels=[-1e9, 0.0], colors=[TYRE_RED], alpha=0.55 * min(1, s["island"]), zorder=0.8)
+    if s["walls"] > 0.01:
+        h = s["walls"]
+        lw = 2.0 + 3.0 * h
+        cs_ = ax.contour(gx, gy, fi, levels=[0.0], colors=[to_rgba("#7E1F1C", min(1, h))], linewidths=lw, zorder=1.7)
+        segs = [p.vertices for p in cs_.get_paths() if len(p.vertices) > 2]
+        cs_.remove()
+        breach = d["cfg"].get("breach")
+        rad = _metres(ax, 120.0) * s["breach"]
+        for v in segs:
+            px = ax.transData.transform(v)
+            if breach is not None and rad > 1:
+                bp = ax.transData.transform(breach)
+                gap = np.hypot(*(px - bp).T) < rad
+            else:
+                gap = np.zeros(len(px), bool)
+            # the wall in two tones: a dark base and a lit top lifted by its height (a raised rampart)
+            lift = np.array([0.0, 5.0 * h])
+            for k0, k1 in _runs(~gap):
+                base = v[k0:k1 + 1]
+                ax.plot(*base.T, color="#5C1715", linewidth=lw + 1.5, alpha=min(1, h), zorder=1.7,
+                        solid_capstyle="round")
+                top = ax.transData.inverted().transform(ax.transData.transform(base) + lift)
+                ax.plot(*top.T, color=TYRE_RED, linewidth=lw, alpha=min(1, h), zorder=1.72, solid_capstyle="round",
+                        path_effects=[pe.withStroke(linewidth=lw + 3, foreground=to_rgba("#000000", 0.3 * h))])
+            if gap.any():                         # rubble where the wall came down
+                rng = np.random.default_rng(7)
+                pts = px[gap]
+                for q in pts[:: max(1, len(pts) // 40)]:
+                    j = rng.normal(0, 4, 2)
+                    ax.plot(*ax.transData.inverted().transform(q + j), marker="s", markersize=3 + rng.random() * 3,
+                            color="#9C8F7A", markeredgecolor="#3A2F25", markeredgewidth=0.5, zorder=1.73,
+                            alpha=min(1, s["breach"] * 1.5))
+
+
+def _runs(mask):
+    out, start = [], None
+    for k, m in enumerate(mask):
+        if m and start is None:
+            start = k
+        if not m and start is not None:
+            if k - 1 > start:
+                out.append((start, k - 1))
+            start = None
+    if start is not None and len(mask) - 1 > start:
+        out.append((start, len(mask) - 1))
+    return out
+
+
+def _flow(ax, route, n, since, speed_px, color, size, alpha, z, stop_frac=1.0, seed=0, spread=7):
+    p = ax.transData.transform(np.asarray(route, float))
+    seg = np.hypot(*np.diff(p, axis=0).T)
+    total = seg.sum()
+    if total < 5:
+        return
+    rng = np.random.default_rng(seed)
+    off = rng.random(n)
+    lat_off = rng.normal(0, spread, n)
+    inv = ax.transData.inverted()
+    for k in range(n):
+        u = (off[k] + since * speed_px / total) % 1.0
+        u = min(u, stop_frac)
+        want = u * total
+        for a, b, l in zip(p[:-1], p[1:], seg):
+            if want <= l:
+                q = a + (b - a) * (want / (l + 1e-9))
+                t = (b - a) / (l + 1e-9)
+                q = q + np.array([-t[1], t[0]]) * lat_off[k]
+                break
+            want -= l
+        fade = min(1.0, u / 0.08) * (1.0 - max(0.0, (u - 0.85) / 0.15)) if stop_frac >= 1 else min(1.0, u / 0.08)
+        ax.plot(*inv.transform(q), marker="o", markersize=size, color=color, markeredgecolor="none",
+                alpha=alpha * fade, zorder=z)
+
+
+def _draw_drift(ax, d, s, since):
+    if s["drift"] <= 0.01:
+        return
+    for k, route in enumerate(d["cfg"].get("drift", [])):
+        _flow(ax, route, 90, since, 42.0, "#F6E6B4", 5.0, 0.9 * s["drift"], 1.8, seed=11 + k, spread=22)
+
+
+def _draw_haul(ax, d, s, since):
+    if s["haul"] <= 0.01 or not d["cfg"].get("haul"):
+        return
+    route = list(d["cfg"]["haul"]) + [list(_cut(_causeway(d), max(0.02, s["road"]))[-1])]
+    _flow(ax, route, 26, since, 55.0, "#D9D2C3", 4.2, 0.95 * s["haul"], 1.9, seed=5)
+
+
+def _draw_towers(ax, d, s):
+    if s["towers"] <= 0.01:
+        return
+    tip = _cut(_causeway(d), max(0.05, s["road"]))
+    p = ax.transData.transform(tip)
+    head = p[-1]
+    t = p[-1] - p[-2] if len(p) > 1 else np.array([1.0, 0.0])
+    t = t / (np.hypot(*t) + 1e-9)
+    nrm = np.array([-t[1], t[0]])
+    w = max(3.0, _metres(ax, 60.0 * s["road_w"]))
+    size = max(30.0, w * 1.1) * s["towers"]
+    inv = ax.transData.inverted()
+    burnt = s["burnt"]
+    face = tuple(np.array(to_rgb("#8B5A2B")) * (1 - burnt) + np.array(to_rgb("#2A211B")) * burnt)
+    for sgn in (1, -1):
+        c = head - t * size * 0.75 + nrm * sgn * size * 0.62
+        sq = np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]]) * size / 2
+        rot = np.array([[t[0], -t[1]], [t[1], t[0]]])
+        pts = sq @ rot.T + c
+        ax.add_patch(Polygon(inv.transform(pts), facecolor=face, edgecolor="#F5F3EE", linewidth=1.4, zorder=2.0))
+        # hides on the front face: a lighter band
+        hide = np.array([[0.55, -1], [1, -1], [1, 1], [0.55, 1]]) * size / 2
+        ax.add_patch(Polygon(inv.transform(hide @ rot.T + c), facecolor="#C9A27A" if burnt < 0.5 else "#3A2E26",
+                             edgecolor="none", alpha=0.9, zorder=2.01))
+
+
+# ------------------------------------------------------------------ fire-ship diagram card (screen space)
+def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
+    """Cue {"type": "diagram", "kind": "fireship", "at": word, "side": "right"|"left", "labels": [3 strings],
+    "fire_at": seconds after the word (optional)}: a side view of Arrian's fire ship (2.19.1-2) built up part by
+    part on a dark glass card: the hull tipped bow-up by ballast in the stern, brushwood and pitch heaped forward,
+    two masts with yards at the bow and cauldrons hanging from them; then it catches fire. One part every 0.8 s."""
+    from matplotlib.patches import FancyBboxPatch, Circle as _C
+    S = FH / 1080.0
+    w, h = 640 * S, 400 * S
+    x0 = (FW - w - 70 * S) if c.get("side", "right") == "right" else 70 * S
+    y0 = 300 * S
+    k = _smooth(t / 0.4)
+    if k <= 0.01:
+        return
+    A = a * k
+    hud.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle=f"round,pad=0,rounding_size={12 * S}",
+                                 facecolor=to_rgba("#0E151D", 0.86 * A), edgecolor=to_rgba("#F5F3EE", 0.35 * A),
+                                 linewidth=1.0, zorder=11))
+    # the ship, tipped 9 degrees bow-up (bow to the right)
+    cx, cy = x0 + w * 0.48, y0 + h * 0.34
+    ang = math.radians(9)
+    R = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
+
+    def P(pts):
+        return np.asarray(pts, float) * S @ R.T + (cx, cy)
+
+    step = lambda n: _smooth((t - 0.5 - 0.8 * n) / 0.5)
+    # water line
+    hud.plot([x0 + 20 * S, x0 + w - 20 * S], [cy - 6 * S, cy - 6 * S], color=to_rgba("#4F98D0", 0.8 * A),
+             linewidth=2.0 * S, zorder=11.1)
+    u = step(0)
+    if u > 0:
+        hull = P([(-230, 30), (215, 30), (250, 62), (200, -12), (-200, -12), (-245, 40)])
+        hud.add_patch(Polygon(hull, facecolor=to_rgba("#6B4A2A", A * u), edgecolor=to_rgba("#F5F3EE", A * u),
+                              linewidth=1.4, zorder=11.2))
+    u = step(1)
+    if u > 0:                                  # ballast stones in the stern
+        for j, (bx, by) in enumerate([(-200, 2), (-175, 4), (-150, 2), (-188, 18), (-162, 18), (-137, 6)]):
+            hud.add_patch(_C(P([(bx, by)])[0], 9 * S, facecolor=to_rgba("#9C8F7A", A * u),
+                             edgecolor=to_rgba("#2A2119", A * u), linewidth=0.8, zorder=11.3))
+    u = step(2)
+    if u > 0:                                  # brushwood, pitch and sulphur heaped forward
+        rng = np.random.default_rng(3)
+        for j in range(26):
+            bx, by = rng.uniform(-60, 170), rng.uniform(32, 70)
+            q = P([(bx, by), (bx + rng.uniform(-28, 28), by + rng.uniform(4, 22))])
+            hud.plot(q[:, 0], q[:, 1], color=to_rgba("#C9A27A", A * u), linewidth=2.2 * S, zorder=11.3,
+                     solid_capstyle="round")
+    u = step(3)
+    if u > 0:                                  # two masts at the bow, each with a yard
+        for mx in (120, 175):
+            m = P([(mx, 30), (mx, 30 + 150 * u)])
+            hud.plot(m[:, 0], m[:, 1], color=to_rgba("#E2C9A0", A), linewidth=3.0 * S, zorder=11.4)
+            if u > 0.9:
+                y_ = P([(mx - 50, 165), (mx + 50, 165)])
+                hud.plot(y_[:, 0], y_[:, 1], color=to_rgba("#E2C9A0", A), linewidth=2.6 * S, zorder=11.4)
+    u = step(4)
+    if u > 0:                                  # cauldrons hung from the yard arms
+        for mx in (120, 175):
+            for sx in (-42, 42):
+                top, pot = P([(mx + sx, 165)])[0], P([(mx + sx, 128)])[0]
+                hud.plot([top[0], pot[0]], [top[1], pot[1]], color=to_rgba("#F5F3EE", 0.7 * A * u),
+                         linewidth=1.0, zorder=11.4)
+                hud.add_patch(_C(pot, 9 * S * u, facecolor=to_rgba("#2B2622", A * u),
+                                 edgecolor=to_rgba("#F5F3EE", A * u), linewidth=1.0, zorder=11.45))
+    labels = c.get("labels", ["Stern weighed down", "Wood, pitch, sulphur", "Cauldrons on the yards"])
+    spots = [((-235, -48), "left"), ((150, -48), "center"), ((150, 205), "center")]
+    for n, (txt, ((lx, ly), ha)) in enumerate(zip(labels, spots)):
+        u = step([1, 2, 4][n] + 0.4)
+        if u > 0 and txt:
+            p = P([(lx, ly)])[0]
+            hud.text(p[0], p[1], txt, fontsize=24 * S / 1.39 * 1.0, color=to_rgba("#F5F3EE", A * u), ha=ha,
+                     va="center", family=list(fonts), zorder=11.6, fontweight="semibold")
+    if c.get("fire_at") is not None and t >= float(c["fire_at"]):
+        from engine.motion_fx import draw_fire
+        draw_fire(hud, P([(60, 70)])[0], t - float(c["fire_at"]), 0.8 * S, 90, "black", A, seed=1.3, z=11.5)

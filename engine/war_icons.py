@@ -52,11 +52,23 @@ SHAPES = {
     # Pearl Harbor (Dec 2026): a two-man midget submarine, cigar hull with a small conning tower
     "midget_sub": [_mirror([(0.50, 0), (0.42, 0.09), (-0.36, 0.10), (-0.46, 0.06), (-0.50, 0.02)]),
                    np.array([(0.00, 0.045), (0.14, 0.045), (0.14, -0.045), (0.00, -0.045)])],
+    # Siege of Tyre (Dec 2026): an oared warship (trireme/quinquereme: slim hull, bronze ram at the bow, a deck
+    # stripe; oars drawn and swept by draw_oars) and Arrian's fire ship (2.19.1: a broad horse transport, two masts
+    # at the bow with yards carrying cauldrons, stern weighted down)
+    "galley": [_mirror([(0.56, 0), (0.46, 0.025), (0.42, 0.07), (0.28, 0.10), (-0.36, 0.095), (-0.47, 0.06),
+                        (-0.52, 0.02)]),
+               np.array([(-0.30, 0.025), (0.30, 0.025), (0.30, -0.025), (-0.30, -0.025)])],
+    "fireship": [_mirror([(0.50, 0), (0.40, 0.15), (-0.44, 0.17), (-0.50, 0.11)]),
+                 np.array([(0.18, 0.30), (0.23, 0.30), (0.23, -0.30), (0.18, -0.30)]),
+                 np.array([(0.30, 0.30), (0.35, 0.30), (0.35, -0.30), (0.30, -0.30)])],
 }
+OARED = {"galley"}
+OAR_HZ = 0.75                             # strokes per second (a fast trireme stroke rate)
 # Phone-first sizes (owner rule, 1 Dec 2026): a 1080p frame shows at about a third of its size on a phone, so
 # every symbol is at least ~18 px there
 SIZE_PX = {"missile": 56, "drone": 50, "jet": 62, "warship": 74, "tanker": 80, "tank": 52,
-           "plane": 66, "glider": 62, "landing_craft": 42, "shell": 20, "midget_sub": 50}
+           "plane": 66, "glider": 62, "landing_craft": 42, "shell": 20, "midget_sub": 50,
+           "galley": 70, "fireship": 78}
 FLYING = {"missile", "drone", "jet", "plane", "glider", "shell"}
 BOATS = {"landing_craft"}                 # time-animated like the flyers, but with a wake instead of a contrail
 AIRCRAFT = {"jet", "plane", "glider"}     # carry on past the target and fade
@@ -72,10 +84,17 @@ def draw_icon(ax, kind, px, py, heading_rad, color, palette, alpha=1.0, scale=1.
     c, s = math.cos(heading_rad), math.sin(heading_rad)
     rot = np.array([[c, -s], [s, c]])
     edge = palette.get("figure_edge", "#FFFFFF")
+    from matplotlib.colors import to_rgb as _rgb
+    if sum(w * v for w, v in zip((0.3, 0.59, 0.11), _rgb(color))) > 0.75:
+        edge = "#0A0F18"                                  # a white ship (Tyre film) gets a dark outline
     for k, part in enumerate(SHAPES[kind]):
         pts = (part * L) @ rot.T + (px, py)
         detail = k > 0
         face = edge if (detail and kind in ("tanker", "warship", "midget_sub")) else color
+        if detail and kind == "galley":
+            face = "#0A0F18" if edge == "#0A0F18" else "#FFFFFF"
+        if detail and kind == "fireship":
+            face = "#6B4A2A"                                    # the bow yards (timber)
         ax.add_patch(Polygon(inv.transform(pts), closed=True, facecolor=face, edgecolor=edge,
                              linewidth=0.8 if detail else 1.3, alpha=0.95 * alpha, joinstyle="round", zorder=zorder + 0.01 * k))
     if kind == "tank":   # turret
@@ -87,6 +106,26 @@ def draw_icon(ax, kind, px, py, heading_rad, color, palette, alpha=1.0, scale=1.
         from matplotlib.patches import Ellipse
         ax.add_patch(Ellipse((cx, cy), 2 * rx, 2 * ry, facecolor=color, edgecolor=edge, linewidth=1.0,
                              alpha=0.95 * alpha, zorder=zorder + 0.05))
+
+
+def draw_oars(ax, px, py, heading_rad, palette, t=None, alpha=1.0, scale=1.0, n=7, zorder=7.58, speed=1.0):
+    """Oar banks on both sides of a galley, sweeping on the stroke (`t` seconds; None = oars at rest, level).
+    `speed` 0..1 scales the stroke (0 = shipped oars, still)."""
+    if alpha <= 0.01:
+        return
+    inv = ax.transData.inverted()
+    L = SIZE_PX["galley"] * scale * palette.get("arrow_scale", 1.0)
+    c, s_ = math.cos(heading_rad), math.sin(heading_rad)
+    rot = np.array([[c, -s_], [s_, c]])
+    ph = 0.0 if t is None else math.sin(2 * math.pi * OAR_HZ * t) * speed
+    for sgn in (1, -1):
+        for k in range(n):
+            x = -0.28 + 0.52 * k / (n - 1)
+            base = np.array([x, 0.095 * sgn])
+            tip = np.array([x - 0.10 + 0.075 * ph, 0.30 * sgn])
+            pts = (np.array([base, tip]) * L) @ rot.T + (px, py)
+            ax.plot(*inv.transform(pts).T, color="#F5F3EE", linewidth=1.6, alpha=0.9 * alpha,
+                    solid_capstyle="round", zorder=zorder)
 
 
 def draw_burst(ax, px, py, palette, alpha=1.0, size=24, zorder=7.7):
@@ -259,7 +298,16 @@ def draw_beat_icons(ax, icons, faction_colors, palette):
             from engine.motion_fx import draw_ship_fate
             if draw_ship_fate(ax, ic, pos, h, color, palette, a):
                 continue
+        if kind in OARED:                                             # rowing while under way, oars level at rest
+            draw_oars(ax, pos[0], pos[1], h, palette, t=float(ic.get("since", 0.0)) % 1e4, alpha=a,
+                      scale=float(ic.get("scale", 1.0)), speed=1.0 if (speed > 0 or ic.get("rowing")) else 0.0)
         draw_icon(ax, kind, pos[0], pos[1], h, color, palette, alpha=a, scale=float(ic.get("scale", 1.0)))
+        if ic.get("burning_at") is not None:                          # the fire ship set alight on its word
+            age = float(ic.get("since", 1e9)) - float(ic["burning_at"])
+            if age >= 0:
+                from engine.motion_fx import draw_fire
+                draw_fire(ax, pos + fwd * L * 0.2, min(age, 60.0), float(ic.get("fire_size", 0.9)),
+                          float(ic.get("wind", 0)), "black", a, seed=(px * 0.013) % 7, z=7.7)
         if ic.get("hit"):
             hit_at = ic.get("hit_at", 0.55 * float(ic["move_dur"]) if ic.get("move_dur") else 2.0)
             age = float(ic.get("since", 1e9)) - float(hit_at)

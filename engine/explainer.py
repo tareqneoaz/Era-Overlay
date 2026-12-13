@@ -270,6 +270,8 @@ def _resolve_motion(b, when, lead):
             ic["hit_at"] = when(ic["hit_cue"], "hit")
         if "appear_cue" in ic:                         # the symbol fades in on a word (e.g. once the camera is close)
             ic["appear_at"] = when(ic["appear_cue"], "appear")
+        if "burning_cue" in ic:                        # the fire ship is set alight on a word (Tyre, Dec 2026)
+            ic["burning_at"] = when(ic["burning_cue"], "burning")
     named = {ic["name"]: ic for ic in b.get("icons", []) if ic.get("name")}
     for key in ("flights", "flak", "guns", "fires"):
         for el in b.get(key, []):
@@ -351,7 +353,7 @@ def apply_state(story, s, cur, prev, since, leave):
 
 def is_live(beat):
     return bool(beat.get("cues")) or bool(beat.get("camera_cues")) or any("cue" in v for v in beat.get("vectors", [])) or any(
-        "cue" in el or "hit_cue" in el or "fate_cue" in el or "path_cue" in el
+        "cue" in el or "hit_cue" in el or "fate_cue" in el or "path_cue" in el or "burning_cue" in el
         for k in ("flights", "flak", "guns", "fires", "icons") for el in beat.get(k, []))
 
 
@@ -605,6 +607,9 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                             hud.plot([p[0], p[0] - 16 * S * math.cos(ang + s_ / 6)],
                                      [p[1], p[1] - 16 * S * math.sin(ang + s_ / 6)], color=to_rgba(INK, a),
                                      linewidth=2.6, zorder=10, solid_capstyle="round")
+        elif typ == "diagram":                      # a cutaway card (engine/chart.py; the Tyre fire ship)
+            from engine.chart import draw_diagram
+            draw_diagram(hud, c, FW, FH, a, t, fonts=tuple(_SANS))
         elif typ == "number":
             fx, fy = c.get("pos", [0.5, 0.30])
             if vertical:                     # a Short: clear of the headline, clock card and captions

@@ -920,7 +920,15 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
             palette["fig_scale"] = story["meta"]["fig_scale"]
     keep_clear = [t["coordinates"] for t in story.get("settlements", [])] + [c["coordinates"] for c in beat.get("corps", [])]
     obstacles_px = [((x - min_lon) / dx * FW, (y - min_lat) / dy * FH) for x, y in keep_clear]
-    if base is None:
+    CHART = story["meta"].get("map_style") == "chart"
+    if CHART:
+        # Drawn sea chart with a coast that changes through time (engine/chart.py; Siege of Tyre, Dec 2026)
+        from engine import chart as _chart
+        palette = satellite_palette(palette)               # light lettering on the dark chart sea
+        palette.update(story["meta"].get("palette", {}))
+        _chart.draw_chart(ax, view, beat, story, gis_dir, palette, gis)
+        river_labels = []
+    elif base is None:
         river_labels = draw_base_relief(ax, view, palette, gis, obstacles_px)
     else:
         # Terrain, water and roads come from the pre-drawn base map; only river names are drawn per frame
