@@ -132,7 +132,7 @@ segment4 = scene(
          "sfx": "tower_creak", "sfx_gain": 0.5},
         sfx("pack", "stone_work", 0.35),
         # 4b: the wind toward the road
-        {"type": "note", "at": "wind", "text": "wind", "coordinates": [35.2030, 33.2748], "offset": [190, 150],
+        {"type": "note", "at": "wind", "text": "wind", "coordinates": [35.2020, 33.2738], "offset": [-230, 150],
          "until": "crew", "sfx": "wind_open", "sfx_gain": 0.8},
         # 4c: the ram onto the works, the crew swim off
         sfx("works", "battering_ram", 0.75),
