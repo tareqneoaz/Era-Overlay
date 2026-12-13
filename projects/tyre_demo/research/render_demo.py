@@ -95,6 +95,7 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--test")
+    ap.add_argument("--beats", help="redraw only these scenes (1-based, comma list); reuse the other clips")
     a = ap.parse_args()
     if a.test:
         return test_frames(a.test, a.fps)
@@ -104,13 +105,17 @@ def main():
     N = len(json.load(open(os.path.join(proj, "story.json"), encoding="utf-8"))["beats"])
     plans = [B.beat_plan(SLUG, i, a.fps) for i in range(N)]
     story = plans[0]["story"]
-    tasks = [(SLUG, i, a.fps, -1, 0) for i in range(N)]
+    redo = [int(x) - 1 for x in a.beats.split(",")] if a.beats else list(range(N))
+    tasks = [(SLUG, i, a.fps, -1, 0) for i in redo]
     for i, p in enumerate(plans):
+        if i not in redo:
+            continue
         tasks += [(SLUG, i, a.fps, k, min(k + B.CHUNK_FRAMES, p["n_draw"])) for k in range(0, p["n_draw"], B.CHUNK_FRAMES)]
-    print(f"[Demo] drawing {sum(p['n_draw'] for p in plans)} frames with {a.workers} workers", flush=True)
+    print(f"[Demo] drawing {sum(plans[i]['n_draw'] for i in redo)} frames with {a.workers} workers", flush=True)
     with ProcessPoolExecutor(max_workers=a.workers) as pool:
         list(pool.map(B.render_frames_chunk, tasks))
-        clips = list(pool.map(B.encode_beat_clip, [(SLUG, i, a.fps) for i in range(N)]))
+        done = dict(zip(redo, pool.map(B.encode_beat_clip, [(SLUG, i, a.fps) for i in redo])))
+    clips = [done.get(i, os.path.join(clips_dir, f"clip_{i + 1:03d}.mp4")) for i in range(N)]
     lst = os.path.join(clips_dir, "list.txt")
     with open(lst, "w") as f:
         f.writelines(f"file '{os.path.abspath(c)}'\n" for c in clips)

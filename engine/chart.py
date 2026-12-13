@@ -481,7 +481,7 @@ def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
                 hud.add_patch(_C(pot, 9 * S * u, facecolor=to_rgba("#2B2622", A * u),
                                  edgecolor=to_rgba("#F5F3EE", A * u), linewidth=1.0, zorder=11.45))
     labels = c.get("labels", ["Stern weighed down", "Wood, pitch, sulphur", "Cauldrons on the yards"])
-    spots = [((-235, -48), "left"), ((150, -48), "center"), ((150, 205), "center")]
+    spots = [((-235, -48), "left"), ((-60, 112), "center"), ((150, 205), "center")]   # heap label above the deck
     for n, (txt, ((lx, ly), ha)) in enumerate(zip(labels, spots)):
         u = step([1, 2, 4][n] + 0.4)
         if u > 0 and txt:

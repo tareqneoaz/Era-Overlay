@@ -627,8 +627,16 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                                      family=_SANS[0], zorder=11,
                                      path_effects=[pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.6),
                                                    pe.withStroke(linewidth=7, foreground=to_rgba("#06090C", 0.6 * a))]), 0.9)
+            # keep the whole number inside the frame: measured on the final text, so a count-up never slides
+            num = hud.texts[-1]
+            if c.get("count_to") is not None:
+                num.set_text(c.get("fmt", "{:,.0f}").format(float(c["count_to"])))
+            half = num.get_window_extent(hud.figure.canvas.get_renderer()).width / 2 * FW / hud.figure.bbox.width
+            num.set_text(text)
+            cx = min(max(fx * FW, 0.04 * FW + half), 0.96 * FW - half)
+            num.set_x(cx)
             if c.get("sub"):
-                hud.text(fx * FW, fy * FH - 14 * S, c["sub"], fontsize=_pt(38 * S), color=to_rgba(INK, a * _ramp(t, 0.25, 0.6)),
+                hud.text(cx, fy * FH - 14 * S, c["sub"], fontsize=_pt(38 * S), color=to_rgba(INK, a * _ramp(t, 0.25, 0.6)),
                          ha="center", va="top", family=_SANS[0], zorder=11, path_effects=SHADOW)
         elif typ == "ratio":
             fx, fy = c.get("pos", [0.5, 0.35])
