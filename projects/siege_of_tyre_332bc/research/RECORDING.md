@@ -69,3 +69,32 @@ a line differs, you decide whether to keep it or record it again.
 
 Length: the film is about 1,030 words, about 7½ minutes of speech, about 8½ minutes with the map pauses. The Shorts
 are about 30 seconds each.
+
+---
+
+## Result (13 Dec 2026)
+
+Received `Full.wav` (375.4 s) and `Shorts.wav` (68.9 s), both 24 kHz mono. They are saved unchanged as
+`audio/import/full.wav` and `shorts.wav` and snapshotted, read only, in `audio/import_orig/`.
+
+**Transcript check** (`research/split_voice.py`, offline Whisper base.en; doubtful words checked again with small.en).
+Every scene and Short was found in order, and no line is missing. The checker flags these, but they are not
+differences:
+- spelling only: metres/meters, harbour/harbor, its/it's, stakes/"steaks", Aradus/"Aridus", Byblos/"Biblos";
+- numbers written as digits: "332", "120".
+
+To listen to:
+1. **Film, about 2:02 (scene 4):** "From its **masts** they hang cauldrons". Both speech models hear "mass".
+2. **Film, about 3:36 (scene 5):** "one of them **a king's**". The models hear "at Kings" and "McKings", so the words
+   may run together.
+3. **Shorts, about 0:35 (Short 2):** "cauldrons of things that **burn**". Both models hear "burned". The film take
+   says "burn".
+
+**Pace.** About 165 words a minute (the Style box asked for about 140). Speech runs 6:15, so the film will be about
+7–7½ minutes with the map pauses. Scene levels are -17.5 to -20.1 LUFS; the narration chain evens them out.
+
+**Split** (`--apply`, `--take shorts --apply`):
+- `01.wav` … `07.wav`: 22.6 s, 47.9, 40.9, 51.1, 58.5, 58.0, 96.5 s;
+- `short_1.wav` … `short_3.wav`: 23.9 s, 24.0, 21.0 s.
+
+Each set put back together is sample-identical to its take. Every piece is also in `audio/import_orig/`.
