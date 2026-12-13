@@ -304,5 +304,11 @@
    ],
    "source": "ElevenLabs Music (music_v1), paid plan"
   }
- ]
+ ],
+ "approved": {
+  "when": "2026-12-13",
+  "owner_words": "music sample approved, go ahead",
+  "sample": "audio/music/sample_3_with_voice.mp3 (segment 4 Fire, run-in 10 s cut off, + 14 s of segment 5)",
+  "next": "generate the whole score (python engine/music_gen.py --project siege_of_tyre_332bc) once story.json exists, gap-check every section hand-off, then set meta.music with these words"
+ }
 }
