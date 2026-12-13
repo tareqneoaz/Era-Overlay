@@ -1,6 +1,8 @@
 # Treatment: Siege of Tyre, 332 BC (Gate 1)
 
-**Status:** waiting for the owner's decisions (section 6).
+**Status:** owner's decisions of 13 Dec 2026: "accept all fixes, held low note, keep AI use No" (F1-F6 accepted,
+applied in `narration_fixed.txt`; the three script silences become one low held note under the wind; AI use No).
+Still open: section 6, items 4-8.
 
 **Title (owner's, used as given):** Siege of Tyre: How an Island Became Mainland (44 characters, fine)
 **Thumbnail text (owner's, used as given):** SEA TO SAND, with the picture setting 332 BC against today (question 4)
