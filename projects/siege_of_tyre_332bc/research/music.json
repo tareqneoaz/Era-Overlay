@@ -1,0 +1,308 @@
+{
+ "note": "Cue sheet from the approved treatment's music brief (TREATMENT.md section 3; owner decisions #52-#54). One continuous score, no breaks (#9): the script's three silences are one low held note under the wind (#52). Section beats are 0-based scene indices (01.wav = scene 0). A new palette for the channel: frame drums, lute, reed, low strings, wordless choir pad; no piano.",
+ "global": [
+  "cinematic documentary underscore",
+  "ancient Eastern Mediterranean colour: frame drums, oud-like plucked lute, a duduk-like reed, low strings",
+  "a soft wordless choir pad far in the background",
+  "instrumental",
+  "earthy, grounded and restrained",
+  "D minor, Phrygian colour",
+  "continuous, never stops"
+ ],
+ "avoid": [
+  "vocals",
+  "lyrics",
+  "piano",
+  "electronic beats",
+  "synth bass",
+  "trailer braams",
+  "rock guitar",
+  "sudden silence",
+  "happy or heroic fanfare",
+  "pauses or breaks"
+ ],
+ "sections": [
+  {
+   "name": "1 An island you can drive to",
+   "beats": [
+    0,
+    0
+   ],
+   "styles": [
+    "a slow sea-swell pad of low strings and soft choir",
+    "one low frame drum hit in the middle",
+    "curious and open",
+    "ends on a single low held note, never silence"
+   ],
+   "avoid": [
+    "busy melody",
+    "drum loop"
+   ]
+  },
+  {
+   "name": "2 A city you cannot walk to",
+   "beats": [
+    1,
+    1
+   ],
+   "styles": [
+    "low marching frame drums at about 80 bpm",
+    "a duduk-like reed melody over them",
+    "proud and wary",
+    "a deep held bass note, the sand motif, in the last ten seconds"
+   ],
+   "avoid": [
+    "a quiet or sparse opening"
+   ]
+  },
+  {
+   "name": "3 Easy at first",
+   "beats": [
+    2,
+    2
+   ],
+   "styles": [
+    "a working rhythm of hand drums and plucked lute",
+    "busy and purposeful, speeding up",
+    "settles into a tense low pulse near the end",
+    "continuous to the very end"
+   ],
+   "avoid": [
+    "fading out"
+   ]
+  },
+  {
+   "name": "4 Fire",
+   "beats": [
+    3,
+    3
+   ],
+   "styles": [
+    "quiet tension from the first second: low sustained strings and a ticking frame-drum pulse",
+    "builds steadily",
+    "then fire: full frame drums and low strings at full weight",
+    "falls to one low held note in the last eight seconds, never silence"
+   ],
+   "avoid": [
+    "a quiet or sparse opening",
+    "heroic fanfare",
+    "silence"
+   ]
+  },
+  {
+   "name": "5 The ring closes",
+   "beats": [
+    4,
+    4
+   ],
+   "styles": [
+    "a steady pulse like oars",
+    "rising horn-like low brass as fleets arrive",
+    "a brief hush, then sudden urgent drums for the sally",
+    "continuous"
+   ],
+   "avoid": [
+    "fading out"
+   ]
+  },
+  {
+   "name": "6 The wall breaks",
+   "beats": [
+    5,
+    5
+   ],
+   "styles": [
+    "slow heavy drum hits like a battering ram",
+    "a surge of full drums and strings for the breach",
+    "then one low held note with a soft choir pad, grave and still, for the killing",
+    "continuous to the very end"
+   ],
+   "avoid": [
+    "triumph",
+    "silence"
+   ]
+  },
+  {
+   "name": "7 The road that stayed",
+   "beats": [
+    6,
+    6
+   ],
+   "styles": [
+    "the reed theme returns softly over low strings",
+    "the deep sand motif comes back, lifts and resolves warmly",
+    "a new steady frame-drum rhythm begins in the last fifteen seconds",
+    "continuous"
+   ],
+   "avoid": [
+    "fading to silence"
+   ]
+  }
+ ],
+ "generated": [
+  {
+   "when": "2026-12-13",
+   "what": "sample_3",
+   "file": "projects/siege_of_tyre_332bc/audio/music/sample_3.mp3",
+   "requests": [
+    {
+     "file": "projects/siege_of_tyre_332bc/audio/music/sample_3_part1.mp3",
+     "song_id": "zl4VW8F0rhlSFCo60Zcd",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "ancient Eastern Mediterranean colour: frame drums, oud-like plucked lute, a duduk-like reed, low strings",
+       "a soft wordless choir pad far in the background",
+       "instrumental",
+       "earthy, grounded and restrained",
+       "D minor, Phrygian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "piano",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "3 Easy at first (end)",
+        "positive_local_styles": [
+         "a working rhythm of hand drums and plucked lute",
+         "busy and purposeful, speeding up",
+         "settles into a tense low pulse near the end",
+         "continuous to the very end"
+        ],
+        "negative_local_styles": [
+         "fading out"
+        ],
+        "duration_ms": 10000,
+        "lines": []
+       },
+       {
+        "section_name": "4 Fire",
+        "positive_local_styles": [
+         "quiet tension from the first second: low sustained strings and a ticking frame-drum pulse",
+         "builds steadily",
+         "then fire: full frame drums and low strings at full weight",
+         "falls to one low held note in the last eight seconds, never silence"
+        ],
+        "negative_local_styles": [
+         "a quiet or sparse opening",
+         "heroic fanfare",
+         "silence"
+        ],
+        "duration_ms": 53170,
+        "lines": []
+       },
+       {
+        "section_name": "5 The ring closes (start)",
+        "positive_local_styles": [
+         "a steady pulse like oars",
+         "rising horn-like low brass as fleets arrive",
+         "a brief hush, then sudden urgent drums for the sally",
+         "continuous"
+        ],
+        "negative_local_styles": [
+         "fading out"
+        ],
+        "duration_ms": 14000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-13",
+   "what": "sample_3",
+   "file": "projects/siege_of_tyre_332bc/audio/music/sample_3.mp3",
+   "requests": [
+    {
+     "file": "projects/siege_of_tyre_332bc/audio/music/sample_3_part1.mp3",
+     "song_id": "AGbBOJvEwD6J3pMLKnVv",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "ancient Eastern Mediterranean colour: frame drums, oud-like plucked lute, a duduk-like reed, low strings",
+       "a soft wordless choir pad far in the background",
+       "instrumental",
+       "earthy, grounded and restrained",
+       "D minor, Phrygian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "piano",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "3 Easy at first (end)",
+        "positive_local_styles": [
+         "a working rhythm of hand drums and plucked lute",
+         "busy and purposeful, speeding up",
+         "settles into a tense low pulse near the end",
+         "continuous to the very end",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "fading out"
+        ],
+        "duration_ms": 10000,
+        "lines": []
+       },
+       {
+        "section_name": "4 Fire",
+        "positive_local_styles": [
+         "quiet tension from the first second: low sustained strings and a ticking frame-drum pulse",
+         "builds steadily",
+         "then fire: full frame drums and low strings at full weight",
+         "falls to one low held note in the last eight seconds, never silence",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "a quiet or sparse opening",
+         "heroic fanfare",
+         "silence"
+        ],
+        "duration_ms": 53170,
+        "lines": []
+       },
+       {
+        "section_name": "5 The ring closes (start)",
+        "positive_local_styles": [
+         "a steady pulse like oars",
+         "rising horn-like low brass as fleets arrive",
+         "a brief hush, then sudden urgent drums for the sally",
+         "continuous"
+        ],
+        "negative_local_styles": [
+         "fading out"
+        ],
+        "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  }
+ ]
+}

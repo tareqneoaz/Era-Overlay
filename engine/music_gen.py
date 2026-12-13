@@ -47,6 +47,9 @@ API = "https://api.elevenlabs.io/v1/music?output_format=mp3_44100_128"
 SECTION_MAX_MS = 120_000          # the API's longest section
 REQUEST_MAX_MS = 275_000          # stay under the API's 5-minute limit per request
 XFADE = 3.0                       # seconds of crossfade between requests, so the score never breaks
+TAIL = 8.0                        # hidden seconds after a sample's run-on: the model ends every request with a
+                                  # fade, so that ending is generated past the cut (Tyre sample 1 died 7 s early)
+LINK = "runs straight into the next section with no pause, no fade and no ending"
 
 
 def _durations(story, sections, intro_sec, outro_sec):
@@ -240,6 +243,14 @@ def make_score(slug, sample=None, intro_sec=None, outro_sec=None, run_on=0.0, ru
         reqs[0].insert(0, {"section_name": prv["name"] + " (end)", "positive_local_styles": prv["styles"],
                            "negative_local_styles": prv.get("avoid", []), "duration_ms": int(run_in * 1000),
                            "lines": []})
+    if run_on:
+        reqs[-1][-1]["duration_ms"] += int(TAIL * 1000)
+    for r in reqs:
+        # the model treats a section boundary as a place to stop (Tyre sample 1: 2 s of near silence at the
+        # hand-off), so every section but a request's last is told to run on
+        for sec in r[:-1]:
+            if LINK not in sec["positive_local_styles"]:
+                sec["positive_local_styles"] = list(sec["positive_local_styles"]) + [LINK]
     music_dir = os.path.join(proj, "audio", "music")
     os.makedirs(music_dir, exist_ok=True)
     tag = f"sample_{sample}" if sample is not None else "score"
