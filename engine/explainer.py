@@ -240,6 +240,8 @@ def resolve(story, proj_dir):
                 c["_grey"] = when(c["grey"], "grey")
             for f in c.get("fates", []):
                 f["_at"] = when(f.get("at", 0.0), "ledger fate")
+            if isinstance(c.get("steps"), dict):     # a diagram built part by part on its words (Tyre fire ship)
+                c["_steps"] = {k: round(when(v, "diagram step") - c["_at"], 3) for k, v in c["steps"].items()}
             if c.get("type") == "fade_up":
                 c["_at"] = 0.0                       # from the film's first frame, before the narration
         for v in b.get("vectors", []):
@@ -286,6 +288,8 @@ def _resolve_motion(b, when, lead):
             elif "cue" in el:
                 el["_at"] = when(el["cue"], key)
                 el["start"] = round(el["_at"] - t0, 3)
+            if "end_cue" in el:                     # a fire dies down from this word (engine/timeline.py)
+                el["_end"] = when(el["end_cue"], key + " end")
     for ic in b.get("icons", []):
         if "fate_cue" in ic:
             ic["fate_at"] = ic["_at"] = when(ic["fate_cue"], ic.get("fate", "fate"))
@@ -511,6 +515,27 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             k = _back(t / 0.38)
             _tag(hud, x, y, c["name"], c.get("color", "red"), k, a * min(1.0, t / 0.12 + 0.2), c.get("side", "up"),
                  size=c.get("size", 30) * S)
+        elif typ == "swim":                         # men swimming away from a ship: heads with small wakes
+            (xa, ya), (xb, yb) = to_px(c["from"]), to_px(c["to"])
+            sec = float(c.get("sec", 5.0))
+            u = _smooth(t / sec)
+            g = np.random.default_rng(int(c.get("seed", 7)))
+            for k_ in range(int(c.get("n", 5))):
+                dx, dy = g.uniform(-1, 1, 2) * float(c.get("spread", 40)) * S
+                lag = g.uniform(0, 0.25)
+                v = _smooth((t / sec - lag) / (1 - lag))
+                if v <= 0:
+                    continue
+                x, y = xa + (xb - xa + dx) * v, ya + (yb - ya + dy) * v
+                d = np.array([xb - xa + dx, yb - ya + dy])
+                d = d / max(1e-6, np.linalg.norm(d))
+                n_ = np.array([-d[1], d[0]])
+                for sgn in (1, -1):                     # a small V of wake behind each swimmer
+                    q = np.array([x, y]) - d * 16 * S + n_ * sgn * 7 * S
+                    hud.plot([x - d[0] * 4 * S, q[0]], [y - d[1] * 4 * S, q[1]],
+                             color=to_rgba("#E6F2F5", 0.7 * a * (1 - 0.6 * u)), linewidth=1.4, zorder=7.6)
+                hud.add_patch(Circle((x, y), 4.2 * S, facecolor=to_rgba("#F5F3EE", a),
+                                     edgecolor=to_rgba("#0A0F18", a), linewidth=0.8, zorder=7.7))
         elif typ == "ring":
             x, y = to_px(c["coordinates"])
             u = _smooth(t / 0.55)
@@ -1070,7 +1095,7 @@ def sound_events(beat):
         cue = {"tag": "ui_pop", "ring": "ui_pop", "measure": "ui_pop", "note": "ui_pop", "ratio": "ui_pop",
                "number": "ui_hit", "flash": "ui_hit", "fill": "whoosh_1", "morph": "whoosh_2", "gauge": "ui_pop",
                "window": "whoosh_2", "blip": "ui_pop", "planes": "ui_pop", "ledger": "ui_pop",
-               "compare": "whoosh_1", "hull": "ui_pop"}.get(c["type"])
+               "compare": "whoosh_1", "hull": "ui_pop", "swim": "splash_heavy"}.get(c["type"])
         cue = c.get("sfx", cue)                           # a cue may name its own library effect
         if c["type"] == "measure" and c.get("style") == "morse":
             cue = "morse_radio"

@@ -423,7 +423,7 @@ def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     two masts with yards at the bow and cauldrons hanging from them; then it catches fire. One part every 0.8 s."""
     from matplotlib.patches import FancyBboxPatch, Circle as _C
     S = FH / 1080.0
-    w, h = 640 * S, 400 * S
+    w, h = 640 * S, (460 if c.get("title") else 400) * S     # a title gets its own band at the top
     x0 = (FW - w - 70 * S) if c.get("side", "right") == "right" else 70 * S
     y0 = 300 * S
     k = _smooth(t / 0.4)
@@ -433,15 +433,27 @@ def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     hud.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle=f"round,pad=0,rounding_size={12 * S}",
                                  facecolor=to_rgba("#0E151D", 0.86 * A), edgecolor=to_rgba("#F5F3EE", 0.35 * A),
                                  linewidth=1.0, zorder=11))
-    # the ship, tipped 9 degrees bow-up (bow to the right)
-    cx, cy = x0 + w * 0.48, y0 + h * 0.34
-    ang = math.radians(9)
+    # parts: one every 0.8 s, or each on its own word (cue "steps": {"hull", "heap", "rig", "ballast", "tip"},
+    # resolved by engine/explainer.resolve into seconds after the card's own word)
+    steps = c.get("_steps")
+    order = ["hull", "ballast", "heap", "masts", "cauldrons"]
+
+    def step(n):
+        if steps:
+            part, extra = order[int(n)], n - int(n)          # extra: a label follows its part
+            key = {"masts": "rig", "cauldrons": "rig"}.get(part, part)
+            lag = 0.5 if part == "cauldrons" else 0.0
+            return _smooth((t - float(steps.get(key, 0.5)) - lag - extra) / 0.5)
+        return _smooth((t - 0.5 - 0.8 * n) / 0.5)
+
+    # the ship, tipped 9 degrees bow-up (bow to the right); with steps, it tips on its own word
+    cx, cy = x0 + w * 0.48, y0 + 136 * S
+    ang = math.radians(9) * (_smooth((t - float(steps["tip"])) / 1.2) if steps and "tip" in steps else 1.0)
     R = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
 
     def P(pts):
         return np.asarray(pts, float) * S @ R.T + (cx, cy)
 
-    step = lambda n: _smooth((t - 0.5 - 0.8 * n) / 0.5)
     # water line
     hud.plot([x0 + 20 * S, x0 + w - 20 * S], [cy - 6 * S, cy - 6 * S], color=to_rgba("#4F98D0", 0.8 * A),
              linewidth=2.0 * S, zorder=11.1)
@@ -480,6 +492,12 @@ def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
                          linewidth=1.0, zorder=11.4)
                 hud.add_patch(_C(pot, 9 * S * u, facecolor=to_rgba("#2B2622", A * u),
                                  edgecolor=to_rgba("#F5F3EE", A * u), linewidth=1.0, zorder=11.45))
+    if c.get("title"):                          # e.g. "A HORSE TRANSPORT", with the source as fine print
+        hud.text(x0 + 24 * S, y0 + h - 24 * S, c["title"], fontsize=30 * S / 1.39, color=to_rgba("#F2C14E", A),
+                 ha="left", va="top", family=list(fonts), zorder=11.6, fontweight="bold")
+        hud.text(x0 + w - 20 * S, y0 + 14 * S, c.get("credit", "illustrative, after Arrian 2.19"),
+                 fontsize=16 * S / 1.39, color=to_rgba("#F5F3EE", 0.6 * A), ha="right", va="bottom",
+                 family=list(fonts), zorder=11.6)
     labels = c.get("labels", ["Stern weighed down", "Wood, pitch, sulphur", "Cauldrons on the yards"])
     spots = [((-235, -48), "left"), ((-60, 112), "center"), ((150, 205), "center")]   # heap label above the deck
     for n, (txt, ((lx, ly), ha)) in enumerate(zip(labels, spots)):

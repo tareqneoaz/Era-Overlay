@@ -458,7 +458,10 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
         s["fires"] += [dict(f, t=burning, alpha=0.9 if f.get("persist") else leave) for f in prev.get("fires", [])]
     if cur.get("fires_out"):                       # the fires are out (a flash-forward, days later): none inherited
         s["fires"] = []
-    s["fires"] += [dict(f, t=el_t(f), alpha=1.0) for f in cur.get("fires", [])]
+    # a fire with `end_cue` dies down over 3 s from its word (Tyre: "Alexander does not give up")
+    out = lambda f: 1.0 if f.get("_end") is None else (0.0 if since >= 1e8 else
+                                                       1.0 - min(1.0, max(0.0, (since - f["_end"]) / 3.0)))
+    s["fires"] += [dict(f, t=el_t(f), alpha=out(f)) for f in cur.get("fires", [])]
     s["_frame_seed"] = 0.0 if since >= 1e8 else since
     s["_move"], s["_since"] = move, since          # photo cards push in with the move; chapter cards run on seconds
 

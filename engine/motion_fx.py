@@ -323,13 +323,18 @@ def draw_guns(ax, guns, faction_colors, palette):
         tgt = np.array(to_px(gn["to"]))
         every, F = float(gn.get("every", 1.6)), float(gn.get("shell_sec", 1.1))
         spread, arc = float(gn.get("spread", 50)), float(gn.get("arc", 0.22))
+        arrows = gn.get("kind") == "arrows"             # an arrow volley (Tyre, Dec 2026): thin dark shafts
+        stop = float(gn.get("dur", 1e9))                 # no new shots after `dur` seconds
         for gi, gp in enumerate(gn["from"]):
             q = np.array(to_px(gp))
             lag = gi * every / max(1, len(gn["from"]))
             for k in range(max(0, int((t - lag - F - 1.6) / every)), int((t - lag) / every) + 1):
                 fire = lag + k * every
                 age = t - fire
-                if age < 0:
+                if age < 0 or fire > stop:
+                    continue
+                if arrows:
+                    _arrow_volley(ax, q, tgt, age, F, spread, arc, a, _rng(gi, k, q[0]), gn.get("water", True))
                     continue
                 g = _rng(gi, k, q[0])
                 hit = tgt + g.uniform(-1, 1, 2) * spread
@@ -347,6 +352,27 @@ def draw_guns(ax, guns, faction_colors, palette):
                     _line(ax, path, "#FFD27A", 2.6, a * 0.9, 7.85)
                     _circle(ax, path[-1], 3.5, "#FFFFFF", a, 7.86)
                 _bomb_burst(ax, hit, age - F, palette, big=1.0, water=gn.get("water", False))
+
+
+def _arrow_volley(ax, q, tgt, age, F, spread, arc, a, g, water=True):
+    """A volley of about nine arrows on a high arc: short dark shafts with pale fletching; small splashes or
+    nothing where they land (the target is a road head or a ship, not an explosion)."""
+    for j in range(9):
+        off = g.uniform(-1, 1, 2) * spread
+        hit = tgt + off
+        u = (age - g.uniform(0, 0.25)) / F
+        if 0 < u < 1:
+            lift = np.array([0.0, 1.0]) * arc * np.linalg.norm(hit - q)
+            p0 = q + (hit - q) * u + lift * 4 * u * (1 - u)
+            u2 = max(0.0, u - 0.035)
+            p1 = q + (hit - q) * u2 + lift * 4 * u2 * (1 - u2)
+            d = (p0 - p1) / max(1e-6, np.linalg.norm(p0 - p1))
+            tail = p0 - d * 15
+            _line(ax, [tail, p0], "#1A1410", 2.4, a, 7.86)
+            _line(ax, [tail, tail + d * 4], "#EDE3C1", 2.8, a, 7.87)
+        elif water and 1 <= u < 1.5:
+            k = (u - 1) / 0.5
+            _circle(ax, hit, 3 + 7 * k, "#E6F2F5", a * 0.6 * (1 - k), 7.8)
 
 
 # ---------------------------------------------------------------- ships under way (icons[*].path)
@@ -495,15 +521,28 @@ def sound_events(beat, lead):
         ev.append(("fire_large", t0 + float(f.get("start", 0.0)), 0.6, pan(f["coordinates"])))
     for gn in beat.get("guns", []):
         s = t0 + float(gn.get("start", 0.0))
+        if gn.get("kind") == "arrows":                  # a volley every few seconds while the archers shoot
+            dur = min(float(gn.get("dur", 6.0)), 12.0)
+            k = 0.0
+            while k <= dur:
+                ev.append(("arrow_volley", s + k, 0.8, pan(gn["from"][0])))
+                k += 4.5
+            continue
         ev.append(("naval_gun_salvo" if gn.get("naval") else "artillery_salvo", s, 0.9, pan(gn["from"][0])))
         ev.append(("artillery_salvo", s + 5.5, 0.8, pan(gn["from"][0])))
     for ic in beat.get("icons", []):
         if ic.get("path"):
-            ev.append(("warship_underway", float(ic.get("path_at", 0.0)), 0.8, pan(ic["path"][0])))
+            oared = ic.get("type") in ("galley", "fireship")     # ancient ships row: oars, not engines
+            ev.append(("oars_rowing" if oared else "warship_underway", float(ic.get("path_at", 0.0)),
+                       0.6 if oared else 0.8, pan(ic["path"][0])))
+        if ic.get("burning_at") is not None:
+            ev.append(("fire_large", float(ic["burning_at"]), 0.8, pan(ic["coordinates"])))
         if ic.get("hit_at") is not None:
             ev.append(("bomb_impact", float(ic["hit_at"]), 0.9, pan(ic["coordinates"])))
         if ic.get("fate"):
             at = float(ic.get("fate_at", 2.0))                      # icons run on seconds into the beat
             cue = {"explode": "ship_magazine_explosion", "capsize": "ship_alarm"}.get(ic["fate"], "torpedo_hit")
+            if ic.get("type") in ("galley", "fireship"):       # an ancient hull goes down with a splash
+                cue = "splash_heavy"
             ev.append((cue, at, 1.1 if ic["fate"] == "explode" else 0.7, pan(ic["coordinates"])))
     return ev
