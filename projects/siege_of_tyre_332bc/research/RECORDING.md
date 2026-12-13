@@ -98,3 +98,6 @@ To listen to:
 - `short_1.wav` … `short_3.wav`: 23.9 s, 24.0, 21.0 s.
 
 Each set put back together is sample-identical to its take. Every piece is also in `audio/import_orig/`.
+
+**Owner's decision (13 Dec 2026, direction #54):** "keep all three as they are, go ahead". The take is used as
+recorded. Short 2's captions show "burned", as it was said.
