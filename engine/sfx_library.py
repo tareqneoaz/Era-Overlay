@@ -70,7 +70,8 @@ CATALOG = [
     ("catapult_release", "ancient", 4, "An ancient torsion catapult released: rope creak, the wooden arm snaps forward with a loud thwack, a stone whistles away", "stone-throwers and bolt-throwers"),
     ("melee_ancient", "ancient", 6, "Close fighting in an ancient battle: swords and spears clashing on bronze shields, men shouting, footsteps on stone rubble", "hand-to-hand fighting on walls and breaches", "realistic field recording, no music"),
 ]
-PENDING = {"sea_surf_shore", "gulls_coast", "stone_work", "tower_creak", "oars_rowing", "splash_heavy", "chain_rattle",
+PENDING = set()   # the 13 "ancient" effects were approved with the Tyre Gate 0 demo, 13 Dec 2026 (#56)
+_APPROVED_13_DEC = {"sea_surf_shore", "gulls_coast", "stone_work", "tower_creak", "oars_rowing", "splash_heavy", "chain_rattle",
            "arrow_volley", "battle_shouts_distant", "battering_ram", "wall_collapse", "catapult_release", "melee_ancient"}
 
 

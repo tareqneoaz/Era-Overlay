@@ -1,7 +1,7 @@
 # Siege of Tyre, 332 BC: three-column script (Gate 2)
 
 Treatment decisions #52-#53, recording #54 ("keep all three as they are"), music sample #55 ("approved").
-**Waiting for the owner's approval of all three columns.** Once approved, this is the plan every segment preview is
+**Approved by the owner, 13 Dec 2026** ("demo and script approved, go ahead with the pilot", #57). Once approved, this is the plan every segment preview is
 checked against (Gate 3c) and the motion and effects audits check at Gate 4.
 
 **How to read it.**
