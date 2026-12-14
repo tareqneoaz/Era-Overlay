@@ -53,7 +53,7 @@ SHORTS = {
         # (Short phrase, film scene, film phrase)
         "anchors": [("This city", 0, "This was"), ("island", 0, "island"), ("In", 0, "and in"),
                     ("strip", 0, "strip"), ("walls", 0, "walls"), ("So", 0, "So he"), ("wide", 0, "wide"),
-                    ("But look", 0, "Now look"), ("today", 0, "today"),
+                    ("But look", 0, "Now look"), ("today", 0, "today#2"),
                     ("It is far", 6, "Then the road"), ("drifting", 6, "drift"), ("both sides", 6, "both sides"),
                     ("Year", 6, "Year"), ("fat", 6, "fat")],
         "sfx": [("island", "sea_surf_shore", 0.35), ("built", "stone_work", 0.4), ("Year", "whoosh_2", 0.3)]},
