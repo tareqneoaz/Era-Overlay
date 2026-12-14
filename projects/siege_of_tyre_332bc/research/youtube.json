@@ -1,0 +1,81 @@
+{
+ "titles": [
+  "Siege of Tyre: How an Island Became Mainland"
+ ],
+ "thumbnail_text": "SEA TO SAND",
+ "description_top": "Siege of Tyre: how Alexander the Great's road turned an island into mainland.\nIn 332 BC a strip of sea kept his army out. Today the land is far wider than the road he built.\nThis map history follows the seven-month siege: the causeway, the fire ship, the fleets, the breach and its human cost, and the sand that turned a narrow road into city streets.\nTyre today: Israeli air strikes during the 2026 war with Hezbollah damaged the city, and UNESCO has added it to its List of World Heritage in Danger.",
+ "chapter_intro": "An island you can drive to",
+ "chapters": [
+  [
+   1,
+   "A city you cannot walk to"
+  ],
+  [
+   2,
+   "Easy at first"
+  ],
+  [
+   3,
+   "Fire"
+  ],
+  [
+   4,
+   "The ring closes"
+  ],
+  [
+   5,
+   "The wall breaks"
+  ],
+  [
+   6,
+   "The road that stayed"
+  ]
+ ],
+ "chapter_outro": "Next: Thermopylae",
+ "description_body": "Map data © OpenStreetMap contributors. The 332 BC coastline is an approximate reconstruction. Ancient casualty figures are estimates.",
+ "sources": [
+  "Arrian, Anabasis, Book 2: https://www.jatland.com/home/The_Anabasis_of_Alexander/2b",
+  "Diodorus Siculus, Book 17: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/17C%2A.html",
+  "Marriner et al., PNAS 2007: https://pmc.ncbi.nlm.nih.gov/articles/PMC1890475",
+  "Quintus Curtius Rufus, History of Alexander, Book 4 (Perseus Digital Library)",
+  "UNESCO World Heritage Committee, decision 48 COM 7B.94 (2026): https://whc.unesco.org/en/decisions/9150/",
+  "Wikipedia: \"Siege of Tyre (332 BC)\", \"Tyre, Lebanon\", \"Rashidieh\", \"Thermopylae\", \"Battle of Issus\", \"Arwad\", \"Byblos\", \"Sidon\"",
+  "Maps: today's streets © OpenStreetMap contributors (ODbL); Natural Earth (public domain); contains modified Copernicus Sentinel data 2026"
+ ],
+ "hashtags": [
+  "#AlexanderTheGreat",
+  "#Tyre",
+  "#History"
+ ],
+ "tags": [
+  "siege of tyre",
+  "siege of tyre 332 bc",
+  "alexander the great",
+  "alexander the great tyre",
+  "tyre lebanon",
+  "tyre causeway",
+  "alexanders causeway",
+  "island became peninsula",
+  "tombolo",
+  "tyre history",
+  "ancient siege",
+  "map history",
+  "history on a map",
+  "coastline change",
+  "ancient coastline",
+  "phoenician tyre",
+  "alexander the great documentary",
+  "macedonian army",
+  "fire ship",
+  "arrian",
+  "diodorus",
+  "battlefield then and now",
+  "era overlay"
+ ],
+ "pinned_comment": "Alexander's road is still under the city. Which old battlefield should we lay over today's map after Thermopylae?",
+ "category": "Education",
+ "playlist": "The battlefield has changed.",
+ "audience": "not made for kids",
+ "ai_use": "No",
+ "end_screen": "hold the final map about 15 seconds after the last line. Add Subscribe and the playlist, then swap in Thermopylae once it is live."
+}
