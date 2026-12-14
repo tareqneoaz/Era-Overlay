@@ -1,0 +1,61 @@
+====================================================================
+ERA OVERLAY (@EraOverlay) — YOUTUBE UPLOAD PACKAGE
+Siege of Tyre, 332 BC, 6:44 including the end card
+====================================================================
+
+1. TITLE (the owner's title, exactly as given)
+   Siege of Tyre: How an Island Became Mainland   (44 characters)
+
+2. DESCRIPTION (copy everything between the lines)
+--------------------------------------------------------------------
+Siege of Tyre: how Alexander the Great's road turned an island into mainland.
+In 332 BC a strip of sea kept his army out. Today the land is far wider than the road he built.
+This map history follows the seven-month siege: the causeway, the fire ship, the fleets, the breach and its human cost, and the sand that turned a narrow road into city streets.
+Tyre today: Israeli air strikes during the 2026 war with Hezbollah damaged the city, and UNESCO has added it to its List of World Heritage in Danger.
+
+CHAPTERS
+0:00 An island you can drive to
+0:26 A city you cannot walk to
+1:15 Easy at first
+1:58 Fire
+2:50 The ring closes
+3:50 The wall breaks
+4:49 The road that stayed
+6:28 Next: Thermopylae
+
+Map data © OpenStreetMap contributors. The 332 BC coastline is an approximate reconstruction. Ancient casualty figures are estimates.
+
+HOW THIS FILM IS MADE / NOTES
+The coastline of 332 BC, the sand bank and the line of the causeway are an approximate reconstruction (after Marriner et al. 2007 and Brocard et al. 2024); today's coast is measured from Copernicus Sentinel-2 imagery (contains modified Copernicus Sentinel data 2026). The fire ship's diagram is illustrative, after Arrian 2.19. Ships show the kind of vessel, not their number or size; their routes, the archers, the small boats, the swimmers, the towers' places and the moment each thing happens follow the narration and the ancient accounts, not a record. Ancient numbers are estimates and are given as ranges where the writers disagree. Old Tyre is placed at Tell Rashidieh, approximately; the temple tags mark the island and Old Tyre, not the temples' exact sites; the harbours are placed approximately. Alexander's march from Issus is drawn on a nominal line by way of the coast (Arrian names Marathus, Byblos and Sidon). The stones under the wall, the anchor line and the ships at anchor are illustrative. Wide views use Natural Earth coastlines (public domain) with modern borders; today's streets © OpenStreetMap contributors (ODbL). At Thermopylae the sea of 480 BC is an approximate band along the foot of the hills, not a surveyed coast. The narration is the channel's own recording, made with a synthetic voice (Google AI Studio). Music: an original score made for this film with ElevenLabs Music.
+
+SOURCES
+Arrian, Anabasis, Book 2: https://www.jatland.com/home/The_Anabasis_of_Alexander/2b
+Diodorus Siculus, Book 17: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/17C%2A.html
+Marriner et al., PNAS 2007: https://pmc.ncbi.nlm.nih.gov/articles/PMC1890475
+Quintus Curtius Rufus, History of Alexander, Book 4 (Perseus Digital Library)
+UNESCO World Heritage Committee, decision 48 COM 7B.94 (2026): https://whc.unesco.org/en/decisions/9150/
+Wikipedia: "Siege of Tyre (332 BC)", "Tyre, Lebanon", "Rashidieh", "Thermopylae", "Battle of Issus", "Arwad", "Byblos", "Sidon"
+Maps: today's streets © OpenStreetMap contributors (ODbL); Natural Earth (public domain); contains modified Copernicus Sentinel data 2026
+
+#AlexanderTheGreat #Tyre #History
+--------------------------------------------------------------------
+
+3. TAGS (paste into the Tags box; 398 of 500 characters)
+siege of tyre, siege of tyre 332 bc, alexander the great, alexander the great tyre, tyre lebanon, tyre causeway, alexanders causeway, island became peninsula, tombolo, tyre history, ancient siege, map history, history on a map, coastline change, ancient coastline, phoenician tyre, alexander the great documentary, macedonian army, fire ship, arrian, diodorus, battlefield then and now, era overlay
+
+4. PINNED COMMENT (post and pin right after publishing)
+Alexander's road is still under the city. Which old battlefield should we lay over today's map after Thermopylae?
+
+5. YOUTUBE STUDIO SETTINGS
+   - Thumbnails: upload thumb_A.png, then add the other options under "Test & Compare" (a thumbnail test under the
+     one title; all carry the owner's words "SEA TO SAND").
+   - Category: Education.  Language: English.  Audience: not made for kids.
+   - "AI use": No (owner, 13 Dec 2026). The visuals are code-drawn maps over unaltered satellite imagery; no real
+     person is shown or voiced; no realistic scene is generated; the AI-made score is background music. The
+     description still says the narration is a synthetic voice and the score is made with ElevenLabs Music.
+   - Video chapters: on (automatic from the timestamps in the description).
+   - End screen: start it at 6:29 and let it run to the end (14 s). Put the playlist element
+     ("The battlefield has changed.") exactly over the framed panel on the right, under NEXT: THERMOPYLAE, and the
+     Subscribe element on the circle on the left. Once the Thermopylae film is live, swap the playlist element for
+     that video.
+   - Playlist: The battlefield has changed..
