@@ -1,0 +1,23 @@
+ERA OVERLAY (@EraOverlay) — SHORTS UPLOAD
+============================================================
+
+The owner's three Shorts (publishing pack), in the owner's own recorded voice. Link each to the full film
+with YouTube's "Related video" field (needs advanced feature access).
+
+short_1.mp4  (25 s)
+  Title: This City Used to Be an Island #shorts
+  Related video: Siege of Tyre: How an Island Became Mainland (the full film)
+  Description: The full story of the siege, and how the sea finished Alexander's road, is in the full film linked above. The 332 BC coastline is an approximate reconstruction; map data © OpenStreetMap contributors; contains modified Copernicus Sentinel data 2026.
+  AI use: No (as for the full film: code-drawn maps, no real person shown or voiced, no realistic generated scene; the score is background music).
+
+short_2.mp4  (25 s)
+  Title: The Fire Ship That Stopped Alexander #shorts
+  Related video: Siege of Tyre: How an Island Became Mainland (the full film)
+  Description: The full story of the siege, and how the sea finished Alexander's road, is in the full film linked above. The 332 BC coastline is an approximate reconstruction; map data © OpenStreetMap contributors; contains modified Copernicus Sentinel data 2026.
+  AI use: No (as for the full film: code-drawn maps, no real person shown or voiced, no realistic generated scene; the score is background music).
+
+short_3.mp4  (22 s)
+  Title: The Hidden Sand Under Alexander's Road #shorts
+  Related video: Siege of Tyre: How an Island Became Mainland (the full film)
+  Description: The full story of the siege, and how the sea finished Alexander's road, is in the full film linked above. The 332 BC coastline is an approximate reconstruction; map data © OpenStreetMap contributors; contains modified Copernicus Sentinel data 2026.
+  AI use: No (as for the full film: code-drawn maps, no real person shown or voiced, no realistic generated scene; the score is background music).

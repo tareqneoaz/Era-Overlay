@@ -55,6 +55,7 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 
 | Film (slug) | Length | Style | Final titles (A / B / C) | Thumbnails | Shorts |
 |---|---|---|---|---|---|
+| Siege of Tyre, 332 BC (`siege_of_tyre_332bc`) | 6:44 | drawn sea chart for a whole film: the 332 BC coast and the island, the causeway growing and widening, galleys, the fire ship and its diagram card, walls that rise, burn and breach, sand drift; the real Sentinel-2 photo and OSM streets for "today"; Natural Earth for regional views (Issus, Cyprus, Thermopylae); hero dates stepping TODAY / 332 BC; the owner's Charon take; its own ElevenLabs score per segment, crossfaded at every join | "Siege of Tyre: How an Island Became Mainland" (the owner's title) | thumbnail test under the one title, the owner's words "SEA TO SAND": A two panels 332 BC / TODAY · B today's photo with the old strait in blue · C diagonal wipe, 332 BC above, today below | the owner's own three Shorts (#53): "It Was an Island" 24.8 s, "A Floating Fire" 24.9 s, "The Hidden Sand" 21.9 s |
 | Pearl Harbor 1941 (hybrid look, `pearl_harbor_1941_v2`) | 11:43 | hybrid look (motion library + explainer layer on the owner's spoken words): opens in motion over the burning row, clean screen with captions, hero dates, word-cued tags, numbers, fills and camera moves; flights, flak, fires, ships under way and the battleship ledger; NASA + Sentinel-2 satellite; the owner's Charon take; its own ElevenLabs score per segment, crossfaded at every join | "Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed" (the owner's title) | thumbnail test under the one title, the owner's words "What Japan Missed": A the burning row from above with the tank farms and Navy Yard ringed · B the burning row close · C the row with the six-blue, two-grey ledger | approved by the owner 12 Dec (Gate 5): hook "Why Did Japan Strike?" (37 s, the film's opening + the three questions), moment "What Japan Missed" (54 s, scenes 31-33), loop "Pearl Harbor in 47 Seconds" (the owner's ten loop lines); all -14 LUFS |
 | Pearl Harbor 1941: why Japan struck and why the gamble failed (`pearl_harbor_1941`) | 11:48 | documentary explainer on NASA satellite in the new `ocean` grade + a Sentinel-2 pass over Pearl Harbor (`sentinel_prefer`), archival photo cards, chapter cards ("WHAT SURVIVED", "THE FLEET RECOVERED"), loss tally panel, damage markers instead of attack routes, clock that jumps for background and flash-forward, owner's script and AI Studio voice (Charon) | A "Pearl Harbor 1941: Why Japan Struck, and Why the Gamble Failed" / B "Pearl Harbor on the Map: What Japan Missed on 7 December 1941" / C "Why Japan's Pearl Harbor Gamble Failed: Carriers, Fuel and Salvage" (title trio) | A "2,403 KILLED" (Arizona photo + Battleship Row) · B "0 CARRIERS" (the empty carrier berths) · C "6 OF 8 BACK" (West Virginia photo + the salvaged battleships ringed) | hook 45 s, moment 41 s, loop 44 s |
 | The Six-Day War, day by day (`six_day_war_1967`) | 11:00 | NASA satellite + Sentinel-2 close-ups (Jerusalem, the Golan), locate sequences, country and area highlights, jet salvos, torpedo boats and ships as war symbols, front-summary overview at 1 figure = 10,000, Nasser portrait card, owner's AI Studio voice (Charon) | A "The Six-Day War, Day by Day \| Satellite Map (June 1967)" / B "07:45, 5 June 1967: The Strike That Opened the Six-Day War" / C "Six Days That Redrew the Middle East Map (1967)" (title trio) | A "~100,000 MEN" (into Sinai at 07:50) · B "ALL BUT 12 JETS" (the first wave over the sea) · C "70,000 KM²" (every area taken, 11 June) | hook 65 s, moment 46 s, loop 39 s |
@@ -67,6 +68,31 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 | Fredericksburg 1862 (`fredericksburg_1862`) | 5:50 | natural satellite | "Battle of Fredericksburg, Hour by Hour \| Satellite Battle Map (1862)" / "Fredericksburg: 14 Charges at Marye's Heights, Hour by Hour" / "Battle of Fredericksburg Explained on a Real Satellite Map (1862)" | A/B | none |
 | Gettysburg 1863 (`gettysburg_1863`) | 8:59 | parchment | "Battle of Gettysburg, Hour by Hour \| Animated Map (All 3 Days)" / "Gettysburg Day 1, 2 and 3 on an Animated Map, Hour by Hour" / "Pickett's Charge and All 3 Days of Gettysburg \| Animated Map" | A/B | none |
 | Waterloo 1815 demo (`example_waterloo_1815`) | 1:42 | parchment demo | "Battle of Waterloo, Hour by Hour \| Animated Map (18 June 1815)" / "Waterloo in Under 2 Minutes: The Whole Day on an Animated Map" / "How Napoleon Lost Waterloo, Hour by Hour \| Animated Map" | A/B | none |
+
+### Siege of Tyre, 332 BC (`siege_of_tyre_332bc`, rough cut approved 14 Dec 2026)
+- From the owner's script (`research/raw_script.txt`), title and thumbnail text exactly as given. Treatment
+  decisions #52-#53 (held low note instead of the script's three music silences; labels on the thumbnail halves;
+  the owner's own three Shorts; Thermopylae next; a drawn chart). Recording kept as made (#54); music sample (#55),
+  Gate 0 demo and three-column script (#56-#57), pilot = segment 4 Fire (#58: "Approved, complete the film");
+  rough cut "Proceed" (#60).
+- Master: 1080p60, 6:44 (the film 6:28 + a 16 s end card: NEXT: THERMOPYLAE panel on the right, Subscribe circle on
+  the left), -14.1 LUFS, -1.6 dBTP, LRA 3.0. Seven segments (`engine/segment_render.py`) joined by
+  `research/rough_cut.py`; Gate 4 report `research/gate4_report.md`.
+- Fixed in Gate 4: a placeholder date ("1 January 1900") flashed for 1/6 s at every join (engine fixed, the first
+  32 frames of every segment redrawn and patched); a headless march arrow in segment 7 (now "on toward Egypt");
+  the Thermopylae band's boxed edges; the true peak (AAC overshoot). Score: two generated parts had holes
+  (`sample_2` silent start, `sample_6` drum decays), patched from the music itself (`research/music.json`, "fixes").
+- Thumbnails `research/thumbnail_design.py` (A/B/C from clean film frames, `research/thumbnail_frames.py`); upload
+  text `research/upload_text.py` (chapters from the segments, end screen at 6:29); `research/youtube.json` from
+  the owner's publishing pack.
+- Shorts `research/shorts.py`: the owner's three recorded Shorts (`audio/import/short_1-3.wav`), pictures taken from
+  the film by anchors (each Short phrase paired with the same moment in the film), captions from the script timed
+  by offline Whisper, vertical views per scene (`FOCUS`); Short 3 leaves the march arrow out.
+- **Not verified / open:** the 332 BC coastline, sand bank and causeway line are an approximate reconstruction until
+  the owner sends Marriner et al. 2007 / Brocard et al. 2024 in full (said in the description); built with
+  stand-in fonts in the cloud (no Garamond / Segoe UI / Bahnschrift: Shorts use Inter Display Black); the owner has
+  not picked a lead thumbnail (A first); stats wanted at 48 h and 7 days after upload (impressions, CTR, average
+  view duration, share still watching at 30 s).
 
 ### Pearl Harbor 1941, hybrid look (`pearl_harbor_1941_v2`, rough cut 12 Dec 2026)
 - Made after the owner called v1 "AI slop": the first film through the gated workflow (`brand/PRODUCTION_WORKFLOW.md`).
