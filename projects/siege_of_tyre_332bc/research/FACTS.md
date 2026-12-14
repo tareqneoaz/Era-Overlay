@@ -99,7 +99,8 @@ own, close to the Greek and Latin.
 | Cyprus | Natural Earth 10m land ring | `research/areas.py` (`cyprus`) |
 | March Issus → Tyre | nominal on-land line | via Marathus, Byblos, Sidon ([A] 2.13-15, 2.20); every point checked to lie on land (`research/areas.py`, `march`) |
 | Strait filled by the road | today's land minus the 332 BC land | traced from the chart masks (`research/areas.py`, `strait`) |
-| Thermopylae sea in 480 BC | band between the foot of the hills (~38.80 N) and today's south shore of the Malian Gulf, lon 22.535-22.70, about 57 km² | approximate; Kraft et al. 1987 via Wikipedia "Thermopylae" (the coast lay at the foot of the pass then) |
+| Thermopylae sea in 480 BC | band between the foot of the hills (~38.80 N) and today's south shore of the Malian Gulf, lon 22.535-22.70, about 49 km² (shore smoothed over 7 samples, band tapered at both ends; drawn shape, not a survey) | approximate; Kraft et al. 1987 via Wikipedia "Thermopylae" (the coast lay at the foot of the pass then) |
+| Today's shore north of the pass | [22.5634, 38.8392], about 3.8 km north of the pass (end of the measure line in the last scene) | read from Natural Earth / OSM coastline, approximate; the narration's "kilometres" gives no number |
 | Stones, anchors, ships, archers' line | illustrative | disclosed in `meta.loss_note` |
 
 ## Map credits

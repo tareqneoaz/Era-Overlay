@@ -46,7 +46,7 @@ OLD_TYRE = [35.2181, 33.2367]        # Tell Rashidieh, where Palaetyrus is place
 ISSUS = [36.1923, 36.7525]           # the battlefield (Wikipedia "Battle of Issus")
 ARADUS, BYBLOS, SIDON = [35.8583, 34.8561], [35.6519, 34.1236], [35.3758, 33.5606]   # Wikipedia (FACTS.md)
 THERMOPYLAE = [22.5628, 38.8053]     # Wikipedia "Thermopylae"
-THERMO_SHORE_NOW = [22.5634, 38.8392]  # today's south shore of the Malian Gulf north of the pass (Natural Earth, smoothed; about 3.2 km)
+THERMO_SHORE_NOW = [22.5634, 38.8392]  # today's south shore of the Malian Gulf north of the pass (Natural Earth, smoothed; about 3.8 km)
 STONES = [[35.2010, 33.2752], [35.2014, 33.2742], [35.2016, 33.2732], [35.2012, 33.2760], [35.2018, 33.2748]]
 ANCHOR_SHIP, ANCHOR = [35.2034, 33.2750], [35.2019, 33.2744]
 AREAS = json.load(open(os.path.join(HERE, "areas.json"), encoding="utf-8"))   # research/areas.py
