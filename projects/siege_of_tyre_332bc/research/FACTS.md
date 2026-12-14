@@ -81,8 +81,33 @@ own, close to the Greek and Latin.
 | UNESCO List of World Heritage in Danger | yes | decision 48 COM 7B.94, July 2026 `[U]` |
 | "The city became a peninsula" (optional on-screen line) | yes | "once the mole reached the wall and the city became a peninsula" `[D]` 17.43.5 |
 
+## Coordinate table (Lock 2; [lon, lat], 4 decimals; used in `research/build_story.py`)
+| Place | [lon, lat] | Source / note |
+|---|---|---|
+| Tyre (island centre, today's old town) | [35.1958, 33.2716] | Wikipedia "Tyre, Lebanon" (33.2708 N, 35.1961 E), snapped to the island's centre on the chart |
+| Mainland end of the causeway | [35.2185, 33.2745] | the 332 BC shore on the provisional chart (see method note) |
+| Road head (towers, 0.8 of its length) | [35.2014, 33.2712] | illustrative, on the causeway line |
+| North (Sidonian) harbour | [35.1978, 33.2772] | approx. |
+| South (Egyptian) harbour | [35.1962, 33.2655] | approx. |
+| Breach in the south wall | [35.1965, 33.2671] | approx.; [A] 2.22-23 places the breach on the side facing Egypt |
+| Old Tyre (Palaetyrus) | [35.2181, 33.2367] | Tell Rashidieh, where Palaetyrus is placed (Wikipedia "Rashidieh"); approx. |
+| Issus (battlefield) | [36.1923, 36.7525] | Wikipedia "Battle of Issus" (tag point moved inland of the coast for the map) |
+| Aradus (Arwad) | [35.8583, 34.8561] | Wikipedia "Arwad" |
+| Byblos | [35.6519, 34.1236] | Wikipedia "Byblos" |
+| Sidon | [35.3758, 33.5606] | Wikipedia "Sidon" |
+| Thermopylae (pass) | [22.5628, 38.8053] | Wikipedia "Thermopylae" |
+| Cyprus | Natural Earth 10m land ring | `research/areas.py` (`cyprus`) |
+| March Issus → Tyre | nominal on-land line | via Marathus, Byblos, Sidon ([A] 2.13-15, 2.20); every point checked to lie on land (`research/areas.py`, `march`) |
+| Strait filled by the road | today's land minus the 332 BC land | traced from the chart masks (`research/areas.py`, `strait`) |
+| Thermopylae sea in 480 BC | band between the foot of the hills (~38.80 N) and today's south shore of the Malian Gulf, lon 22.535-22.70, about 57 km² | approximate; Kraft et al. 1987 via Wikipedia "Thermopylae" (the coast lay at the foot of the pass then) |
+| Stones, anchors, ships, archers' line | illustrative | disclosed in `meta.loss_note` |
+
+## Map credits
+- Today's streets of Tyre: OpenStreetMap, "© OpenStreetMap contributors (ODbL)", fetched 14 Dec 2026 (`research/streets.py` → `gis/streets.json`, 326 streets).
+- Regional land and modern borders: Natural Earth (public domain); the minimap and the Lebanon outline are modern borders.
+- Today's coast photo of Tyre: contains modified Copernicus Sentinel data 2026 (as in `meta.loss_note`).
+
 ## Still to research (Gate 2/3)
 - Dated shorelines: 332 BC island and sand bank, the isthmus in Roman times, today (`[M]` figures and `[BR]`).
-- Coordinate table: the island's wall line, both harbours, Old Tyre (Palaetyrus, Tell Rachidiye), the Roman
-  hippodrome and arch (the World Heritage sites), the line of the causeway, Sidon, Byblos, Aradus (Arwad), Issus.
-- Today's coastline and streets from OpenStreetMap; one cloud-free Sentinel-2 window over Tyre.
+- Done 14 Dec 2026: coordinate table and today's streets (above). The Roman hippodrome and arch are not shown on
+  the map, so they are not placed.

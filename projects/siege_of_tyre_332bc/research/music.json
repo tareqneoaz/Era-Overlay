@@ -137,6 +137,16 @@
    "avoid": [
     "fading to silence"
    ]
+  },
+  {
+   "name": "8 End card",
+   "beats": "outro",
+   "styles": [
+    "the steady frame-drum rhythm from the last section carries on softly for a few seconds",
+    "then thins to one low held string note with the soft choir pad",
+    "calm and final",
+    "the held note fades slowly only in the last four seconds"
+   ]
   }
  ],
  "generated": [
@@ -296,6 +306,73 @@
          "fading out"
         ],
         "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-14",
+   "what": "sample_0",
+   "file": "projects/siege_of_tyre_332bc/audio/music/sample_0.mp3",
+   "requests": [
+    {
+     "file": "projects/siege_of_tyre_332bc/audio/music/sample_0_part1.mp3",
+     "song_id": "rQInV7ORcaHPRfKsqXR9",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "ancient Eastern Mediterranean colour: frame drums, oud-like plucked lute, a duduk-like reed, low strings",
+       "a soft wordless choir pad far in the background",
+       "instrumental",
+       "earthy, grounded and restrained",
+       "D minor, Phrygian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "piano",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "1 An island you can drive to",
+        "positive_local_styles": [
+         "a slow sea-swell pad of low strings and soft choir",
+         "one low frame drum hit in the middle",
+         "curious and open",
+         "ends on a single low held note, never silence",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "busy melody",
+         "drum loop"
+        ],
+        "duration_ms": 26800,
+        "lines": []
+       },
+       {
+        "section_name": "2 A city you cannot walk to (start)",
+        "positive_local_styles": [
+         "low marching frame drums at about 80 bpm",
+         "a duduk-like reed melody over them",
+         "proud and wary",
+         "a deep held bass note, the sand motif, in the last ten seconds"
+        ],
+        "negative_local_styles": [
+         "a quiet or sparse opening"
+        ],
+        "duration_ms": 12000,
         "lines": []
        }
       ]
