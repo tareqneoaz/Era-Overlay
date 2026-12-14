@@ -36,7 +36,12 @@ VOICE = "en-US-AndrewNeural"
 RATE = "-4%"
 
 
+FONT_FALLBACK = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"   # where Bahnschrift (Windows) is missing
+
+
 def bahn(size, style="Bold Condensed"):
+    if not os.path.exists(FONT):       # Linux build machines: the thumbnail face; text is fitted to width anyway
+        return ImageFont.truetype(FONT_FALLBACK if os.path.exists(FONT_FALLBACK) else "DejaVuSans-Bold.ttf", size)
     f = ImageFont.truetype(FONT, size)
     f.set_variation_by_name(style)
     return f
@@ -344,12 +349,13 @@ def join(pieces, fade=0.06):
 
 
 def loudnorm(in_wav, out_wav):
-    """Two-pass linear loudness normalisation to -14 LUFS / -1 dBTP."""
+    """Two-pass linear loudness normalisation to -14 LUFS, limited so the encoded file stays under -1 dBTP."""
     meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", in_wav, "-af", "loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json",
                            "-f", "null", "-"], capture_output=True, text=True).stderr
     j = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", meas, re.S).group(0))
     af = (f"loudnorm=I=-14:TP=-1.0:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}"
-          f":measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+          f":measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+          ",alimiter=limit=0.79:attack=1:release=50:level=false")   # -2 dBFS: room for the AAC overshoot (~0.9 dB)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", in_wav, "-af", af, "-ar", str(SR), out_wav], check=True)
 
 

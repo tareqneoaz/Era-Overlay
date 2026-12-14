@@ -208,6 +208,9 @@ def upload_text(results):
 def main():
     which = [int(v) for v in (sys.argv[1] if len(sys.argv) > 1 else "1,2,3").split(",")]
     land = json.load(open(os.path.join(PROJ, "story.json"), encoding="utf-8"))
+    # the last scene opens on the army marching away ("on toward Egypt"); Short 3 starts there on its own
+    # question ("How do you build a road across the sea?"), so the phone version leaves that arrow out
+    land["beats"][6]["vectors"] = [v for v in land["beats"][6].get("vectors", []) if v.get("label") != "on toward Egypt"]
     story_v = SH.vertical_story(land, FOCUS, cue_focus=CUE_FOCUS)
     results = {}
     for k in which:

@@ -59,8 +59,13 @@ def set_frame(w, h):
 def draw_vertical_clock(story, beat, fit, card_box, palette, ink, muted, sans_b):
     """Vertical Shorts: a compact clock card under the Short's headline (date, day and time, figure scale)."""
     x, top = 40 * VS, FH - 330 * VS
-    fit.text(x + 20 * VS, top - 14 * VS, beat["clock_main_label"], 440 * VS, 30 * VS, 20 * VS, fontweight="bold", color=ink, va="top")
-    fit.text(x + 20 * VS, top - 68 * VS, beat["clock_sub_label"], 440 * VS, 21 * VS, 14 * VS, color=muted, va="top")
+    main, sub = beat["clock_main_label"], beat["clock_sub_label"]
+    from engine.explainer import current_step
+    h = current_step(beat)              # the big date stepped to another moment (Tyre: TODAY / 332 BC in one scene)
+    if h is not None:
+        main, sub = h["main"], h.get("sub", "")
+    fit.text(x + 20 * VS, top - 14 * VS, main, 440 * VS, 30 * VS, 20 * VS, fontweight="bold", color=ink, va="top")
+    fit.text(x + 20 * VS, top - 68 * VS, sub, 440 * VS, 21 * VS, 14 * VS, color=muted, va="top")
     if not story["meta"].get("unit_legend", True):      # explainer films without troops: no figure-scale row
         card_box(x, top - 108 * VS, x + 480 * VS, top)
         return

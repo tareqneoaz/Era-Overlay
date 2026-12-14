@@ -13,7 +13,7 @@ owner's narration, -14 LUFS). Joining them:
     last scene's Thermopylae map, dimmed, with NEXT: THERMOPYLAE, one framed panel over the gulf for YouTube's
     playlist (later video) element and a marked place for the Subscribe element, pushing in slowly, over the score's
     end-card section (audio/music/sample_7.mp3, matched to the level the film ends on);
-  * one final two-pass loudness pass over the whole film (-14 LUFS, -1 dBTP), the picture copied untouched.
+  * one final two-pass loudness pass over the whole film (-14 LUFS, aimed at -1.5 dBTP so the AAC encode stays under -1 dBTP), the picture copied untouched.
 
     python projects/siege_of_tyre_332bc/research/rough_cut.py [--endcard-only | --sound-only]
 Output: projects/siege_of_tyre_332bc/output_master.mp4 (+ previews/endcard.mp4, previews/endcard.png)
@@ -227,12 +227,12 @@ def join_stems(segs, card, video):
         w.setframerate(SR)
         w.writeframes((film * 32767).astype(np.int16).tobytes())
     m = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af",
-                        MASTER_CHAIN + ",loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"],
+                        MASTER_CHAIN + ",loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
     j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
-    ln = (MASTER_CHAIN + f",loudnorm=I=-14:TP=-1:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
+    ln = (MASTER_CHAIN + f",loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
           f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}"
-          f":linear=true" + PEAK_GUARD)
+          f":linear=true" + PEAK_GUARD + ",alimiter=limit=0.79:attack=1:release=50:level=false")   # -2 dBFS: room for the AAC overshoot (~0.9 dB measured)
     out = os.path.join(PROJ, "output_master.mp4")
     tmp = os.path.join(PROJ, "previews", "_master_new.mp4")
     run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",

@@ -984,6 +984,17 @@ def _person(hud, x, y, h, col, a):
                          linewidth=1.6, zorder=11))
 
 
+def current_step(beat):
+    """The hero step on screen now (beat "hero_steps"), or None: the moment the clock should name."""
+    since = beat.get("_since")
+    steps = [h for h in beat.get("hero_steps", []) if h.get("_at") is not None]
+    if steps and since is not None and since < 1e8:
+        on = [h for h in steps if since >= h["_at"]]
+        if on:
+            return on[-1]
+    return None
+
+
 def _hero_and_chip(hud, story, beat, FW, FH, vertical):
     """The big date rolls to the new moment, holds, then steps aside to a small date chip at the top left."""
     if not clean(story) or "clock_main_label" not in beat:

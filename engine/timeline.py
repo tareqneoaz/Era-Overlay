@@ -369,8 +369,12 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     # "Flash-forward"); they apply once the move has begun, so the previous beat's own lines leave with it
     if cur.get("clock_main") and (clock > 0.02 or cur.get("clock_cut")):
         s["clock_main_label"] = cur["clock_main"]
+    elif prev.get("clock_main"):       # before the move: the previous beat's own line, never the bare date behind it
+        s["clock_main_label"] = prev["clock_main"]     # (Siege of Tyre, Dec 2026: "1 January 1900" flashed at each join)
     if cur.get("clock_note") and (clock > 0.02 or cur.get("clock_cut")):
         s["clock_sub_label"] = cur["clock_note"]
+    elif prev.get("clock_note"):
+        s["clock_sub_label"] = prev["clock_note"]
     s["_when"] = dt                    # the moment on the clock (territory mode draws the ground held then)
     s["_clock_fraction"] = (dt - story["_t0"]).total_seconds() / max(1.0, (beats[-1]["_dt"] - story["_t0"]).total_seconds())
 

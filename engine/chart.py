@@ -527,8 +527,13 @@ def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     two masts with yards at the bow and cauldrons hanging from them; then it catches fire. One part every 0.8 s."""
     from matplotlib.patches import FancyBboxPatch, Circle as _C
     S = FH / 1080.0
+    vertical = FH > FW
+    if vertical:                       # a Short: the card fits the narrow frame and sits in the middle
+        S = min(S, FW * 0.94 / 640)
     w, h = 640 * S, (460 if c.get("title") else 400) * S     # a title gets its own band at the top
     x0 = (FW - w - 70 * S) if c.get("side", "right") == "right" else 70 * S
+    if vertical:
+        x0 = (FW - w) / 2
     y0 = 300 * S
     k = _smooth(t / 0.4)
     if k <= 0.01:
