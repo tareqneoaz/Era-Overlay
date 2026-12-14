@@ -247,10 +247,15 @@ def resolve(story, proj_dir):
         for v in b.get("vectors", []):
             if "cue" in v:
                 v["_at"] = when(v["cue"], "arrow")
+            if "until" in v:                         # the arrow fades out from this word (over 0.8 s)
+                v["_until"] = when(v["until"], "arrow end")
         for cc in b.get("camera_cues", []):
             cc["_at"] = when(cc.get("at", 0.0), "camera")
         if "hero_until" in b:
             b["_hero_until"] = when(b["hero_until"], "hero date")
+        for h in b.get("hero_steps", []):            # the big date changes within the scene (Tyre: TODAY / 332 BC)
+            h["_at"] = when(h.get("at", 0.0), "hero step")
+            h["_until"] = when(h.get("until"), "hero step end")
         _resolve_motion(b, when, LEAD_IN)
 
 
@@ -333,6 +338,8 @@ def apply_state(story, s, cur, prev, since, leave):
         if "_at" in v:
             v["progress"] = 1.0 if held else _smooth((since - v["_at"]) / float(v.get("grow", 1.6)))
             v["since"] = 1e9 if held else max(0.0, since - v["_at"])
+        if v.get("_until") is not None:
+            v["alpha"] = 0.0 if held else 1.0 - _smooth((since - v["_until"]) / 0.8)
             for r in s.get("routes", []):          # its route trail draws with it, from the same word
                 if r.get("coordinates") == v.get("coordinates") and r.get("live") is not None:
                     r["progress"], r["live"] = v["progress"], v["progress"] < 0.999
@@ -449,7 +456,7 @@ def _tag(hud, x, y, text, color, k, alpha, side="up", size=30):
     hud.add_patch(Circle((x, y), 3.2 * k, facecolor=to_rgba(RING, alpha), edgecolor="none", zorder=9))
     off = {"up": (0, 24, "center", "bottom"), "down": (0, -24, "center", "top"),
            "right": (24, 0, "left", "center"), "left": (-24, 0, "right", "center")}[side]
-    fg = "#1C1608" if color == "gold" else "#FFFFFF"
+    fg = "#1C1608" if color in ("gold", "white") else "#FFFFFF"     # dark letters on the light tags
     txt = hud.text(x + off[0] * k, y + off[1] * k, text, fontsize=_pt(size) * max(0.2, k), color=to_rgba(fg, alpha),
                    ha=off[2], va=off[3], fontweight="bold", family=_SANS[0], zorder=10,
                    bbox=dict(boxstyle="round,pad=0.32,rounding_size=0.25", facecolor=to_rgba(_c(color), alpha),
@@ -748,8 +755,10 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
         a, t = float(c.get("alpha", 1.0)), float(c.get("t", 1e9))
         if c["type"] == "dim":
             v = float(c.get("level", 0.78)) * (1.0 if c.get("hold_in") else _smooth(t / 0.45)) * a
+            # "under_text": true darkens the map and its symbols only; tags, numbers, notes and captions stay bright
+            # (Tyre: the death toll lands quietly over a dark map)
             hud.add_patch(FancyBboxPatch((0, 0), FW, FH, boxstyle="square,pad=0", facecolor=to_rgba("#020305", v),
-                                         edgecolor="none", zorder=20))
+                                         edgecolor="none", zorder=8.4 if c.get("under_text") else 20))
         elif c["type"] == "fade_up" and t < float(c.get("sec", 1.2)):
             v = 1.0 - _smooth(t / float(c.get("sec", 1.2)))
             hud.add_patch(FancyBboxPatch((0, 0), FW, FH, boxstyle="square,pad=0", facecolor=to_rgba("#000000", v),
@@ -997,6 +1006,19 @@ def _hero_and_chip(hud, story, beat, FW, FH, vertical):
     if beat.get("_hero_end") is not None:
         end = max(LEAD_IN + 0.6, min(end, beat["_hero_end"] - 0.15))
     hero = 0.0 if ht is None else _ramp(ht, 0.0, 0.3) * (1.0 - _ramp(ht, end, end + 0.45))
+    # beat "hero_steps": [{at, main, sub, until}]: the big date rolls to a new moment on a spoken word, holds until
+    # `until` (default 2.6 s), then steps aside again; the chip keeps the latest moment (Siege of Tyre: the film
+    # moves between TODAY and 332 BC inside one recorded scene)
+    since = beat.get("_since")
+    steps = [h for h in beat.get("hero_steps", []) if h.get("_at") is not None]
+    if steps and since is not None and since < 1e8:
+        on = [h for h in steps if since >= h["_at"]]
+        if on:
+            h = on[-1]
+            big, small, chip = h["main"], h.get("sub", "").upper(), h["main"]
+            u = h["_until"] if h.get("_until") is not None else h["_at"] + HERO_HOLD
+            hero = _ramp(since, h["_at"], h["_at"] + 0.3) * (1.0 - _ramp(since, u, u + 0.45))
+            ht = since - h["_at"]
     if hero > 0.01:
         k = 0.92 + 0.08 * _smooth(ht / 0.5)
         y = FH - (190 if not vertical else 430) * S

@@ -20,7 +20,12 @@ Story format
       bank 0..1 (the sand bank seen through clear water; 0.15 a faint pale shape), photo 0..1 (the satellite
       photograph over the drawing), road 0..1 (built length, from the mainland), road_w (width factor; 1 = 60 m),
       island 0..1 (Tyre's red tint), walls 0..1 (the walls rise), breach 0..1 (the south wall falls),
-      towers 0..1, burnt 0..1 (the towers char), drift 0..1 (sand flows and stops at the road), haul 0..1
+      towers 0..1, burnt 0..1 (the towers char), drift 0..1 (sand flows and stops at the road), haul 0..1,
+      plan 0..1 (the road's planned course, a gold dashed line drawing on), stakes 0..1 (rows of stakes pegged
+      out along the course, ahead of the built road), streets 0..1 (today's streets from gis/streets.json,
+      OpenStreetMap, drawing themselves outward from the middle of the old causeway)
+  wide views (regional coast, Issus, Cyprus, the Aegean) draw the Natural Earth land in gis/natural_earth.geojson;
+      wider than WIDE_DEG the detailed Tyre grid and photo are left out (from FADE_DEG they fade out)
   beat cue {"type": "chart", "at": word, "to": {field: value, ...}, "dur": seconds}: on the spoken word the fields
       ease to their new values (the coast floods back on "island", the road grows on "creep", the bank appears
       on "sand"). The build carries each beat's end state into the next beat's `chart`.
@@ -45,9 +50,12 @@ LAND_EDGE = "#F3E7C6"
 TYRE_RED = "#C83E3B"
 GOLD = "#E8B94A"
 GOLD_DARK = "#8A6A1E"
-FIELDS = ("shore", "bank", "photo", "road", "road_w", "island", "walls", "breach", "towers", "burnt", "drift", "haul")
+FIELDS = ("shore", "bank", "photo", "road", "road_w", "island", "walls", "breach", "towers", "burnt", "drift", "haul",
+          "plan", "stakes", "streets")
 DEFAULT = dict(shore=0.0, bank=0.0, photo=0.0, road=0.0, road_w=1.0, island=0.0, walls=0.0, breach=0.0,
-               towers=0.0, burnt=0.0, drift=0.0, haul=0.0)
+               towers=0.0, burnt=0.0, drift=0.0, haul=0.0, plan=0.0, stakes=0.0, streets=0.0)
+WIDE_DEG = 0.30          # views wider than this (degrees of longitude) show the regional land only
+FADE_DEG = 0.12          # from this width the detailed grid and the photo start to fade into the regional map
 
 _CACHE = {}
 
@@ -112,13 +120,24 @@ def _load(story, gis_dir):
     sdf = [pad(f) for f in sdf]
     lon0, lat0, lon1, lat1 = lon0 - P * res, lat0 - P * res, lon1 + P * res, lat1 + P * res
     h, w = sdf[0].shape
-    d = dict(bbox=(lon0, lat0, lon1, lat1), photo_bbox=photo_bbox, sdf=sdf,
+    d = dict(bbox=(lon0, lat0, lon1, lat1), photo_bbox=photo_bbox, sdf=sdf, gis_dir=gis_dir,
              bank=pad(gaussian_filter(st["bank"].astype(np.float32), 9.0), "constant"),
-             tci=today["tci"], shallow=pad(today["shallow"].astype(np.float32)), lines=lines, cfg=cfg,
+             tci=today["tci"], shallow=pad(today["shallow"].astype(np.float32)) * _falloff(sdf[0].shape, P),
+             lines=lines, cfg=cfg,
              strait=pad(strait, "constant"), lon=np.linspace(lon0, lon1, w), lat=np.linspace(lat1, lat0, h))
     _CACHE.clear()
     _CACHE[key] = d
     return d
+
+
+def _falloff(shape, P, cells=120.0):
+    """1 inside the measured grid, easing to 0 over `cells` beyond it: edge-padded rows (the shallow-water tint)
+    would otherwise run on as straight bands with a hard corner where they meet."""
+    h, w = shape
+    dy = np.maximum(0, np.maximum(P - np.arange(h), np.arange(h) - (h - 1 - P)))
+    dx = np.maximum(0, np.maximum(P - np.arange(w), np.arange(w) - (w - 1 - P)))
+    d = np.hypot(dy[:, None], dx[None, :])
+    return np.clip(1.0 - d / cells, 0, 1).astype(np.float32)
 
 
 def _field(d, shore):
@@ -169,6 +188,10 @@ def draw_chart(ax, view, beat, story, gis_dir, palette, gis=None):
     lon0, lat0, lon1, lat1 = d["bbox"]
     if x1 < lon0 or x0 > lon1 or y1 < lat0 or y0 > lat1:
         return
+    vw = x1 - x0
+    if vw > WIDE_DEG:                  # a regional view: Tyre is a few pixels, the Natural Earth coast carries it
+        return
+    grid_a = 1.0 - _smooth((vw - FADE_DEG) / (WIDE_DEG - FADE_DEG))
     rs, cs = _crop(d, view)
     lon, lat = d["lon"][cs], d["lat"][rs]
     ext = [lon[0], lon[-1], lat[-1], lat[0]]
@@ -185,25 +208,33 @@ def draw_chart(ax, view, beat, story, gis_dir, palette, gis=None):
     # a slow swell: broad light bands drifting shoreward (low frequency, so it never reads as hatching)
     swell = 0.005 * np.sin((lon[None, :] - lon[0]) * 700 + (lat[:, None] - lat[-1]) * 500 - since * 0.6)
     rgb = np.clip(rgb + swell[..., None] * water[..., None], 0, 1)
+    if grid_a < 0.999:                 # zooming out: the grid's square fades into the regional map
+        h_, w_ = rgb.shape[:2]
+        ry = np.minimum(np.arange(h_), np.arange(h_)[::-1]) / max(1.0, 0.18 * h_)
+        rx = np.minimum(np.arange(w_), np.arange(w_)[::-1]) / max(1.0, 0.18 * w_)
+        edge = np.clip(np.minimum(ry[:, None], rx[None, :]), 0, 1)
+        rgb = np.dstack([rgb, edge * grid_a])
     ax.imshow(rgb, extent=ext, origin="upper", interpolation="bilinear", zorder=0.4, aspect="auto")
     # Land of this moment: smooth vector edges from the signed distance
     gx, gy = np.meshgrid(lon, lat)
-    ax.contourf(gx, gy, f, levels=[-1e9, 0.0], colors=[LAND], zorder=0.6, antialiased=True)
-    cs_ = ax.contour(gx, gy, f, levels=[0.0], colors=[LAND_EDGE], linewidths=1.4, zorder=0.65)
+    ax.contourf(gx, gy, f, levels=[-1e9, 0.0], colors=[LAND], zorder=0.6, antialiased=True, alpha=grid_a)
+    cs_ = ax.contour(gx, gy, f, levels=[0.0], colors=[LAND_EDGE], linewidths=1.4, zorder=0.65, alpha=grid_a)
     cs_.set_path_effects([pe.withStroke(linewidth=4.5, foreground=to_rgba("#06121D", 0.45))])
     # The satellite photograph (only in the "today" moments)
     if s["photo"] > 0.01:
         lo0, la0, lo1, la1 = d["photo_bbox"]
         if "tci_rgba" not in d:                  # the photo's edges feathered, so no hard frame shows on wide views
             h, w = d["tci"].shape[:2]
-            ry = np.minimum(np.arange(h), np.arange(h)[::-1]) / 40.0
-            rx = np.minimum(np.arange(w), np.arange(w)[::-1]) / 40.0
+            ry = np.minimum(np.arange(h), np.arange(h)[::-1]) / 90.0
+            rx = np.minimum(np.arange(w), np.arange(w)[::-1]) / 90.0
             a = np.clip(np.minimum(ry[:, None], rx[None, :]), 0, 1)
             d["tci_rgba"] = np.dstack([d["tci"].astype(np.float32) / 255.0, a]).astype(np.float32)
         ax.imshow(d["tci_rgba"], extent=[lo0, lo1, la0, la1], origin="upper", interpolation="bilinear",
-                  alpha=float(min(1.0, s["photo"])), zorder=0.7, aspect="auto")
+                  alpha=float(min(1.0, s["photo"])) * grid_a, zorder=0.7, aspect="auto")
+    _draw_streets(ax, d, s, grid_a)
     _draw_island(ax, d, s, gx, gy, rs, cs)
     _draw_haul(ax, d, s, since)
+    _draw_plan(ax, d, s)
     _draw_road(ax, d, s)
     _draw_drift(ax, d, s, since)
     _draw_towers(ax, d, s)
@@ -284,6 +315,70 @@ def _draw_road(ax, d, s):
         tip = p[-1]
         ax.plot(*inv.transform(tip), marker="o", markersize=w * 0.9, markerfacecolor="none",
                 markeredgecolor="#FFFFFF", markeredgewidth=1.2, alpha=0.55, zorder=1.6)
+
+
+def _draw_streets(ax, d, s, grid_a=1.0):
+    """Today's streets (OpenStreetMap, © OpenStreetMap contributors, ODbL) spreading out from the old causeway."""
+    if s["streets"] <= 0.01:
+        return
+    if "streets" not in d:
+        path = os.path.join(d.get("gis_dir", ""), "streets.json")
+        d["streets"] = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"lines": [], "major": []}
+    st = d["streets"]
+    if not st["lines"]:
+        return
+    from matplotlib.collections import LineCollection
+    c0 = np.mean(_causeway(d), axis=0)
+    reach = 0.025 * _smooth(s["streets"])                  # degrees from the causeway's middle
+    keep, widths = [], []
+    for line, big in zip(st["lines"], st["major"]):
+        a = np.asarray(line)
+        if np.hypot(*(a.mean(axis=0) - c0)) <= reach:
+            keep.append(a)
+            widths.append(2.0 if big else 1.0)
+    if keep:
+        a = min(1.0, s["streets"]) * 0.8 * grid_a
+        ax.add_collection(LineCollection(keep, colors=[to_rgba("#F6EFD9", a)], linewidths=widths, zorder=0.75,
+                                         capstyle="round"))
+
+
+def _draw_plan(ax, d, s):
+    """The road's planned course (a gold dashed line drawing on, mainland to island) and the rows of stakes pegged
+    out ahead of the built road (Arrian 2.18.3: stakes driven into the mud, stones laid between them)."""
+    route = _causeway(d)
+    if s["plan"] > 0.01:
+        line = _cut(route, s["plan"])
+        if len(line) > 1:
+            ax.plot(line[:, 0], line[:, 1], color=GOLD, linewidth=3.2, linestyle=(0, (4, 3)), alpha=0.9,
+                    solid_capstyle="round", zorder=1.45,
+                    path_effects=[pe.withStroke(linewidth=7, foreground=to_rgba("#06121D", 0.45))])
+    if s["stakes"] > 0.01:
+        a, b = max(0.0, s["road"] - 0.02), s["stakes"]
+        if b <= a:
+            return
+        p = ax.transData.transform(route)
+        seg = np.hypot(*np.diff(p, axis=0).T)
+        total = seg.sum()
+        w = max(3.0, _metres(ax, 60.0 * s["road_w"]))
+        step = max(9.0, w * 0.55)
+        inv = ax.transData.inverted()
+        pts = []
+        dist = 0.0
+        for q0, q1, l in zip(p[:-1], p[1:], seg):
+            t = (q1 - q0) / (l + 1e-9)
+            nrm = np.array([-t[1], t[0]]) * w * 0.5
+            k = step - (dist % step)
+            while k < l:
+                f = (dist + k) / total
+                if a <= f <= b:
+                    q = q0 + t * k
+                    pts += [q + nrm, q - nrm]
+                k += step
+            dist += l
+        if pts:
+            xy = inv.transform(np.array(pts))
+            ax.scatter(xy[:, 0], xy[:, 1], s=max(10.0, w * 0.22) ** 2 * 0.25, c="#5A3A1E", edgecolors="#F3E7C6",
+                       linewidths=0.9, zorder=1.47, marker="s")
 
 
 def _island_mask_sdf(d, gx, gy, rs, cs):

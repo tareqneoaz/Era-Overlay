@@ -414,9 +414,13 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     if prev is not cur:
         prev_fade = max(0.0, 1.0 - since / 1.0)
         s["highlights"] += [dict(h, t=1e9, alpha=max(0.35 if h.get("persist") else 0.0, prev_fade))
-                            for h in as_list(prev.get("highlight")) + loc_hl(prev)]
-    s["highlights"] += [dict(h, t=started - float(h.get("start", 0.0)), alpha=1.0)
-                        for h in as_list(cur.get("highlight")) if started - float(h.get("start", 0.0)) > 0]
+                            for h in as_list(prev.get("highlight")) + loc_hl(prev) if h.get("end") is None]
+    # "end" (seconds, like "start"): the highlight fades out over a second from then, inside its own beat (Tyre:
+    # Lebanon's border goes before the camera lands on the town, where the coarse border would cross the sea)
+    hl_out = lambda h: 1.0 if h.get("end") is None else max(0.0, 1.0 - (started - float(h["end"])) / 1.0)
+    s["highlights"] += [dict(h, t=started - float(h.get("start", 0.0)), alpha=min(1.0, hl_out(h)))
+                        for h in as_list(cur.get("highlight")) if started - float(h.get("start", 0.0)) > 0
+                        and hl_out(h) > 0.0]
     if loc:   # the locate border draws during the wide shot (2.6 s draw + 1 s fill across the border phase)
         t_hl = 1e9 if locate_t is None else locate_t * 3.6
         a_hl = 1.0 if locate_t is None else 1.0 - 0.8 * zoom_k

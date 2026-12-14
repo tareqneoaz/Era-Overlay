@@ -150,7 +150,7 @@ def synthesize_voiceovers(project_slug, voice_mode="edge"):
             import_clip(find_import_clip(import_dir, scene_clip_names(b_id)), out_mp3)
             dur = get_audio_duration(out_mp3)
             lead = (LEAD_IN if "datetime" in beat else 0.0) + float(beat.get("tts_pause_before", 0.0))
-            beat["duration_sec"] = round(max(4.5, lead + dur + 0.5), 2)
+            beat["duration_sec"] = round(max(4.5, lead + dur + 0.5 + float(beat.get("hold_after", 0.0))), 2)
             beat["vo_file"] = out_mp3
             print(f"[Voiceover] Scene {b_id}: your recording, {dur:.1f} s")
             continue
@@ -195,7 +195,7 @@ def synthesize_voiceovers(project_slug, voice_mode="edge"):
         # timeline films add the lead-in during which the clock runs before the narrator speaks, and a beat
         # may ask for a short silence before its narration ("tts_pause_before", seconds)
         lead = (LEAD_IN if "datetime" in beat else 0.0) + float(beat.get("tts_pause_before", 0.0))
-        beat["duration_sec"] = round(max(4.5, lead + dur + 0.5), 2)
+        beat["duration_sec"] = round(max(4.5, lead + dur + 0.5 + float(beat.get("hold_after", 0.0))), 2)
         beat["vo_file"] = out_mp3
 
     hook = story.get("meta", {}).get("hook")

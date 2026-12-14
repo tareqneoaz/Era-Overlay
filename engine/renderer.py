@@ -405,7 +405,7 @@ def draw_arrow(ax, placer, vec, color, palette):
             n = np.array([-d[1], d[0]])
             base = tip - d * head_len
             outline = np.vstack([left, base + n * head_w / 2, tip, base - n * head_w / 2, right[::-1]])
-            poly = Polygon(inv.transform(outline), closed=True, facecolor=color, alpha=0.92,
+            poly = Polygon(inv.transform(outline), closed=True, facecolor=color, alpha=0.92 * float(vec.get("alpha", 1.0)),
                            edgecolor=palette.get("figure_edge", palette["parchment_land"]), linewidth=1.6, joinstyle="round", zorder=7)
             ax.add_patch(poly)
 
@@ -1106,6 +1106,8 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
     # LAYER 4: Tactical Attack/March Vectors (grow with `progress` while the troops move, caption fades in)
     for vec in beat.get("vectors", []):
         v_col = faction_colors.get(vec.get("faction", "primary"), "#283868")
+        if float(vec.get("alpha", 1.0)) < 0.01:          # faded out after its `until` word (engine/explainer.py)
+            continue
         if len(vec["coordinates"]) >= 2:
             draw_arrow(ax, placer, vec, v_col, palette)
 

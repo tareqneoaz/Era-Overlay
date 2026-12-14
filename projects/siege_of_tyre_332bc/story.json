@@ -8,17 +8,20 @@
     "timeline_bar": false,
     "unit_legend": false,
     "master_bbox": [
-      35.17,
-      33.25,
-      35.228,
-      33.29
+      32.0,
+      32.7,
+      39.0,
+      37.2
     ],
     "minimap_bbox": [
-      35.17,
-      33.25,
-      35.228,
-      33.29
+      32.0,
+      32.7,
+      39.0,
+      37.2
     ],
+    "open_in_motion": {
+      "zoom": 1.08
+    },
     "voice": "import",
     "sound_style": "punchy",
     "fx_gain": 0.55,
@@ -100,7 +103,7 @@
         ]
       ]
     },
-    "loss_note": "The coastline of 332 BC, the sand bank and the line of the causeway are an approximate reconstruction (after Marriner et al. 2007 and Brocard et al. 2024); today's coast is measured from Copernicus Sentinel-2 imagery (contains modified Copernicus Sentinel data 2026). The fire ship's diagram is illustrative, after Arrian 2.19. Ships show the kind of vessel, not their number or size; their routes, the archers, the small boats, the swimmers, the towers' places and the moment each thing happens follow the narration and the ancient accounts, not a record. Ancient numbers are estimates and are given as ranges where the writers disagree."
+    "loss_note": "The coastline of 332 BC, the sand bank and the line of the causeway are an approximate reconstruction (after Marriner et al. 2007 and Brocard et al. 2024); today's coast is measured from Copernicus Sentinel-2 imagery (contains modified Copernicus Sentinel data 2026). The fire ship's diagram is illustrative, after Arrian 2.19. Ships show the kind of vessel, not their number or size; their routes, the archers, the small boats, the swimmers, the towers' places and the moment each thing happens follow the narration and the ancient accounts, not a record. Ancient numbers are estimates and are given as ranges where the writers disagree. Old Tyre is placed at Tell Rashidieh, approximately; the temple tags mark the island and Old Tyre, not the temples' exact sites; the harbours are placed approximately. Alexander's march from Issus is drawn on a nominal line by way of the coast (Arrian names Marathus, Byblos and Sidon). The stones under the wall, the anchor line and the ships at anchor are illustrative. Wide views use Natural Earth coastlines (public domain) with modern borders; today's streets \u00a9 OpenStreetMap contributors (ODbL). At Thermopylae the sea of 480 BC is an approximate band along the foot of the hills, not a surveyed coast."
   },
   "settlements": [],
   "roads": [],
@@ -129,32 +132,527 @@
         "towers": 0.0,
         "burnt": 0.0,
         "drift": 0.0,
-        "haul": 0.0
+        "haul": 0.0,
+        "plan": 0.0,
+        "stakes": 0.0,
+        "streets": 0.0
       },
       "clock_main": "TODAY",
       "mood": "calm",
+      "hero_until": "water",
+      "hold_after": 2.6,
+      "camera_cues": [
+        {
+          "at": "from",
+          "bbox": [
+            34.6,
+            32.9,
+            37.0,
+            34.75
+          ],
+          "sec": 3.2
+        }
+      ],
+      "hero_steps": [
+        {
+          "at": "Lebanon",
+          "main": "332 BC",
+          "sub": "Tyre, an island",
+          "until": "strip"
+        },
+        {
+          "at": "today#2",
+          "main": "TODAY",
+          "sub": "Tyre, Lebanon",
+          "until": "Where"
+        }
+      ],
+      "sfx_cues": [
+        "sea_surf_shore"
+      ],
       "cues": [
         {
+          "type": "fade_up",
+          "sec": 1.4
+        },
+        {
+          "type": "sfx",
+          "at": 0.0,
+          "sfx": "gulls_coast",
+          "sfx_gain": 0.35
+        },
+        {
           "type": "chart",
-          "at": 1.0,
-          "dur": 3.0,
+          "at": "island",
+          "dur": 1.6,
           "to": {
-            "photo": 0,
-            "shore": 0
+            "photo": 0
           }
         },
         {
           "type": "chart",
-          "at": 5.0,
-          "dur": 1.5,
+          "at": "island",
+          "dur": 2.6,
           "to": {
+            "shore": 0,
             "island": 1
           }
+        },
+        {
+          "type": "chart",
+          "at": "drive",
+          "dur": 1.6,
+          "to": {
+            "shore": 2,
+            "island": 0.6
+          }
+        },
+        {
+          "type": "sfx",
+          "at": "straight",
+          "sfx": "ui_hit",
+          "sfx_gain": 0.8
+        },
+        {
+          "type": "chart",
+          "at": "Lebanon",
+          "dur": 2.2,
+          "to": {
+            "shore": 0,
+            "island": 1
+          }
+        },
+        {
+          "type": "fill",
+          "at": "strip",
+          "until": "So he",
+          "area": [
+            [
+              35.21468,
+              33.28132
+            ],
+            [
+              35.2145,
+              33.28083
+            ],
+            [
+              35.2142,
+              33.28032
+            ],
+            [
+              35.21387,
+              33.27982
+            ],
+            [
+              35.21357,
+              33.27932
+            ],
+            [
+              35.21324,
+              33.2788
+            ],
+            [
+              35.21296,
+              33.27833
+            ],
+            [
+              35.21262,
+              33.27779
+            ],
+            [
+              35.21233,
+              33.27734
+            ],
+            [
+              35.21201,
+              33.2768
+            ],
+            [
+              35.21177,
+              33.27626
+            ],
+            [
+              35.21153,
+              33.2757
+            ],
+            [
+              35.21128,
+              33.27509
+            ],
+            [
+              35.21105,
+              33.27455
+            ],
+            [
+              35.21081,
+              33.27398
+            ],
+            [
+              35.21056,
+              33.27338
+            ],
+            [
+              35.21036,
+              33.27278
+            ],
+            [
+              35.21024,
+              33.27212
+            ],
+            [
+              35.21013,
+              33.2714
+            ],
+            [
+              35.21001,
+              33.27068
+            ],
+            [
+              35.2099,
+              33.27005
+            ],
+            [
+              35.20982,
+              33.26928
+            ],
+            [
+              35.20976,
+              33.26851
+            ],
+            [
+              35.20968,
+              33.26779
+            ],
+            [
+              35.20958,
+              33.26707
+            ],
+            [
+              35.20943,
+              33.26644
+            ],
+            [
+              35.20928,
+              33.26576
+            ],
+            [
+              35.20913,
+              33.26509
+            ],
+            [
+              35.20898,
+              33.26446
+            ],
+            [
+              35.20872,
+              33.26392
+            ],
+            [
+              35.20845,
+              33.26338
+            ],
+            [
+              35.2082,
+              33.2628
+            ],
+            [
+              35.20793,
+              33.26226
+            ],
+            [
+              35.20739,
+              33.26198
+            ],
+            [
+              35.20658,
+              33.262
+            ],
+            [
+              35.20604,
+              33.26229
+            ],
+            [
+              35.20568,
+              33.26275
+            ],
+            [
+              35.20524,
+              33.26311
+            ],
+            [
+              35.20477,
+              33.26289
+            ],
+            [
+              35.20431,
+              33.26302
+            ],
+            [
+              35.2045,
+              33.26359
+            ],
+            [
+              35.20441,
+              33.26425
+            ],
+            [
+              35.20405,
+              33.26471
+            ],
+            [
+              35.20369,
+              33.2651
+            ],
+            [
+              35.20324,
+              33.2655
+            ],
+            [
+              35.20279,
+              33.26587
+            ],
+            [
+              35.20229,
+              33.26617
+            ],
+            [
+              35.2018,
+              33.26645
+            ],
+            [
+              35.20122,
+              33.26671
+            ],
+            [
+              35.20065,
+              33.26698
+            ],
+            [
+              35.20009,
+              33.26722
+            ],
+            [
+              35.2,
+              33.26765
+            ],
+            [
+              35.20036,
+              33.26808
+            ],
+            [
+              35.20076,
+              33.26851
+            ],
+            [
+              35.20103,
+              33.26905
+            ],
+            [
+              35.20107,
+              33.26986
+            ],
+            [
+              35.20113,
+              33.27059
+            ],
+            [
+              35.2012,
+              33.27131
+            ],
+            [
+              35.20108,
+              33.27197
+            ],
+            [
+              35.20126,
+              33.27251
+            ],
+            [
+              35.20207,
+              33.27252
+            ],
+            [
+              35.20279,
+              33.27265
+            ],
+            [
+              35.20333,
+              33.27287
+            ],
+            [
+              35.20396,
+              33.27303
+            ],
+            [
+              35.20453,
+              33.27329
+            ],
+            [
+              35.20514,
+              33.27355
+            ],
+            [
+              35.20568,
+              33.2738
+            ],
+            [
+              35.20622,
+              33.27402
+            ],
+            [
+              35.20685,
+              33.27423
+            ],
+            [
+              35.20748,
+              33.27441
+            ],
+            [
+              35.2082,
+              33.27452
+            ],
+            [
+              35.20869,
+              33.27482
+            ],
+            [
+              35.20911,
+              33.27518
+            ],
+            [
+              35.20952,
+              33.27563
+            ],
+            [
+              35.20991,
+              33.27604
+            ],
+            [
+              35.21032,
+              33.27644
+            ],
+            [
+              35.21072,
+              33.27685
+            ],
+            [
+              35.21113,
+              33.27725
+            ],
+            [
+              35.21153,
+              33.27766
+            ],
+            [
+              35.21189,
+              33.27808
+            ],
+            [
+              35.21229,
+              33.27851
+            ],
+            [
+              35.21266,
+              33.27896
+            ],
+            [
+              35.21305,
+              33.27941
+            ],
+            [
+              35.21342,
+              33.27982
+            ],
+            [
+              35.21378,
+              33.28028
+            ],
+            [
+              35.21414,
+              33.28068
+            ],
+            [
+              35.2145,
+              33.28114
+            ]
+          ],
+          "color": "blue",
+          "alpha_fill": 0.5,
+          "edge": false
+        },
+        {
+          "type": "tag",
+          "at": "strip",
+          "name": "TYRE",
+          "coordinates": [
+            35.1958,
+            33.2716
+          ],
+          "color": "red",
+          "side": "left",
+          "until": "Where"
+        },
+        {
+          "type": "tag",
+          "at": "sea kept",
+          "name": "MAINLAND",
+          "coordinates": [
+            35.2185,
+            33.2745
+          ],
+          "color": "slate",
+          "side": "up",
+          "until": "Where"
+        },
+        {
+          "type": "chart",
+          "at": "road",
+          "dur": 2.0,
+          "to": {
+            "road": 1
+          }
+        },
+        {
+          "type": "tag",
+          "at": "sixty",
+          "name": "ROAD: ABOUT 60 m",
+          "coordinates": [
+            35.206,
+            33.2713
+          ],
+          "color": "gold",
+          "side": "down",
+          "until": "Where"
+        },
+        {
+          "type": "chart",
+          "at": "today#2",
+          "dur": 2.6,
+          "to": {
+            "shore": 2
+          }
+        },
+        {
+          "type": "dim",
+          "at": "Where",
+          "level": 0.6
+        },
+        {
+          "type": "title",
+          "at": "from",
+          "text": "Siege of Tyre",
+          "sub": "How an Island Became Mainland",
+          "size": 112,
+          "pos": [
+            0.5,
+            0.52
+          ],
+          "sfx": "whoosh_2",
+          "sfx_gain": 0.8
         }
       ],
-      "_placeholder": "segment 1 (An island you can drive to): designed at Gate 3c from script_av.md",
       "clock_note": "Tyre, Lebanon",
-      "duration_sec": 24.2,
+      "duration_sec": 26.8,
       "tts_input": "This was an island. Watch the water. Today, you can drive straight across it. This is Tyre, in Lebanon, and in three thirty-two BC that strip of sea kept Alexander the Great outside its walls. So he built a road, about sixty metres wide. Now look how wide the land is today. Where did the rest come from?",
       "vo_file": "projects/siege_of_tyre_332bc/audio/vo/beat_001.mp3"
     },
@@ -164,33 +662,11 @@
       "narration_text": "Alexander is twenty-three. He has just beaten the Persian king at Issus, and he is marching south toward Egypt. Tyre sends envoys and offers to cooperate, up to a point. Alexander asks to sacrifice to Heracles inside the island city. The Tyrians tell him to use the old temple on the mainland instead. He cannot simply walk past. Tyre serves the Persian navy, and leaving it behind him would be dangerous. But he cannot reach it either. Tyre has ships. Here, he has none. Its walls rise from the sea, and on the side facing land, one ancient writer puts them at about forty-five metres. So Alexander chooses something that sounds impossible. He will turn the sea into a road. And under this water lies something that will help him.",
       "hide_losses": true,
       "camera_bbox": [
-        35.186,
-        33.257,
-        35.22,
-        33.285
+        32.0,
+        32.7,
+        39.0,
+        37.2
       ],
-      "clock_main": "332 BC",
-      "mood": "calm",
-      "cues": [
-        {
-          "type": "chart",
-          "at": 30.0,
-          "dur": 2.0,
-          "to": {
-            "walls": 1
-          }
-        },
-        {
-          "type": "chart",
-          "at": 44.0,
-          "dur": 2.0,
-          "to": {
-            "bank": 0.15
-          }
-        }
-      ],
-      "_placeholder": "segment 2 (A city you cannot walk to): designed at Gate 3c from script_av.md",
-      "clock_note": "Tyre, an island off the coast",
       "chart": {
         "shore": 0.0,
         "bank": 0.0,
@@ -203,8 +679,352 @@
         "towers": 0.0,
         "burnt": 0.0,
         "drift": 0.0,
-        "haul": 0.0
+        "haul": 0.0,
+        "plan": 0.0,
+        "stakes": 0.0,
+        "streets": 0.0
       },
+      "clock_main": "332 BC",
+      "mood": "calm",
+      "hero_until": "Issus",
+      "highlight": [
+        {
+          "country": "Lebanon",
+          "start": 0.6,
+          "end": 7.18
+        }
+      ],
+      "camera_cues": [
+        {
+          "at": "Tyre sends",
+          "bbox": [
+            35.176,
+            33.225,
+            35.236,
+            33.281
+          ],
+          "sec": 3.4
+        },
+        {
+          "at": "He cannot",
+          "bbox": [
+            35.186,
+            33.257,
+            35.22,
+            33.285
+          ],
+          "sec": 2.2
+        },
+        {
+          "at": "under this",
+          "bbox": [
+            35.196,
+            33.262,
+            35.218,
+            33.282
+          ],
+          "sec": 2.6
+        }
+      ],
+      "vectors": [
+        {
+          "coordinates": [
+            [
+              36.225,
+              36.76
+            ],
+            [
+              36.22,
+              36.49
+            ],
+            [
+              36.27,
+              36.1
+            ],
+            [
+              36.08,
+              35.55
+            ],
+            [
+              36.0,
+              35.05
+            ],
+            [
+              35.98,
+              34.75
+            ],
+            [
+              36.03,
+              34.5
+            ],
+            [
+              35.83,
+              34.25
+            ],
+            [
+              35.58,
+              33.92
+            ],
+            [
+              35.43,
+              33.58
+            ],
+            [
+              35.29,
+              33.33
+            ],
+            [
+              35.2185,
+              33.2745
+            ]
+          ],
+          "faction": "secondary",
+          "cue": "marching",
+          "grow": 2.6
+        },
+        {
+          "coordinates": [
+            [
+              35.26,
+              33.15
+            ],
+            [
+              35.23,
+              33.0
+            ],
+            [
+              35.21,
+              32.88
+            ]
+          ],
+          "faction": "secondary",
+          "cue": "Egypt",
+          "grow": 1.0
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": 0.2,
+          "name": "LEBANON (MODERN BORDERS)",
+          "coordinates": [
+            35.95,
+            33.95
+          ],
+          "color": "slate",
+          "side": "right",
+          "until": "Tyre sends"
+        },
+        {
+          "type": "tag",
+          "at": "Issus",
+          "name": "ISSUS, 333 BC",
+          "coordinates": [
+            36.1923,
+            36.7525
+          ],
+          "color": "white",
+          "side": "right",
+          "until": "Tyre sends"
+        },
+        {
+          "type": "sfx",
+          "at": "marching",
+          "sfx": "whoosh",
+          "sfx_gain": 0.6
+        },
+        {
+          "type": "tag",
+          "at": "envoys",
+          "name": "TYRE, JANUARY 332 BC",
+          "coordinates": [
+            35.1958,
+            33.2716
+          ],
+          "color": "red",
+          "side": "left",
+          "until": "Heracles"
+        },
+        {
+          "type": "tag",
+          "at": "Heracles",
+          "name": "TEMPLE OF HERACLES",
+          "coordinates": [
+            35.1958,
+            33.2716
+          ],
+          "color": "gold",
+          "side": "left",
+          "until": "He cannot"
+        },
+        {
+          "type": "tag",
+          "at": "old temple",
+          "name": "OLD TYRE (APPROX.)",
+          "coordinates": [
+            35.2181,
+            33.2367
+          ],
+          "color": "gold",
+          "side": "right",
+          "until": "He cannot"
+        },
+        {
+          "type": "measure",
+          "at": "old temple",
+          "from": [
+            35.1958,
+            33.2716
+          ],
+          "to": [
+            35.2181,
+            33.2367
+          ],
+          "color": "gold",
+          "draw_sec": 1.2,
+          "until": "He cannot"
+        },
+        {
+          "type": "ring",
+          "at": "none",
+          "coordinates": [
+            35.2185,
+            33.2745
+          ],
+          "r": 46,
+          "color": "white",
+          "until": "walls"
+        },
+        {
+          "type": "chart",
+          "at": "walls",
+          "dur": 2.4,
+          "to": {
+            "walls": 1
+          }
+        },
+        {
+          "type": "sfx",
+          "at": "walls",
+          "sfx": "stone_work",
+          "sfx_gain": 0.45
+        },
+        {
+          "type": "tag",
+          "at": "forty-five",
+          "name": "WALLS: ABOUT 45 m (ARRIAN)",
+          "coordinates": [
+            35.2008,
+            33.2735
+          ],
+          "color": "red",
+          "side": "right",
+          "until": "So Alexander"
+        },
+        {
+          "type": "sfx",
+          "at": "facing",
+          "sfx": "wind_open",
+          "sfx_gain": 0.5
+        },
+        {
+          "type": "chart",
+          "at": "sea into",
+          "dur": 2.0,
+          "to": {
+            "plan": 1
+          }
+        },
+        {
+          "type": "chart",
+          "at": "under this",
+          "dur": 3.0,
+          "to": {
+            "bank": 0.15
+          }
+        }
+      ],
+      "icons": [
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1978,
+            33.2772
+          ],
+          "path": [
+            [
+              35.1978,
+              33.2772
+            ],
+            [
+              35.196,
+              33.281
+            ],
+            [
+              35.1935,
+              33.285
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.8,
+          "appear_cue": "Persian navy",
+          "path_cue": "Persian navy",
+          "path_end_cue": "none"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1985,
+            33.2768
+          ],
+          "path": [
+            [
+              35.1985,
+              33.2768
+            ],
+            [
+              35.2,
+              33.2805
+            ],
+            [
+              35.2005,
+              33.2848
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.8,
+          "appear_cue": "Persian navy",
+          "path_cue": "Persian navy",
+          "path_end_cue": "none"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1962,
+            33.2655
+          ],
+          "path": [
+            [
+              35.1962,
+              33.2655
+            ],
+            [
+              35.1945,
+              33.2625
+            ],
+            [
+              35.1925,
+              33.259
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.8,
+          "appear_cue": "Persian navy",
+          "path_cue": "Persian navy",
+          "path_end_cue": "none"
+        }
+      ],
+      "clock_note": "Tyre, an island off the coast",
       "duration_sec": 49.12,
       "tts_input": "Alexander is twenty-three. He has just beaten the Persian king at Issus, and he is marching south toward Egypt. Tyre sends envoys and offers to cooperate, up to a point. Alexander asks to sacrifice to Heracles inside the island city. The Tyrians tell him to use the old temple on the mainland instead. He cannot simply walk past. Tyre serves the Persian navy, and leaving it behind him would be dangerous. But he cannot reach it either. Tyre has ships. Here, he has none. Its walls rise from the sea, and on the side facing land, one ancient writer puts them at about forty-five metres. So Alexander chooses something that sounds impossible. He will turn the sea into a road. And under this water lies something that will help him.",
       "vo_file": "projects/siege_of_tyre_332bc/audio/vo/beat_002.mp3"
@@ -215,49 +1035,288 @@
       "narration_text": "His men pull down the old city on the shore and carry its stone to the water. Stakes go into the mud. Rubble goes between them. The road starts to creep toward the island. At first it goes fast. The water near the mainland is shallow and muddy, and Alexander is there himself, urging the workers on. Then the work nears the city. Here the channel is deeper, about five and a half metres. Every load of stone vanishes for longer. And the workers are now close enough to be shot from the walls. Tyrian ships slide alongside and attack men dressed to build, not to fight. Alexander answers with two wooden towers at the head of the road, covered in hides against fire. For a while, it works.",
       "hide_losses": true,
       "camera_bbox": [
-        35.193,
-        33.262,
-        35.215,
+        35.176,
+        33.225,
+        35.236,
         33.281
       ],
       "clock_main": "332 BC",
       "hero": false,
       "mood": "battle",
+      "camera_cues": [
+        {
+          "at": "creep",
+          "bbox": [
+            35.186,
+            33.257,
+            35.22,
+            33.285
+          ],
+          "sec": 2.4
+        },
+        {
+          "at": "Then the work",
+          "bbox": [
+            35.193,
+            33.262,
+            35.215,
+            33.281
+          ],
+          "sec": 2.4
+        }
+      ],
       "cues": [
         {
+          "type": "tag",
+          "at": -1.6,
+          "name": "OLD TYRE (APPROX.)",
+          "coordinates": [
+            35.2181,
+            33.2367
+          ],
+          "color": "gold",
+          "side": "right",
+          "until": "Stakes"
+        },
+        {
           "type": "chart",
-          "at": 1.0,
-          "dur": 2.0,
+          "at": "old city",
+          "dur": 1.2,
           "to": {
             "haul": 1
           }
         },
         {
+          "type": "sfx",
+          "at": "carry",
+          "sfx": "stone_work",
+          "sfx_gain": 0.55
+        },
+        {
           "type": "chart",
-          "at": 4.0,
-          "dur": 20.0,
+          "at": "Stakes",
+          "dur": 1.6,
+          "to": {
+            "stakes": 0.45
+          }
+        },
+        {
+          "type": "sfx",
+          "at": "Stakes",
+          "sfx": "stone_work",
+          "sfx_gain": 0.4
+        },
+        {
+          "type": "chart",
+          "at": "Rubble",
+          "dur": 1.4,
+          "to": {
+            "road": 0.08
+          }
+        },
+        {
+          "type": "sfx",
+          "at": "Rubble",
+          "sfx": "splash_heavy",
+          "sfx_gain": 0.35
+        },
+        {
+          "type": "chart",
+          "at": "creep",
+          "dur": 2.2,
+          "to": {
+            "road": 0.25
+          }
+        },
+        {
+          "type": "chart",
+          "at": "first",
+          "dur": 3.6,
+          "to": {
+            "road": 0.55,
+            "stakes": 0.75
+          }
+        },
+        {
+          "type": "sfx",
+          "at": "first",
+          "sfx": "stone_work",
+          "sfx_gain": 0.6
+        },
+        {
+          "type": "tag",
+          "at": "shallow",
+          "name": "SHALLOW, MUDDY",
+          "coordinates": [
+            35.208,
+            33.274
+          ],
+          "color": "slate",
+          "side": "up",
+          "until": "Then the work"
+        },
+        {
+          "type": "chart",
+          "at": "nears",
+          "dur": 4.0,
+          "to": {
+            "road": 0.66,
+            "stakes": 0.85
+          }
+        },
+        {
+          "type": "tag",
+          "at": "five and",
+          "name": "ABOUT 5.5 m DEEP",
+          "coordinates": [
+            35.2034,
+            33.2735
+          ],
+          "color": "blue",
+          "side": "up",
+          "until": "shot"
+        },
+        {
+          "type": "chart",
+          "at": "vanishes",
+          "dur": 6.0,
           "to": {
             "road": 0.8
           }
         },
         {
+          "type": "sfx",
+          "at": "vanishes",
+          "sfx": "splash_heavy",
+          "sfx_gain": 0.5
+        },
+        {
+          "type": "sfx",
+          "at": "attack",
+          "sfx": "battle_shouts_distant",
+          "sfx_gain": 0.55
+        },
+        {
           "type": "chart",
-          "at": 26.0,
-          "dur": 1.0,
+          "at": "two wooden",
+          "dur": 1.6,
           "to": {
-            "haul": 0
+            "towers": 1
           }
         },
         {
           "type": "chart",
-          "at": 33.0,
-          "dur": 2.0,
+          "at": "two wooden",
+          "dur": 1.6,
           "to": {
-            "towers": 1
+            "plan": 0,
+            "stakes": 0,
+            "haul": 0
           }
+        },
+        {
+          "type": "tag",
+          "at": "two wooden",
+          "name": "TWO TOWERS",
+          "coordinates": [
+            35.2016,
+            33.2718
+          ],
+          "color": "slate",
+          "side": "up",
+          "until": "works"
+        },
+        {
+          "type": "sfx",
+          "at": "two wooden",
+          "sfx": "tower_creak",
+          "sfx_gain": 0.6
         }
       ],
-      "_placeholder": "segment 3 (Easy at first): designed at Gate 3c from script_av.md",
+      "guns": [
+        {
+          "kind": "arrows",
+          "from": [
+            [
+              35.1998,
+              33.2738
+            ],
+            [
+              35.2003,
+              33.2716
+            ],
+            [
+              35.1999,
+              33.2695
+            ]
+          ],
+          "to": [
+            35.203,
+            33.2713
+          ],
+          "spread": 22,
+          "every": 1.4,
+          "shell_sec": 1.1,
+          "arc": 0.35,
+          "faction": "primary",
+          "cue": "shot",
+          "dur": 6.5
+        }
+      ],
+      "icons": [
+        {
+          "type": "galley",
+          "coordinates": [
+            35.199,
+            33.2772
+          ],
+          "path": [
+            [
+              35.199,
+              33.2772
+            ],
+            [
+              35.2032,
+              33.2724
+            ],
+            [
+              35.2,
+              33.278
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.85,
+          "appear_cue": "Tyrian ships",
+          "path_cue": "slide",
+          "path_end_cue": "works"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1992,
+            33.2655
+          ],
+          "path": [
+            [
+              35.1992,
+              33.2655
+            ],
+            [
+              35.2034,
+              33.2702
+            ],
+            [
+              35.2002,
+              33.265
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.85,
+          "appear_cue": "Tyrian ships",
+          "path_cue": "slide",
+          "path_end_cue": "works"
+        }
+      ],
       "clock_note": "Tyre, an island off the coast",
       "chart": {
         "shore": 0.0,
@@ -271,7 +1330,10 @@
         "towers": 0.0,
         "burnt": 0.0,
         "drift": 0.0,
-        "haul": 0.0
+        "haul": 0.0,
+        "plan": 1.0,
+        "stakes": 0.0,
+        "streets": 0.0
       },
       "duration_sec": 42.33,
       "tts_input": "His men pull down the old city on the shore and carry its stone to the water. Stakes go into the mud. Rubble goes between them. The road starts to creep toward the island. At first it goes fast. The water near the mainland is shallow and muddy, and Alexander is there himself, urging the workers on. Then the work nears the city. Here the channel is deeper, about five and a half metres. Every load of stone vanishes for longer. And the workers are now close enough to be shot from the walls. Tyrian ships slide alongside and attack men dressed to build, not to fight. Alexander answers with two wooden towers at the head of the road, covered in hides against fire. For a while, it works.",
@@ -772,7 +1834,10 @@
         "towers": 1.0,
         "burnt": 0.0,
         "drift": 0.0,
-        "haul": 0.0
+        "haul": 0.0,
+        "plan": 0.0,
+        "stakes": 0.0,
+        "streets": 0.0
       },
       "duration_sec": 52.36,
       "tts_input": "The Tyrians study those towers, and they find an answer. They take an old ship built to carry horses. They pack it with dry twigs, pitch and brimstone. From its masts they hang cauldrons of things that burn. Then they weigh down the back, so the front rises high out of the water. They wait for a wind blowing toward the road. Warships tow the hulk in, set it alight and drive it up onto the works. The crew swim away. Flames climb the towers. Archers on their warships keep anyone from putting them out. Men in small boats land and burn what is left. All that work is burning. Alexander does not give up. He orders the road made wider, with room for more towers. But stone alone will not take this city. He needs ships.",
@@ -784,15 +1849,1623 @@
       "narration_text": "Now his earlier victories pay off. The rulers of cities along this coast have a new master, and their squadrons leave Persian service to join him. Ships arrive from Aradus, Byblos and Sidon. Then about a hundred and twenty more sail in from Cyprus. In all, Alexander now has more than two hundred. The Tyrians see how badly they are outnumbered. They pull back and block their harbour mouths. The help they hoped for from Carthage has not come. But the island still has tricks. Great stones lie in the sea below the walls, so ships cannot come close. Divers cut their anchor ropes, so the ropes are replaced with chains. Then the stones are looped and lifted out with cranes. Then, one midday, while Alexander rests and many sailors are away, thirteen Tyrian warships slip out and strike. They sink three Cypriot warships, one of them a king's. He rushes back and catches them near the harbour mouth.",
       "hide_losses": true,
       "camera_bbox": [
-        35.17,
-        33.25,
-        35.228,
-        33.29
+        35.186,
+        33.257,
+        35.22,
+        33.285
       ],
       "clock_main": "332 BC",
       "hero": false,
       "mood": "battle",
-      "_placeholder": "segment 5 (The ring closes): designed at Gate 3c from script_av.md",
+      "highlight": [
+        {
+          "area": [
+            [
+              34.5728,
+              35.6435
+            ],
+            [
+              34.1377,
+              35.4151
+            ],
+            [
+              34.0438,
+              35.3153
+            ],
+            [
+              33.9714,
+              35.3213
+            ],
+            [
+              33.9236,
+              35.2786
+            ],
+            [
+              33.8999,
+              35.1645
+            ],
+            [
+              34.051,
+              35.033
+            ],
+            [
+              34.0991,
+              34.9652
+            ],
+            [
+              34.0116,
+              34.9876
+            ],
+            [
+              33.9573,
+              34.9819
+            ],
+            [
+              33.8623,
+              34.9379
+            ],
+            [
+              33.8042,
+              34.9726
+            ],
+            [
+              33.7604,
+              34.9797
+            ],
+            [
+              33.6803,
+              34.9663
+            ],
+            [
+              33.6467,
+              34.932
+            ],
+            [
+              33.6326,
+              34.8525
+            ],
+            [
+              33.6056,
+              34.8218
+            ],
+            [
+              33.5442,
+              34.815
+            ],
+            [
+              33.5132,
+              34.7855
+            ],
+            [
+              33.4386,
+              34.7628
+            ],
+            [
+              33.4152,
+              34.7584
+            ],
+            [
+              33.4002,
+              34.7734
+            ],
+            [
+              33.3992,
+              34.7453
+            ],
+            [
+              33.2601,
+              34.7005
+            ],
+            [
+              33.0864,
+              34.6948
+            ],
+            [
+              33.0099,
+              34.6249
+            ],
+            [
+              33.0091,
+              34.5974
+            ],
+            [
+              33.0303,
+              34.5685
+            ],
+            [
+              32.9409,
+              34.5685
+            ],
+            [
+              32.9447,
+              34.5937
+            ],
+            [
+              32.9136,
+              34.6567
+            ],
+            [
+              32.8343,
+              34.671
+            ],
+            [
+              32.7074,
+              34.6454
+            ],
+            [
+              32.459,
+              34.7219
+            ],
+            [
+              32.4133,
+              34.7535
+            ],
+            [
+              32.3792,
+              34.8491
+            ],
+            [
+              32.3294,
+              34.8864
+            ],
+            [
+              32.3059,
+              35.0014
+            ],
+            [
+              32.2761,
+              35.0478
+            ],
+            [
+              32.2866,
+              35.0972
+            ],
+            [
+              32.3723,
+              35.0415
+            ],
+            [
+              32.45,
+              35.0588
+            ],
+            [
+              32.554,
+              35.178
+            ],
+            [
+              32.6504,
+              35.1881
+            ],
+            [
+              32.7454,
+              35.178
+            ],
+            [
+              32.8284,
+              35.1486
+            ],
+            [
+              32.8652,
+              35.157
+            ],
+            [
+              32.9294,
+              35.233
+            ],
+            [
+              32.936,
+              35.3366
+            ],
+            [
+              32.9204,
+              35.3978
+            ],
+            [
+              33.0698,
+              35.3587
+            ],
+            [
+              33.4275,
+              35.3289
+            ],
+            [
+              33.6603,
+              35.3593
+            ],
+            [
+              33.7835,
+              35.4167
+            ],
+            [
+              33.8346,
+              35.41
+            ],
+            [
+              34.0356,
+              35.4714
+            ],
+            [
+              34.1312,
+              35.5113
+            ],
+            [
+              34.1817,
+              35.5542
+            ],
+            [
+              34.3197,
+              35.5862
+            ],
+            [
+              34.5925,
+              35.692
+            ],
+            [
+              34.5728,
+              35.6435
+            ]
+          ],
+          "name": "Cyprus",
+          "start": 15.22
+        }
+      ],
+      "camera_cues": [
+        {
+          "at": "rulers",
+          "bbox": [
+            32.1,
+            32.9,
+            36.6,
+            35.95
+          ],
+          "sec": 3.4
+        },
+        {
+          "at": "outnumbered",
+          "bbox": [
+            35.186,
+            33.257,
+            35.22,
+            33.285
+          ],
+          "sec": 3.2
+        },
+        {
+          "at": "tricks",
+          "bbox": [
+            35.195,
+            33.2675,
+            35.2085,
+            33.279
+          ],
+          "sec": 2.2
+        },
+        {
+          "at": "midday",
+          "bbox": [
+            35.188,
+            33.2715,
+            35.212,
+            33.2885
+          ],
+          "sec": 2.4
+        }
+      ],
+      "cues": [
+        {
+          "type": "tag",
+          "at": "Aradus",
+          "name": "ARADUS",
+          "coordinates": [
+            35.8583,
+            34.8561
+          ],
+          "color": "white",
+          "side": "right",
+          "until": "outnumbered"
+        },
+        {
+          "type": "tag",
+          "at": "Byblos",
+          "name": "BYBLOS",
+          "coordinates": [
+            35.6519,
+            34.1236
+          ],
+          "color": "white",
+          "side": "right",
+          "until": "outnumbered"
+        },
+        {
+          "type": "tag",
+          "at": "Sidon",
+          "name": "SIDON",
+          "coordinates": [
+            35.3758,
+            33.5606
+          ],
+          "color": "white",
+          "side": "right",
+          "until": "outnumbered"
+        },
+        {
+          "type": "tag",
+          "at": "hundred",
+          "name": "ABOUT 120 FROM CYPRUS",
+          "coordinates": [
+            33.35,
+            35.05
+          ],
+          "color": "white",
+          "side": "down",
+          "until": "outnumbered"
+        },
+        {
+          "type": "number",
+          "at": "more than",
+          "count_to": 200,
+          "count_sec": 1.4,
+          "fmt": "more than {:,.0f}",
+          "sub": "ships with Alexander",
+          "pos": [
+            0.3,
+            0.26
+          ],
+          "until": "outnumbered"
+        },
+        {
+          "type": "tag",
+          "at": "harbour mouths",
+          "name": "NORTH HARBOUR",
+          "coordinates": [
+            35.1978,
+            33.2772
+          ],
+          "color": "red",
+          "side": "up",
+          "until": "tricks"
+        },
+        {
+          "type": "tag",
+          "at": "harbour mouths",
+          "name": "SOUTH HARBOUR",
+          "coordinates": [
+            35.1962,
+            33.2655
+          ],
+          "color": "red",
+          "side": "down",
+          "until": "tricks"
+        },
+        {
+          "type": "sfx",
+          "at": "block",
+          "sfx": "chain_rattle",
+          "sfx_gain": 0.5
+        },
+        {
+          "type": "measure",
+          "at": "Carthage",
+          "from": [
+            35.179,
+            33.2742
+          ],
+          "to": [
+            35.188,
+            33.2734
+          ],
+          "label": "HELP FROM CARTHAGE",
+          "cut": true,
+          "draw_sec": 1.2,
+          "until": "tricks"
+        },
+        {
+          "type": "fill",
+          "at": "Great stones",
+          "until": "lifted",
+          "area": [
+            [
+              35.20078,
+              33.2750152
+            ],
+            [
+              35.20122,
+              33.2750152
+            ],
+            [
+              35.20122,
+              33.2753848
+            ],
+            [
+              35.20078,
+              33.2753848
+            ]
+          ],
+          "color": "slate",
+          "alpha_fill": 0.95,
+          "edge": false
+        },
+        {
+          "type": "fill",
+          "at": "Great stones",
+          "until": "lifted",
+          "area": [
+            [
+              35.20118,
+              33.2740152
+            ],
+            [
+              35.20162,
+              33.2740152
+            ],
+            [
+              35.20162,
+              33.2743848
+            ],
+            [
+              35.20118,
+              33.2743848
+            ]
+          ],
+          "color": "slate",
+          "alpha_fill": 0.95,
+          "edge": false
+        },
+        {
+          "type": "fill",
+          "at": "Great stones",
+          "until": "lifted",
+          "area": [
+            [
+              35.20138,
+              33.2730152
+            ],
+            [
+              35.20182,
+              33.2730152
+            ],
+            [
+              35.20182,
+              33.2733848
+            ],
+            [
+              35.20138,
+              33.2733848
+            ]
+          ],
+          "color": "slate",
+          "alpha_fill": 0.95,
+          "edge": false
+        },
+        {
+          "type": "fill",
+          "at": "Great stones",
+          "until": "lifted",
+          "area": [
+            [
+              35.20098,
+              33.275815200000004
+            ],
+            [
+              35.20142,
+              33.275815200000004
+            ],
+            [
+              35.20142,
+              33.2761848
+            ],
+            [
+              35.20098,
+              33.2761848
+            ]
+          ],
+          "color": "slate",
+          "alpha_fill": 0.95,
+          "edge": false
+        },
+        {
+          "type": "fill",
+          "at": "Great stones",
+          "until": "lifted",
+          "area": [
+            [
+              35.20158,
+              33.2746152
+            ],
+            [
+              35.20202,
+              33.2746152
+            ],
+            [
+              35.20202,
+              33.2749848
+            ],
+            [
+              35.20158,
+              33.2749848
+            ]
+          ],
+          "color": "slate",
+          "alpha_fill": 0.95,
+          "edge": false
+        },
+        {
+          "type": "tag",
+          "at": "Great stones",
+          "name": "STONES",
+          "coordinates": [
+            35.2014,
+            33.2742
+          ],
+          "color": "slate",
+          "side": "left",
+          "until": "Divers"
+        },
+        {
+          "type": "measure",
+          "at": "anchor",
+          "from": [
+            35.2034,
+            33.275
+          ],
+          "to": [
+            35.2019,
+            33.2744
+          ],
+          "color": "white",
+          "draw_sec": 0.6,
+          "until": "ropes#2"
+        },
+        {
+          "type": "measure",
+          "at": "ropes#2",
+          "from": [
+            35.2034,
+            33.275
+          ],
+          "to": [
+            35.2019,
+            33.2744
+          ],
+          "color": "white",
+          "cut": true,
+          "draw_sec": 0.3,
+          "until": "chains"
+        },
+        {
+          "type": "measure",
+          "at": "chains",
+          "from": [
+            35.2034,
+            33.275
+          ],
+          "to": [
+            35.2019,
+            33.2744
+          ],
+          "color": "gold",
+          "style": "morse",
+          "draw_sec": 0.6,
+          "until": "midday"
+        },
+        {
+          "type": "tag",
+          "at": "chains",
+          "name": "ROPE \u2192 CHAIN",
+          "coordinates": [
+            35.2027,
+            33.2752
+          ],
+          "color": "gold",
+          "side": "up",
+          "until": "looped"
+        },
+        {
+          "type": "sfx",
+          "at": "chains",
+          "sfx": "chain_rattle",
+          "sfx_gain": 0.7
+        },
+        {
+          "type": "tag",
+          "at": "looped",
+          "name": "STONES LIFTED OUT",
+          "coordinates": [
+            35.2014,
+            33.2742
+          ],
+          "color": "white",
+          "side": "left",
+          "until": "midday"
+        },
+        {
+          "type": "sfx",
+          "at": "looped",
+          "sfx": "tower_creak",
+          "sfx_gain": 0.6
+        },
+        {
+          "type": "sfx",
+          "at": "lifted",
+          "sfx": "splash_heavy",
+          "sfx_gain": 0.5
+        },
+        {
+          "type": "number",
+          "at": "midday",
+          "text": "MIDDAY",
+          "sub": "Alexander at rest",
+          "pos": [
+            0.5,
+            0.8
+          ],
+          "until": "thirteen"
+        },
+        {
+          "type": "tag",
+          "at": "thirteen",
+          "name": "13 SHIPS",
+          "coordinates": [
+            35.196600000000004,
+            33.2772
+          ],
+          "color": "red",
+          "side": "left",
+          "until": "sink"
+        },
+        {
+          "type": "sfx",
+          "at": "strike",
+          "sfx": "melee_ancient",
+          "sfx_gain": 0.6
+        },
+        {
+          "type": "tag",
+          "at": "kings",
+          "name": "A KING'S SHIP",
+          "coordinates": [
+            35.1984,
+            33.2822
+          ],
+          "color": "white",
+          "side": "up",
+          "until": "near the harbour"
+        }
+      ],
+      "icons": [
+        {
+          "type": "galley",
+          "coordinates": [
+            35.8,
+            34.86
+          ],
+          "path": [
+            [
+              35.8,
+              34.86
+            ],
+            [
+              35.62,
+              34.3
+            ],
+            [
+              35.32,
+              33.7
+            ],
+            [
+              35.17,
+              33.33
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.62,
+          "path_cue": "Aradus",
+          "path_end_cue": "outnumbered",
+          "appear_cue": "Aradus"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.739999999999995,
+            34.92
+          ],
+          "path": [
+            [
+              35.739999999999995,
+              34.92
+            ],
+            [
+              35.559999999999995,
+              34.36
+            ],
+            [
+              35.26,
+              33.760000000000005
+            ],
+            [
+              35.11,
+              33.39
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.62,
+          "path_cue": "Aradus",
+          "path_end_cue": "outnumbered",
+          "appear_cue": "Aradus"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.58,
+            34.12
+          ],
+          "path": [
+            [
+              35.58,
+              34.12
+            ],
+            [
+              35.4,
+              33.8
+            ],
+            [
+              35.16,
+              33.36
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.62,
+          "path_cue": "Byblos",
+          "path_end_cue": "outnumbered",
+          "appear_cue": "Byblos"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.519999999999996,
+            34.18
+          ],
+          "path": [
+            [
+              35.519999999999996,
+              34.18
+            ],
+            [
+              35.339999999999996,
+              33.86
+            ],
+            [
+              35.099999999999994,
+              33.42
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.62,
+          "path_cue": "Byblos",
+          "path_end_cue": "outnumbered",
+          "appear_cue": "Byblos"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.32,
+            33.56
+          ],
+          "path": [
+            [
+              35.32,
+              33.56
+            ],
+            [
+              35.2,
+              33.4
+            ],
+            [
+              35.14,
+              33.31
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.62,
+          "path_cue": "Sidon",
+          "path_end_cue": "outnumbered",
+          "appear_cue": "Sidon"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.26,
+            33.620000000000005
+          ],
+          "path": [
+            [
+              35.26,
+              33.620000000000005
+            ],
+            [
+              35.14,
+              33.46
+            ],
+            [
+              35.08,
+              33.370000000000005
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.62,
+          "path_cue": "Sidon",
+          "path_end_cue": "outnumbered",
+          "appear_cue": "Sidon"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            34.1,
+            35.1
+          ],
+          "path": [
+            [
+              34.1,
+              35.1
+            ],
+            [
+              34.65,
+              34.4
+            ],
+            [
+              35.05,
+              33.42
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.62,
+          "path_cue": "Cyprus",
+          "path_end_cue": "outnumbered",
+          "appear_cue": "Cyprus"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            34.01,
+            35.050000000000004
+          ],
+          "path": [
+            [
+              34.01,
+              35.050000000000004
+            ],
+            [
+              34.559999999999995,
+              34.35
+            ],
+            [
+              34.959999999999994,
+              33.370000000000005
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.62,
+          "path_cue": "Cyprus",
+          "path_end_cue": "outnumbered",
+          "appear_cue": "Cyprus"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            33.92,
+            35.0
+          ],
+          "path": [
+            [
+              33.92,
+              35.0
+            ],
+            [
+              34.47,
+              34.3
+            ],
+            [
+              34.87,
+              33.32
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.62,
+          "path_cue": "Cyprus",
+          "path_end_cue": "outnumbered",
+          "appear_cue": "Cyprus"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1968,
+            33.276
+          ],
+          "path": [
+            [
+              35.1968,
+              33.276
+            ],
+            [
+              35.196600000000004,
+              33.2776
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.55,
+          "appear_cue": "block",
+          "path_cue": "block",
+          "path_end_cue": "mouths"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1978,
+            33.276
+          ],
+          "path": [
+            [
+              35.1978,
+              33.276
+            ],
+            [
+              35.1978,
+              33.2776
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.55,
+          "appear_cue": "block",
+          "path_cue": "block",
+          "path_end_cue": "mouths"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.198800000000006,
+            33.276
+          ],
+          "path": [
+            [
+              35.198800000000006,
+              33.276
+            ],
+            [
+              35.199000000000005,
+              33.2776
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.55,
+          "appear_cue": "block",
+          "path_cue": "block",
+          "path_end_cue": "mouths"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1952,
+            33.2667
+          ],
+          "path": [
+            [
+              35.1952,
+              33.2667
+            ],
+            [
+              35.195,
+              33.265100000000004
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.55,
+          "appear_cue": "block",
+          "path_cue": "block",
+          "path_end_cue": "mouths"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1962,
+            33.2667
+          ],
+          "path": [
+            [
+              35.1962,
+              33.2667
+            ],
+            [
+              35.1962,
+              33.265100000000004
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.55,
+          "appear_cue": "block",
+          "path_cue": "block",
+          "path_end_cue": "mouths"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1972,
+            33.2667
+          ],
+          "path": [
+            [
+              35.1972,
+              33.2667
+            ],
+            [
+              35.1974,
+              33.265100000000004
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.55,
+          "appear_cue": "block",
+          "path_cue": "block",
+          "path_end_cue": "mouths"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.2034,
+            33.275
+          ],
+          "path": [
+            [
+              35.2034,
+              33.275
+            ],
+            [
+              35.2033,
+              33.275
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.7,
+          "appear_cue": "Great stones",
+          "heading": 180
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1958,
+            33.2812
+          ],
+          "path": [
+            [
+              35.1958,
+              33.2812
+            ],
+            [
+              35.1958,
+              33.2812
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "midday",
+          "heading": 0,
+          "fate": "sink",
+          "fate_cue": "sink"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1984,
+            33.2822
+          ],
+          "path": [
+            [
+              35.1984,
+              33.2822
+            ],
+            [
+              35.1984,
+              33.2822
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "midday",
+          "heading": 0,
+          "fate": "sink",
+          "fate_cue": "Cypriot"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.201,
+            33.2815
+          ],
+          "path": [
+            [
+              35.201,
+              33.2815
+            ],
+            [
+              35.201,
+              33.2815
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "midday",
+          "heading": 0,
+          "fate": "sink",
+          "fate_cue": "kings"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1986,
+            33.2816
+          ],
+          "path": [
+            [
+              35.1986,
+              33.2816
+            ],
+            [
+              35.1986,
+              33.2816
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "midday",
+          "heading": 0
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.2012,
+            33.2826
+          ],
+          "path": [
+            [
+              35.2012,
+              33.2826
+            ],
+            [
+              35.2012,
+              33.2826
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "midday",
+          "heading": 0
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1968,
+            33.2772
+          ],
+          "path": [
+            [
+              35.1968,
+              33.2772
+            ],
+            [
+              35.19475,
+              33.2802
+            ],
+            [
+              35.196600000000004,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1974,
+            33.2772
+          ],
+          "path": [
+            [
+              35.1974,
+              33.2772
+            ],
+            [
+              35.19805,
+              33.281200000000005
+            ],
+            [
+              35.1974,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.198,
+            33.2772
+          ],
+          "path": [
+            [
+              35.198,
+              33.2772
+            ],
+            [
+              35.20135,
+              33.2805
+            ],
+            [
+              35.1982,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.198600000000006,
+            33.2772
+          ],
+          "path": [
+            [
+              35.198600000000006,
+              33.2772
+            ],
+            [
+              35.19685,
+              33.2802
+            ],
+            [
+              35.199,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1968,
+            33.2768
+          ],
+          "path": [
+            [
+              35.1968,
+              33.2768
+            ],
+            [
+              35.19735,
+              33.2809
+            ],
+            [
+              35.196600000000004,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1974,
+            33.2768
+          ],
+          "path": [
+            [
+              35.1974,
+              33.2768
+            ],
+            [
+              35.20065,
+              33.2802
+            ],
+            [
+              35.1974,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.198,
+            33.2768
+          ],
+          "path": [
+            [
+              35.198,
+              33.2768
+            ],
+            [
+              35.196149999999996,
+              33.2799
+            ],
+            [
+              35.1982,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.198600000000006,
+            33.2768
+          ],
+          "path": [
+            [
+              35.198600000000006,
+              33.2768
+            ],
+            [
+              35.19945,
+              33.2809
+            ],
+            [
+              35.199,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1968,
+            33.2764
+          ],
+          "path": [
+            [
+              35.1968,
+              33.2764
+            ],
+            [
+              35.19995,
+              33.279900000000005
+            ],
+            [
+              35.196600000000004,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1974,
+            33.2764
+          ],
+          "path": [
+            [
+              35.1974,
+              33.2764
+            ],
+            [
+              35.19545,
+              33.2796
+            ],
+            [
+              35.1974,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.198,
+            33.2764
+          ],
+          "path": [
+            [
+              35.198,
+              33.2764
+            ],
+            [
+              35.19875,
+              33.28060000000001
+            ],
+            [
+              35.1982,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.198600000000006,
+            33.2764
+          ],
+          "path": [
+            [
+              35.198600000000006,
+              33.2764
+            ],
+            [
+              35.20205,
+              33.279900000000005
+            ],
+            [
+              35.199,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1968,
+            33.276
+          ],
+          "path": [
+            [
+              35.1968,
+              33.276
+            ],
+            [
+              35.19475,
+              33.2793
+            ],
+            [
+              35.196600000000004,
+              33.2784
+            ]
+          ],
+          "faction": "primary",
+          "scale": 0.5,
+          "appear_cue": "thirteen",
+          "path_cue": "slip",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.206,
+            33.277
+          ],
+          "path": [
+            [
+              35.206,
+              33.277
+            ],
+            [
+              35.199,
+              33.2792
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "rushes",
+          "path_cue": "rushes",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.2068,
+            33.2776
+          ],
+          "path": [
+            [
+              35.2068,
+              33.2776
+            ],
+            [
+              35.1984,
+              33.279700000000005
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "rushes",
+          "path_cue": "rushes",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.207600000000006,
+            33.2782
+          ],
+          "path": [
+            [
+              35.207600000000006,
+              33.2782
+            ],
+            [
+              35.1978,
+              33.2802
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "rushes",
+          "path_cue": "rushes",
+          "path_end_cue": "near the harbour"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.208400000000005,
+            33.278800000000004
+          ],
+          "path": [
+            [
+              35.208400000000005,
+              33.278800000000004
+            ],
+            [
+              35.197199999999995,
+              33.2807
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "rushes",
+          "path_cue": "rushes",
+          "path_end_cue": "near the harbour"
+        }
+      ],
       "clock_note": "Tyre, an island off the coast",
       "chart": {
         "shore": 0.0,
@@ -806,7 +3479,10 @@
         "towers": 1.0,
         "burnt": 0.0,
         "drift": 0.0,
-        "haul": 0.0
+        "haul": 0.0,
+        "plan": 0.0,
+        "stakes": 0.0,
+        "streets": 0.0
       },
       "duration_sec": 59.67,
       "tts_input": "Now his earlier victories pay off. The rulers of cities along this coast have a new master, and their squadrons leave Persian service to join him. Ships arrive from Aradus, Byblos and Sidon. Then about a hundred and twenty more sail in from Cyprus. In all, Alexander now has more than two hundred. The Tyrians see how badly they are outnumbered. They pull back and block their harbour mouths. The help they hoped for from Carthage has not come. But the island still has tricks. Great stones lie in the sea below the walls, so ships cannot come close. Divers cut their anchor ropes, so the ropes are replaced with chains. Then the stones are looped and lifted out with cranes. Then, one midday, while Alexander rests and many sailors are away, thirteen Tyrian warships slip out and strike. They sink three Cypriot warships, one of them a king's. He rushes back and catches them near the harbour mouth.",
@@ -826,17 +3502,456 @@
       "clock_main": "332 BC",
       "hero": false,
       "mood": "battle",
+      "climax": true,
+      "camera_cues": [
+        {
+          "at": "not at",
+          "bbox": [
+            35.181,
+            33.255,
+            35.21,
+            33.279
+          ],
+          "sec": 2.6
+        },
+        {
+          "at": "same moment",
+          "bbox": [
+            35.186,
+            33.257,
+            35.22,
+            33.285
+          ],
+          "sec": 2.4
+        }
+      ],
+      "vectors": [
+        {
+          "coordinates": [
+            [
+              35.1966,
+              33.2612
+            ],
+            [
+              35.1966,
+              33.2652
+            ]
+          ],
+          "faction": "secondary",
+          "repulsed": true,
+          "cue": "first try",
+          "grow": 1.0
+        },
+        {
+          "coordinates": [
+            [
+              35.1962,
+              33.2632
+            ],
+            [
+              35.1964,
+              33.2668
+            ],
+            [
+              35.195,
+              33.27
+            ]
+          ],
+          "faction": "secondary",
+          "cue": "follows",
+          "grow": 1.6
+        }
+      ],
       "cues": [
         {
+          "type": "tag",
+          "at": "south",
+          "name": "SOUTH WALL",
+          "coordinates": [
+            35.1948,
+            33.2668
+          ],
+          "color": "red",
+          "side": "left",
+          "until": "third day"
+        },
+        {
+          "type": "sfx",
+          "at": "hammer",
+          "sfx": "battering_ram",
+          "sfx_gain": 0.8
+        },
+        {
+          "type": "sfx",
+          "at": "back",
+          "sfx": "battle_shouts_distant",
+          "sfx_gain": 0.5
+        },
+        {
+          "type": "number",
+          "at": "third day",
+          "text": "THE THIRD DAY",
+          "sub": "a calm sea",
+          "pos": [
+            0.22,
+            0.3
+          ],
+          "until": "stretch"
+        },
+        {
+          "type": "sfx",
+          "at": "calm",
+          "sfx": "catapult_release",
+          "sfx_gain": 0.6
+        },
+        {
+          "type": "sfx",
+          "at": "stretch",
+          "sfx": "battering_ram",
+          "sfx_gain": 0.8
+        },
+        {
           "type": "chart",
-          "at": 20.0,
-          "dur": 1.5,
+          "at": "comes down",
+          "dur": 1.4,
           "to": {
             "breach": 1
           }
+        },
+        {
+          "type": "sfx",
+          "at": "comes down",
+          "sfx": "wall_collapse",
+          "sfx_gain": 1.0
+        },
+        {
+          "type": "tag",
+          "at": "comes down",
+          "name": "BREACH",
+          "coordinates": [
+            35.1965,
+            33.2671
+          ],
+          "color": "red",
+          "side": "right",
+          "until": "Admetus"
+        },
+        {
+          "type": "measure",
+          "at": "bridges",
+          "from": [
+            35.1962,
+            33.2655
+          ],
+          "to": [
+            35.1962,
+            33.2665
+          ],
+          "color": "gold",
+          "draw_sec": 0.8,
+          "until": "same moment"
+        },
+        {
+          "type": "measure",
+          "at": "bridges",
+          "from": [
+            35.1972,
+            33.2652
+          ],
+          "to": [
+            35.1968,
+            33.2665
+          ],
+          "color": "gold",
+          "draw_sec": 0.8,
+          "until": "same moment"
+        },
+        {
+          "type": "tag",
+          "at": "Admetus",
+          "name": "ADMETUS",
+          "coordinates": [
+            35.1965,
+            33.2668
+          ],
+          "color": "white",
+          "side": "right",
+          "until": "kills"
+        },
+        {
+          "type": "sfx",
+          "at": "follows",
+          "sfx": "melee_ancient",
+          "sfx_gain": 0.8
+        },
+        {
+          "type": "sfx",
+          "at": "follows",
+          "sfx": "battle_shouts_distant",
+          "sfx_gain": 0.6
+        },
+        {
+          "type": "tag",
+          "at": "both harbours",
+          "name": "CYPRIOTS",
+          "coordinates": [
+            35.1978,
+            33.2772
+          ],
+          "color": "white",
+          "side": "up",
+          "until": "terrible"
+        },
+        {
+          "type": "tag",
+          "at": "both harbours",
+          "name": "PHOENICIANS",
+          "coordinates": [
+            35.1962,
+            33.2655
+          ],
+          "color": "white",
+          "side": "down",
+          "until": "terrible"
+        },
+        {
+          "type": "dim",
+          "at": "terrible",
+          "level": 0.72,
+          "under_text": true
+        },
+        {
+          "type": "sfx",
+          "at": "terrible",
+          "sfx": "wind_open",
+          "sfx_gain": 0.5
+        },
+        {
+          "type": "number",
+          "at": "six",
+          "text": "6,000 to 8,000",
+          "sub": "killed",
+          "pos": [
+            0.68,
+            0.72
+          ]
+        },
+        {
+          "type": "number",
+          "at": "two thousand",
+          "text": "about 2,000",
+          "sub": "executed on the shore (some sources)",
+          "pos": [
+            0.68,
+            0.51
+          ]
+        },
+        {
+          "type": "number",
+          "at": "thirteen",
+          "text": "13,000 to 30,000",
+          "sub": "sold into slavery",
+          "pos": [
+            0.68,
+            0.3
+          ]
+        },
+        {
+          "type": "tag",
+          "at": "temple",
+          "name": "TEMPLE OF HERACLES",
+          "coordinates": [
+            35.1958,
+            33.2716
+          ],
+          "color": "gold",
+          "side": "left"
         }
       ],
-      "_placeholder": "segment 6 (The wall breaks): designed at Gate 3c from script_av.md",
+      "icons": [
+        {
+          "type": "galley",
+          "coordinates": [
+            35.195,
+            33.261
+          ],
+          "path": [
+            [
+              35.195,
+              33.261
+            ],
+            [
+              35.196,
+              33.265
+            ],
+            [
+              35.1952,
+              33.2625
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.85,
+          "path_cue": "engines",
+          "path_end_cue": "back"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1985,
+            33.2608
+          ],
+          "path": [
+            [
+              35.1985,
+              33.2608
+            ],
+            [
+              35.1975,
+              33.2648
+            ],
+            [
+              35.1982,
+              33.2622
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.85,
+          "path_cue": "engines",
+          "path_end_cue": "back"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1948,
+            33.2615
+          ],
+          "path": [
+            [
+              35.1948,
+              33.2615
+            ],
+            [
+              35.1962,
+              33.2655
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.85,
+          "appear_cue": "calm",
+          "path_cue": "calm",
+          "path_end_cue": "comes down"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1984,
+            33.2612
+          ],
+          "path": [
+            [
+              35.1984,
+              33.2612
+            ],
+            [
+              35.1972,
+              33.2652
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.85,
+          "appear_cue": "calm",
+          "path_cue": "calm",
+          "path_end_cue": "comes down"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.2,
+            33.285
+          ],
+          "path": [
+            [
+              35.2,
+              33.285
+            ],
+            [
+              35.1978,
+              33.2774
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "fleets",
+          "path_cue": "fleets",
+          "path_end_cue": "terrible"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.201,
+            33.285
+          ],
+          "path": [
+            [
+              35.201,
+              33.285
+            ],
+            [
+              35.1984,
+              33.2774
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "fleets",
+          "path_cue": "fleets",
+          "path_end_cue": "terrible"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1935,
+            33.259
+          ],
+          "path": [
+            [
+              35.1935,
+              33.259
+            ],
+            [
+              35.1962,
+              33.2653
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "fleets",
+          "path_cue": "fleets",
+          "path_end_cue": "terrible"
+        },
+        {
+          "type": "galley",
+          "coordinates": [
+            35.1945,
+            33.259
+          ],
+          "path": [
+            [
+              35.1945,
+              33.259
+            ],
+            [
+              35.196799999999996,
+              33.2653
+            ]
+          ],
+          "faction": "secondary",
+          "scale": 0.6,
+          "appear_cue": "fleets",
+          "path_cue": "fleets",
+          "path_end_cue": "terrible"
+        }
+      ],
       "clock_note": "Tyre, an island off the coast",
       "chart": {
         "shore": 0.0,
@@ -850,7 +3965,10 @@
         "towers": 1.0,
         "burnt": 0.0,
         "drift": 0.0,
-        "haul": 0.0
+        "haul": 0.0,
+        "plan": 0.0,
+        "stakes": 0.0,
+        "streets": 0.0
       },
       "duration_sec": 59.39,
       "tts_input": "Now Alexander hunts for a weak point. And it is not at the end of his road. He finds it on the side facing south, toward Egypt, where engines carried on ships can hammer the wall. The first try fails. The Tyrians drive his men back. On the third day, the sea is calm. A long stretch of wall comes down. Ships lower bridges onto the rubble. The first man up is an officer named Admetus. A spear kills him while he calls his men forward. Alexander follows, and the wall is taken. At the same moment his fleets force both harbours. What comes next is terrible. Ancient writers put the dead between six and eight thousand, and some say two thousand men were executed on the shore. Between thirteen and thirty thousand people are sold into slavery. Some families had reached safety in Carthage. Thousands had not. A few, including the king of Tyre, find refuge in the temple of Heracles.",
@@ -862,54 +3980,613 @@
       "narration_text": "The army marches on. The road does not. And now the sea begins to do something no general ordered. Go back to the beginning. Long before Alexander, this island worked like a shield. It broke the force of the waves, and in the calm water behind it, sand slowly settled. By his time, a bank of sand reached out under the water, its top only a metre or two down. His engineers made clever use of it. Much of their road could follow this natural bank. That is a big part of why a road across the sea was possible. Then the road changes the water around it. Sand used to drift along this coast. Now a solid wall stands in its way, so sand piles up against both sides. In one core drilled from the ground, sediment builds about six times faster than before. Year after year, the thin road grows fat. Water becomes beach. Beach becomes land. Land becomes streets. Now look again. Here is the island of three thirty-two BC. Here is Tyre today. People still live here, and in twenty twenty-six, war hit this city hard. Homes and streets now cover most of the old causeway. Somewhere beneath them lies Alexander's road, and beneath that, the sand that helped him build it. He set out to take one city. His road changed the map, and the sea never took it back. Some battlefields changed the other way. At Thermopylae, where three hundred Spartans made their stand, the sea is now kilometres away. That story is next.",
       "hide_losses": true,
       "camera_bbox": [
-        35.17,
-        33.25,
-        35.228,
-        33.29
+        35.186,
+        33.257,
+        35.22,
+        33.285
       ],
-      "clock_main": "TODAY",
+      "clock_main": "332 BC",
+      "hero": false,
       "mood": "calm",
+      "camera_cues": [
+        {
+          "at": "beginning",
+          "bbox": [
+            35.17,
+            33.25,
+            35.228,
+            33.29
+          ],
+          "sec": 2.6
+        },
+        {
+          "at": "Some battlefields",
+          "bbox": [
+            22.25,
+            38.64,
+            22.9,
+            39.0
+          ],
+          "sec": 3.8
+        }
+      ],
+      "hero_steps": [
+        {
+          "at": "Land becomes",
+          "main": "TODAY",
+          "sub": "Tyre, Lebanon",
+          "until": "look again"
+        },
+        {
+          "at": "three thirty",
+          "main": "332 BC",
+          "sub": "the island",
+          "until": "Tyre today"
+        },
+        {
+          "at": "Tyre today",
+          "main": "TODAY",
+          "sub": "Tyre, Lebanon",
+          "until": "People"
+        },
+        {
+          "at": "Thermopylae",
+          "main": "480 BC",
+          "sub": "Thermopylae, Greece",
+          "until": "sea is now"
+        },
+        {
+          "at": "kilometres",
+          "main": "TODAY",
+          "sub": "Thermopylae, Greece",
+          "until": "story"
+        }
+      ],
+      "vectors": [
+        {
+          "coordinates": [
+            [
+              35.22,
+              33.2752
+            ],
+            [
+              35.2232,
+              33.26
+            ],
+            [
+              35.225,
+              33.248
+            ]
+          ],
+          "faction": "secondary",
+          "cue": "marches",
+          "grow": 1.8,
+          "until": "beginning"
+        }
+      ],
       "cues": [
         {
+          "type": "ring",
+          "at": "does not",
+          "coordinates": [
+            35.206,
+            33.2713
+          ],
+          "r": 60,
+          "color": "gold",
+          "until": "beginning"
+        },
+        {
           "type": "chart",
-          "at": 20.0,
-          "dur": 2.0,
+          "at": "beginning",
+          "dur": 2.2,
+          "to": {
+            "road": 0,
+            "towers": 0,
+            "burnt": 0,
+            "breach": 0,
+            "walls": 0,
+            "road_w": 1,
+            "bank": 0
+          }
+        },
+        {
+          "type": "note",
+          "at": "shield",
+          "text": "waves",
+          "coordinates": [
+            35.1915,
+            33.2716
+          ],
+          "offset": [
+            -240,
+            110
+          ],
+          "until": "calm"
+        },
+        {
+          "type": "sfx",
+          "at": "force",
+          "sfx": "sea_surf_shore",
+          "sfx_gain": 0.6
+        },
+        {
+          "type": "chart",
+          "at": "calm",
+          "dur": 2.4,
+          "to": {
+            "bank": 0.45
+          }
+        },
+        {
+          "type": "chart",
+          "at": "bank of sand",
+          "dur": 2.4,
           "to": {
             "bank": 1
           }
         },
         {
-          "type": "chart",
-          "at": 40.0,
-          "dur": 2.0,
-          "to": {
-            "drift": 1,
-            "road": 1,
-            "towers": 0,
-            "walls": 0
-          }
+          "type": "note",
+          "at": "metre",
+          "text": "sand bank, 1\u20132 m down",
+          "coordinates": [
+            35.205,
+            33.2735
+          ],
+          "offset": [
+            -40,
+            150
+          ],
+          "size": 38,
+          "until": "engineers"
         },
         {
           "type": "chart",
-          "at": 55.0,
-          "dur": 8.0,
-          "to": {
-            "road_w": 2.4,
-            "shore": 2
-          }
-        },
-        {
-          "type": "chart",
-          "at": 70.0,
+          "at": "follow",
           "dur": 3.0,
           "to": {
+            "road": 1
+          }
+        },
+        {
+          "type": "tag",
+          "at": "follow",
+          "name": "THE HIDDEN HELP",
+          "coordinates": [
+            35.206,
+            33.2722
+          ],
+          "color": "gold",
+          "side": "up",
+          "until": "Then the road"
+        },
+        {
+          "type": "chart",
+          "at": "drift",
+          "dur": 2.0,
+          "to": {
+            "drift": 1
+          }
+        },
+        {
+          "type": "chart",
+          "at": "piles",
+          "dur": 4.0,
+          "to": {
+            "road_w": 1.7
+          }
+        },
+        {
+          "type": "number",
+          "at": "six times",
+          "text": "6 \u2192 36 mm a year",
+          "sub": "one core (T14)",
+          "pos": [
+            0.3,
+            0.24
+          ],
+          "until": "Year after"
+        },
+        {
+          "type": "chart",
+          "at": "grows",
+          "dur": 2.4,
+          "to": {
+            "road_w": 2.4
+          }
+        },
+        {
+          "type": "chart",
+          "at": "Water becomes",
+          "dur": 2.0,
+          "to": {
+            "shore": 1
+          }
+        },
+        {
+          "type": "chart",
+          "at": "Beach becomes",
+          "dur": 2.6,
+          "to": {
+            "shore": 2,
+            "drift": 0
+          }
+        },
+        {
+          "type": "chart",
+          "at": "Land becomes",
+          "dur": 3.0,
+          "to": {
+            "streets": 1
+          }
+        },
+        {
+          "type": "sfx",
+          "at": "Land becomes",
+          "sfx": "harbour_morning",
+          "sfx_gain": 0.35
+        },
+        {
+          "type": "tag",
+          "at": "Land becomes",
+          "name": "THE CITY BECAME A PENINSULA (DIODORUS)",
+          "coordinates": [
+            35.206,
+            33.2735
+          ],
+          "color": "slate",
+          "side": "up",
+          "until": "look again"
+        },
+        {
+          "type": "chart",
+          "at": "look again",
+          "dur": 2.4,
+          "to": {
             "photo": 1,
+            "road": 0,
             "island": 0
           }
+        },
+        {
+          "type": "chart",
+          "at": "three thirty",
+          "dur": 1.6,
+          "to": {
+            "island": 1
+          }
+        },
+        {
+          "type": "tag",
+          "at": "Tyre today",
+          "name": "TYRE TODAY",
+          "coordinates": [
+            35.2055,
+            33.2718
+          ],
+          "color": "slate",
+          "side": "up",
+          "until": "war"
+        },
+        {
+          "type": "tag",
+          "at": "war",
+          "name": "2026: STRIKES \u00b7 WORLD HERITAGE IN DANGER",
+          "coordinates": [
+            35.2045,
+            33.2702
+          ],
+          "color": "slate",
+          "side": "down",
+          "until": "Homes"
+        },
+        {
+          "type": "chart",
+          "at": "Homes",
+          "dur": 1.5,
+          "to": {
+            "streets": 1.4
+          }
+        },
+        {
+          "type": "chart",
+          "at": "Alexanders road",
+          "dur": 1.8,
+          "to": {
+            "road": 1
+          }
+        },
+        {
+          "type": "chart",
+          "at": "sand that",
+          "dur": 2.0,
+          "to": {
+            "photo": 0.55,
+            "bank": 1
+          }
+        },
+        {
+          "type": "tag",
+          "at": "three hundred",
+          "name": "THERMOPYLAE",
+          "coordinates": [
+            22.5628,
+            38.8053
+          ],
+          "color": "slate",
+          "side": "down"
+        },
+        {
+          "type": "fill",
+          "at": "Spartans",
+          "until": "sea is now",
+          "area": [
+            [
+              22.535,
+              38.8594
+            ],
+            [
+              22.551,
+              38.8615
+            ],
+            [
+              22.555,
+              38.8467
+            ],
+            [
+              22.563,
+              38.8367
+            ],
+            [
+              22.583,
+              38.8322
+            ],
+            [
+              22.591,
+              38.8416
+            ],
+            [
+              22.595,
+              38.8303
+            ],
+            [
+              22.631,
+              38.835
+            ],
+            [
+              22.643,
+              38.831
+            ],
+            [
+              22.687,
+              38.8487
+            ],
+            [
+              22.699,
+              38.8505
+            ],
+            [
+              22.699,
+              38.8138
+            ],
+            [
+              22.611,
+              38.8001
+            ],
+            [
+              22.559,
+              38.8002
+            ],
+            [
+              22.535,
+              38.805
+            ],
+            [
+              22.535,
+              38.8594
+            ]
+          ],
+          "color": "blue",
+          "alpha_fill": 0.7,
+          "edge": false
+        },
+        {
+          "type": "note",
+          "at": "their stand",
+          "text": "the sea in 480 BC (approx.)",
+          "coordinates": [
+            22.6,
+            38.818
+          ],
+          "offset": [
+            160,
+            -170
+          ],
+          "size": 34,
+          "until": "next"
+        },
+        {
+          "type": "morph",
+          "at": "sea is now",
+          "from": {
+            "area": [
+              [
+                22.535,
+                38.8594
+              ],
+              [
+                22.551,
+                38.8615
+              ],
+              [
+                22.555,
+                38.8467
+              ],
+              [
+                22.563,
+                38.8367
+              ],
+              [
+                22.583,
+                38.8322
+              ],
+              [
+                22.591,
+                38.8416
+              ],
+              [
+                22.595,
+                38.8303
+              ],
+              [
+                22.631,
+                38.835
+              ],
+              [
+                22.643,
+                38.831
+              ],
+              [
+                22.687,
+                38.8487
+              ],
+              [
+                22.699,
+                38.8505
+              ],
+              [
+                22.699,
+                38.8138
+              ],
+              [
+                22.611,
+                38.8001
+              ],
+              [
+                22.559,
+                38.8002
+              ],
+              [
+                22.535,
+                38.805
+              ],
+              [
+                22.535,
+                38.8594
+              ]
+            ]
+          },
+          "to": {
+            "area": [
+              [
+                22.535,
+                38.8594
+              ],
+              [
+                22.551,
+                38.8615
+              ],
+              [
+                22.555,
+                38.8467
+              ],
+              [
+                22.563,
+                38.8367
+              ],
+              [
+                22.583,
+                38.8322
+              ],
+              [
+                22.591,
+                38.8416
+              ],
+              [
+                22.595,
+                38.8303
+              ],
+              [
+                22.607,
+                38.8307
+              ],
+              [
+                22.631,
+                38.835
+              ],
+              [
+                22.643,
+                38.831
+              ],
+              [
+                22.691,
+                38.85
+              ],
+              [
+                22.699,
+                38.8505
+              ],
+              [
+                22.699,
+                38.848
+              ],
+              [
+                22.687,
+                38.8462
+              ],
+              [
+                22.643,
+                38.8285
+              ],
+              [
+                22.631,
+                38.8325
+              ],
+              [
+                22.607,
+                38.8282
+              ],
+              [
+                22.595,
+                38.8278
+              ],
+              [
+                22.591,
+                38.8391
+              ],
+              [
+                22.583,
+                38.8297
+              ],
+              [
+                22.563,
+                38.8342
+              ],
+              [
+                22.555,
+                38.8442
+              ],
+              [
+                22.551,
+                38.859
+              ],
+              [
+                22.535,
+                38.8569
+              ],
+              [
+                22.535,
+                38.8594
+              ]
+            ]
+          },
+          "dur": 3.0,
+          "color": "blue",
+          "alpha_fill": 0.7
         }
       ],
-      "_placeholder": "segment 7 (The road that stayed): designed at Gate 3c from script_av.md",
-      "clock_note": "Tyre, Lebanon",
+      "clock_note": "Tyre, an island off the coast",
       "chart": {
         "shore": 0.0,
         "bank": 0.15,
@@ -922,7 +4599,10 @@
         "towers": 1.0,
         "burnt": 0.0,
         "drift": 0.0,
-        "haul": 0.0
+        "haul": 0.0,
+        "plan": 0.0,
+        "stakes": 0.0,
+        "streets": 0.0
       },
       "duration_sec": 98.44,
       "tts_input": "The army marches on. The road does not. And now the sea begins to do something no general ordered. Go back to the beginning. Long before Alexander, this island worked like a shield. It broke the force of the waves, and in the calm water behind it, sand slowly settled. By his time, a bank of sand reached out under the water, its top only a metre or two down. His engineers made clever use of it. Much of their road could follow this natural bank. That is a big part of why a road across the sea was possible. Then the road changes the water around it. Sand used to drift along this coast. Now a solid wall stands in its way, so sand piles up against both sides. In one core drilled from the ground, sediment builds about six times faster than before. Year after year, the thin road grows fat. Water becomes beach. Beach becomes land. Land becomes streets. Now look again. Here is the island of three thirty-two BC. Here is Tyre today. People still live here, and in twenty twenty-six, war hit this city hard. Homes and streets now cover most of the old causeway. Somewhere beneath them lies Alexander's road, and beneath that, the sand that helped him build it. He set out to take one city. His road changed the map, and the sea never took it back. Some battlefields changed the other way. At Thermopylae, where three hundred Spartans made their stand, the sea is now kilometres away. That story is next.",
