@@ -122,12 +122,21 @@ def _load(story, gis_dir):
     h, w = sdf[0].shape
     d = dict(bbox=(lon0, lat0, lon1, lat1), photo_bbox=photo_bbox, sdf=sdf, gis_dir=gis_dir,
              bank=pad(gaussian_filter(st["bank"].astype(np.float32), 9.0), "constant"),
-             tci=today["tci"], shallow=pad(today["shallow"].astype(np.float32)) * _falloff(sdf[0].shape, P),
+             tci=today["tci"], shallow=pad(_rim(today["shallow"].astype(np.float32))) * _falloff(sdf[0].shape, P),
              lines=lines, cfg=cfg,
-             strait=pad(strait, "constant"), lon=np.linspace(lon0, lon1, w), lat=np.linspace(lat1, lat0, h))
+             strait=pad(strait), lon=np.linspace(lon0, lon1, w), lat=np.linspace(lat1, lat0, h))
     _CACHE.clear()
     _CACHE[key] = d
     return d
+
+
+def _rim(a, e=3):
+    """The measured rasters' outermost rows and columns are unreliable (zero after the water-mask clean-up):
+    continue the next row/column, so the edge padding carries on the real values (no hard band end)."""
+    a = a.copy()
+    a[:e], a[-e:] = a[e], a[-e - 1]
+    a[:, :e], a[:, -e:] = a[:, e:e + 1], a[:, -e - 1:-e]
+    return a
 
 
 def _falloff(shape, P, cells=120.0):

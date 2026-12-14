@@ -250,7 +250,7 @@ segment2 = scene(
     camera_cues=[{"at": "Tyre sends", "bbox": TYRE_S, "sec": 3.4},
                  {"at": "He cannot", "bbox": CLOSE, "sec": 2.2},
                  {"at": "under this", "bbox": STRAIT, "sec": 2.6}],
-    vectors=[{"coordinates": AREAS["march"], "faction": ALLY, "cue": "marching", "grow": 2.6},
+    vectors=[{"coordinates": AREAS["march"], "faction": ALLY, "cue": "marching", "grow": 2.6, "until": "Its walls"},
              {"coordinates": [[35.26, 33.15], [35.23, 33.00], [35.21, 32.88]], "faction": ALLY, "cue": "Egypt",
               "grow": 1.0}],
     cues=[{"type": "tag", "at": 0.2, "name": "LEBANON (MODERN BORDERS)", "coordinates": [35.95, 33.95],

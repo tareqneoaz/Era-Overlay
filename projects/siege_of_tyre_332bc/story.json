@@ -780,7 +780,8 @@
           ],
           "faction": "secondary",
           "cue": "marching",
-          "grow": 2.6
+          "grow": 2.6,
+          "until": "Its walls"
         },
         {
           "coordinates": [
