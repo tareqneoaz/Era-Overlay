@@ -36,3 +36,4 @@ projects/tyre_demo/gis
 projects/*/previews/_endcard_map.png
 projects/*/previews/_last_frame.png
 *.mkv
+temp_heads/
