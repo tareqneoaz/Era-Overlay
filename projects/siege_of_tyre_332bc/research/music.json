@@ -629,6 +629,232 @@
     }
    ],
    "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-14",
+   "what": "sample_5",
+   "file": "projects/siege_of_tyre_332bc/audio/music/sample_5.mp3",
+   "requests": [
+    {
+     "file": "projects/siege_of_tyre_332bc/audio/music/sample_5_part1.mp3",
+     "song_id": "IteUTUda3OiUFG4xUTyY",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "ancient Eastern Mediterranean colour: frame drums, oud-like plucked lute, a duduk-like reed, low strings",
+       "a soft wordless choir pad far in the background",
+       "instrumental",
+       "earthy, grounded and restrained",
+       "D minor, Phrygian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "piano",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "5 The ring closes (end)",
+        "positive_local_styles": [
+         "a steady pulse like oars",
+         "rising horn-like low brass as fleets arrive",
+         "a brief hush, then sudden urgent drums for the sally",
+         "continuous",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "fading out"
+        ],
+        "duration_ms": 10000,
+        "lines": []
+       },
+       {
+        "section_name": "6 The wall breaks",
+        "positive_local_styles": [
+         "slow heavy drum hits like a battering ram",
+         "a surge of full drums and strings for the breach",
+         "then one low held note with a soft choir pad, grave and still, for the killing",
+         "continuous to the very end",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "triumph",
+         "silence"
+        ],
+        "duration_ms": 59390,
+        "lines": []
+       },
+       {
+        "section_name": "7 The road that stayed (start)",
+        "positive_local_styles": [
+         "the reed theme returns softly over low strings",
+         "the deep sand motif comes back, lifts and resolves warmly",
+         "a new steady frame-drum rhythm begins in the last fifteen seconds",
+         "continuous"
+        ],
+        "negative_local_styles": [
+         "fading to silence"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-14",
+   "what": "sample_6",
+   "file": "projects/siege_of_tyre_332bc/audio/music/sample_6.mp3",
+   "requests": [
+    {
+     "file": "projects/siege_of_tyre_332bc/audio/music/sample_6_part1.mp3",
+     "song_id": "cHfeE0o3Inzg46LGfrBH",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "ancient Eastern Mediterranean colour: frame drums, oud-like plucked lute, a duduk-like reed, low strings",
+       "a soft wordless choir pad far in the background",
+       "instrumental",
+       "earthy, grounded and restrained",
+       "D minor, Phrygian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "piano",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "6 The wall breaks (end)",
+        "positive_local_styles": [
+         "slow heavy drum hits like a battering ram",
+         "a surge of full drums and strings for the breach",
+         "then one low held note with a soft choir pad, grave and still, for the killing",
+         "continuous to the very end",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "triumph",
+         "silence"
+        ],
+        "duration_ms": 10000,
+        "lines": []
+       },
+       {
+        "section_name": "7 The road that stayed",
+        "positive_local_styles": [
+         "the reed theme returns softly over low strings",
+         "the deep sand motif comes back, lifts and resolves warmly",
+         "a new steady frame-drum rhythm begins in the last fifteen seconds",
+         "continuous",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "fading to silence"
+        ],
+        "duration_ms": 98440,
+        "lines": []
+       },
+       {
+        "section_name": "8 End card (start)",
+        "positive_local_styles": [
+         "the steady frame-drum rhythm from the last section carries on softly for a few seconds",
+         "then thins to one low held string note with the soft choir pad",
+         "calm and final",
+         "the held note fades slowly only in the last four seconds"
+        ],
+        "negative_local_styles": [],
+        "duration_ms": 12000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-14",
+   "what": "sample_7",
+   "file": "projects/siege_of_tyre_332bc/audio/music/sample_7.mp3",
+   "requests": [
+    {
+     "file": "projects/siege_of_tyre_332bc/audio/music/sample_7_part1.mp3",
+     "song_id": "602eR3jQvaIorXXnVory",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "ancient Eastern Mediterranean colour: frame drums, oud-like plucked lute, a duduk-like reed, low strings",
+       "a soft wordless choir pad far in the background",
+       "instrumental",
+       "earthy, grounded and restrained",
+       "D minor, Phrygian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "piano",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "sudden silence",
+       "happy or heroic fanfare",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "7 The road that stayed (end)",
+        "positive_local_styles": [
+         "the reed theme returns softly over low strings",
+         "the deep sand motif comes back, lifts and resolves warmly",
+         "a new steady frame-drum rhythm begins in the last fifteen seconds",
+         "continuous",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "fading to silence"
+        ],
+        "duration_ms": 10000,
+        "lines": []
+       },
+       {
+        "section_name": "8 End card",
+        "positive_local_styles": [
+         "the steady frame-drum rhythm from the last section carries on softly for a few seconds",
+         "then thins to one low held string note with the soft choir pad",
+         "calm and final",
+         "the held note fades slowly only in the last four seconds"
+        ],
+        "negative_local_styles": [],
+        "duration_ms": 16000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
   }
  ],
  "approved": {
@@ -642,7 +868,12 @@
    "when": "2026-12-14",
    "file": "audio/music/sample_2.mp3",
    "what": "the generated part opened with 2.0 s of digital silence (the model stopped at the run-in boundary); the first 2.7 s now carry sample_1.mp3's own run-on into this section (49.12-51.9 s, the hand-off it generated), crossfaded 1.9-2.7 s into the original; original kept as sample_2_orig.mp3; no gap below -40 dB remains"
+  },
+  {
+   "when": "2026-12-14",
+   "file": "audio/music/sample_6.mp3",
+   "what": "the generated part let its battering-ram drum hits decay to about -58 dB before each new hit (five holes of 0.5-0.6 s at about 10, 20, 30, 60 and 80 s); a low-passed echo tail of the music itself is blended in only where the part falls below -34 dB, so each hole now holds at about -28 dB (the film's held low note rule); original kept as sample_6_orig.mp3; no gap below -40 dB remains"
   }
  ],
- "credits_note": "14 Dec 2026: ElevenLabs quota reached after sample_4 (544 credits left; sample_5 needs about 1,017). Still to make: sample_5 (segment 6), sample_6 (segment 7), sample_7 (end card)."
+ "credits_note": "14 Dec 2026: quota reached after sample_4; the owner said 'Proceed' and the remaining parts (sample_5, sample_6, sample_7) were generated the same day."
 }
