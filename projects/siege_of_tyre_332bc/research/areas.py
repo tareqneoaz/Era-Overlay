@@ -52,11 +52,22 @@ def shore_lat(lon):                    # today's south shore of the gulf at this
     return None if hit.is_empty else round(hit.bounds[1], 4)
 
 
-lons = [round(x, 4) for x in np.arange(22.535, 22.701, 0.004) if shore_lat(x) is not None]
-north = [(x, shore_lat(x)) for x in lons]
-south = [(x, foot_lat(x)) for x in lons[::-1]]
+lons = [round(x, 4) for x in np.arange(22.535, 22.701, 0.002) if shore_lat(x) is not None]
+raw = np.array([shore_lat(x) for x in lons])
+k = 7                                   # smooth the shore line (Natural Earth's coast is coarse at this scale)
+smooth = np.convolve(np.pad(raw, k // 2, mode="edge"), np.ones(k) / k, mode="valid")
+north = [(x, float(y)) for x, y in zip(lons, smooth)]
+# the band tapers to nothing at its west and east ends (the old shore meets today's there), not a boxed cut
+u = (np.array(lons) - lons[0]) / (lons[-1] - lons[0])
+taper = np.clip(np.minimum(u, 1 - u) / 0.12, 0, 1)
+taper = taper * taper * (3 - 2 * taper)
+south = [(x, float(n - (n - foot_lat(x)) * tp)) for (x, n), tp in zip(north, taper)][::-1]
 thermo_sea = Polygon(north + south).buffer(0)
-shore = Polygon(north + [(x, y - 0.0025) for x, y in north[::-1]]).buffer(0)
+shore = Polygon(north + [(x, float(n - 0.0012 * tp - 0.0002)) for (x, n), tp in list(zip(north, taper))[::-1]]).buffer(0)
+if shore.geom_type != "Polygon":
+    shore = max(shore.geoms, key=lambda g: g.area)
+if thermo_sea.geom_type != "Polygon":
+    thermo_sea = max(thermo_sea.geoms, key=lambda g: g.area)
 
 march = [[36.225, 36.76], [36.22, 36.49], [36.27, 36.10], [36.08, 35.55], [36.00, 35.05], [35.98, 34.75], [36.03, 34.50],
          [35.83, 34.25], [35.58, 33.92], [35.43, 33.58], [35.29, 33.33], [35.2185, 33.2745]]
