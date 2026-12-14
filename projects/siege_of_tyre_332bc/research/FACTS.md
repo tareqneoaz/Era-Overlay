@@ -29,6 +29,7 @@ own, close to the Greek and Latin.
 | Siege January to July/August 332 BC, seven months | yes | "besieged for seven months" `[D]` 17.46.5; "taken in the seventh month" `[C]` 4.4.19; fell in the month Hecatombaeon, archon Nicetes `[A]` 2.24.6 (= July/August 332 BC); January start `[W1]` |
 | Alexander is twenty-three | yes | born July 356 BC; 23 until July 332 BC |
 | Issus won (November 333 BC), marching south toward Egypt | yes | `[D]` 17.40.1-2 ("advancing on Egypt") |
+| After Tyre the army marches on south, toward Gaza and Egypt (arrow "on toward Egypt" in the last scene; line illustrative) | yes | `[A]` 2.25.4-2.26.1 |
 | Tyrian envoys offer to do whatever he commands | yes | `[A]` 2.15.6 |
 | He asks to sacrifice to Heracles in the city | yes | `[A]` 2.15.7; `[D]` 17.40.2; `[C]` 4.2.2 |
 | They refuse to admit Persians or Macedonians | yes | `[A]` 2.16.7 |
@@ -99,7 +100,7 @@ own, close to the Greek and Latin.
 | Cyprus | Natural Earth 10m land ring | `research/areas.py` (`cyprus`) |
 | March Issus → Tyre | nominal on-land line | via Marathus, Byblos, Sidon ([A] 2.13-15, 2.20); every point checked to lie on land (`research/areas.py`, `march`) |
 | Strait filled by the road | today's land minus the 332 BC land | traced from the chart masks (`research/areas.py`, `strait`) |
-| Thermopylae sea in 480 BC | band between the foot of the hills (~38.80 N) and today's south shore of the Malian Gulf, lon 22.535-22.70, about 49 km² (shore smoothed over 7 samples, band tapered at both ends; drawn shape, not a survey) | approximate; Kraft et al. 1987 via Wikipedia "Thermopylae" (the coast lay at the foot of the pass then) |
+| Thermopylae sea in 480 BC | band between the foot of the hills (~38.80 N) and today's south shore of the Malian Gulf, lon 22.535-22.70, about 37 km² (shore smoothed over 7 samples, band tapered over 30% of its length at each end; drawn shape, not a survey) | approximate; Kraft et al. 1987 via Wikipedia "Thermopylae" (the coast lay at the foot of the pass then) |
 | Today's shore north of the pass | [22.5634, 38.8392], about 3.8 km north of the pass (end of the measure line in the last scene) | read from Natural Earth / OSM coastline, approximate; the narration's "kilometres" gives no number |
 | Stones, anchors, ships, archers' line | illustrative | disclosed in `meta.loss_note` |
 

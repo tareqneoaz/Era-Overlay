@@ -59,7 +59,7 @@ smooth = np.convolve(np.pad(raw, k // 2, mode="edge"), np.ones(k) / k, mode="val
 north = [(x, float(y)) for x, y in zip(lons, smooth)]
 # the band tapers to nothing at its west and east ends (the old shore meets today's there), not a boxed cut
 u = (np.array(lons) - lons[0]) / (lons[-1] - lons[0])
-taper = np.clip(np.minimum(u, 1 - u) / 0.12, 0, 1)
+taper = np.clip(np.minimum(u, 1 - u) / 0.30, 0, 1)
 taper = taper * taper * (3 - 2 * taper)
 south = [(x, float(n - (n - foot_lat(x)) * tp)) for (x, n), tp in zip(north, taper)][::-1]
 thermo_sea = Polygon(north + south).buffer(0)
@@ -91,7 +91,7 @@ def strait_ring():
     return [[round(float(x), 5), round(float(y), 5)] for x, y in seg[::max(1, len(seg) // 80)]]
 
 
-out = {"strait": strait_ring(), "cyprus": ring(cyprus, 0.01), "thermo_sea": ring(thermo_sea, 0.002), "thermo_shore": ring(shore, 0.001),
+out = {"strait": strait_ring(), "cyprus": ring(cyprus, 0.01), "thermo_sea": ring(thermo_sea, 0.0004), "thermo_shore": ring(shore, 0.001),
        "march": march}
 json.dump(out, open(os.path.join(HERE, "areas.json"), "w"), indent=0)
 print({k: len(v) for k, v in out.items()}, "thermo_sea km2 ~", round(thermo_sea.area * 111 * 111 * 0.78, 1))

@@ -479,8 +479,8 @@ segment7 = scene(
                 {"at": "Tyre today", "main": "TODAY", "sub": "Tyre, Lebanon", "until": "People"},
                 {"at": "Thermopylae", "main": "480 BC", "sub": "Thermopylae, Greece", "until": "sea is now"},
                 {"at": "kilometres", "main": "TODAY", "sub": "Thermopylae, Greece", "until": "story"}],
-    vectors=[{"coordinates": [[35.2200, 33.2752], [35.2232, 33.2600], [35.2250, 33.2480]], "faction": ALLY,
-              "cue": "marches", "grow": 1.8, "until": "beginning"}],
+    vectors=[{"coordinates": [[35.2135, 33.2805], [35.2152, 33.2720], [35.2162, 33.2640]], "faction": ALLY,
+              "label": "on toward Egypt", "cue": "marches", "grow": 1.8, "until": "beginning"}],   # head inside the view
     cues=[{"type": "ring", "at": "does not", "coordinates": [35.2060, 33.2713], "r": 60, "color": "gold",
            "until": "beginning"},
           # 7b: back to before the road: the island as a shield, calm water behind it, the bank of sand
