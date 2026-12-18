@@ -14,11 +14,26 @@ Phocian Wall near Kolonos Hill (announced March 2026, work under way in November
 - `[P]` Pausanias, *Description of Greece* 10.20-22 (2nd century AD; W. H. S. Jones translation), same route,
   `sources/pausanias_10.20-22_eng_jones.txt`. Describes the Gaulish attack of 279 BC and re-counts 480 BC.
 - `[K]` Kraft, J. C., Rapp, G., Szemler, G. J., Tziavos, C. & Kase, E. W. (1987). "The pass at Thermopylae,
-  Greece." *Journal of Field Archaeology* 14(2): 181-198. doi:10.2307/530139. **Not read yet**: the open copy is
-  on faculty.uml.edu, which this session cannot reach. Everything attributed to it below is through secondary
-  pages and is marked so.
+  Greece." *Journal of Field Archaeology* 14(2): 181-198. doi:10.2307/530139. **Not read in its own words.** The
+  file once open on faculty.uml.edu (now 404) was not this paper but Rapp's chapter `[RA]`; its findings come
+  here through `[RA]` (its co-author) and the abstract `[Ka]`.
 - `[Ka]` The JSTOR abstract of `[K]` (jstor.org/stable/530139), pasted by the owner 18 Dec 2026. Only the abstract:
   the paper's maps, core logs and figures are still unread.
+- `[RA]` Rapp, G. "The Topography of the Pass at Thermopylae circa 480 BC", chapter 3 of C. A. Matthew & M. Trundle
+  (eds.), *Beyond the Gates of Fire: New Perspectives on the Battle of Thermopylae* (Pen & Sword, 2013). Read from
+  the author's manuscript the owner supplied on 18 Dec 2026 ("Revised format", 32 pages, file saved July 2012, the
+  same text that was online at faculty.uml.edu). **Page numbers below are the manuscript's**; the printed chapter's
+  pages and wording were not checked. Rapp is a co-author of `[K]`, and the chapter summarises `[K]`'s cores, with
+  its figures: Fig. 1 (cross-section at the middle gate, cores TP-4/TP-2/TP-3, "after Kraft et al."), Fig. 4 (the
+  480 BCE shoreline with the west, middle and east gates, Kolonos, Anthela and the cores, "after Kraft et al."),
+  Fig. 6 (shorelines 4500 BP, 480 BC, 1800, 1830, 1876, 1950, 1972), Fig. 3 (Leake's 1835 plan, with Rapp's marks).
+  Copyright text and figures: kept locally in `sources/private/` (git-ignored, the repo is public), never put on
+  screen as they are; the film redraws the lines from them and credits "after Kraft et al. 1987".
+  Slips in the manuscript: "circa 380BC" on p. 13 (480 BC everywhere else); note 3 gives pp. 187-195 for `[K]`, the
+  reference list pp. 181-198; "100-259 m" on p. 15 (likely 100-250).
+- A student term paper the owner also supplied (18 Dec 2026; kept in `sources/private/`, the student's name left
+  out here). Its geography section follows `[K]`'s wording closely and cites it, so it is a pointer to what `[K]`
+  says, **never a source**: nothing below rests on it alone.
 - `[RH]` Rapp, G. & Hill, C. L. (2006). *Geoarchaeology: The Earth-science Approach to Archaeological
   Interpretation*, 2nd ed., Yale University Press, p. 96 and fig. 3.19. **Not read**; quoted through Wikipedia.
 - `[W1]` Wikipedia, "Thermopylae"; `[W2]` Wikipedia, "Battle of Thermopylae"; `[W3]` Wikipedia, "Malian Gulf";
@@ -41,26 +56,40 @@ Status: verified / revised / unresolved (no unresolved claim may reach the final
 | T01 | In 480 BC the road through Thermopylae ran between a steep mountain to the west (a spur of Oeta) and "marshes and sea" to the east | fact | `[H]` 7.176.3 (θάλασσα ὑποδέκεται καὶ τενάγεα, "sea and shoals/marshes") | high | Herodotus's "west/east" is his orientation along the road; on a modern map the sea lay to the north | verified |
 | T02 | Herodotus gives the pass's width at the Trachis entry as half a plethron (about 15 m, "fifty feet" in Godley) | fact (as reported) | `[H]` 7.176.2 ἡμίπλεθρον | high | That is the width he reports, not a measurement we can check | verified |
 | T03 | Herodotus says the narrowest points were not there but in front of and behind Thermopylae: at Alpeni and at the Phoenix stream near Anthela, "only the breadth of a cart-way" | fact (as reported) | `[H]` 7.176.2, 7.200.1 (ἁμαξιτὸς μούνη) | high | **The "one cart wide" line is about the two outer gates, not the middle gate where the Greeks fought at the wall.** Say it right | verified |
-| T04 | Modern estimates of the width where the battle was fought: under about 100 m (Wikipedia, citing coring work); "not more than 20-30 m" (Reed page summarising Kraft 1987) | disputed | `[W1]` (narrowest point "less than 100 m"); `[W2]` (citing Dore pp. 285-286: "only 100 m wide"); `[R]` (Kraft: 20-30 m) | low-medium | Sources disagree: show no single number, or "tens of metres, perhaps up to about 100 m", until `[K]` is read | unresolved |
+| T04 | The pass at the middle gate, where the Greeks held the wall, was about 10-20 m wide in 480 BC (from cores); the west and east gates were narrower | estimate | `[RA]` p. 1 ("as narrow as 20 m wide at the middle gate and even narrower at the west gate or east gate"), p. 11 ("perhaps 10 m or more"), p. 14 ("little more than 10 m"), p. 21 ("most likely 10-20 m wide in 480 BCE"); `[R]` gives `[K]` as 20-30 m; `[W1]`/`[W2]` "less than"/"only" 100 m | medium-high | Rapp's own figures vary from 10 to 20 m: say "about 10 to 20 metres", as the geologists' estimate from cores. W. K. Pritchett rejected the cores (`[RA]` p. 10). The 100 m figures are looser, older estimates | revised |
 | T05 | The Phocians had built a wall across the pass long before, and turned the hot-spring water into the pass; it was mostly in ruins and the Greeks rebuilt it | fact (as reported) | `[H]` 7.176.3-5 | high | — | verified |
 | T06 | There were hot springs in the pass ("the Pots", Χύτροι) and an altar of Heracles; the name Thermopylae means "hot gates" | fact | `[H]` 7.176.3; `[W1]` | high | The springs still exist near Kolonos Hill `[W1]` (medium) | verified |
 | T07 | The Malian Gulf had a daily tide; low ground around the gulf, "sometimes wide and sometimes very narrow" | fact (as reported) | `[H]` 7.198.1 | high | — | verified |
 | T08 | Near Trachis the plain between mountains and sea was widest: 22,000 plethra (of area) | fact (as reported) | `[H]` 7.199.1 | high | The figure is an area, not a width; leave it out of narration | verified |
 | T09 | In 279 BC Athenian triremes had trouble getting close because of "the mud that extends far out to sea"; Gauls drowned in the swamp | fact (as reported) | `[P]` 10.21.4 | high | Independent ancient witness that the coast was shallow and muddy, 200 years after the battle | verified |
 | T10 | The Spercheios river and smaller streams have filled the Malian Gulf with silt, turning the narrow pass into a wide plain | fact | `[W3]`; `[W4]`; `[Ka]` ("seven core holes in sediments infilling the Gulf of Malia"; "extensive tectonic activity, fluctuations in sea level, and sediment deposition") | medium-high | The abstract confirms the infilling but names no river and gives no distance | verified (medium-high) |
-| T11 | Hot-spring travertine also built up the ground | fact | `[W1]` | medium | One source; `[K]` to confirm | unresolved |
-| T12 | The 480 BC ground surface is now buried under about 20 m of soil | estimate | `[W1]` | low | Uncited in Wikipedia; needs `[K]` | unresolved |
-| T13 | The shoreline advanced by up to about 2 km between 2500 BC and 480 BC | estimate | `[W1]` citing `[RH]` | low | Book not read | unresolved |
-| T14 | Since 480 BC the shoreline has advanced by as much as 9 km in places | estimate | `[W1]` citing `[RH]` p. 96 | low | "In places": the largest advance is at the Spercheios mouth, not in front of the pass | unresolved |
+| T11 | Hot-spring travertine (limestone laid down by the springs) built up the ground at the middle gate, mostly **after** 480 BC | fact | `[RA]` p. 5, p. 12 ("the large observable hot springs deposits were formed mostly after 480BC"), Fig. 1; `[W1]` | high | — | verified |
+| T12 | The 480 BC ground at the middle gate is buried under up to 20 m of travertine and other sediment | fact | `[RA]` pp. 1, 4, 12, 21, Fig. 1 (cores TP-4, TP-2) | high | Say "up to 20 metres", never "20 metres" flat. The ground where the Persians probably camped is buried by similar amounts (`[RA]` p. 14, p. 21) | verified |
+| T13 | The shoreline advanced by up to about 2 km between 2500 BC and 480 BC | estimate | `[W1]` citing `[RH]` | low | Not in `[RA]`. `[RA]` p. 4 says only that the sea covered the gulf by 4000 BC and that river silt outpaced sea-level rise after that. Drop this number | unresolved (drop) |
+| T14 | Since 480 BC the Sperchios delta has advanced about 9 to more than 10 km | estimate | `[RA]` p. 4 ("advanced more than 10 km over the last 2,500 years"); `[W1]` citing `[RH]` p. 96 (9 km "in places"); Fig. 6 | medium-high | This is at the head of the gulf, where the river enters, **not in front of the pass** (about 5 km there, T28). Say "about 10 km" only of the delta | revised |
 | T15 | Other figures for the advance: "3-5 miles" over 2,500 years (`[R]`), "several kilometres" inland (`[W2]`), "roughly 5-6 km" (a travel guide) | disputed | as listed | low | Do not quote any of these; use our own measurement (T28) once the 480 BC line is sourced | revised (replaced by T28) |
-| T16 | The A1 motorway follows the 480 BC shoreline through the pass; the Leonidas monument is across the road from Kolonos Hill | interpretation | `[W1]` (uncited); `[W2]` photo caption: "the road to the right approximates the 480 BC shoreline" | low | **This is the overlay's strongest picture and its weakest source.** Needs `[K]`'s map before the film says it | unresolved |
-| T17 | Visitors miss that "the battle took place across the road from the monument" | interpretation | `[W2]` quoting Dore pp. 285-286 | low | Quote not seen in the original | unresolved |
-| T28 | **Our own measurement:** the battlefield point (`[W2]` infobox coordinates, Kolonos Hill area) lies about 5.0 km from today's coast | estimate | `[NE]` 10 m coastline, measured 18 Dec 2026 to the nearest coastline vertex | low | Coarse data and an approximate point: redo on OpenStreetMap coastline and Sentinel-2 with Kolonos Hill snapped. Say "about 5 km", never more exact | unresolved |
-| T41 | Kraft and colleagues drilled seven core holes in the sediments that fill the Gulf of Malia and from them reconstructed the shoreline of about 480 BC | fact | `[Ka]` | high | The reconstruction is theirs; ours will be a tracing of their map, drawn dashed and credited. The map itself is not read yet | verified (the claim); map unread |
+| T16 | The A1 motorway follows the 480 BC shoreline through the pass; the Leonidas monument is across the road from Kolonos Hill | interpretation | `[W1]` (uncited); `[W2]` photo caption: "the road to the right approximates the 480 BC shoreline" | low | Not in `[RA]`. **Testable now:** trace `[RA]` Fig. 4's 480 BCE line onto OpenStreetMap and compare it with the A1. Until then the film does not say it | unresolved (test) |
+| T17 | Visitors miss that "the battle took place across the road from the monument" | interpretation | `[W2]` quoting Dore pp. 285-286 | low | Not in `[RA]`; quote not seen in the original. Drop | unresolved (drop) |
+| T28 | Today the pass lies about 5 km (up to 6 km) from the sea | estimate | `[RA]` p. 2 ("far inland, up to 6 km from the sea"); our own measurement: about 5.0 km from the `[W2]` point to the `[NE]` 10 m coast (18 Dec 2026, nearest vertex) | medium | Two sources now agree. Say "about 5 kilometres" (or "up to 6"); redo ours on OpenStreetMap with Kolonos Hill snapped | verified (medium) |
+| T41 | Kraft and colleagues drilled seven core holes in the sediments that fill the Gulf of Malia and from them reconstructed the shoreline of about 480 BC | fact | `[Ka]`; `[RA]` p. 13, Figs. 1, 4, 6 | high | Our 480 BC line will be a tracing of their map (`[RA]` Fig. 4 for the pass, Fig. 6 for the gulf), drawn dashed and credited "after Kraft et al. 1987" | verified |
 | T42 | Reconstructing the battle from today's landscape alone "is bound to be misleading": the area has seen extensive tectonic activity, changes in sea level and sediment deposition | interpretation (authors') | `[Ka]` | high | A good, quotable line for the film's premise, attributed to the geologists, not to us. Note: tectonics and sea level, not only silt | verified |
 | T43 | The sea once reached far to the west of the Malian embayment (a marine incursion in the Holocene, i.e. the last ~11,700 years), and the landscape at Thermopylae has changed considerably over time | fact | `[Ka]` | high | No dates or distances in the abstract | verified |
-| T44 | The shape and width of the middle gate (where the Greeks held the wall) varied over time | fact | `[Ka]` ("variations in the morphology of the middle gate with respect to the width of the pass") | high | The abstract gives no width: T04 stays unresolved | verified |
-| T45 | Geological evidence suggests the pass was **closed for long portions of recorded history**, so it may have mattered less as a route into southern Greece than its fame suggests | interpretation (authors') | `[Ka]` | medium | The abstract does not say what closed it (sea, marsh, landslides) or when. Say "geologists think the pass was often impassable", never more, until the paper is read | verified (as the authors' suggestion) |
+| T44 | The shape and width of the middle gate (where the Greeks held the wall) varied over time | fact | `[Ka]`; `[RA]` p. 7, p. 13 | high | Widths: T04 | verified |
+| T45 | The pass was **not always open**: hot-spring deposits, river silt and changes in sea level opened and closed it to land travel; when the sea stood highest it lapped against the mountain itself; lower sea levels widened it, e.g. about 1700-1300 BC and 300 BC-AD 1100 | fact (authors' reconstruction) | `[Ka]`; `[RA]` p. 7, p. 13, p. 15 ("When the sea covered the entire Gulf it would have overrun the pass and lapped against the mountain making land traffic impossible"), p. 20 | high | Not "closed in 480 BC": in 480 BC it was open but very narrow (T04). When it was closed, people could climb over a ridge about 100-250 m up and come down near the middle gate (`[RA]` p. 15) | verified |
+| T46 | From about 4000 BC to Roman times the shore of the gulf lay only 20 to 100 m from the cliffs at the middle gate | fact | `[RA]` p. 11 (cores) | high | The core of the overlay: in 480 BC the sea was a stone's throw from the wall | verified |
+| T47 | Sea level in 480 BC was slightly higher than today, so the water was deeper and the pass narrower | estimate | `[RA]` p. 4 (Erol's Aegean sea-level curve; "Our drill core and radiocarbon data are consistent with this") | medium | Rapp notes disagreement on the precise chronology of sea-level change. Say "slightly higher", no number | verified (medium) |
+| T48 | **The plain in front of the pass is about 200 years old:** early in the 19th century a branch of the Sperchios swung past Thermopylae and filled in the shore; the narrow pass no longer existed from the early 1800s | fact | `[RA]` p. 7, p. 11 ("the narrow pass no longer existed beginning in the early 1800s"), Fig. 1 ("early 19th century Sperchios River channel"), Fig. 6 (shorelines 1800, 1830, 1876, 1950, 1972) | high | Strong for the film: the pass lasted for over 2,000 years after the battle and vanished about 200 years ago. Use Fig. 6's dated lines for a timeline of the coast. Say "the narrow pass along the shore", not that the pass road vanished | verified |
+| T49 | When W. M. Leake visited (1804-1810) the gulf was about 5.5 km from the shore road at the west gate but only about 0.8 km from it at the east gate | fact (as reported) | `[RA]` p. 8, citing Leake, *Travels in Northern Greece* II (1835) | medium | Rapp says he did not check Leake. Leake's book (1835) is public domain: read it directly before using the numbers; his original plan can go on screen (not Rapp's marked copy) | unresolved (read Leake) |
+| T50 | There was no sea cliff at the middle gate: the pass sloped gently to a marshy shore where ships could come in; films that show the Greeks fighting on a cliff edge above the sea are wrong | interpretation (author's) | `[RA]` pp. 17-20 ("a gentler slope to a marshy shore"; "water of the Gulf lapped up against Mt. Kallidromon, blocking the pass, not against some 'sea cliff'") | high | At the **west** gate "a sharp cliff often dropped into the sea" (`[RA]` p. 15). Drawing rule: no cliff edge on the seaward side at the middle gate. Fits Herodotus's "marshes" (T01) and the drownings (T29). Do not name or mock other films in ours | verified |
+| T51 | The west gate lay about 2.5 km west of Thermopylae (the middle gate), the east gate about 3 km further east; the Asopus gorge is about 5.5 km west of the west gate | estimate | `[RA]` p. 6, p. 7, Fig. 4 | medium | Rough distances; place the gates by tracing Fig. 4 onto OpenStreetMap | verified (medium) |
+| T52 | In 480 BC the Dyras (Gorgopotamos), Melas (Mavroneria/Xerias) and Asopus flowed straight into the gulf; today they join the Sperchios | fact | `[RA]` p. 4, p. 13, Figs. 5, 6 | high | Good for a river trace beat: four separate mouths then, one river now | verified |
+| T53 | Two hot-spring outflows at the middle gate, about 200 m apart; the eastern one is hotter, with sulphurous vapour | fact (modern observation) | `[RA]` p. 12 | medium | Today's springs; Rapp says "(and likely were)" for 480 BC | verified (medium) |
+| T54 | The Persian army probably camped on the Malian plain between the Sperchios and the Asopus and up to the mountain, ground now buried 15-20 m deep | interpretation | `[RA]` p. 14, p. 21 (following P. Green 1970) | medium | Draw as a soft, unlabelled area, "probable camp", never as a known position. The Asopus's 480 BC course is unknown (`[RA]` p. 21): draw it dashed if at all | verified (as interpretation) |
+| T55 | Rapp thinks the hill of the last stand was "likely the western of the two small heights, nearest the wall" | interpretation (one author) | `[RA]` p. 5 | low-medium | **Conflicts with T32** (Kolonos Hill, Marinatos's arrowheads). Follow T32 and Herodotus; do not use T55 | disputed (not used) |
+| T56 | Xerxes probably watched from a low spur of Kallidromon above and west of Anthela | interpretation (one author) | `[RA]` p. 17 | low | Herodotus says only that Xerxes watched (7.212); the spot is Rapp's guess. Say "perhaps" or leave it out | unresolved |
+| T57 | An Athenian, Abronichus, was with Leonidas with a thirty-oared boat ready to carry news to the fleet at Artemisium, and did so | fact (as reported) | `[H]` 8.21.1-2 | high | Herodotus does not say where the boat lay. `[RA]` p. 15 calls it "an Athenian warship at the beach near Kolonos": too strong; use Herodotus's words | verified |
+| T58 | The Anopaea path: Wallace (1980) has the Immortals start at Vardhates; Pritchett and MacKay prefer the shortest climb up the north-west flank of Kallidromon from the plain west of Dhamasta | disputed | `[RA]` pp. 15-17 | medium | Extends T26: the route is uncertain; draw one dashed route and say so, or show the start as an area | unresolved (by nature) |
+| T59 | The delta still grows: between 1945 and 1984 about 4.9 km² of new land formed at its northern end and 0.68 km² at the active mouth | fact | Psomiadis et al. 2005 via `[RA]` p. 4 | medium | Secondary; read Psomiadis before quoting the numbers | unresolved |
 
 ## B. The battle
 
@@ -116,9 +145,11 @@ on 18 Dec 2026 (the mirror overpass.kumi.systems answered with a server error).
 | Asopus gorge, the Anopaea path, Artemisium | — | — | to find; the path's route is uncertain (T26) |
 
 ## What is approximate
-- The 480 BC shoreline: until `[K]`'s map is read, there is no sourced line to draw. Draw it dashed when it comes
-  (uncertain lines look uncertain, the same way in every film) and say in the narration that it is a reconstruction
-  from cores.
+- The 480 BC shoreline: now sourced (`[RA]` Figs. 4 and 6, after Kraft et al. 1987), but not yet traced. To do:
+  georeference both figures to OpenStreetMap (Kolonos, the Sperchios, Lamia, Stylis, Molos as control points),
+  trace the 480 BC line and the dated lines (1800-1972), record the fit error, draw them dashed, and say in the
+  narration that it is a reconstruction from cores. Fig. 6 is small-scale (5 km bar): expect errors of a few hundred
+  metres on the gulf, so use Fig. 4 (1.5 km bar) at the pass.
 - The Anopaea path: route uncertain; dashed.
 - The width of the pass where the fighting happened: sources disagree (T04).
 - All army sizes and losses (T21, T22, T34): ranges only.
@@ -126,24 +157,29 @@ on 18 Dec 2026 (the mirror overpass.kumi.systems answered with a server error).
 ## Where the hook is weaker than it sounds
 1. **"The pass is gone."** The mountain, Kolonos Hill and the old road line are all still there; what is gone is
    the sea beside them. Say "the sea has gone" or "the narrow pass is now a wide plain", not that the pass vanished.
-2. **"Five kilometres."** Sources give anything from about 2 to 9 km depending on where and since when; our own
-   figure (about 5 km) comes from coarse data. It needs a proper measurement before it goes in the title or thumbnail.
+2. **"Five kilometres."** Now two sources agree for the pass itself: about 5 km (ours) and "up to 6 km" (`[RA]`,
+   T28). The 9-10 km figures are the delta at the river mouth, not the pass (T14). Measure again on OSM before it
+   goes in a title or thumbnail.
 3. **"Only one cart wide."** Herodotus says that of the two outer gates, not of the place where the Greeks held
-   the wall (about 15 m by his figure; modern estimates up to about 100 m). A film whose point is "the geography
+   the wall (about 15 m by his figure; about 10-20 m from the cores, T04). A film whose point is "the geography
    explains the battle" must get this right.
 4. **"The motorway follows the ancient shore."** The best before-and-after picture, but so far only an uncited
-   Wikipedia line and a photo caption support it.
-5. **A stronger hook than the coast alone (T45, from `[Ka]`):** the geologists who cored the plain think the pass
-   was closed for long stretches of history. Only a suggestion in an abstract until the paper is read.
+   Wikipedia line and a photo caption support it. Now testable by tracing `[RA]` Fig. 4 onto OSM (T16).
+5. **Stronger hooks than "the coast moved" (now sourced in `[RA]`):** the pass was not always open (T45); in 480 BC
+   the sea was 20-100 m from the cliff (T46); and the narrow pass survived until the early 1800s, so the plain is
+   only about 200 years old (T48). Careful: "closed at times", never "closed in 480 BC".
 6. **"300 against a million."** Herodotus's own numbers are not credible to modern historians; a few thousand
    Greeks against tens of thousands to a few hundred thousand.
 
 ## Open items (next steps for TOPIC)
-1. Read `[K]` (Kraft et al. 1987) in full: the 480 BC shoreline map, the width at each gate, the burial depth,
-   the dated cores. The only open copy (faculty.uml.edu) now answers 404 (18 Dec 2026); the paper is on JSTOR
-   (stable/530139). The owner sent the abstract (18 Dec 2026, now `[Ka]`, T41-T45); the full PDF is still needed.
-   Until then T04, T11-T14, T16-T17 stay unresolved and no 480 BC shoreline is drawn.
-2. Snap every place to OpenStreetMap and draw today's coastline from OSM, then measure T28 properly
+1. `[K]` itself (JSTOR stable/530139) is still unread in its own words, but its co-author's chapter `[RA]` (owner
+   upload, 18 Dec 2026) covers its cores, widths, burial depth and shoreline maps: T04, T11, T12, T14 and T28 are
+   resolved from it, and T13 and T17 are dropped. Reading `[K]` would still help with exact core dates and to
+   check that the printed chapter matches the manuscript, but it no longer blocks Gate 2.
+2. Georeference `[RA]` Figs. 4 and 6, trace the 480 BC and dated shorelines and the three gates, and test T16
+   (motorway on the ancient shore). Needs OpenStreetMap (below).
+3. Read Leake, *Travels in Northern Greece* II (1835, public domain) for T49, and Psomiadis et al. 2005 for T59.
+4. Snap every place to OpenStreetMap and draw today's coastline from OSM, then measure T28 properly
    (overpass-api.de is allowed but its connections drop in the proxy; retry in a later session).
-3. Ancient place positions: done from Pleiades (table above); Alpeni and Trachis are only rough points.
-4. Read the Phocian Wall articles in full (T40).
+5. Ancient place positions: done from Pleiades (table above); Alpeni and Trachis are only rough points.
+6. Read the Phocian Wall articles in full (T40).

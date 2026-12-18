@@ -37,3 +37,6 @@ projects/*/previews/_endcard_map.png
 projects/*/previews/_last_frame.png
 *.mkv
 temp_heads/
+
+# copyrighted research copies (owner uploads); the repo is public
+projects/*/research/sources/private/
