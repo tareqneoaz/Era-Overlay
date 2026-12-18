@@ -1,138 +1,135 @@
-# Thermopylae, 480 BC: full script draft (Gate 5B draft)
+# Thermopylae, 480 BC: full script draft, revision 2 (Gate 5B draft)
 
-**Status:** Claude's draft, written at the owner's request ("Draft the full script from the spine", 18 Dec 2026),
-from the approved spine (#66, Hook A). **Not approved.** The owner edits it freely; once the owner approves it,
-it is the owner's script and is used as given. Nothing is recorded or generated from it until then.
+**Status:** Claude's draft at the owner's request (#67), **revised after the owner's review of 18 Dec 2026**
+(Approach B: a vanished landscape, discovered through a famous battle). **Not approved.** Once the owner approves
+it, it is the owner's script, used as given. Nothing is recorded or generated from it until then.
 
 **Title (#63):** Battle of Thermopylae on the Map: Where Did the Sea Go?  **Thumbnail (#65):** SEA TO FIELDS, A/B/C.
-**Length:** 1321 words, about 8:37 with the end screen (estimate at 2.8 words a second plus the written
-pauses; the cut adds about 1.5 s between segments, so about 9:00).
+(The review's title and thumbnail suggestions are open questions for the owner; this draft does not depend on them.)
+**Length:** 1000 words, about 7:11 with holds and the end screen (estimate at 2.6 words a second). **Record a
+two-minute test (segments 1-2) before the timeline is locked**: the real pace sets the running time.
 **Built by** `research/write_script.py` (edit the rows there and run it; it rewrites this file and
-`narration_draft.txt`, the narration-only copy for AI Studio).
+`narration_draft.txt`, the narration-only copy for AI Studio). Claims checked against Rapp's own text:
+`research/claims_check.md`.
 
-**How to read it.**
-- **Narration**: as it is to be spoken. Numbers are written for the voice ("four eighty BC"); the screen shows 480 BC.
-- **Map action**: the view is named (wide, medium, close-up, cross-section); a word in *italics* is the cue the
-  element arrives on. "Approx." places are labelled so on screen. Uncertain lines are dashed (#62).
-- **Sound**: effects from the approved library (about 7 dB under the voice, lower while it speaks; #34, #51) and
-  what the score does there. The score itself is still to be briefed and sampled (Gate 3a); the notes are intent.
-- **Claims**: ledger IDs in `research/FACTS.md`; every number and quote on screen comes from them.
+## What changed in revision 2 (the review's points)
+| Review point | What the draft does now |
+|---|---|
+| The story is told as information | Each segment answers one question and opens the next: *Was Herodotus wrong? → Where exactly was the shore? → How narrow, and how sure? → Why did that matter in the battle? → How did the sea disappear? → What is left?* |
+| Opening | Your suggested lines, with one word changed ("Some drowned" → "Many drowned": Herodotus says many, T29) |
+| First visual reveal by 45-60 s | The 480 BC sea appears on today's photo at about 1:00 |
+| Pausanias interrupts | Moved to segment 5 as the first sign of the land growing (two sentences) |
+| Too many numbers | One number per idea: the strip "about ten to twenty metres"; the rest on screen only or cut (20-100 m, 15 m, 4000 BC, 1.7 million, 700 Thespians, 1,000 Phocians) |
+| "The cores agree with Herodotus" | Replaced: the cores show a narrow strip, and a marsh at the old shore from around that era: "the battlefield Herodotus described" (D08, T46) |
+| Battle loses the sea | Cut by about a third (no Artemisium, Abronichus, Carneia, Medes and Cissians); every beat tied to the mountain and the water; your "the landscape worked against them" line |
+| River and travertine too technical | Your rivers line; travertine gets its own beat (scale inside a kettle); "the land itself was rebuilt"; the delta's 10 km is said to be at the river mouth, not the pass |
+| Visual precision | Four levels of certainty, drawn differently (below), and the narrator says it once in plain words (segment 3) |
+| "The narrow pass along the shore was gone" | Now "The narrow strip between the mountain and the sea was gone. In its place, a wide plain" (T48, T10) |
+| Ending repeats | Your ending, then "Next, we go to Troy"; the 4.3 km figure is said once (0:09) |
+| Pacing and labels | Fewer labels; arrows only in the battle; marked holds (map still while the narrator explains) at the reveal, the hill, the travertine, the overlay and the end; effects only at the hook, the battle and the overlay |
+| Delivery all the same | Voice notes per segment: quiet hook, plain investigation, faster and harder battle, slow peak, lift at the overlay, warm end |
 
-Retention checks: question asked at 0:13; "the sea dropped" rejected at 0:16 and the traced coast teased at 0:23;
-first piece of the answer on the map at 2:00 (quarter of the film: about 2:10); the question is touched at least every
-70 s; the overlay moment at about 6:52; something new on the map about every 10 s (rows are 5-15 s).
-
----
-
-## Segment 1: The men who drowned (Hook A) (0:00-0:29). Score: low held drone, one frame-drum hit on the title
-
-| Time | Narration | Map action | On-screen data | Sound | Claims |
-|---|---|---|---|---|---|
-| 0:00 | In four eighty BC, at Thermopylae, Persian soldiers were driven into the sea, and drowned. That's Herodotus. | **Opens in motion** (no title card) on today's Sentinel-2 photo, slowly closing in on Kolonos Hill. The dashed white 480 BC line lies across the fields. **No water is drawn.** | Hero date **480 BC**; on *Herodotus*: chip HERODOTUS 7.223 | sea_surf_shore, very faint (a sea that isn't there); wind_open | T29 |
-| 0:07 | This is Thermopylae today. Fields. The nearest sea is more than four kilometres away. | On *today* the hero date flips to TODAY. On *more than four* a red arrow runs north from Kolonos Hill to today's nearest gulf water (close-up widening to a medium view). | Arrow tag **4.3 km**; corner credit: Contains modified Copernicus Sentinel data 2025 | wind_open; gulls_coast at the arrow's head | T28, D04 |
-| 0:13 | So where did the sea go? It didn't drain away. Back then, the sea stood a little higher than it does now. Something else happened here. | On *where* the map dims for the question. On *higher* a small water-level gauge (no number) ticks up a notch. | Gauge: SEA LEVEL, 480 BC: SLIGHTLY HIGHER | score dips to the held note under the question (never silence, #9) | T47 |
-| 0:23 | Geologists drilled into this plain and found the old shore. We've traced it onto today's map. | On *drilled* seven core dots drop into the plain with a small dust ring each. On *traced* the dashed 480 BC line glows and runs its full length. The title rises over the dimmed map and clears. | Title: Battle of Thermopylae on the Map: Where Did the Sea Go?; credit: shoreline after Kraft et al. 1987 | stone_work (soft knock per core); frame-drum hit on the title | T41, D02 |
-
-## Segment 2: The clue in the text (0:29-1:29). Score: the theme, sparse (a low string line and frame drum)
-
-| Time | Narration | Map action | On-screen data | Sound | Claims |
-|---|---|---|---|---|---|
-| 0:29 | Start with the man who wrote the battle down. Herodotus describes the road through Thermopylae. On one side, a steep, high mountain. On the other side, marshes, and the sea. | Wide view: the Malian Gulf, Kallidromon and Oeta on the drawn base map. On *mountain* the ridge is shaded; on *marshes, and the sea* a soft blue wash fills the gulf (wide, not yet the 480 BC line). | Quote card (bottom, held 4.5 s+): "...marshes and sea" (Herodotus 7.176) | sea_surf_shore | T01 |
-| 0:41 | He says the gulf here has a tide every day, and the low ground around it is sometimes wide, and sometimes very narrow. | The wash breathes in and out once along the shore (a tide, not to scale). | Label: MALIAN GULF | sea_surf_shore, slow | T07 |
-| 0:49 | He also says where the road was narrowest. Not at Thermopylae itself, but just in front of it and just behind it: two spots only a single cart wide. | Two small gate ticks light up on either side of the pass on the drawn map (approx.). | Quote card: "...only the breadth of a cart-way" (Herodotus 7.176) | - | T03 |
-| 1:00 | Two hundred years later, Gauls fought their way to this same pass. Athenian warships tried to come in close, and could not. The mud, Pausanias writes, ran far out to sea. | Hero date 279 BC. Two white trireme symbols come in from the east and stop short, rocking; a brown mud band shows offshore. Medium view. | Quote card: "...the mud that extends far out to sea" (Pausanias 10.21) | oars_rowing, stopping; splash_heavy | T09 |
-| 1:11 | So the sea was here, right beside the road. Now look at the same place today. | Crossfade from the drawn map to the Sentinel-2 photo, same view. Close-up on Kolonos. | Hero date TODAY | wind_open | T01, D04 |
-| 1:18 | Fields, running out across the plain, for more than four kilometres before you reach the water. | The 4.3 km arrow redraws from Kolonos to today's water; the camera follows its head, then returns. | 4.3 km | gulls_coast at the far end | T28 |
-| 1:24 | So either Herodotus got the place wrong, or the place has changed. | Split for one beat: the Herodotus quote card on the left, the fields on the right. | - | score: a two-note question figure | - |
-
-## Segment 3: What the drill found (1:29-2:50). Score: low pulse, a new texture for the ground (bowed metal, quiet)
-
-| Time | Narration | Map action | On-screen data | Sound | Claims |
-|---|---|---|---|---|---|
-| 1:29 | To find out, geologists didn't look at the surface. They drilled through it. Seven core holes, down into the mud and rock that now fill this end of the gulf. | **New device, the core:** the map tilts away into a cross-section at the middle gate (thumbnail C's drawing). A drill core sinks through the layers: fields, travertine, silt. | Label: 7 CORE HOLES; cross-section note: vertical scale exaggerated | low rumble under the core's descent (whoosh family) | T41, D07 |
-| 1:40 | The cores agree with Herodotus. From about four thousand BC until Roman times, the shore here lay just twenty to a hundred metres from the foot of the cliffs. | The core reaches the old ground: the 480 BC surface glows, the shallow sea beside it fills teal in the section. Then the section folds back up into the map. | Callout: SHORE 20-100 m FROM THE CLIFFS | sea_surf_shore returns, close | T46 |
-| 1:51 | Herodotus gives his own width for the pass near Trachis: half a plethron, about fifteen metres. The cores and the historian tell the same story. | Within the section, a bracket spans the strip. | HERODOTUS: ABOUT 15 m (half a plethron) | - | T02 |
-| 2:00 | And this is that shore, traced from the geologists' map onto today's satellite photo. It runs right past the foot of Kolonos Hill, where the last stand would come. | **First piece of the answer on the map (about 2:15):** close-up at Kolonos on the Sentinel-2 photo; the dashed 480 BC line runs along the mountain foot, and only a thin teal ribbon is drawn along its sea side (the full sea waits for the overlay moment). | Line tag: SHORE, ABOUT 480 BC (after Kraft et al. 1987, approx.); stamp KOLONOS HILL 38.80 N 22.54 E | - | T41, D02 |
-| 2:11 | Where the Greeks would make their stand, the strip of land between mountain and water was about ten to twenty metres wide. At the gates further west and east, it was narrower still. | A measure bar spans the strip at the middle gate. On *west and east* two small gate ticks light at about 2.5 km west and about 3 km east (approx.). | Measure: ABOUT 10-20 m; gate tags WEST GATE (approx.), EAST GATE (approx.) | - | T04, T51 |
-| 2:23 | There was no sea cliff. The ground sloped gently down to a marshy shore, where boats could come in. | Back to the cross-section for one move: a gentle slope to reeds and shallow water; a small boat symbol rests at the shore. | Callout: NO SEA CLIFF HERE | reeds in wind (wind_open, light) | T50 |
-| 2:30 | And the sea was not lower then. If anything it stood slightly higher, so the water came further in, and the pass was narrower. | The section's water line rises a touch; the strip narrows on the map. | Gauge returns: SLIGHTLY HIGHER | - | T47 |
-| 2:39 | So in four eighty BC the sea was right here, a stone's throw from the road. And that narrow strip is the whole reason there was a battle here. | Pull back to a medium view of the pass: mountain shaded, the thin ribbon of shore, the line glowing. | - | score lifts into the next segment | T46 |
-
-## Segment 4: Why that strip was worth holding (2:50-3:55). Score: marching frame drums enter, low brass-like reed
-
-| Time | Narration | Map action | On-screen data | Sound | Claims |
-|---|---|---|---|---|---|
-| 2:50 | In the late summer of four eighty BC, Xerxes, king of Persia, led a huge army into Greece. The road south ran through here, squeezed between the mountain and the sea. | Locate: pull out to Greece (modern borders, gold draw-on), a red Persian arrow comes down from the north toward the Malian Gulf (illustrative), then the camera lands back on the pass. | Stamp THERMOPYLAE, LATE SUMMER 480 BC; minimap label: modern borders | marching drums (score); wind_open | T18, T01 |
-| 3:02 | Long before, the Phocians had built a wall across the pass. The Greeks rebuilt it. Thermopylae means hot gates, and the Phocians had even turned the hot springs' water into the pass. | Close-up on the middle gate: the wall line draws across the strip (stone texture), a pale steam wisp rises at the springs. | Labels: PHOCIAN WALL (approx.), HOT SPRINGS; tag: THERMOPYLAE = "HOT GATES" | stone_work | T05, T06 |
-| 3:14 | Who held it? Three hundred Spartans, and allies from across Greece. Most historians put the whole force at about seven thousand. | Blue Greek figures fill in behind the wall, 1 figure = 500 men. | Legend: GREEKS, ABOUT 7,000 (300 SPARTANS) | battle_shouts_distant, low | T20, T21 |
-| 3:21 | Why only three hundred from Sparta? It was the time of the Carneia festival there, and of the Olympic games. The main Spartan army stayed at home and sent an advance force. | Locate glance: a faint line to Sparta far to the south (pin, modern borders), then back. | Tag: CARNEIA AND THE OLYMPIC GAMES | - | T19 |
-| 3:33 | Against them, Herodotus counts one point seven million Persian soldiers. Modern historians put the real number far lower: from tens of thousands, to about three hundred thousand. | Red Persian camp area (soft, unlabelled outline: probable camp) fills the plain to the west; a number card shows Herodotus's claim struck through beside the modern range. | HERODOTUS: 1,700,000 (his claim) | MODERN: TENS OF THOUSANDS TO ~300,000 | - | T22, T54 |
-| 3:43 | In the open, numbers like that win. Here, they had to come through a gap between a mountain and the sea. | The camera narrows to the strip; the mountain and the water side both glow for a beat. | - | - | T24 |
-| 3:51 | Xerxes waited four days. On the fifth, he attacked. | The clock card counts DAY 1 to DAY 4, then DAY 5. | Clock: DAY 1 ... DAY 5 | score: a held breath, then the drums | T23 |
-
-## Segment 5: The battle on the strip (3:55-5:40). Score: full drums and strings; a low choir on the last stand
-
-| Time | Narration | Map action | On-screen data | Sound | Claims |
-|---|---|---|---|---|---|
-| 3:55 | First the Medes and Cissians went in. Then the king's own Immortals, under Hydarnes. | Red arrows push along the strip from the west into the wall, wave after wave (tapered, growing). | Labels: MEDES AND CISSIANS, then IMMORTALS | melee_ancient; arrow_volley | T24 |
-| 4:00 | In that narrow space their numbers didn't help, and their spears were shorter. The Greeks fought in turns, one contingent after another, and they held. | Close-up: the strip with the water at its side; red figures pile up at the wall and fall back. | Clock: DAY 1-2 | melee_ancient; battle_shouts_distant | T24, T23 |
-| 4:10 | Two days of this. Every attack had to come along that strip, with the water at its side. | The teal ribbon glows beside the fighting. | - | sea_surf_shore under the battle bed | T23, T46 |
-| 4:16 | Out at sea, the Greek fleet was fighting too, at Artemisium, on the same days. An Athenian named Abronichus waited with Leonidas, with a thirty-oared boat, ready to carry the news to the fleet. | Wide pull-out north to Artemisium (pin, approx.); white Greek ship symbols there. A small oared boat symbol waits near the pass (its spot unknown: no exact place drawn). | Stamp ARTEMISIUM (approx.); tag: SAME DAYS | oars_rowing; distant naval clash (splash_heavy) | T35, T57 |
-| 4:29 | Then a local man, Ephialtes, showed Xerxes a path over the mountain. At lamp-lighting time, Hydarnes led his men up it. By dawn they were at the top. | Medium view over the mountain: a dashed red route climbs from the west (route uncertain), the light grade darkens to night and lifts to dawn. | Label: THE MOUNTAIN PATH (ROUTE UNCERTAIN) | wind_open, night | T25, T26, T58 |
-| 4:39 | A thousand Phocians guarding the path heard the oak leaves under their feet. They were shot at, and fell back up the mountain. | A small blue group on the ridge; red arrows fly at it; it pulls back up-slope. | Legend: PHOCIANS, 1,000 | arrow_volley; leaves (wind_open) | T26 |
-| 4:47 | Warned, most of the Greeks left. The Spartans stayed, with seven hundred Thespians, and the Thebans, kept there, Herodotus says, as hostages. | Most blue figures fade back east; a small block stays at the wall. | Legend: SPARTANS, THESPIANS (700), THEBANS | score drops to the low choir | T27 |
-| 4:56 | On the last day, they did something new. They moved out from the wall into the wider part of the pass. And there, Herodotus writes, many Persians were driven into the sea, and drowned. | **Peak.** The blue block steps forward past the wall; red figures are pushed toward the teal ribbon and fall into it (figures sink, small splash rings). | Quote card: "...driven into the sea" (Herodotus 7.223) | melee_ancient; splash_heavy x3; score swells | T29 |
-| 5:09 | Leonidas fell. Two of Xerxes' brothers fell. The Greeks fought over his body. | The block stops; red closes in on it. | - | melee_ancient, then fading | T30 |
-| 5:14 | The survivors fell back behind the wall, onto a small hill at the mouth of the pass, and were overwhelmed by a rain of missiles. The Thebans surrendered. And Abronichus rowed off to tell the fleet. | Close-up on Kolonos: the last figures on the hill; arrow volleys from all sides; figures fall one by one. | Stamp KOLONOS HILL | arrow_volley x2; then only wind | T31, T57 |
-| 5:28 | In nineteen thirty-nine, the archaeologist Spyridon Marinatos dug on this hill, Kolonos, and found Persian arrowheads. Many of them. | Small red arrowhead marks scatter across the hilltop (illustrative, not find spots). | Tag: 1939: PERSIAN ARROWHEADS (Marinatos) | - | T32 |
-| 5:35 | That hill is still here. The sea beside it is not. | Crossfade to today's photo, same close-up: the hill in fields, the teal ribbon gone. | Hero date TODAY | wind_open; score resolves | T28 |
-
-## Segment 6: The land comes out to meet the sea (5:40-7:17). Score: the theme returns, rising and fuller
-
-| Time | Narration | Map action | On-screen data | Sound | Claims |
-|---|---|---|---|---|---|
-| 5:40 | So where did the sea go? It didn't go anywhere. The land came out to meet it. | Wide view of the gulf on the drawn base map. The question tag returns, then is answered. | Card: THE LAND CAME OUT | score: the theme returns | T10, D03 |
-| 5:47 | This pass was never fixed. Over thousands of years it opened and closed. When the sea stood high, the water lapped against the mountain itself, and no one could walk through. When it fell, the strip widened. | Cross-section loop: the water line rises to the cliff (strip gone), falls (strip wide), settles. | Tag: THE PASS OPENED AND CLOSED | sea_surf_shore swelling and ebbing | T45 |
-| 6:00 | Two things kept pushing the shore out. The first is rivers. In four eighty BC, the Asopus, the Melas and the Dyras each ran into the gulf on its own. Today, all three end in one river, the Sperchios. | River trace: three blue lines draw down from the mountains to three separate mouths (480 BC); then they bend and join the Sperchios (today). Medium-wide view. | River names pop in as spoken; hero date 480 BC then TODAY | - | T52 |
-| 6:15 | The Sperchios carries silt, and drops it where it meets the sea. At the head of the gulf, its delta has pushed out about ten kilometres since the battle. | Wide view at the river mouth: the delta grows out into the gulf (brown fill advancing). | Measure: DELTA: ABOUT 10 km SINCE 480 BC | - | T10, T14 |
-| 6:25 | The second is the hot springs that gave Thermopylae its name. Their water lays down a rock called travertine. At the wall, most of it formed after the battle, layer on layer, over the old ground. | Cross-section at the middle gate: pale travertine layers stack up over the 480 BC surface. | Label: TRAVERTINE (MOSTLY AFTER 480 BC) | - | T11, T12 |
-| 6:38 | Even so, the narrow strip at the pass held on, for more than two thousand years after Leonidas. | Back on the map: the strip at the pass still narrow while the delta grows beside it. | Clock runs: 480 BC ... AD 1700s | - | T48 |
-| 6:45 | Then, early in the eighteen hundreds, a branch of the Sperchios swung past Thermopylae, and filled the shore in. | A river channel swings east toward the pass; brown fill spreads in front of it. | Hero date EARLY 1800s | score builds (rising sweep) | T48 |
-| 6:52 | Here it is, on today's map. Four eighty BC. Eighteen thirty. Eighteen seventy-six. And today. | **The overlay moment (about 7:10).** Close-up at Kolonos on the Sentinel-2 photo. The sea fills back in up to the dashed 480 BC line; then the coast steps out to the 1830 line, the 1876 line and today's shore, each a thin dashed line that stays; the 4.3 km arrow draws last. | Line tags 480 BC, 1830, 1876, TODAY (after Kraft et al. 1987, approx.); 4.3 km | climax: rising sweep, impact on TODAY | T41, T48, T28, D06 |
-| 7:00 | Each line is a reconstruction from the geologists' cores and maps, so read them as approximate, to within a few hundred metres. | The four lines dim slightly to dashed; small plus-minus marks along the 480 BC line. | Note: LINES APPROX. +/- 200-300 m (after Kraft et al. 1987) | - | T41 |
-| 7:08 | The narrow pass along the shore was gone. The plain in front of it is only about two hundred years old. | Hold on the four lines; the plain between them lit softly. | Card: THE PLAIN IS ABOUT 200 YEARS OLD | score settles | T48 |
-
-## Segment 7: Under the fields today (7:17-8:10). Score: quiet, the theme on a single reed
-
-| Time | Narration | Map action | On-screen data | Sound | Claims |
-|---|---|---|---|---|---|
-| 7:17 | So the ground where the Greeks fought is still here. It's just underneath. | Cross-section returns (thumbnail C): fields on top, the 480 BC surface far below. | - | - | T12 |
-| 7:22 | At the wall, it lies under up to twenty metres of travertine and silt. The plain where the Persians probably camped is buried almost as deep. | A depth bar runs down the section; the view slides west across the buried plain. | Measure: UP TO 20 m; tag: PROBABLE PERSIAN CAMP (buried 15-20 m) | - | T12, T54 |
-| 7:31 | On top, there are fields. From Kolonos Hill to the nearest water, a twenty twenty-five satellite photo gives four point three kilometres. | Today's photo, the arrow from Kolonos to the water once more, final time. | 4.3 km; credit: Contains modified Copernicus Sentinel data 2025 | wind_open; gulls_coast | T28, D04 |
-| 7:39 | The hot springs still flow near the hill. But on today's plain there would be nothing to hold. An army could simply walk around. | Steam wisp at the springs; then a red arrow sweeps across the open plain past Kolonos, without stopping (illustrative: today's ground, not a historical move). | Tag: TODAY'S PLAIN: ILLUSTRATIVE | wind_open | T06, T28 (interpretation: spine stakes) |
-| 7:48 | On the hill stands a stone with the epitaph Herodotus recorded. Foreigner, go tell the Spartans that we lie here, obedient to their commands. | Close-up on Kolonos; the epitaph sets in serif across the lower third. | Epitaph card (Herodotus 7.228); tag: STONE OF 1955 | score: the theme, softly | T36, T38 |
-| 7:58 | The geologists who drilled here put it plainly. Reading this battle from today's landscape alone is bound to be misleading. To see Thermopylae, you have to put the sea back. | On *put the sea back* the 480 BC sea fills in one last time over the fields. | Quote card: "...is bound to be misleading" (Kraft et al. 1987) | sea_surf_shore returns under the score | T42 |
-
-## Segment 8: End (8:10-8:37). Score: resolves; a new rhythm on Troy
-
-| Time | Narration | Map action | On-screen data | Sound | Claims |
-|---|---|---|---|---|---|
-| 8:10 | The men who held this pass fought with the sea at their side. Today, the spot is a field, more than four kilometres from the shore. | Slow pull-back from Kolonos to the whole gulf; the 480 BC sea fades to the dashed line alone. | - | score resolves | T29, T28 |
-| 8:20 | Next, we go to Troy. | End screen: the map flies east across the Aegean toward Troy (pin only); Up next panel. | Up next: Troy | a new rhythm (the Troy score's motif, if approved) | #61 |
+## How certain each layer is, and how it is drawn
+| Level | What | How it is drawn | Said where |
+|---|---|---|---|
+| 1. Broad reconstruction | The 480 BC coast of the gulf (Rapp Fig. 6 after Kraft et al. 1987), +/- 200-300 m | A soft band about 400 m wide, not a crisp line; the teal sea fades into it; credit "after Kraft et al. 1987, approx." | segment 3; description |
+| 2. The pass at the middle gate | About 10-20 m of land; shore 20-100 m from the cliffs (cores drilled across it, D13) | Never measured on the photo: a **diagram inset, "not to scale"**, cut across the pass (cliff, strip, wall, marsh, shallow sea) | segment 3 |
+| 3. Gates and wall | West gate about 2.5 km W, east gate about 3 km E, the Phocian wall | Soft circles labelled "approx.", no hard ticks | on screen only |
+| 4. Battle moves | Attacks, the mountain path, the last stand | Arrows and figures marked illustrative; the mountain path dashed, "route uncertain" | description (`loss_note`) |
 
 ---
 
-## Voice notes at the peaks
-- **0:00 hook:** quiet and close, not dramatic; let "and drowned" land, then a beat before "That's Herodotus."
-- **4:56 "driven into the sea, and drowned":** slower, lower; the long pause before "And there" is the film's
-  hinge.
-- **5:14 the last stand:** plain and slow; no lift.
-- **6:52 the overlay:** each date on its own breath, rising slightly to "And today."
-- **8:11 the end:** warm and settled; "Next, we go to Troy" lighter, a step up.
+## Segment 1: The sea was here (hook) (0:00-0:35). Score: low held drone; one frame-drum hit on the title
 
-AI Studio style box suggestion (the owner's choice; Charon, #17): "A calm, grounded documentary narrator with a
-warm, low voice, telling how the sea at Thermopylae turned into fields. A natural, unhurried pace, clear diction,
-no theatrical flourishes. Quieter and slower at the drowning and the last stand; a little lift on the dates."
+| Time | Narration | Map action | On-screen data | Sound | Claims |
+|---|---|---|---|---|---|
+| 0:00 | In four eighty BC, Persian soldiers were driven into the sea at Thermopylae. Many drowned. That's what the ancient historian Herodotus tells us. | **Opens in motion** (no title card) on today's Sentinel-2 photo, slowly closing in on Kolonos Hill. Nothing drawn yet: the fields as they are. | Hero date **480 BC**; on *Herodotus*: chip HERODOTUS 7.223 | sea_surf_shore, very faint (a sea that isn't there); wind_open | owner; T29 (✎ Some → Many) |
+| 0:10 | But look at Thermopylae today. Fields. Open land. The nearest sea is more than four kilometres away. | **Hold** on the fields. On *more than four* a red arrow runs north from Kolonos Hill to today's nearest water; the view widens to follow it. | Hero date flips to TODAY; arrow tag **4.3 km**; credit: Contains modified Copernicus Sentinel data 2025 | wind_open; gulls_coast at the arrow's head | owner; T28, D04 |
+| 0:17 | So where was the sea when this battle was fought? | The map dims for the question. | - | score drops to the held note (never silence, #9) | owner; D01 |
+| 0:22 | It didn't simply drain away. Back then, the sea stood a little higher than it does now. The answer is buried under these fields, and geologists have drilled down to it. | On *higher* a small water-level gauge ticks up a notch. On *drilled* core dots drop into the plain with a soft dust ring each. The title rises over the dimmed map and clears. | Gauge: SEA LEVEL IN 480 BC: SLIGHTLY HIGHER; title card | stone_work (a soft knock per core); frame-drum hit on the title | T47, T41 |
+
+## Segment 2: Was Herodotus wrong? (0:35-1:27). Score: the theme, sparse (low strings, frame drum)
+
+| Time | Narration | Map action | On-screen data | Sound | Claims |
+|---|---|---|---|---|---|
+| 0:35 | Maybe Herodotus got it wrong. Scholars think he saw this place himself. He describes the road: a steep mountain on one side. On the other, marshes, and the sea. | Close-up on the foot of the mountain at Kolonos. On *mountain* the slope is shaded; on *marshes, and the sea* a pale wash breathes over the fields and fades (a hint, not yet the reconstruction). | Quote card (held 4.5 s+): "...marshes and sea" (Herodotus 7.176) | sea_surf_shore, faint | D09, T01 |
+| 0:47 | To find out where, geologists didn't look at the surface. They drilled through it. Each core is a column of the ground itself, layer on layer, from the fields down to the old sea floor. | **New device, the core:** the map tilts away into a cross-section; one core sinks through the layers (fields, spring rock, river silt, marsh mud, sea mud), each layer lighting as it passes. | Label: 7 CORE HOLES (Kraft et al. 1987); layer names small | low rumble under the core's descent (whoosh family) | owner (kept); T41, D08 |
+| 1:01 | The geologists found something extraordinary. Beneath the modern plain, the old shoreline was still there. Around the time of the battle, the water reached almost to the foot of the mountains. | **The first reveal (on *found*):** back to today's photo, the view pulled back to the whole plain; the 480 BC sea fills in as a teal wash up to a soft band along the mountain foot. **Hold.** | Band tag: SHORE, ABOUT 480 BC (approx.); credit: after Kraft et al. 1987 | sea_surf_shore, close; score lifts | owner; T41, T46 |
+| 1:13 | Between the mountain and the sea was a narrow strip of land. This was the battlefield Herodotus described. | The camera settles on the strip at Kolonos; the mountain and the water glow for a beat. | - | - | owner; T46, T01 |
+| 1:21 | One core even shows what lay at the water's edge around that era: a marsh. | A small core column pops up beside the shore with a green marsh layer lit. | Core TP-2: MARSH, ABOUT 2,300 YEARS AGO | reeds in wind (wind_open, light) | D08 |
+
+## Segment 3: How narrow, and how sure? (1:27-2:13). Score: low pulse, quiet
+
+| Time | Narration | Map action | On-screen data | Sound | Claims |
+|---|---|---|---|---|---|
+| 1:27 | How narrow was that strip? Where the Greeks would make their stand, about ten to twenty metres. | **Diagram inset (not to scale)**, cut across the pass: cliff, the strip, the wall line, marsh, shallow sea. A bracket spans the strip. | Inset: ABOUT 10-20 m (diagram, not to scale) | - | T04 |
+| 1:34 | No sea cliff. Just a gentle slope down to a marshy shore, where boats could come in. | In the inset the shore slope eases into reeds; a small boat rests at the edge. | - | - | T50 |
+| 1:41 | A word on how sure this is. The line on this map is a reconstruction. Out in the gulf it could be off by a few hundred metres. But at the pass, the cores were drilled straight across the old shore, from the foot of the mountain out toward the sea. | Back to the photo, medium view: the band visibly wide out in the gulf; then the camera slides to the pass, where a short row of core dots runs from the cliff foot across the band. | Note: ± 200-300 m IN THE GULF; CORES ACROSS THE PASS | - | T41, D13 |
+| 2:01 | So Herodotus wasn't wrong. In four eighty BC the sea was a stone's throw from the road. And that is exactly why a battle was fought here. | Pull back to a medium view of the pass: the shaded mountain, the thin strip, the teal water. | - | score lifts into the next segment | T46, T01 |
+
+## Segment 4: Why the sea mattered in the battle (2:13-4:00). Score: marching frame drums; full drums and strings in the fight; a low choir on the last stand
+
+| Time | Narration | Map action | On-screen data | Sound | Claims |
+|---|---|---|---|---|---|
+| 2:13 | In the late summer of four eighty BC, Xerxes, king of Persia, led a huge army south into Greece. Here, the road squeezed between the mountain and the sea. | Locate: pull out to Greece (modern borders, gold draw-on); one red arrow comes down from the north toward the gulf (illustrative); the camera lands back on the pass. | Stamp THERMOPYLAE, LATE SUMMER 480 BC; minimap: modern borders | marching drums (score) | T18, T01 |
+| 2:24 | A few thousand Greeks, perhaps seven thousand, rebuilt an old wall across the strip, and waited. Three hundred of them were Spartans. The Persian army was far larger. Exactly how much larger is still argued over. | Close-up at the middle gate: the wall line draws across the strip; blue Greek figures fill in behind it. A small card shows the numbers. | GREEKS: ABOUT 7,000 (300 SPARTANS) | PERSIANS: HERODOTUS 1.7 MILLION (his claim); MODERN: TENS OF THOUSANDS TO ~300,000 | - | T05, T20, T21, T22 |
+| 2:38 | The Persians had the larger army. But the landscape worked against them. They couldn't spread out. They had to attack through a narrow strip of land, with the sea on one side and the mountain on the other. | Red figures gather on the plain to the west (probable camp, soft outline) and funnel into the strip; the water side and the mountain side glow. | - | battle_shouts_distant, low | owner; T24, T54 (✎ "across the plain" cut: in front of the pass it was sea) |
+| 2:53 | For two days they attacked, wave after wave. For two days, the Greeks held. | Red arrows push along the strip into the wall and fall back, wave after wave. | Clock: DAY 1, DAY 2 | melee_ancient; arrow_volley | T23, T24 |
+| 2:59 | The sea closed one side of the pass. The mountain should have closed the other. It didn't. A local man showed Xerxes a path over the top. By dawn, Persian troops were on the mountain, heading down behind the Greeks. | Medium view over the mountain: a dashed red route climbs from the west (route uncertain); night grade, then dawn. | Label: THE MOUNTAIN PATH (ROUTE UNCERTAIN); EPHIALTES OF MALIS (small) | wind_open, night | T25, T26, T58 |
+| 3:16 | Most of the Greeks left. The Spartans stayed, with the Thespians and the Thebans. | Most blue figures fade back east; a small block stays at the wall. | - | score drops to the low choir | T27 |
+| 3:21 | On the last day, they moved out from the wall, into the wider part of the pass. And there, Herodotus says, many Persians were driven into the sea, and drowned. | **Peak.** The blue block steps forward past the wall; red figures are pushed toward the water and fall into it (figures sink, small splash rings). | Quote card: "...driven into the sea" (Herodotus 7.223) | melee_ancient; splash_heavy x3; score swells | T29 |
+| 3:35 | Leonidas was killed. The last of the Greeks fell back to a small hill behind the wall, and died there under a storm of arrows and thrown weapons. | Close-up on Kolonos: the last figures on the hill; volleys from all sides; figures fall one by one. | Stamp KOLONOS HILL | arrow_volley x2; then only wind | T30, T31 |
+| 3:46 | In nineteen thirty-nine, an archaeologist dug on that hill, and found Persian arrowheads. Lots of them. | Small red arrowhead marks scatter across the hilltop (illustrative, not find spots). | Tag: 1939: PERSIAN ARROWHEADS (Spyridon Marinatos) | - | T32 |
+| 3:52 | That hill is still here. The sea beside it is not. | Crossfade to today's photo, same close-up: the hill among fields, the water gone. **Hold** (map still). | Hero date TODAY | wind_open; the score holds one note, then resolves | owner (kept); T28 |
+
+## Segment 5: How did the sea disappear? (4:00-5:50). Score: the theme returns, rising and fuller
+
+| Time | Narration | Map action | On-screen data | Sound | Claims |
+|---|---|---|---|---|---|
+| 4:00 | So where did the sea go? It didn't go anywhere. The land came out to meet it. | Wide view of the gulf on today's photo. | Card: THE LAND CAME OUT | score: the theme returns | T10, D03 |
+| 4:07 | Rivers don't just carry water. They carry soil, sand and rock from the mountains. When a river reaches the sea, it drops that load. Slowly, the shoreline moves outward. | River trace: the Sperchios draws on in blue with fine silt particles drifting down it and settling at the mouth in a growing fan. | Label: SPERCHIOS | - | owner; T10 |
+| 4:18 | Back then, three smaller rivers ran into this gulf on their own. Today all three end in the Sperchios. | Three short blue lines draw to three separate mouths (480 BC), then bend and join the Sperchios (today). | Hero date 480 BC, then TODAY | - | T52 |
+| 4:26 | Two hundred years after the battle, the mud already ran far out to sea. Pausanias says Athenian warships couldn't get close. | Hero date 279 BC: two trireme symbols come in from the east and stop short, rocking, off a brown mud band. | Quote card: "...the mud that extends far out to sea" (Pausanias 10.21) | oars_rowing, stopping | T09 (moved here) |
+| 4:34 | Where the Sperchios comes in, the delta has grown about ten kilometres since the battle. That's at the river's mouth, not at the pass. But the pass had a second builder. | Wide view at the river mouth: the delta grows out (brown fill advancing), with its own measure; then the camera glides to the pass. | Measure: DELTA, ABOUT 10 km (at the river mouth) | - | T14 |
+| 4:47 | The hot springs that gave Thermopylae its name, the hot gates. Their water carries dissolved limestone. Where it meets the air, it leaves that stone behind, like scale inside a kettle. Layer on layer, over centuries. At the pass, most of this rock formed after the battle, right on top of the battlefield. | Cross-section at the middle gate: steam at the springs; pale travertine layers stack up over the 480 BC surface, slowly. **Hold** while the layers build. | Label: TRAVERTINE (MOSTLY AFTER 480 BC) | - | T06, T11 |
+| 5:07 | So the sea didn't just leave this battlefield. The land itself was rebuilt. | The section and the map side by side for a beat. | - | - | owner (idea); T10, T11 |
+| 5:14 | Even so, a narrow strip along the shore survived for more than two thousand years after the battle. Then, early in the eighteen hundreds, a branch of the Sperchios swung past Thermopylae, and filled the shore in. In geological terms, that was astonishingly fast. | A river channel swings east toward the pass; brown fill spreads in front of it. | Hero date EARLY 1800s | score builds (rising sweep) | T48, D11 |
+| 5:31 | Here it is, on today's map. Four eighty BC. Eighteen thirty. Eighteen seventy-six. And today. | **The overlay moment.** Close-up at Kolonos on the Sentinel-2 photo. The sea fills back to the 480 BC band; then the coast steps out to 1830, 1876 and today's shore, each a dashed line that stays. **Hold.** | Line tags 480 BC, 1830, 1876, TODAY (after Kraft et al. 1987, approx.) | climax: rising sweep, impact on TODAY | T41, T48, D06 |
+| 5:40 | The narrow strip between the mountain and the sea was gone. In its place, a wide plain, only about two hundred years old. | Hold on the four lines; the plain between them lit softly. | Card: THE PLAIN IS ABOUT 200 YEARS OLD | score settles | T48, T10 |
+
+## Segment 6: What is left (5:50-6:35). Score: quiet, the theme on a single reed
+
+| Time | Narration | Map action | On-screen data | Sound | Claims |
+|---|---|---|---|---|---|
+| 5:50 | So the ground where the Greeks fought is still here. It's just underneath. | Cross-section returns: fields on top, the 480 BC surface far below. | - | - | owner (kept); T12 |
+| 5:55 | Stand near Kolonos Hill today and look toward the springs, and you look up at a thick bank of spring rock. From the same spot in four eighty BC, you'd be looking down, as much as twenty metres, to the ground of the battle. | The section's eye line from Kolonos: today it meets the rock bank above; a second, dashed line drops to the 480 BC surface below, and a depth bar runs down beside it. | Measure: UP TO 20 m | - | D10, T12 |
+| 6:13 | On the hill stands a stone with the epitaph Herodotus recorded. Foreigner, go tell the Spartans that we lie here, obedient to their commands. | Close-up on Kolonos on today's photo; the epitaph sets in serif across the lower third. | Epitaph card (Herodotus 7.228); tag: STONE OF 1955 | score: the theme, softly | T36, T38 |
+| 6:23 | The geologists put it plainly: reading this battle from today's landscape alone is bound to be misleading. To see Thermopylae, you have to put the sea back. | On *put the sea back* the 480 BC sea fills in one last time over the fields. | Quote card: "...is bound to be misleading" (Kraft et al. 1987) | sea_surf_shore returns under the score | owner (kept); T42 |
+
+## Segment 7: End (6:35-7:11). Score: resolves; a new rhythm on Troy
+
+| Time | Narration | Map action | On-screen data | Sound | Claims |
+|---|---|---|---|---|---|
+| 6:35 | The men who fought here knew a landscape that no longer exists. The mountain is still here. Kolonos Hill is still here. But the sea that once reached the battlefield has been pushed kilometres away. And beneath these fields, the old Thermopylae is still buried. | Slow pull-back from Kolonos over the fields to the whole gulf; the sea fades to the dashed band alone. **Hold** at the end. | - | score resolves | owner; T28, T12, T48 |
+| 6:54 | Next, we go to Troy. | End screen: the map flies east across the Aegean toward Troy (pin only); Up next panel. | Up next: Troy | a new rhythm (the Troy score's motif, if approved) | owner; #61 |
+
+---
+
+## Voice notes
+- **Segment 1 (hook):** quiet and close. "Many drowned" lands, a beat, then the source. "Fields. Open land." slow.
+- **Segments 2-3 (the investigation):** plain, curious, a little faster; the reveal ("something extraordinary")
+  slightly lifted.
+- **Segment 4 (the battle):** faster and harder through the attacks and the path; slow and low from "On the last
+  day"; the long pause before "And there" is the film's hinge. After "That hill is still here." a full stop
+  (the music holds) before "The sea beside it is not."
+- **Segment 5 (the answer):** clear and confident; weight on "The land itself was rebuilt."; each date in the
+  overlay on its own breath, rising to "And today."
+- **Segments 6-7 (the end):** slow and warm; "Next, we go to Troy." a step lighter.
+
+AI Studio style box suggestion (the owner's choice; Charon, #17): "A grounded documentary narrator with a warm, low
+voice, telling how the sea at Thermopylae turned into fields. Curious and clear while explaining, faster and harder
+in the fighting, slow and quiet at the drowning and the last stand, a lift on the dates of the coastline, warm at
+the end. No theatrical flourishes."
 
 ## Pronunciation (check in the take; the owner re-records any miss)
 | Name | Say |
@@ -142,47 +139,31 @@ no theatrical flourishes. Quieter and slower at the drowning and the last stand;
 | Pausanias | paw-SAY-nee-us |
 | Xerxes | ZURK-seez |
 | Leonidas | lee-ON-ih-dus |
-| Hydarnes | hy-DAR-neez |
-| Cissians | SISS-ee-unz |
-| Phocians | FOH-shunz |
 | Thespians | THES-pee-unz |
-| Ephialtes | ef-ee-AL-teez |
-| Abronichus | uh-BRON-ih-kus |
-| Artemisium | ar-teh-MIZ-ee-um |
-| Carneia | kar-NEE-uh |
-| Trachis | TRAY-kis |
-| plethron | PLETH-ron |
 | Kolonos | KOL-oh-nos |
-| Spyridon Marinatos | SPEE-ree-don mah-ree-NAH-tos |
 | Sperchios | SPER-kee-os |
-| Asopus, Melas, Dyras | uh-SOH-pus, MEE-lus, DY-rus |
 | travertine | TRAV-er-teen |
 
-## Fact checks and sources
-Every row cites its claim IDs. Points to know before recording:
-- "Persian soldiers were driven into the sea, and drowned" is Herodotus's report (T29), told as his.
-- Army sizes are given as Herodotus's claim against the modern range (T21, T22); no casualty counter (T34).
-- "About ten to twenty metres" at the wall (T04); "a single cart wide" only of the spots in front of and behind
-  Thermopylae (T03); Herodotus's "half a plethron" is at the entry near Trachis (T02).
-- "About ten kilometres" is said only of the delta at the river mouth (T14); the pass is "more than four
-  kilometres" from the sea, our Sentinel-2 measurement 4.3 km (T28).
-- The mountain path is drawn dashed and called uncertain (T26, T58); Abronichus's boat gets no exact place (T57).
-- "On today's plain there would be nothing to hold. An army could simply walk around." is the spine's stakes, an
-  inference from T24 and T28, not a source's words; the arrow under it is marked illustrative.
-- The geologists' line is reported speech; on screen only the verified fragment "is bound to be misleading" (T42).
-- The epitaph is "the epitaph Herodotus recorded", never "Simonides wrote" (T36); the stone is of 1955 (T38).
-- The 1830 and 1876 lines are hand-read from Rapp's Fig. 6 after Kraft et al. 1987; all lines +/- 200-300 m
-  (said in the narration at 7:00, and in the description).
+## Fact checks (details and Rapp's own words in `research/claims_check.md`)
+- Herodotus's reports are told as his (T29 the drowning, T01 the road); army sizes only on screen, as his claim
+  against the modern range (T21, T22); no casualty counter (T34).
+- One width in the narration: "about ten to twenty metres" at the middle gate (T04, `[RA]` p. 21).
+- "About ten kilometres" only of the delta at the river mouth (T14); "more than four kilometres" for the pass (T28).
+- Pausanias's mud (T09) is his episode of 279 BC, "two hundred years after the battle".
+- "The land came out to meet it" and "the land itself was rebuilt" sum up T10, T11, T48 and D11. Tectonics and
+  sea-level changes also played a part (T42, T45); the description says so.
+- "Heading down behind the Greeks" follows Herodotus (T26: the path came down toward Alpenus); the route is
+  uncertain.
+- Kraft et al. 1987 itself is still unread: its findings come through Rapp, one of its authors, and its abstract.
 
-## Before the render (open items, none change the narration)
-- Place Artemisium and the Asopus gorge (coordinate table); snap Kolonos Hill, the springs and the Leonidas monument
-  on OpenStreetMap (Overpass still unreachable from this session).
-- Trace Rapp's Fig. 4 for the gates and a finer 480 BC line at the pass (the gate ticks are approx. until then).
-- The Troy line names only the next film; any claim about Troy waits for its ledger (#61).
-- Illustrative elements for `loss_note` and the description: the Persian approach arrow, the 279 BC triremes, the
-  arrowhead marks, the "walk around" arrow, figure counts, cross-section depths (vertical scale exaggerated).
+## Before the render (open items; none change the narration)
+- Artemisium is no longer needed. Still to do: the Asopus gorge (the path's start, dashed), OSM snapping of Kolonos
+  Hill, the springs and the monument, and a Fig. 4 trace for the approx. gate circles.
+- Illustrative elements for `loss_note` and the description: the Persian approach arrow, figures, the mountain
+  path, the arrowhead marks, the inset diagram (not to scale), cross-section depths (vertical scale exaggerated),
+  the band's width.
 
-## Not used (ledger items left out on purpose)
-"Then we will fight in the shade" (T37) and Leonidas's head (T33): famous, but they do not move the question; the
-motorway (T16, T39), Leake (T49), the delta's recent growth (T59), Xerxes' viewpoint (T56), Rapp's other hill (T55)
-and the wall's restoration (T40) are unresolved or unneeded.
+## Cut in revision 2 (kept in the ledger)
+The cart-wide outer gates (T03), Herodotus's half plethron (T02), the daily tide (T07), the Carneia (T19), the Medes
+and Cissians (T24 names), Abronichus and Artemisium (T57, T35), the 1,000 Phocians, the Thebans as hostages (T27
+detail), "walk around today's plain", the repeated 4.3 km arrows.
