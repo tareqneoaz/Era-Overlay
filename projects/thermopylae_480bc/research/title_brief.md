@@ -24,7 +24,7 @@ The title must promise what most of the film is about: **the pass beside the 480
 | Claim | Safe wording | Ledger |
 |---|---|---|
 | The sea was beside the pass in 480 BC | "the sea was at the wall" / "beside the sea" | T01, T29, T46 |
-| The sea is now far away | "about 5 km" (never "6 km" or "10 km" for the pass) | T28 |
+| The sea is now far away | "about 5 km" or "up to 6 km" (never "10 km": that is the delta, T14) | T28 |
 | The pass was very narrow at the wall | "about 10-20 m" / "a few metres" is too strong | T04 |
 | The battlefield is buried | "up to 20 m" ("20 m under" alone overstates) | T12 |
 | The narrow pass lasted until about 200 years ago | "until the 1800s" | T48 |
