@@ -6,7 +6,7 @@ in a thumbnail test under the one title (DIRECTIONS #64). Gate 4 pending the ren
 18 Dec 2026. Title (Gate 3): "Battle of Thermopylae on the Map: Where Did the Sea Go?". The owner gives the
 thumbnail words (owner rule, 11 Dec 2026); Claude designs the layouts around them.
 
-**House rules override the skill's "image prompts":** no AI images (DIRECTIONS #24, #64). Every element is drawn by
+**House rules override the skill's "image prompts":** no AI images (DIRECTIONS #19, #24). Every element is drawn by
 code from the film's own data: NASA/Sentinel-2 satellite, the 480 BC shoreline traced from Kraft et al. 1987 (via
 Rapp, Figs. 4 and 6), OpenStreetMap coast and roads. So these are layout specs, not prompts.
 
