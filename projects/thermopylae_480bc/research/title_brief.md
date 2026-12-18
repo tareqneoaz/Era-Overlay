@@ -43,3 +43,21 @@ The title must promise what most of the film is about: **the pass beside the 480
 Other videos tell the 300 story on schematics or AI pictures; ours lays the 480 BC shoreline (after Kraft et al.
 1987) over today's satellite photo. The title or thumbnail must show that difference, and the first 30 seconds must
 pay it off.
+
+## Claude's suggestions (owner asked, 18 Dec 2026; the owner chooses, and the chosen title is then used exactly)
+Scores are Claude's own marking against the rubric (Clear / Open question / Concrete / Search / True), not vidIQ data.
+
+| # | Title | Chars | C/O/Co/S/T | Total | Note |
+|---|---|---|---|---|---|
+| 1 | Battle of Thermopylae on the Map: Where Did the Sea Go? | 55 | 25/23/16/15/15 | 94 | **Recommended.** Search angle: full searched name, says "map", asks the film's question |
+| 2 | Why Is Thermopylae Now About 5 km From the Sea? | 47 | 25/22/20/12/15 | 94 | Number angle: most concrete; "about" keeps it true (T28) |
+| 3 | Why a Few Thousand Greeks Could Hold Thermopylae | 48 | 25/24/14/13/15 | 91 | Consequence angle: the answer is the geography; promise fits the film only if the coast carries most of it |
+| 4 | Thermopylae Was a Pass Beside the Sea. Where Did the Sea Go? | 60 | 25/23/17/12/15 | 92 | Close to #1, longer, weaker search words |
+| 5 | Thermopylae: How the Narrow Pass Became a Wide Plain | 52 | 25/18/16/12/15 | 86 | Series match with "Siege of Tyre: How an Island Became Mainland"; names the outcome |
+| 6 | Leonidas Held a Shore at Thermopylae. Where Is the Sea Now? | 59 | 23/22/16/14/15 | 90 | Person angle; fails the rule (Clear below full: "held a shore" reads oddly) |
+| 7 | Persians Drowned at Thermopylae. Where Is That Sea Today? | 57 | 22/22/19/12/13 | 88 | Fails True: reads as the whole army drowning (T29: many were driven into the sea) |
+| 8 | The Pass at Thermopylae Was Not Always Open | 43 | 21/20/12/12/15 | 80 | Promise mismatch: the film is mostly about 480 BC and the coast |
+| 9 | The 300 Spartans Fought Beside a Sea. Where Did It Go? | 54 | 25/22/16/14/12 | 89 | Fails True: implies 300 was the whole Greek army (T21) |
+| 10 | Thermopylae on the Map: The 480 BC Coast Over Today's Plain | 59 | 25/8/18/12/15 | 78 | Fails: no question |
+
+Top three for an A/B test, one per angle: #1 (search), #2 (number), #3 (consequence).
