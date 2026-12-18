@@ -147,6 +147,7 @@ coastline, the road, the path, dates, numbers) is added here with its status bef
 | D11 | The infilling of the Gulf of Malia, largely by the Sperchios, in the last two centuries was "geologically rapid" | Script revision | `[RA]` p. 5 | verified |
 | D12 | Rapp's own summary: observations of the modern topography at Thermopylae "have little relevance to the battle" | Script revision | `[RA]` p. 21 | verified (on screen if needed; the narration keeps T42's "bound to be misleading") |
 | D13 | At the middle gate the cores run across the old shore: drilled "perpendicular to the cliffs ... from the area of the hot springs and Kolonos at the middle gate northward across the plain toward the sea" | Script revision (why the pass is known closely while the gulf line is +/- 200-300 m) | `[RA]` p. 11, Figs. 1-2 | verified |
+| D14 | The thumbnails' words "THE SEA WAS HERE": the plain inside the traced 480 BC line was sea | Thumbnail words, changed by the owner 18 Dec 2026 (#69) | T41, T46, D05-D07 (same pictures); the line is approx. (+/- 200-300 m in the gulf) | verified |
 
 ## Coordinate table (Lock 2)
 

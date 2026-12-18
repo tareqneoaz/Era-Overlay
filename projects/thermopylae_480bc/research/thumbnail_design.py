@@ -1,4 +1,5 @@
-"""Thumbnails for "Battle of Thermopylae on the Map: Where Did the Sea Go?" around the owner's words "SEA TO FIELDS"
+"""Thumbnails for "Battle of Thermopylae on the Map: Where Did the Sea Go?" around the owner's words "THE SEA WAS HERE"
+(changed from "SEA TO FIELDS" by the owner, 18 Dec 2026, DIRECTIONS #69)
 (layout lock 18 Dec 2026, DIRECTIONS #64: all three layouts in a thumbnail test under the one title).
 
 Every element is drawn by code from data (no AI images, no stock):
@@ -29,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 GIS = os.path.join(PROJ, "gis")
 W, H = 1280, 720
-WORDS = "SEA TO FIELDS"
+WORDS = "THE SEA WAS HERE"
 SLATE = (58, 70, 84)
 EDGE = (226, 222, 210)
 RED = (200, 62, 59)
@@ -49,7 +50,9 @@ def font(size, kind="black"):
     return ImageFont.load_default(size)
 
 
-def words(d, xy, size, anchor="mm", text=WORDS, fill=(255, 255, 255)):
+def words(d, xy, size, anchor="mm", text=WORDS, fill=(255, 255, 255), max_w=W - 90):
+    while size > 40 and d.textbbox((0, 0), text, font=font(size))[2] > max_w:
+        size -= 2
     d.text(xy, text, font=font(size), fill=fill, anchor=anchor, stroke_width=max(4, size // 14),
            stroke_fill=(0, 0, 0))
 

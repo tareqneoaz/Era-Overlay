@@ -4,8 +4,8 @@
 (Approach B: a vanished landscape, discovered through a famous battle). **Not approved.** Once the owner approves
 it, it is the owner's script, used as given. Nothing is recorded or generated from it until then.
 
-**Title (#63):** Battle of Thermopylae on the Map: Where Did the Sea Go?  **Thumbnail (#65):** SEA TO FIELDS, A/B/C.
-(The review's title and thumbnail suggestions are open questions for the owner; this draft does not depend on them.)
+**Title (#63):** Battle of Thermopylae on the Map: Where Did the Sea Go?  **Thumbnail (#65, words #69):** THE SEA WAS HERE, A/B/C.
+(Owner, 18 Dec 2026: the title stays as approved; the thumbnail words change to THE SEA WAS HERE.)
 **Length:** 1000 words, about 7:11 with holds and the end screen (estimate at 2.6 words a second). **Record a
 two-minute test (segments 1-2) before the timeline is locked**: the real pace sets the running time.
 **Built by** `research/write_script.py` (edit the rows there and run it; it rewrites this file and

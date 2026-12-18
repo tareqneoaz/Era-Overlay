@@ -1,5 +1,9 @@
 # Thermopylae: thumbnail brief (era-overlay-engine THUMB; layout lock, then Gate 4 after the render check)
 
+**Words changed by the owner, 18 Dec 2026 (DIRECTIONS #69): "THE SEA WAS HERE"** replaces "SEA TO FIELDS" on all
+three layouts (A, B, C unchanged otherwise; the words shrink to fit the width). Rebuilt with
+`research/thumbnail_design.py`; the 168 px check (colour and grayscale) reads.
+
 **Layout lock, 18 Dec 2026 (owner: "SEA TO FIELDS all three"):** words **SEA TO FIELDS**, all three layouts A, B, C
 in a thumbnail test under the one title (DIRECTIONS #64). Gate 4 pending the render check.
 
