@@ -92,14 +92,21 @@ Status: verified / revised / unresolved (no unresolved claim may reach the final
 None yet. Every claim a title, thumbnail, script line or Short makes (including what a map picture implies: the
 coastline, the road, the path, dates, numbers) is added here with its status before Gate 5B or publishing.
 
-## Coordinate table (Lock 2; all pending a snap to OpenStreetMap)
+## Coordinate table (Lock 2)
 
-| Place | lat, lon | Source | Status |
+Pleiades (pleiades.stoa.org, CC BY) read 18 Dec 2026. Accuracy is Pleiades' own figure for each location.
+OpenStreetMap snapping is still to do: the Overpass server dropped every connection through this session's proxy
+on 18 Dec 2026 (the mirror overpass.kumi.systems answered with a server error).
+
+| Place | lat, lon | Source | Accuracy / status |
 |---|---|---|---|
-| Battlefield / Kolonos Hill area | 38.7958, 22.5369 | `[W2]` infobox | approximate; snap Kolonos Hill and the Leonidas monument on OSM |
-| Thermopylae (village / pass, Wikipedia title point) | 38.8053, 22.5628 | `[W1]` | approximate |
-| Anthela | 38.7959, 22.5103 | `[W6]` (DARE) | approximate |
-| Trachis / Heraclea, Alpeni, Phoenix stream, Asopus gorge, the Anopaea path, Artemisium | — | — | to find (Pleiades / OSM) |
+| Thermopylae (battle site, Kolonos Hill area) | 38.79651, 22.53829 | Pleiades 541140, DARE location | about 10 m by Pleiades; snap Kolonos Hill and the Leonidas monument on OSM |
+| Thermopylae (`[W2]` infobox point) | 38.7958, 22.5369 | `[W2]` | approximate; about 130 m from the DARE point |
+| Anthela (Anthele) | 38.79617, 22.50961 (OSM outline, Pleiades 540640) | Pleiades 540640 | about 20 m (OSM outline) |
+| Alpenos (Alpeni) | 38.80185, 22.58608 | Pleiades 540624, DARMC | **10 km** accuracy: a rough point only; do not pin it as exact |
+| Trachis / Herakleia | 38.79204, 22.44758 | Pleiades 541157, DARMC | **10 km** accuracy: rough |
+| Phoenix stream | — | Pleiades 541049 (Barrington Atlas map square only) | unlocated: do not draw |
+| Asopus gorge, the Anopaea path, Artemisium | — | — | to find; the path's route is uncertain (T26) |
 
 ## What is approximate
 - The 480 BC shoreline: until `[K]`'s map is read, there is no sourced line to draw. Draw it dashed when it comes
@@ -124,8 +131,10 @@ coastline, the road, the path, dates, numbers) is added here with its status bef
 
 ## Open items (next steps for TOPIC)
 1. Read `[K]` (Kraft et al. 1987) in full: the 480 BC shoreline map, the width at each gate, the burial depth,
-   the dated cores. Needs the host faculty.uml.edu (or the owner sends the PDF).
-2. Snap every place to OpenStreetMap and draw today's coastline from OSM, then measure T28 properly. Needs
-   overpass-api.de.
-3. Ancient place positions (Alpeni, Trachis, Anthela, Phoenix, Asopus): Pleiades. Needs pleiades.stoa.org.
+   the dated cores. The only open copy (faculty.uml.edu) now answers 404 (18 Dec 2026); the paper is on JSTOR
+   (stable/530139). **Needs the owner to send the PDF.** Until then T04, T11-T14, T16-T17 stay unresolved and no
+   480 BC shoreline is drawn.
+2. Snap every place to OpenStreetMap and draw today's coastline from OSM, then measure T28 properly
+   (overpass-api.de is allowed but its connections drop in the proxy; retry in a later session).
+3. Ancient place positions: done from Pleiades (table above); Alpeni and Trachis are only rough points.
 4. Read the Phocian Wall articles in full (T40).
