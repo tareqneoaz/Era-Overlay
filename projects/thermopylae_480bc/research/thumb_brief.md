@@ -53,3 +53,13 @@ Not allowed: "300", "ONE CART WIDE", "VANISHED", "LOST", any Persian number (T03
 At 168 px wide and in grayscale: the old-sea shape and the headline must differ clearly in brightness from their
 background; the traced coast must match the real map (overlay check against OSM); the cause (river or layers) must
 still read; bottom-right empty; numbers match the film.
+
+## Renders (18 Dec 2026, first drafts; `research/thumbnail_design.py`, previews/thumbs_168.png)
+Data: Copernicus Sentinel-2 L2A (26 Jul and 30 Aug 2025), Copernicus DEM, the traced Kraft shorelines.
+Render check at 168 px and in grayscale:
+| | Reads at 168 px | Grayscale | Rules | Weak point |
+|---|---|---|---|---|
+| A | Words, the old gulf and the circle read | The old sea is darker than the fields | Two labels; bottom-right empty | The circle is a drawing, not a photo |
+| B | Words and the arrow read; the 480 BC line reads with its white casing | Arrow and line hold | Two labels; bottom-right empty | The two unlabelled 19th-century lines need the film to explain them; the river (the cause) is only implied by the delta |
+| C | Words and the buried wedge read; the men on the old shore do not (to scale) | Wedge light, rock dark | Two labels | Vertical scale exaggerated about 9 times, as in the source figure; the water depth is illustrative |
+Gate 4 waits for the owner's look at the renders.

@@ -72,9 +72,9 @@ Status: verified / revised / unresolved (no unresolved claim may reach the final
 | T13 | The shoreline advanced by up to about 2 km between 2500 BC and 480 BC | estimate | `[W1]` citing `[RH]` | low | Not in `[RA]`. `[RA]` p. 4 says only that the sea covered the gulf by 4000 BC and that river silt outpaced sea-level rise after that. Drop this number | unresolved (drop) |
 | T14 | Since 480 BC the Sperchios delta has advanced about 9 to more than 10 km | estimate | `[RA]` p. 4 ("advanced more than 10 km over the last 2,500 years"); `[W1]` citing `[RH]` p. 96 (9 km "in places"); Fig. 6 | medium-high | This is at the head of the gulf, where the river enters, **not in front of the pass** (about 5 km there, T28). Say "about 10 km" only of the delta | revised |
 | T15 | Other figures for the advance: "3-5 miles" over 2,500 years (`[R]`), "several kilometres" inland (`[W2]`), "roughly 5-6 km" (a travel guide) | disputed | as listed | low | Do not quote any of these; use our own measurement (T28) once the 480 BC line is sourced | revised (replaced by T28) |
-| T16 | The A1 motorway follows the 480 BC shoreline through the pass; the Leonidas monument is across the road from Kolonos Hill | interpretation | `[W1]` (uncited); `[W2]` photo caption: "the road to the right approximates the 480 BC shoreline" | low | Not in `[RA]`. **Testable now:** trace `[RA]` Fig. 4's 480 BCE line onto OpenStreetMap and compare it with the A1. Until then the film does not say it | unresolved (test) |
+| T16 | The A1 motorway follows the 480 BC shoreline through the pass; the Leonidas monument is across the road from Kolonos Hill | interpretation | `[W1]` (uncited); `[W2]` photo caption: "the road to the right approximates the 480 BC shoreline"; our trace of `[RA]` Fig. 6 (18 Dec 2026) runs along the mountain foot beside the old road and the motorway through the pass | low-medium | Fig. 6's line is +/- 200-300 m, too coarse to say "the motorway follows the shore"; the trace is consistent with "the road runs roughly where the shore was". Test on Fig. 4 (1.5 km bar) and OSM roads before the film says even that | unresolved (trace consistent) |
 | T17 | Visitors miss that "the battle took place across the road from the monument" | interpretation | `[W2]` quoting Dore pp. 285-286 | low | Not in `[RA]`; quote not seen in the original. Drop | unresolved (drop) |
-| T28 | Today the pass lies about 5 km (up to 6 km) from the sea | estimate | `[RA]` p. 2 ("far inland, up to 6 km from the sea"); our own measurement: about 5.0 km from the `[W2]` point to the `[NE]` 10 m coast (18 Dec 2026, nearest vertex) | medium | Two sources now agree. Say "about 5 kilometres" (or "up to 6"); redo ours on OpenStreetMap with Kolonos Hill snapped | verified (medium) |
+| T28 | Today the pass lies **about 4 to 5 km** from the sea ("up to 6 km" in Rapp) | estimate | Our measurement, 18 Dec 2026: **4.3 km** from Kolonos Hill (Pleiades point) to the nearest water of the gulf on Copernicus Sentinel-2 (water class, scenes of 26 Jul and 30 Aug 2025, 10 m; `research/fetch_s2.py`); the earlier 5.0 km came from the coarse `[NE]` 10 m coast and is replaced; `[RA]` p. 2 ("far inland, up to 6 km from the sea") | medium-high | The delta tip moves with the seasons and the river; the water class may include lagoons joined to the gulf. Say "more than 4 km" or "about 4 to 5 km", never "5 km" flat or "6 km" | revised |
 | T41 | Kraft and colleagues drilled seven core holes in the sediments that fill the Gulf of Malia and from them reconstructed the shoreline of about 480 BC | fact | `[Ka]`; `[RA]` p. 13, Figs. 1, 4, 6 | high | Our 480 BC line will be a tracing of their map (`[RA]` Fig. 4 for the pass, Fig. 6 for the gulf), drawn dashed and credited "after Kraft et al. 1987" | verified |
 | T42 | Reconstructing the battle from today's landscape alone "is bound to be misleading": the area has seen extensive tectonic activity, changes in sea level and sediment deposition | interpretation (authors') | `[Ka]` | high | A good, quotable line for the film's premise, attributed to the geologists, not to us. Note: tectonics and sea level, not only silt | verified |
 | T43 | The sea once reached far to the west of the Malian embayment (a marine incursion in the Holocene, i.e. the last ~11,700 years), and the landscape at Thermopylae has changed considerably over time | fact | `[Ka]` | high | No dates or distances in the abstract | verified |
@@ -135,9 +135,12 @@ coastline, the road, the path, dates, numbers) is added here with its status bef
 | ID | Claim | Made by | Rests on | Status |
 |---|---|---|---|---|
 | D01 | The sea was at Thermopylae in 480 BC and is no longer there ("Where Did the Sea Go?") | Title (Gate 3, 18 Dec 2026) | T01, T29, T46 (the sea 20-100 m from the cliffs); T28 (about 5 km away today) | verified |
-| D02 | The film shows the battle and the old coast on a map ("on the Map") | Title | Promise, not a fact: needs the traced 480 BC shoreline (open item 2) over today's map, dashed and credited | pending (must be delivered by the script and render) |
+| D02 | The film shows the battle and the old coast on a map ("on the Map") | Title | Promise, not a fact: the 480 BC shoreline is now traced onto today's map (`research/shorelines_kraft.json`, 18 Dec 2026); the script and render must use it, dashed and credited | pending (data ready; script and render to deliver) |
+| D05 | Thumbnail A: the whole plain inside the traced 480 BC line was sea; zoom circle: cliff, a narrow shore with the Phocian wall across it, sea beside it | Thumbnail A | T41 (trace), T46 (shore 20-100 m from the cliff), T05 (the wall); the circle is a drawn reconstruction, not to scale | verified (drawing) |
+| D06 | Thumbnail B: the coast stepped out from the 480 BC line through 1830 and 1876 to today; arrow from Kolonos Hill to today's nearest sea | Thumbnail B | T41, T48, T28 (4.3 km); lines +/- 200-300 m | verified |
+| D07 | Thumbnail C: at the middle gate up to 20 m of deposits lie on the 480 BC shore; a shallow sea lay off the shore | Thumbnail C | T11, T12, T46, Rapp Fig. 1 (redrawn); the water depth and the older seabed are illustrative; vertical scale exaggerated about 9 times, as in the source figure | verified (drawing; depth illustrative) |
 | D03 | The answer the title promises: the land grew out into the gulf (Sperchios and other rivers' silt, hot-spring travertine), not the sea "leaving" | Title's question | T10, T11, T14, T48 | verified |
-| D04 | The plain in front of the pass was sea and is now fields ("SEA TO FIELDS") | Thumbnail words (layout lock, 18 Dec 2026) | T10, T46, T48; today's land use (fields) to be confirmed on the satellite photo used in the render | verified (fields: check at render) |
+| D04 | The plain in front of the pass was sea and is now fields ("SEA TO FIELDS") | Thumbnail words (layout lock, 18 Dec 2026) | T10, T46, T48; the 2025 Sentinel-2 photo shows the plain inside the traced 480 BC line under fields (rice and other crops), with the delta marshes at its edge | verified |
 
 ## Coordinate table (Lock 2)
 
@@ -156,11 +159,12 @@ on 18 Dec 2026 (the mirror overpass.kumi.systems answered with a server error).
 | Asopus gorge, the Anopaea path, Artemisium | — | — | to find; the path's route is uncertain (T26) |
 
 ## What is approximate
-- The 480 BC shoreline: now sourced (`[RA]` Figs. 4 and 6, after Kraft et al. 1987), but not yet traced. To do:
-  georeference both figures to OpenStreetMap (Kolonos, the Sperchios, Lamia, Stylis, Molos as control points),
-  trace the 480 BC line and the dated lines (1800-1972), record the fit error, draw them dashed, and say in the
-  narration that it is a reconstruction from cores. Fig. 6 is small-scale (5 km bar): expect errors of a few hundred
-  metres on the gulf, so use Fig. 4 (1.5 km bar) at the pass.
+- The 480 BC shoreline: traced 18 Dec 2026 from `[RA]` Fig. 6 (after Kraft et al. 1987) onto today's Sentinel-2 coast and
+  the Copernicus DEM (`research/trace_shorelines.py`, `research/shorelines_kraft.json`, method and fit in its
+  `_about`): +/- 200-300 m on the gulf; it passes about 40 m from Kolonos Hill, consistent with the text's 20-100 m.
+  The 1830 and 1876 lines were read by hand from the same figure. Draw them dashed, credit "after Kraft et al. 1987",
+  and say in the narration that the old coast is a reconstruction from cores. Fig. 4 (1.5 km bar) can refine the
+  line at the pass later.
 - The Anopaea path: route uncertain; dashed.
 - The width of the pass where the fighting happened: sources disagree (T04).
 - All army sizes and losses (T21, T22, T34): ranges only.
