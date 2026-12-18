@@ -922,7 +922,7 @@ def _compare(hud, c, t, a, FW, FH, S):
                                  linewidth=1.4, zorder=10))
     if k < 0.9:
         return
-    cols = [x0 + w * 0.30, x0 + w * 0.62, x0 + w * 0.86]
+    cols = [x0 + w * f for f in c.get("cols", [0.30, 0.62, 0.86])]     # column centres (a long range: wider third)
     y = y1 - 20 * S - rh / 2
     for j, hd in enumerate(c["heads"]):
         hud.text(cols[j + 1], y, hd["text"].upper(), fontsize=_pt(28 * S), color=to_rgba(_c(hd.get("color"), "white"), a),

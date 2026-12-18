@@ -671,7 +671,7 @@
      "shell_sec": 1.1,
      "faction": "secondary",
      "cue": "storm of arrows",
-     "dur": 6.0,
+     "dur": 3.4,
      "water": false
     }
    ],
@@ -771,7 +771,12 @@
       0.5,
       0.74
      ],
-     "w": 1420,
+     "w": 1500,
+     "cols": [
+      0.16,
+      0.4,
+      0.73
+     ],
      "heads": [
       {
        "text": "Greeks",
@@ -895,7 +900,8 @@
     {
      "type": "dim",
      "at": "A local man",
-     "level": 0.6,
+     "level": 0.45,
+     "under_text": true,
      "until": "Most of the Greeks"
     },
     {
@@ -910,7 +916,7 @@
       -60,
       130
      ],
-     "size": 32,
+     "size": 36,
      "until": "By dawn"
     },
     {

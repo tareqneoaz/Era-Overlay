@@ -189,7 +189,7 @@ segment4 = scene(
     ],
     guns=[{"kind": "arrows", "from": [[22.5310, 38.7936], [22.5440, 38.7952], [22.5375, 38.7925]], "to": KOLONOS,
            "arrow_len": 28, "arrow_n": 14, "arrow_color": "#F5F3EE", "spread": 40, "src_spread": 60, "arc": 0.5, "every": 1.2, "shell_sec": 1.1, "faction": PERSIAN, "cue": "storm of arrows",
-           "dur": 6.0, "water": False}],
+           "dur": 3.4, "water": False}],
     cues=[
         # Greece: the country (modern borders) and the army from the north
         {"type": "tag", "at": "Greece", "name": "GREECE (MODERN BORDERS)", "coordinates": [22.3, 39.6],
@@ -206,7 +206,7 @@ segment4 = scene(
         {"type": "tag", "at": "rebuilt", "name": "THE WALL (APPROX.)", "coordinates": WALL[0], "color": "gold",
          "side": "down", "until": "The Persians had"},
         sfx("rebuilt", "stone_work", 0.5),
-        {"type": "compare", "at": "far larger", "until": "The Persians had", "pos": [0.5, 0.74], "w": 1420,
+        {"type": "compare", "at": "far larger", "until": "The Persians had", "pos": [0.5, 0.74], "w": 1500, "cols": [0.16, 0.40, 0.73],
          "heads": [{"text": "Greeks", "color": "blue"}, {"text": "Persians", "color": "red"}],
          "rows": [["army", "about 7,000", "far larger"],
                   ["of them", "300 Spartans", ""],
@@ -225,9 +225,9 @@ segment4 = scene(
         sfx("wave after", "battle_shouts_distant", 0.6),
         sfx("the Greeks held", "melee_ancient", 0.6),
         # the mountain path, by night
-        {"type": "dim", "at": "A local man", "level": 0.6, "until": "Most of the Greeks"},
+        {"type": "dim", "at": "A local man", "level": 0.45, "under_text": True, "until": "Most of the Greeks"},
         {"type": "note", "at": "local man", "text": "Ephialtes, a Malian (Herodotus)", "coordinates": [22.462, 38.796],
-         "offset": [-60, 130], "size": 32, "until": "By dawn"},
+         "offset": [-60, 130], "size": 36, "until": "By dawn"},
         sfx("A local man", "wind_open", 0.6),
         # most of the Greeks leave; three peoples stay
         {"type": "tag", "at": "The Spartans stayed", "name": "SPARTANS, THESPIANS, THEBANS",
