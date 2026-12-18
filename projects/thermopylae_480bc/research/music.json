@@ -1,0 +1,220 @@
+{
+ "note": "Cue sheet for Thermopylae (owner: \"Lock take, music next\", 18 Dec 2026, DIRECTIONS #77). One continuous score, never a break (#9). Section beats are 0-based scene indices (01.wav = scene 0); before story.json exists they are timed from the locked narration in audio/import (hook.wav = the opening). Sameness: Tyre (frame drums, oud-like lute, duduk-like reed, low strings, choir, D minor Phrygian) and Pearl Harbor v2 (strings and low brass, D minor) are the last two scores, so this film uses a lyre-like harp, solo cello, string sea-swells and timpani in E Dorian, with no choir, no reed, no frame drums and no brass. The script's sound column named a frame drum, a reed and a low choir: replaced here by timpani, harp and cello for that reason.",
+ "global": [
+  "cinematic documentary underscore",
+  "Aegean colour: a plucked lyre-like concert harp, a solo cello melody, warm low strings",
+  "slow sea-swell textures: string tremolo rising and falling like waves, a faint bowed-cymbal shimmer",
+  "instrumental",
+  "spacious, patient and wondering, never bombastic",
+  "E minor, Dorian colour",
+  "continuous, never stops"
+ ],
+ "avoid": [
+  "vocals",
+  "lyrics",
+  "choir",
+  "piano",
+  "duduk or oriental reed",
+  "oud",
+  "frame drums",
+  "brass fanfare",
+  "electronic beats",
+  "synth bass",
+  "trailer braams",
+  "rock guitar",
+  "heroic epic action music",
+  "sudden silence",
+  "pauses or breaks"
+ ],
+ "sections": [
+  {
+   "name": "1 The sea was here",
+   "beats": "intro",
+   "styles": [
+    "a low held cello drone under soft sea-swell string tremolo",
+    "a lyre-like harp plays a slow four-note theme, sparse and questioning",
+    "quiet, curious, a little ominous",
+    "one soft low timpani roll swelling near the end, never silence"
+   ],
+   "avoid": [
+    "drum loop",
+    "busy melody",
+    "fast tempo"
+   ]
+  },
+  {
+   "name": "2 Was Herodotus wrong?",
+   "beats": [
+    0,
+    0
+   ],
+   "styles": [
+    "a gentle harp ostinato at about 72 bpm",
+    "the solo cello carries the four-note theme over warm low strings",
+    "inquisitive and unfolding",
+    "a lift of discovery in the last third, strings opening up"
+   ],
+   "avoid": [
+    "a quiet or sparse opening",
+    "drum loop"
+   ]
+  },
+  {
+   "name": "3 How narrow, and how sure?",
+   "beats": [
+    1,
+    1
+   ],
+   "styles": [
+    "a quiet low pulse of pizzicato basses at about 72 bpm",
+    "harp harmonics, thoughtful and precise",
+    "restrained tension rising toward the end"
+   ],
+   "avoid": [
+    "fading out",
+    "big drums"
+   ]
+  },
+  {
+   "name": "4 Why the sea mattered in the battle",
+   "beats": [
+    2,
+    2
+   ],
+   "styles": [
+    "a slow march on timpani and deep orchestral bass drum at about 84 bpm",
+    "a driving col legno low string ostinato",
+    "builds to a heavy climax of full strings and timpani about two thirds through",
+    "then eases to a single low held cello note, the sea-swell tremolo returning"
+   ],
+   "avoid": [
+    "brass fanfare",
+    "electronic beats",
+    "silence"
+   ]
+  },
+  {
+   "name": "5 How did the sea disappear?",
+   "beats": [
+    3,
+    3
+   ],
+   "styles": [
+    "the four-note theme returns on cello, fuller, over a quickening harp ostinato",
+    "strings swell like a slow rising tide",
+    "builds steadily to a broad, warm peak near the end, then settles",
+    "wonder and momentum"
+   ],
+   "avoid": [
+    "drums",
+    "fading out"
+   ]
+  },
+  {
+   "name": "6 What is left",
+   "beats": [
+    4,
+    4
+   ],
+   "styles": [
+    "quiet: the theme on solo harp with a soft cello line beneath",
+    "spacious and reflective, the sea-swell tremolo far away"
+   ],
+   "avoid": [
+    "drums",
+    "silence"
+   ]
+  },
+  {
+   "name": "7 End",
+   "beats": [
+    5,
+    5
+   ],
+   "styles": [
+    "the theme resolves warmly on low strings and harp",
+    "a calm final cadence held under the last words, never silence"
+   ],
+   "avoid": [
+    "abrupt ending",
+    "drums"
+   ]
+  }
+ ],
+ "generated": [
+  {
+   "when": "2026-12-18",
+   "what": "sample_0",
+   "file": "projects/thermopylae_480bc/audio/music/sample_0.mp3",
+   "requests": [
+    {
+     "file": "projects/thermopylae_480bc/audio/music/sample_0_part1.mp3",
+     "song_id": "xzc9BJlp9O3x9o2PHY1U",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "Aegean colour: a plucked lyre-like concert harp, a solo cello melody, warm low strings",
+       "slow sea-swell textures: string tremolo rising and falling like waves, a faint bowed-cymbal shimmer",
+       "instrumental",
+       "spacious, patient and wondering, never bombastic",
+       "E minor, Dorian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass fanfare",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "1 The sea was here",
+        "positive_local_styles": [
+         "a low held cello drone under soft sea-swell string tremolo",
+         "a lyre-like harp plays a slow four-note theme, sparse and questioning",
+         "quiet, curious, a little ominous",
+         "one soft low timpani roll swelling near the end, never silence",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drum loop",
+         "busy melody",
+         "fast tempo"
+        ],
+        "duration_ms": 38469,
+        "lines": []
+       },
+       {
+        "section_name": "2 Was Herodotus wrong? (start)",
+        "positive_local_styles": [
+         "a gentle harp ostinato at about 72 bpm",
+         "the solo cello carries the four-note theme over warm low strings",
+         "inquisitive and unfolding",
+         "a lift of discovery in the last third, strings opening up"
+        ],
+        "negative_local_styles": [
+         "a quiet or sparse opening",
+         "drum loop"
+        ],
+        "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  }
+ ]
+}
