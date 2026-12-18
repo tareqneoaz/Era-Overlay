@@ -1,36 +1,49 @@
-# Recording sheet: Thermopylae two-minute test (18 Dec 2026)
+# Recording sheet: Thermopylae two-minute test (18 Dec 2026, TTS-optimised)
 
 **What this is:** a test of pace and delivery before the timeline is locked (the owner's review, DIRECTIONS #68).
-It is **not** the film's take: once the script is approved, the whole film is recorded in one paste, so the voice is
-the same throughout. The test file stays out of `audio/import/`, so no build or voice lock ever uses it.
+It is **not** the film's take: once the script is approved, the whole film is recorded in one paste
+(`research/voice/full_script.txt`), so the voice is the same throughout. Save the test outside `audio/import/`, so
+no build or voice lock ever uses it.
 
-**What it covers:** segments 1-3 of script revision 2 (321 words): the hook, "Was Herodotus wrong?" and "How narrow,
-and how sure?". Segments 1-2 alone are only about 1:30 at Tyre's real pace (165 words a minute), so segment 3 is
-included to make a full two minutes and to test the most claim-heavy passage.
+**What it covers:** segments 1-2 of script revision 2: the hook and "Was Herodotus wrong?", up to the first
+reveal. 209 words with 11 short pauses, 11 long pauses,
+4 breaths and 10 tone tags: about 1:56
+at 130 words a minute.
 
-Record in Google AI Studio, the same way as the earlier films:
+**How it is written for the voice** (the house method, `brand/ANIMATION_STYLE.md` section 8):
+- each passage opens with a **tone tag in square brackets** (for example `[quiet, close, slightly ominous, slow]`):
+  the model acts it and should not say it;
+- `<short pause>`, `<long pause>` and `<breath>` set a human rhythm: a beat after each idea, a real silence after
+  the big lines ("Many drowned.", "Fields.", the question, "a marsh.");
+- punctuation does the small timing: full stops for beats, commas for small breaths, "..." for a held thought;
+- the spoken words are exactly the script's (checked by `research/voice_script.py`), so nothing drifts.
+
+Known risk (Six-Day War): the model sometimes **reads a bracketed tone tag aloud**. The transcript check catches it;
+if it happens often, say so and the tone moves into the Style box.
+
+Record in Google AI Studio:
 - **Model:** gemini-3.8-flash-tts
 - **Voice:** Charon
 
 ## Style box (paste exactly)
 
-A grounded documentary narrator with a warm, low voice, speaking to one curious listener who is looking at a map of Thermopylae, where the sea of 480 BC has turned into fields. A natural, unhurried documentary pace of about 140 words per minute, with clear diction and no theatrical flourishes. The opening is quiet and close: let "Many drowned" land, then a short beat before naming Herodotus; say "Fields. Open land." slowly. The question "So where was the sea when this battle was fought?" is a real question, not a rhetorical one. The investigation that follows is plain and curious, a little brisker, as if working it out together; lift slightly on "something extraordinary". When a line says "look" or "here", slow down a little, as if pointing. The section on how sure the map is sounds honest and calm, not defensive. The last line, "And that is exactly why a battle was fought here.", is firm and lands. Pronounce Thermopylae as "ther-MOP-ih-lee", Herodotus as "heh-ROD-uh-tus", Kolonos as "KOL-oh-nos".
+A grounded documentary narrator with a warm, low, intimate voice, speaking to one curious listener who is looking at a map of Thermopylae, where the sea of 480 BC has turned into fields. A slow, human pace, about 130 words per minute, never rushed: breathe between thoughts and honour every pause tag with a real silence. Follow the tone in square brackets at the start of each passage; never read the bracketed words aloud. Vary the energy as a person telling a story would: quiet and close at the start, curious while investigating, faster and harder in the fighting, slow and grave at the deaths, a lift of wonder at the answer, warm at the end. Quotes and inscriptions are read plainly, never acted. Numbers are said carefully. No theatrical flourishes, never triumphant. Pronounce Thermopylae as "ther-MOP-ih-lee", Herodotus as "heh-ROD-uh-tus", Xerxes as "ZURK-seez", Leonidas as "lee-ON-ih-dus", Kolonos as "KOL-oh-nos", Sperchios as "SPER-kee-os", Pausanias as "paw-SAY-nee-us", travertine as "TRAV-er-teen".
 
-## Text box (paste exactly; only the angle-bracket tags are cues, every other word is spoken)
+## Text box (paste exactly)
 
-In four eighty BC, Persian soldiers were driven into the sea at Thermopylae. Many drowned. <short pause> That's what the ancient historian Herodotus tells us. But look at Thermopylae today. <short pause> Fields. Open land. The nearest sea is more than four kilometres away. So where was the sea when this battle was fought? It didn't simply drain away. Back then, the sea stood a little higher than it does now. The answer is buried under these fields, and geologists have drilled down to it. <long pause> Maybe Herodotus got it wrong. Scholars think he saw this place himself. He describes the road: a steep mountain on one side. On the other, <short pause> marshes, and the sea. To find out where, geologists didn't look at the surface. They drilled through it. Each core is a column of the ground itself, layer on layer, from the fields down to the old sea floor. The geologists found something extraordinary. Beneath the modern plain, the old shoreline was still there. Around the time of the battle, the water reached almost to the foot of the mountains. Between the mountain and the sea was a narrow strip of land. This was the battlefield Herodotus described. One core even shows what lay at the water's edge around that era: <short pause> a marsh. <long pause> How narrow was that strip? Where the Greeks would make their stand, about ten to twenty metres. No sea cliff. Just a gentle slope down to a marshy shore, where boats could come in. A word on how sure this is. The line on this map is a reconstruction. Out in the gulf it could be off by a few hundred metres. But at the pass, the cores were drilled straight across the old shore, from the foot of the mountain out toward the sea. So Herodotus wasn't wrong. In four eighty BC the sea was a stone's throw from the road. <short pause> And that is exactly why a battle was fought here.
+[quiet, close, slightly ominous, slow] In four eighty BC... Persian soldiers were driven into the sea at Thermopylae. <short pause> Many drowned. <long pause> [matter-of-fact, gentle] That's what the ancient historian Herodotus tells us. <long pause> [softer, wondering, slow, as if looking out over the land] But look at Thermopylae today. <long pause> Fields. <short pause> Open land. <short pause> The nearest sea is more than four kilometres away. <long pause> [a real question, curious, unhurried] So where was the sea... when this battle was fought? <long pause> [clear, confident, a little brisker] It didn't simply drain away. <short pause> Back then, the sea stood a little higher than it does now. <breath> The answer is buried under these fields, and geologists have drilled down to it. <long pause> <long pause>
+
+[thoughtful, open, investigating] Maybe Herodotus got it wrong. <short pause> Scholars think he saw this place himself. <breath> He describes the road. A steep mountain on one side. <short pause> On the other... <short pause> marshes, and the sea. <long pause> [brisker, purposeful, a hint of intrigue] To find out where, geologists didn't look at the surface. <short pause> They drilled through it. <breath> Each core is a column of the ground itself, layer on layer, from the fields, down to the old sea floor. <long pause> [lifted, quietly excited, a discovery] The geologists found something extraordinary. <short pause> Beneath the modern plain, the old shoreline was still there. <breath> Around the time of the battle, the water reached almost to the foot of the mountains. <long pause> [slower, weighty, letting it land] Between the mountain and the sea was a narrow strip of land. <short pause> This was the battlefield Herodotus described. <long pause> [intimate, a small reveal] One core even shows what lay at the water's edge, around that era... <short pause> a marsh.
 
 ## Save and send
 
 Save it as `test.wav` and send it here in the chat, or put it in `projects/thermopylae_480bc/audio/test/` on the PC.
-If you like, make two takes with different pace words in the Style box (for example "about 140" and "about 120
-words per minute") and send both: the comparison shows how far the model follows the request.
 
 Claude then, without changing the file:
-1. transcribes it offline and lists every word that differs from the text above (the model sometimes adds or drops
-   words; you decide what to do about any of them);
-2. measures the real pace (words a minute) and the pauses, and re-times the whole script from it, so the running time
-   and the first reveal (planned at about 1:00) are known before anything is animated;
-3. notes where the delivery matches or misses the Style box (the hook, the question, the reveal, the last line).
+1. transcribes it offline and lists every word that differs from the text, and any tone tag read aloud;
+2. measures the real pace (words a minute) and how long each pause tag actually lasts, and re-times the whole script
+   from them, so the running time and the first reveal (planned at about 1:00) are known before anything is
+   animated;
+3. notes where the delivery follows or misses each tone tag.
 
 Nothing is edited, trimmed or regenerated.
