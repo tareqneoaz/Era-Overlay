@@ -62,4 +62,4 @@ Render check at 168 px and in grayscale:
 | A | Words, the old gulf and the circle read | The old sea is darker than the fields | Two labels; bottom-right empty | The circle is a drawing, not a photo |
 | B | Words and the arrow read; the 480 BC line reads with its white casing | Arrow and line hold | Two labels; bottom-right empty | The two unlabelled 19th-century lines need the film to explain them; the river (the cause) is only implied by the delta |
 | C | Words and the buried wedge read; the men on the old shore do not (to scale) | Wedge light, rock dark | Two labels | Vertical scale exaggerated about 9 times, as in the source figure; the water depth is illustrative |
-Gate 4 waits for the owner's look at the renders.
+**Gate 4 approved by the owner, 18 Dec 2026 ("Approve all three"; DIRECTIONS #65).**
