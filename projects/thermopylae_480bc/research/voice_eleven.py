@@ -99,6 +99,13 @@ def eleven_text(voice):
     return re.sub(r"\s+", " ", t).strip()
 
 
+# Direction for single passages whose take came out wrong with the passage's tone tag (words never change).
+PASSAGE_TAG = {
+    # owner, 18 Dec 2026: "Redo line at 4:13" (DIRECTIONS #76). With [confident] four takes all ran at ~240 wpm;
+    # this tag gives ~187 wpm, the pace of the film's other short reveal lines.
+    "The land came out to meet it.": "[very slowly, letting each word land]",
+}
+
 GAP = {"short": 0.45, "long": 1.1, "double": 1.9, "segment": 2.2}   # seconds of silence placed between passages
 
 
@@ -124,7 +131,9 @@ def chunks(n):
                 body = f"{tone} {body}"
             sep = parts[j + 1] if j + 1 < len(parts) else ""
             gap = GAP["double"] if sep.count("long") == 2 else GAP["long"] if sep else GAP["segment"]
-            plan.append([eleven_text(body), gap])
+            words = re.sub(r"^\[[^\]]+\]\s*", "", eleven_text(body))
+            text = f"{PASSAGE_TAG[words]} {words}" if words in PASSAGE_TAG else eleven_text(body)
+            plan.append([text, gap])
     plan[-1][1] = 0.0
     return [tuple(p) for p in plan]
 
