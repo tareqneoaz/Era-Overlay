@@ -1,0 +1,1111 @@
+{
+ "meta": {
+  "title": "Battle of Thermopylae on the Map: Where Did the Sea Go?",
+  "map_style": "chart",
+  "base_mosaic": false,
+  "hud": "clean",
+  "captions": true,
+  "timeline_bar": false,
+  "unit_legend": false,
+  "master_bbox": [
+   19.2,
+   36.0,
+   27.6,
+   41.6
+  ],
+  "minimap_bbox": [
+   19.2,
+   36.0,
+   27.6,
+   41.6
+  ],
+  "map_credit": "contains modified Copernicus Sentinel data 2025 · Copernicus DEM · 480 BC coast after Kraft et al. 1987 (approx.) · Natural Earth",
+  "open_in_motion": {
+   "zoom": 1.06
+  },
+  "voice": "import",
+  "sound_style": "punchy",
+  "fx_gain": 0.55,
+  "palette": {
+   "faction_primary_navy": "#4D8DFF",
+   "faction_secondary_crimson": "#F0473E"
+  },
+  "music": {
+   "source": "file",
+   "path": "projects/thermopylae_480bc/audio/music/score.mp3",
+   "owner_words": "Approve music sample (Gate 3a, 18 Dec 2026, DIRECTIONS #78)",
+   "cue_sheet": "projects/thermopylae_480bc/research/music.json"
+  },
+  "chart": {
+   "states": "shore_states.npz",
+   "stages": [
+    "bc480",
+    "today"
+   ],
+   "today": "chart_today.npz",
+   "lines": "shore_lines.json",
+   "photo_base": true,
+   "band_m": 400,
+   "band_near": {
+    "at": [
+     22.53829,
+     38.79651
+    ],
+    "radius_m": 2500,
+    "band_m": 90
+   },
+   "wide_deg": 0.9,
+   "fade_deg": 0.6,
+   "pad_cells": 300
+  },
+  "loss_note": "The coast of 480 BC is an approximate reconstruction after Kraft et al. (1987), traced by us from the map in G. Rapp, 'The Topography of the Pass at Thermopylae circa 480 BC' (2013), Fig. 6: about +/- 200-300 m out in the gulf, closer at the pass, where cores were drilled across the old shore; it is drawn as a soft band, not a line. Today's ground is Copernicus Sentinel-2 imagery (contains modified Copernicus Sentinel data 2025) with the Copernicus DEM GLO-30 (c) DLR/Airbus. The battle is drawn illustratively: the figures show the sides and what the narration says, not numbers or exact positions (one Greek figure stands for about 500 men); the wall's line, the Persian camp (a probable area, after Rapp and Green), the invasion arrow and the start of each attack are approximate; the mountain path is dashed because its route is not known. Kolonos Hill is placed from Pleiades (DARE). Wide views use Natural Earth (public domain) with modern borders. The arrowhead marks show that Persian arrowheads were found on the hill in 1939, not where."
+ },
+ "settlements": [],
+ "roads": [],
+ "corps": [],
+ "beats": [
+  {
+   "beat_id": 0,
+   "datetime": "1900-01-01",
+   "narration_text": "In four eighty BC, Persian soldiers were driven into the sea at Thermopylae. Many drowned. That's what the ancient historian Herodotus tells us. But look at Thermopylae today. Fields. Open land. The nearest sea is more than four kilometres away. So where was the sea when this battle was fought? It didn't simply drain away. Back then, the sea stood a little higher than it does now. The answer is buried under these fields, and geologists have drilled down to it.",
+   "hide_losses": true,
+   "camera_bbox": [
+    22.47,
+    38.77,
+    22.61,
+    38.849
+   ],
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "clock_main": "TODAY",
+   "mood": "calm",
+   "_placeholder": "segment 1 (The sea was here): designed at Gate 3c from research/script.md",
+   "clock_note": "Thermopylae, Greece",
+   "duration_sec": 38.07
+  },
+  {
+   "beat_id": 1,
+   "datetime": "1900-01-01",
+   "narration_text": "Maybe Herodotus got it wrong. Scholars think he saw this place himself. He describes the road: a steep mountain on one side. On the other, marshes, and the sea. To find out where, geologists didn't look at the surface. They drilled through it. Each core is a column of the ground itself, layer on layer, from the fields down to the old sea floor. The geologists found something extraordinary. Beneath the modern plain, the old shoreline was still there. Around the time of the battle, the water reached almost to the foot of the mountains. Between the mountain and the sea was a narrow strip of land. This was the battlefield Herodotus described. One core even shows what lay at the water's edge around that era: a marsh.",
+   "hide_losses": true,
+   "camera_bbox": [
+    22.36,
+    38.74,
+    22.72,
+    38.94
+   ],
+   "chart": {
+    "shore": 0.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 1.0
+   },
+   "clock_main": "480 BC",
+   "mood": "calm",
+   "_placeholder": "segment 2 (Was Herodotus wrong?): designed at Gate 3c from research/script.md",
+   "clock_note": "Thermopylae, Greece",
+   "duration_sec": 55.42
+  },
+  {
+   "beat_id": 2,
+   "datetime": "1900-01-01",
+   "narration_text": "How narrow was that strip? Where the Greeks would make their stand, about ten to twenty metres. No sea cliff. Just a gentle slope down to a marshy shore, where boats could come in. A word on how sure this is. The line on this map is a reconstruction. Out in the gulf it could be off by a few hundred metres. But at the pass, the cores were drilled straight across the old shore, from the foot of the mountain out toward the sea. So Herodotus wasn't wrong. In four eighty BC the sea was a stone's throw from the road. And that is exactly why a battle was fought here.",
+   "hide_losses": true,
+   "camera_bbox": [
+    22.47,
+    38.77,
+    22.61,
+    38.849
+   ],
+   "chart": {
+    "shore": 0.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 1.0
+   },
+   "clock_main": "480 BC",
+   "mood": "calm",
+   "_placeholder": "segment 3 (How narrow, and how sure?): designed at Gate 3c from research/script.md",
+   "clock_note": "Thermopylae, Greece",
+   "duration_sec": 43.76
+  },
+  {
+   "beat_id": 3,
+   "datetime": "1900-01-01",
+   "narration_text": "In the late summer of four eighty BC, Xerxes, king of Persia, led a huge army south into Greece. Here, the road squeezed between the mountain and the sea. A few thousand Greeks, perhaps seven thousand, rebuilt an old wall across the strip, and waited. Three hundred of them were Spartans. The Persian army was far larger. Exactly how much larger is still argued over. The Persians had the larger army. But the landscape worked against them. They couldn't spread out. They had to attack through a narrow strip of land, with the sea on one side and the mountain on the other. For two days they attacked, wave after wave. For two days, the Greeks held. The sea closed one side of the pass. The mountain should have closed the other. It didn't. A local man showed Xerxes a path over the top. By dawn, Persian troops were on the mountain, heading down behind the Greeks. Most of the Greeks left. The Spartans stayed, with the Thespians and the Thebans. On the last day, they moved out from the wall, into the wider part of the pass. And there, Herodotus says, many Persians were driven into the sea, and drowned. Leonidas was killed. The last of the Greeks fell back to a small hill behind the wall, and died there under a storm of arrows and thrown weapons. In nineteen thirty-nine, an archaeologist dug on that hill, and found Persian arrowheads. Lots of them. That hill is still here. The sea beside it is not.",
+   "hide_losses": true,
+   "camera_bbox": [
+    19.2,
+    36.0,
+    27.6,
+    41.6
+   ],
+   "chart": {
+    "shore": 0.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 1.0
+   },
+   "clock_main": "480 BC",
+   "mood": "battle",
+   "climax": true,
+   "hero_steps": [
+    {
+     "at": 0.0,
+     "main": "480 BC",
+     "sub": "late summer",
+     "until": "Here"
+    },
+    {
+     "at": "For two days",
+     "main": "DAYS 1–2",
+     "sub": "Thermopylae",
+     "until": "The sea closed"
+    },
+    {
+     "at": "On the last day",
+     "main": "DAY 3",
+     "sub": "Thermopylae",
+     "until": "And there"
+    },
+    {
+     "at": "That hill",
+     "main": "TODAY",
+     "sub": "Thermopylae, Greece"
+    }
+   ],
+   "highlight": [
+    {
+     "country": "Greece",
+     "start": 0.6
+    }
+   ],
+   "camera_cues": [
+    {
+     "at": "Here",
+     "bbox": [
+      22.47,
+      38.77,
+      22.61,
+      38.849
+     ],
+     "sec": 3.2
+    },
+    {
+     "at": "A few",
+     "bbox": [
+      22.497,
+      38.781,
+      22.572,
+      38.823
+     ],
+     "sec": 2.6
+    },
+    {
+     "at": "The Persians had",
+     "bbox": [
+      22.43,
+      38.77,
+      22.56,
+      38.843
+     ],
+     "sec": 2.8
+    },
+    {
+     "at": "For two days",
+     "bbox": [
+      22.497,
+      38.781,
+      22.572,
+      38.823
+     ],
+     "sec": 2.4
+    },
+    {
+     "at": "The mountain should",
+     "bbox": [
+      22.43,
+      38.738,
+      22.61,
+      38.839
+     ],
+     "sec": 2.8
+    },
+    {
+     "at": "Most of the Greeks",
+     "bbox": [
+      22.497,
+      38.781,
+      22.572,
+      38.823
+     ],
+     "sec": 2.4
+    },
+    {
+     "at": "Leonidas",
+     "bbox": [
+      22.517,
+      38.785,
+      22.561,
+      38.8097
+     ],
+     "sec": 2.6
+    }
+   ],
+   "vectors": [
+    {
+     "coordinates": [
+      [
+       22.95,
+       41.05
+      ],
+      [
+       22.7,
+       40.3
+      ],
+      [
+       22.55,
+       39.6
+      ],
+      [
+       22.45,
+       38.95
+      ]
+     ],
+     "faction": "secondary",
+     "cue": "led a huge",
+     "grow": 2.6,
+     "until": "Here",
+     "scale": 2.4
+    },
+    {
+     "coordinates": [
+      [
+       22.512,
+       38.8012
+      ],
+      [
+       22.5335,
+       38.7952
+      ]
+     ],
+     "faction": "secondary",
+     "cue": "wave after",
+     "grow": 1.2,
+     "repulsed": true,
+     "until": "For two days#2",
+     "curve": 0.04
+    },
+    {
+     "coordinates": [
+      [
+       22.514,
+       38.8018
+      ],
+      [
+       22.5335,
+       38.7958
+      ]
+     ],
+     "faction": "secondary",
+     "cue": "the Greeks held",
+     "grow": 1.2,
+     "repulsed": true,
+     "until": "A local man",
+     "curve": -0.04
+    },
+    {
+     "coordinates": [
+      [
+       22.462,
+       38.796
+      ],
+      [
+       22.474,
+       38.776
+      ],
+      [
+       22.5,
+       38.764
+      ],
+      [
+       22.535,
+       38.762
+      ],
+      [
+       22.565,
+       38.77
+      ],
+      [
+       22.58,
+       38.79
+      ]
+     ],
+     "faction": "secondary",
+     "dashed": true,
+     "cue": "path over",
+     "grow": 4.5,
+     "label": "THE MOUNTAIN PATH (ROUTE UNCERTAIN)",
+     "until": "On the last day",
+     "curve": 0.0
+    }
+   ],
+   "squads": [
+    {
+     "id": "stay",
+     "faction": "primary",
+     "glyph": "hoplite",
+     "n": 3,
+     "cols": 3,
+     "coordinates": [
+      22.5363,
+      38.794
+     ],
+     "facing": "left",
+     "appear_cue": "few thousand",
+     "moves": [
+      {
+       "cue": "moved out",
+       "to": [
+        22.529,
+        38.7938
+       ],
+       "sec": 3.0
+      },
+      {
+       "cue": "fell back",
+       "to": [
+        22.53829,
+        38.79571
+       ],
+       "sec": 3.2
+      }
+     ],
+     "falls": [
+      {
+       "cue": "storm of arrows",
+       "n": 3,
+       "sec": 5.0
+      }
+     ],
+     "fades": [
+      {
+       "cue": "nineteen thirty",
+       "to": 0.0,
+       "sec": 2.0
+      }
+     ]
+    },
+    {
+     "id": "leave",
+     "faction": "primary",
+     "glyph": "hoplite",
+     "n": 11,
+     "cols": 6,
+     "coordinates": [
+      22.541,
+      38.795
+     ],
+     "facing": "left",
+     "appear_cue": "few thousand",
+     "moves": [
+      {
+       "cue": "Most of the Greeks",
+       "to": [
+        22.556,
+        38.8
+       ],
+       "sec": 4.0
+      }
+     ],
+     "fades": [
+      {
+       "cue": "The Spartans stayed",
+       "to": 0.0,
+       "sec": 2.4
+      }
+     ]
+    },
+    {
+     "id": "p1",
+     "faction": "secondary",
+     "glyph": "persian",
+     "n": 10,
+     "cols": 5,
+     "coordinates": [
+      22.468,
+      38.8
+     ],
+     "appear_cue": "The Persians had",
+     "moves": [
+      {
+       "cue": "couldnt spread",
+       "to": [
+        22.505,
+        38.801
+       ],
+       "sec": 3.5
+      },
+      {
+       "cue": "For two days",
+       "to": [
+        22.5225,
+        38.7962
+       ],
+       "sec": 2.4
+      }
+     ],
+     "waves": [
+      {
+       "cue": "wave after",
+       "until": "A local man",
+       "toward": [
+        22.5354,
+        38.7946
+       ],
+       "reach": 0.55,
+       "period": 2.8
+      }
+     ],
+     "falls": [
+      {
+       "cue": "wave after",
+       "n": 2,
+       "sec": 5.0
+      }
+     ],
+     "drown": [
+      {
+       "cue": "driven into",
+       "n": 5,
+       "sec": 4.0,
+       "toward": [
+        22.53,
+        38.804
+       ]
+      }
+     ],
+     "fades": [
+      {
+       "cue": "nineteen thirty",
+       "to": 0.0,
+       "sec": 2.0
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "faction": "secondary",
+     "glyph": "persian",
+     "n": 10,
+     "cols": 5,
+     "coordinates": [
+      22.458,
+      38.794
+     ],
+     "appear_cue": "The Persians had",
+     "moves": [
+      {
+       "cue": "They had to attack",
+       "to": [
+        22.492,
+        38.8
+       ],
+       "sec": 3.5
+      },
+      {
+       "cue": "fell back",
+       "to": [
+        22.531,
+        38.7936
+       ],
+       "sec": 3.0
+      }
+     ],
+     "fades": [
+      {
+       "cue": "nineteen thirty",
+       "to": 0.0,
+       "sec": 2.0
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "faction": "secondary",
+     "glyph": "persian",
+     "n": 8,
+     "cols": 4,
+     "coordinates": [
+      22.472,
+      38.807
+     ],
+     "appear_cue": "The Persians had",
+     "fades": [
+      {
+       "cue": "For two days",
+       "to": 0.0,
+       "sec": 1.0
+      }
+     ]
+    },
+    {
+     "id": "immortals",
+     "faction": "secondary",
+     "glyph": "persian",
+     "n": 4,
+     "cols": 4,
+     "coordinates": [
+      22.566,
+      38.776
+     ],
+     "facing": "left",
+     "appear_cue": "By dawn",
+     "moves": [
+      {
+       "cue": "heading down",
+       "to": [
+        22.578,
+        38.79
+       ],
+       "sec": 4.0
+      },
+      {
+       "cue": "fell back",
+       "to": [
+        22.544,
+        38.7952
+       ],
+       "sec": 3.2
+      }
+     ],
+     "fades": [
+      {
+       "cue": "nineteen thirty",
+       "to": 0.0,
+       "sec": 2.0
+      }
+     ]
+    }
+   ],
+   "guns": [
+    {
+     "kind": "arrows",
+     "from": [
+      [
+       22.531,
+       38.7936
+      ],
+      [
+       22.544,
+       38.7952
+      ],
+      [
+       22.5375,
+       38.7925
+      ]
+     ],
+     "to": [
+      22.53829,
+      38.79651
+     ],
+     "arrow_len": 28,
+     "arrow_n": 14,
+     "arrow_color": "#F5F3EE",
+     "spread": 40,
+     "src_spread": 60,
+     "arc": 0.5,
+     "every": 1.2,
+     "shell_sec": 1.1,
+     "faction": "secondary",
+     "cue": "storm of arrows",
+     "dur": 6.0,
+     "water": false
+    }
+   ],
+   "cues": [
+    {
+     "type": "tag",
+     "at": "Greece",
+     "name": "GREECE (MODERN BORDERS)",
+     "coordinates": [
+      22.3,
+      39.6
+     ],
+     "color": "slate",
+     "side": "right",
+     "until": "Here"
+    },
+    {
+     "type": "tag",
+     "at": "squeezed",
+     "name": "THERMOPYLAE",
+     "coordinates": [
+      22.53829,
+      38.79651
+     ],
+     "color": "red",
+     "side": "down",
+     "until": "A few"
+    },
+    {
+     "type": "note",
+     "at": "mountain",
+     "text": "mountain",
+     "coordinates": [
+      22.548,
+      38.782
+     ],
+     "offset": [
+      150,
+      -90
+     ],
+     "size": 38,
+     "until": "A few"
+    },
+    {
+     "type": "note",
+     "at": "the sea",
+     "text": "sea",
+     "coordinates": [
+      22.545,
+      38.815
+     ],
+     "offset": [
+      160,
+      80
+     ],
+     "size": 38,
+     "until": "A few"
+    },
+    {
+     "type": "measure",
+     "at": "rebuilt",
+     "from": [
+      22.5352,
+      38.793
+     ],
+     "to": [
+      22.5356,
+      38.7962
+     ],
+     "color": "gold",
+     "draw_sec": 1.0,
+     "until": "The Persians had"
+    },
+    {
+     "type": "tag",
+     "at": "rebuilt",
+     "name": "THE WALL (APPROX.)",
+     "coordinates": [
+      22.5352,
+      38.793
+     ],
+     "color": "gold",
+     "side": "down",
+     "until": "The Persians had"
+    },
+    {
+     "type": "sfx",
+     "at": "rebuilt",
+     "sfx": "stone_work",
+     "sfx_gain": 0.5
+    },
+    {
+     "type": "compare",
+     "at": "far larger",
+     "until": "The Persians had",
+     "pos": [
+      0.5,
+      0.74
+     ],
+     "w": 1420,
+     "heads": [
+      {
+       "text": "Greeks",
+       "color": "blue"
+      },
+      {
+       "text": "Persians",
+       "color": "red"
+      }
+     ],
+     "rows": [
+      [
+       "army",
+       "about 7,000",
+       "far larger"
+      ],
+      [
+       "of them",
+       "300 Spartans",
+       ""
+      ],
+      [
+       "Herodotus says",
+       "",
+       "1.7 million"
+      ],
+      [
+       "modern estimates",
+       "",
+       "tens of thousands to ~300,000"
+      ]
+     ]
+    },
+    {
+     "type": "fill",
+     "at": "The Persians had",
+     "until": "For two days",
+     "area": [
+      [
+       22.438,
+       38.784
+      ],
+      [
+       22.478,
+       38.786
+      ],
+      [
+       22.488,
+       38.8
+      ],
+      [
+       22.47,
+       38.812
+      ],
+      [
+       22.44,
+       38.806
+      ]
+     ],
+     "color": "red",
+     "alpha_fill": 0.18,
+     "edge": false
+    },
+    {
+     "type": "note",
+     "at": "larger army",
+     "text": "probable camp",
+     "coordinates": [
+      22.46,
+      38.786
+     ],
+     "offset": [
+      -40,
+      -110
+     ],
+     "size": 34,
+     "until": "couldnt spread"
+    },
+    {
+     "type": "tag",
+     "at": "sea on one side",
+     "name": "SEA",
+     "coordinates": [
+      22.505,
+      38.812
+     ],
+     "color": "blue",
+     "side": "up",
+     "until": "For two days"
+    },
+    {
+     "type": "tag",
+     "at": "mountain on the other",
+     "name": "MOUNTAIN",
+     "coordinates": [
+      22.505,
+      38.784
+     ],
+     "color": "slate",
+     "side": "down",
+     "until": "For two days"
+    },
+    {
+     "type": "sfx",
+     "at": "attacked",
+     "sfx": "melee_ancient",
+     "sfx_gain": 0.7
+    },
+    {
+     "type": "sfx",
+     "at": "wave after",
+     "sfx": "battle_shouts_distant",
+     "sfx_gain": 0.6
+    },
+    {
+     "type": "sfx",
+     "at": "the Greeks held",
+     "sfx": "melee_ancient",
+     "sfx_gain": 0.6
+    },
+    {
+     "type": "dim",
+     "at": "A local man",
+     "level": 0.6,
+     "until": "Most of the Greeks"
+    },
+    {
+     "type": "note",
+     "at": "local man",
+     "text": "Ephialtes, a Malian (Herodotus)",
+     "coordinates": [
+      22.462,
+      38.796
+     ],
+     "offset": [
+      -60,
+      130
+     ],
+     "size": 32,
+     "until": "By dawn"
+    },
+    {
+     "type": "sfx",
+     "at": "A local man",
+     "sfx": "wind_open",
+     "sfx_gain": 0.6
+    },
+    {
+     "type": "tag",
+     "at": "The Spartans stayed",
+     "name": "SPARTANS, THESPIANS, THEBANS",
+     "coordinates": [
+      22.5363,
+      38.794
+     ],
+     "color": "blue",
+     "side": "down",
+     "until": "On the last day"
+    },
+    {
+     "type": "sfx",
+     "at": "moved out",
+     "sfx": "melee_ancient",
+     "sfx_gain": 0.8
+    },
+    {
+     "type": "note",
+     "at": "Herodotus says",
+     "text": "“…driven into the sea” — Herodotus 7.223",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": 40,
+     "arrow": false,
+     "until": "Leonidas"
+    },
+    {
+     "type": "tag",
+     "at": "small hill",
+     "name": "KOLONOS HILL",
+     "coordinates": [
+      22.53829,
+      38.79651
+     ],
+     "color": "red",
+     "side": "up"
+    },
+    {
+     "type": "tag",
+     "at": "nineteen thirty",
+     "name": "1939: PERSIAN ARROWHEADS (MARINATOS)",
+     "coordinates": [
+      22.53989,
+      38.79591
+     ],
+     "color": "gold",
+     "side": "right",
+     "until": "That hill"
+    },
+    {
+     "type": "blip",
+     "at": "Lots of them",
+     "coordinates": [
+      22.53829,
+      38.79651
+     ],
+     "n": 16,
+     "spread": 28,
+     "color": "red",
+     "until": "That hill"
+    },
+    {
+     "type": "chart",
+     "at": "The sea beside",
+     "dur": 2.6,
+     "to": {
+      "wash": 0
+     }
+    },
+    {
+     "type": "sfx",
+     "at": "The sea beside",
+     "sfx": "wind_open",
+     "sfx_gain": 0.7
+    }
+   ],
+   "clock_note": "Thermopylae, Greece",
+   "duration_sec": 111.62
+  },
+  {
+   "beat_id": 4,
+   "datetime": "1900-01-01",
+   "narration_text": "So where did the sea go? It didn't go anywhere. The land came out to meet it. Rivers don't just carry water. They carry soil, sand and rock from the mountains. When a river reaches the sea, it drops that load. Slowly, the shoreline moves outward. Back then, three smaller rivers ran into this gulf on their own. Today all three end in the Sperchios. Two hundred years after the battle, the mud already ran far out to sea. Pausanias says Athenian warships couldn't get close. Where the Sperchios comes in, the delta has grown about ten kilometres since the battle. That's at the river's mouth, not at the pass. But the pass had a second builder. The hot springs that gave Thermopylae its name, the hot gates. Their water carries dissolved limestone. Where it meets the air, it leaves that stone behind, like scale inside a kettle. Layer on layer, over centuries. At the pass, most of this rock formed after the battle, right on top of the battlefield. So the sea didn't just leave this battlefield. The land itself was rebuilt. Even so, a narrow strip along the shore survived for more than two thousand years after the battle. Then, early in the eighteen hundreds, a branch of the Sperchios swung past Thermopylae, and filled the shore in. In geological terms, that was astonishingly fast. Here it is, on today's map. Four eighty BC. Eighteen thirty. Eighteen seventy-six. And today. The narrow strip between the mountain and the sea was gone. In its place, a wide plain, only about two hundred years old.",
+   "hide_losses": true,
+   "camera_bbox": [
+    22.36,
+    38.74,
+    22.72,
+    38.94
+   ],
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "clock_main": "TODAY",
+   "mood": "calm",
+   "_placeholder": "segment 5 (How did the sea disappear?): designed at Gate 3c from research/script.md",
+   "clock_note": "Thermopylae, Greece",
+   "duration_sec": 124.21
+  },
+  {
+   "beat_id": 5,
+   "datetime": "1900-01-01",
+   "narration_text": "So the ground where the Greeks fought is still here. It's just underneath. Stand near Kolonos Hill today and look toward the springs, and you look up at a thick bank of spring rock. From the same spot in four eighty BC, you'd be looking down, as much as twenty metres, to the ground of the battle. On the hill stands a stone with the epitaph Herodotus recorded. Foreigner, go tell the Spartans that we lie here, obedient to their commands. The geologists put it plainly: reading this battle from today's landscape alone is bound to be misleading. To see Thermopylae, you have to put the sea back.",
+   "hide_losses": true,
+   "camera_bbox": [
+    22.47,
+    38.77,
+    22.61,
+    38.849
+   ],
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "clock_main": "TODAY",
+   "mood": "calm",
+   "_placeholder": "segment 6 (What is left): designed at Gate 3c from research/script.md",
+   "clock_note": "Thermopylae, Greece",
+   "duration_sec": 47.2
+  },
+  {
+   "beat_id": 6,
+   "datetime": "1900-01-01",
+   "narration_text": "The men who fought here knew a landscape that no longer exists. The mountain is still here. Kolonos Hill is still here. But the sea that once reached the battlefield has been pushed kilometres away. And beneath these fields, the old Thermopylae is still buried. Next, we go to Troy.",
+   "hide_losses": true,
+   "camera_bbox": [
+    22.36,
+    38.74,
+    22.72,
+    38.94
+   ],
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "clock_main": "TODAY",
+   "mood": "calm",
+   "_placeholder": "segment 7 (End): designed at Gate 3c from research/script.md",
+   "clock_note": "Thermopylae, Greece",
+   "duration_sec": 24.9
+  }
+ ]
+}

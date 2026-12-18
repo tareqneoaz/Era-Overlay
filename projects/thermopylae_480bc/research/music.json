@@ -1,5 +1,5 @@
 {
- "note": "Cue sheet for Thermopylae (owner: \"Lock take, music next\", 18 Dec 2026, DIRECTIONS #77). One continuous score, never a break (#9). Section beats are 0-based scene indices (01.wav = scene 0); before story.json exists they are timed from the locked narration in audio/import (hook.wav = the opening). Sameness: Tyre (frame drums, oud-like lute, duduk-like reed, low strings, choir, D minor Phrygian) and Pearl Harbor v2 (strings and low brass, D minor) are the last two scores, so this film uses a lyre-like harp, solo cello, string sea-swells and timpani in E Dorian, with no choir, no reed, no frame drums and no brass. The script's sound column named a frame drum, a reed and a low choir: replaced here by timpani, harp and cello for that reason.",
+ "note": "Cue sheet for Thermopylae (owner: \"Lock take, music next\", 18 Dec 2026, DIRECTIONS #77). One continuous score, never a break (#9). Section beats are 0-based story beat indices: scene 0 is the opening (hook.wav), scenes 1-6 are 01.wav-06.wav (one scene per segment). Sameness: Tyre (frame drums, oud-like lute, duduk-like reed, low strings, choir, D minor Phrygian) and Pearl Harbor v2 (strings and low brass, D minor) are the last two scores, so this film uses a lyre-like harp, solo cello, string sea-swells and timpani in E Dorian, with no choir, no reed, no frame drums and no brass. The script's sound column named a frame drum, a reed and a low choir: replaced here by timpani, harp and cello for that reason.",
  "global": [
   "cinematic documentary underscore",
   "Aegean colour: a plucked lyre-like concert harp, a solo cello melody, warm low strings",
@@ -29,7 +29,10 @@
  "sections": [
   {
    "name": "1 The sea was here",
-   "beats": "intro",
+   "beats": [
+    0,
+    0
+   ],
    "styles": [
     "a low held cello drone under soft sea-swell string tremolo",
     "a lyre-like harp plays a slow four-note theme, sparse and questioning",
@@ -45,8 +48,8 @@
   {
    "name": "2 Was Herodotus wrong?",
    "beats": [
-    0,
-    0
+    1,
+    1
    ],
    "styles": [
     "a gentle harp ostinato at about 72 bpm",
@@ -62,8 +65,8 @@
   {
    "name": "3 How narrow, and how sure?",
    "beats": [
-    1,
-    1
+    2,
+    2
    ],
    "styles": [
     "a quiet low pulse of pizzicato basses at about 72 bpm",
@@ -78,13 +81,13 @@
   {
    "name": "4 Why the sea mattered in the battle",
    "beats": [
-    2,
-    2
+    3,
+    3
    ],
    "styles": [
     "a slow march on timpani and deep orchestral bass drum at about 84 bpm",
     "a driving col legno low string ostinato",
-    "builds to a heavy climax of full strings and timpani about two thirds through",
+    "builds to a heavy climax of full strings and timpani about four fifths through (the last stand)",
     "then eases to a single low held cello note, the sea-swell tremolo returning"
    ],
    "avoid": [
@@ -96,8 +99,8 @@
   {
    "name": "5 How did the sea disappear?",
    "beats": [
-    3,
-    3
+    4,
+    4
    ],
    "styles": [
     "the four-note theme returns on cello, fuller, over a quickening harp ostinato",
@@ -113,8 +116,8 @@
   {
    "name": "6 What is left",
    "beats": [
-    4,
-    4
+    5,
+    5
    ],
    "styles": [
     "quiet: the theme on solo harp with a soft cello line beneath",
@@ -128,8 +131,8 @@
   {
    "name": "7 End",
    "beats": [
-    5,
-    5
+    6,
+    6
    ],
    "styles": [
     "the theme resolves warmly on low strings and harp",
@@ -208,6 +211,95 @@
          "drum loop"
         ],
         "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-18",
+   "what": "sample_3",
+   "file": "projects/thermopylae_480bc/audio/music/sample_3.mp3",
+   "requests": [
+    {
+     "file": "projects/thermopylae_480bc/audio/music/sample_3_part1.mp3",
+     "song_id": "bfqLiPETsLQLzBH8oKev",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "Aegean colour: a plucked lyre-like concert harp, a solo cello melody, warm low strings",
+       "slow sea-swell textures: string tremolo rising and falling like waves, a faint bowed-cymbal shimmer",
+       "instrumental",
+       "spacious, patient and wondering, never bombastic",
+       "E minor, Dorian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass fanfare",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "3 How narrow, and how sure? (end)",
+        "positive_local_styles": [
+         "a quiet low pulse of pizzicato basses at about 72 bpm",
+         "harp harmonics, thoughtful and precise",
+         "restrained tension rising toward the end",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "fading out",
+         "big drums"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "4 Why the sea mattered in the battle",
+        "positive_local_styles": [
+         "a slow march on timpani and deep orchestral bass drum at about 84 bpm",
+         "a driving col legno low string ostinato",
+         "builds to a heavy climax of full strings and timpani about four fifths through (the last stand)",
+         "then eases to a single low held cello note, the sea-swell tremolo returning",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "brass fanfare",
+         "electronic beats",
+         "silence"
+        ],
+        "duration_ms": 111620,
+        "lines": []
+       },
+       {
+        "section_name": "5 How did the sea disappear? (start)",
+        "positive_local_styles": [
+         "the four-note theme returns on cello, fuller, over a quickening harp ostinato",
+         "strings swell like a slow rising tide",
+         "builds steadily to a broad, warm peak near the end, then settles",
+         "wonder and momentum"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "fading out"
+        ],
+        "duration_ms": 16000,
         "lines": []
        }
       ]

@@ -29,6 +29,12 @@ Story format
   beat cue {"type": "chart", "at": word, "to": {field: value, ...}, "dur": seconds}: on the spoken word the fields
       ease to their new values (the coast floods back on "island", the road grows on "creep", the bank appears
       on "sand"). The build carries each beat's end state into the next beat's `chart`.
+  Photo-base mode (Thermopylae, Dec 2026): meta.chart "photo_base": true keeps the satellite photo as the ground
+      everywhere (the mountain stays real) and paints the sea of the moment over it as a teal wash whose edge is a
+      soft band "band_m" metres wide (default 400: the reconstruction's uncertainty), so an old coast is never a
+      crisp line; beat field wash 0..1 is the wash's strength (0: today's photo alone). "wide_deg" / "fade_deg"
+      band_near {at, radius_m, band_m} narrows the band where the shore is known closely (Thermopylae: cores
+      drilled across the pass). "wide_deg" / "fade_deg" override WIDE_DEG / FADE_DEG for a bigger grid (a whole gulf instead of one island).
 Everything reconstructed (the 332 BC coast, the bank, the causeway line, wall heights) is approximate and said to
 be so in meta.loss_note; the today coast is measured from Copernicus Sentinel-2.
 """
@@ -44,16 +50,18 @@ import matplotlib.patheffects as pe
 DEEP = np.array(to_rgb("#0B1F33"))
 MID = np.array(to_rgb("#143A55"))
 SHALLOW = np.array(to_rgb("#2A7488"))
-SAND_UNDER = np.array(to_rgb("#9CC3B4"))      # sand seen through clear shallow water
+SAND_UNDER = np.array(to_rgb("#9CC3B4"))
+WASH_DEEP = np.array(to_rgb("#1F5670"))       # photo-base mode: the old sea over the photograph
+WASH_SHALLOW = np.array(to_rgb("#3F98A8"))      # sand seen through clear shallow water
 LAND = "#BCA57A"
 LAND_EDGE = "#F3E7C6"
 TYRE_RED = "#C83E3B"
 GOLD = "#E8B94A"
 GOLD_DARK = "#8A6A1E"
 FIELDS = ("shore", "bank", "photo", "road", "road_w", "island", "walls", "breach", "towers", "burnt", "drift", "haul",
-          "plan", "stakes", "streets")
+          "plan", "stakes", "streets", "wash")
 DEFAULT = dict(shore=0.0, bank=0.0, photo=0.0, road=0.0, road_w=1.0, island=0.0, walls=0.0, breach=0.0,
-               towers=0.0, burnt=0.0, drift=0.0, haul=0.0, plan=0.0, stakes=0.0, streets=0.0)
+               towers=0.0, burnt=0.0, drift=0.0, haul=0.0, plan=0.0, stakes=0.0, streets=0.0, wash=0.0)
 WIDE_DEG = 0.30          # views wider than this (degrees of longitude) show the regional land only
 FADE_DEG = 0.12          # from this width the detailed grid and the photo start to fade into the regional map
 
@@ -198,9 +206,14 @@ def draw_chart(ax, view, beat, story, gis_dir, palette, gis=None):
     if x1 < lon0 or x0 > lon1 or y1 < lat0 or y0 > lat1:
         return
     vw = x1 - x0
-    if vw > WIDE_DEG:                  # a regional view: Tyre is a few pixels, the Natural Earth coast carries it
+    wide_deg = float(d["cfg"].get("wide_deg", WIDE_DEG))
+    fade_deg = float(d["cfg"].get("fade_deg", FADE_DEG))
+    if vw > wide_deg:                  # a regional view: Tyre is a few pixels, the Natural Earth coast carries it
         return
-    grid_a = 1.0 - _smooth((vw - FADE_DEG) / (WIDE_DEG - FADE_DEG))
+    grid_a = 1.0 - _smooth((vw - fade_deg) / (wide_deg - fade_deg))
+    if d["cfg"].get("photo_base"):
+        _draw_photo_base(ax, d, s, view, grid_a, since)
+        return
     rs, cs = _crop(d, view)
     lon, lat = d["lon"][cs], d["lat"][rs]
     ext = [lon[0], lon[-1], lat[-1], lat[0]]
@@ -247,6 +260,51 @@ def draw_chart(ax, view, beat, story, gis_dir, palette, gis=None):
     _draw_road(ax, d, s)
     _draw_drift(ax, d, s, since)
     _draw_towers(ax, d, s)
+
+
+def _photo_rgba(d):
+    if "tci_rgba" not in d:                      # the photo's edges feathered, so no hard frame shows on wide views
+        h, w = d["tci"].shape[:2]
+        ry = np.minimum(np.arange(h), np.arange(h)[::-1]) / 90.0
+        rx = np.minimum(np.arange(w), np.arange(w)[::-1]) / 90.0
+        a = np.clip(np.minimum(ry[:, None], rx[None, :]), 0, 1)
+        d["tci_rgba"] = np.dstack([d["tci"].astype(np.float32) / 255.0, a]).astype(np.float32)
+    return d["tci_rgba"]
+
+
+def _draw_photo_base(ax, d, s, view, grid_a, since):
+    """Photo-base mode: the real photo is the ground; the sea of the moment (shore field) is a teal wash over it
+    with a soft edge band (the reconstruction's uncertainty), strength s["wash"]."""
+    lo0, la0, lo1, la1 = d["photo_bbox"]
+    ax.imshow(_photo_rgba(d), extent=[lo0, lo1, la0, la1], origin="upper", interpolation="bilinear",
+              alpha=grid_a, zorder=0.5, aspect="auto")
+    wash = float(min(1.0, s["wash"]))
+    if wash <= 0.01:
+        return
+    rs, cs = _crop(d, view)
+    lon, lat = d["lon"][cs], d["lat"][rs]
+    ext = [lon[0], lon[-1], lat[-1], lat[0]]
+    f = _field(d, s["shore"])[rs, cs]                                   # cells, > 0 at sea
+    res_m = float(d["cfg"].get("res_m", 0.0)) or (d["lon"][1] - d["lon"][0]) * 111320.0 * 0.78
+    band = float(d["cfg"].get("band_m", 400.0)) / res_m                 # the edge band in cells
+    near_cfg = d["cfg"].get("band_near")             # where the shore is known closely (cores across the pass)
+    if near_cfg:
+        dx = (lon[None, :] - near_cfg["at"][0]) * 111320.0 * 0.78
+        dy = (lat[:, None] - near_cfg["at"][1]) * 111320.0
+        k = np.clip(np.hypot(dx, dy) / float(near_cfg.get("radius_m", 2500.0)), 0, 1)
+        k = k * k * (3 - 2 * k)
+        band = (float(near_cfg.get("band_m", 80.0)) / res_m) * (1 - k) + band * k
+    a = np.clip((f + band * 0.5) / band, 0, 1)
+    a = a * a * (3 - 2 * a)                                              # soft band centred on the line
+    sh = d["shallow"][rs, cs]
+    near = np.exp(-np.clip(f, 0, None) / (2.5 * band))                  # lighter, more turquoise near the shore
+    tone = np.clip(0.55 * sh + 0.6 * near, 0, 1)[..., None]
+    rgb = WASH_DEEP * (1 - tone) + WASH_SHALLOW * tone                # a living gulf's teal, not the chart's navy
+    swell = 0.012 * np.sin((lon[None, :] - lon[0]) * 900 + (lat[:, None] - lat[-1]) * 650 - since * 0.6)
+    rgb = np.clip(rgb + (swell * a)[..., None], 0, 1)
+    alpha = ((0.82 + 0.15 * a) * a * wash * grid_a).astype(np.float32)   # opaque out at sea: no ghost fields
+    ax.imshow(np.dstack([rgb, alpha]), extent=ext, origin="upper", interpolation="bilinear", zorder=0.75,
+              aspect="auto")
 
 
 def _metres(ax, m):

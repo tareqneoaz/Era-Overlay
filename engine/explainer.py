@@ -279,6 +279,14 @@ def _resolve_motion(b, when, lead):
             ic["appear_at"] = when(ic["appear_cue"], "appear")
         if "burning_cue" in ic:                        # the fire ship is set alight on a word (Tyre, Dec 2026)
             ic["burning_at"] = when(ic["burning_cue"], "burning")
+    for sq in b.get("squads", []):                    # ancient formations (engine/squads.py) on their words
+        if "appear_cue" in sq:
+            sq["_appear"] = when(sq["appear_cue"], "squad appear")
+        for key in ("moves", "fades", "waves", "falls", "drown"):
+            for e in sq.get(key, []):
+                e["_at"] = when(e.get("cue", 0.0), f"squad {key}")
+                if "until" in e:
+                    e["_until"] = when(e["until"], f"squad {key} end")
     named = {ic["name"]: ic for ic in b.get("icons", []) if ic.get("name")}
     for key in ("flights", "flak", "guns", "fires"):
         for el in b.get(key, []):
@@ -365,7 +373,7 @@ def apply_state(story, s, cur, prev, since, leave):
 
 
 def is_live(beat):
-    return bool(beat.get("cues")) or bool(beat.get("camera_cues")) or any("cue" in v for v in beat.get("vectors", [])) or any(
+    return bool(beat.get("cues")) or bool(beat.get("squads")) or bool(beat.get("camera_cues")) or any("cue" in v for v in beat.get("vectors", [])) or any(
         "cue" in el or "hit_cue" in el or "fate_cue" in el or "path_cue" in el or "burning_cue" in el
         for k in ("flights", "flak", "guns", "fires", "icons") for el in beat.get(k, []))
 
@@ -458,7 +466,7 @@ def _tag(hud, x, y, text, color, k, alpha, side="up", size=30):
            "right": (24, 0, "left", "center"), "left": (-24, 0, "right", "center")}[side]
     fg = "#1C1608" if color in ("gold", "white") else "#FFFFFF"     # dark letters on the light tags
     txt = hud.text(x + off[0] * k, y + off[1] * k, text, fontsize=_pt(size) * max(0.2, k), color=to_rgba(fg, alpha),
-                   ha=off[2], va=off[3], fontweight="bold", family=_SANS[0], zorder=10,
+                   ha=off[2], va=off[3], fontweight="bold", family=_SANS, zorder=10,
                    bbox=dict(boxstyle="round,pad=0.32,rounding_size=0.25", facecolor=to_rgba(_c(color), alpha),
                              edgecolor="none"))
     _keep_in(hud, txt, pad=0.32)
@@ -499,14 +507,15 @@ def _bezier(p0, p2, bend=0.25, n=40):
     return (1 - u) ** 2 * p0 + 2 * (1 - u) * u * p1 + u ** 2 * p2
 
 
-_SANS = ["Segoe UI", "DejaVu Sans"]
+_SANS = ["Segoe UI", "Selawik", "DejaVu Sans"]       # Selawik: the open Segoe UI look-alike (assets/fonts)
 
 
 def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
     """Everything in screen space: tags, notes, numbers, pictograms, hero date, captions, dim and flash."""
     global _SANS
     if palette.get("label_font"):
-        _SANS = [palette["label_font"], "DejaVu Sans"]
+        lf = palette["label_font"]
+        _SANS = (list(lf) if isinstance(lf, (list, tuple)) else [lf]) + ["DejaVu Sans"]
     to_px = ax.transData.transform
     tilt = float(beat.get("_tilt", beat.get("tilt", 0.0)) or 0.0)
     if tilt > 0.01:                       # the map is tilted in 3D after drawing: pin the flat overlays to it
@@ -572,7 +581,7 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             if u > 0.95 and c.get("label"):
                 k = _back((t - 0.65) / 0.35)
                 hud.text((x0 + x1) / 2, (y0 + y1) / 2 + 22 * S, c["label"], fontsize=_pt(30 * S) * max(0.2, k),
-                         color=to_rgba("#FFFFFF", a), ha="center", va="bottom", fontweight="bold", family=_SANS[0],
+                         color=to_rgba("#FFFFFF", a), ha="center", va="bottom", fontweight="bold", family=_SANS,
                          zorder=10, bbox=dict(boxstyle="round,pad=0.32,rounding_size=0.25",
                                               facecolor=to_rgba(COLORS["red"], a), edgecolor="none"))
         elif typ == "radar":
@@ -656,7 +665,7 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                 text = c["text"]
             _fit_width(hud, hud.text(fx * FW, fy * FH, text, fontsize=_pt(118 * S) * (0.85 + 0.15 * k),
                                      color=to_rgba("#FFFFFF", a), ha="center", va="bottom", fontweight="bold",
-                                     family=_SANS[0], zorder=11,
+                                     family=_SANS, zorder=11,
                                      path_effects=[pe.withSimplePatchShadow(offset=(3, -3), shadow_rgbFace="#000000", alpha=0.6),
                                                    pe.withStroke(linewidth=7, foreground=to_rgba("#06090C", 0.6 * a))]), 0.9)
             # keep the whole number inside the frame: measured on the final text, so a count-up never slides
@@ -669,7 +678,7 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             num.set_x(cx)
             if c.get("sub"):
                 hud.text(cx, fy * FH - 14 * S, c["sub"], fontsize=_pt(38 * S), color=to_rgba(INK, a * _ramp(t, 0.25, 0.6)),
-                         ha="center", va="top", family=_SANS[0], zorder=11, path_effects=SHADOW)
+                         ha="center", va="top", family=_SANS, zorder=11, path_effects=SHADOW)
         elif typ == "ratio":
             fx, fy = c.get("pos", [0.5, 0.35])
             n_all, n_on = int(c.get("of", 3)), int(c.get("n", 1))
@@ -684,7 +693,7 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                 _person(hud, x0 + gap * k_, fy * FH, h * k, col, a)
             if c.get("label"):
                 hud.text(fx * FW, fy * FH - 18 * S, c["label"], fontsize=_pt(36 * S), color=to_rgba(INK, a * _ramp(t, 0.5, 0.8)),
-                         ha="center", va="top", fontweight="bold", family=_SANS[0], zorder=11, path_effects=SHADOW)
+                         ha="center", va="top", fontweight="bold", family=_SANS, zorder=11, path_effects=SHADOW)
         elif typ == "gauge":
             x, y = to_px(c["coordinates"]) if c.get("coordinates") else (
                 c["pos"][0] * FW, (min(0.68, max(0.36, c["pos"][1])) if vertical else c["pos"][1]) * FH)
@@ -702,7 +711,7 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                                              facecolor=to_rgba(col, 0.95 * a), edgecolor="none", zorder=10.5))
             if c.get("label"):
                 hud.text(x, y - 12 * S, c["label"], fontsize=_pt(28 * S), color=to_rgba(INK, a * _ramp(t, 0.2, 0.5)),
-                         ha="center", va="top", fontweight="bold", family=_SANS[0], zorder=11, path_effects=SHADOW)
+                         ha="center", va="top", fontweight="bold", family=_SANS, zorder=11, path_effects=SHADOW)
         elif typ == "window":
             u = _smooth(t / float(c.get("dur", 2.5)))
             b0, b1 = c["from"], c["to"]
@@ -731,7 +740,7 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             if c.get("label"):
                 hud.text(fx * FW, y0 - gap * rows + 4 * S, c["label"], fontsize=_pt(30 * S),
                          color=to_rgba(INK, a * _ramp(t, 0.3, 0.6)), ha="center", va="top", fontweight="bold",
-                         family=_SANS[0], zorder=11, path_effects=SHADOW)
+                         family=_SANS, zorder=11, path_effects=SHADOW)
         elif typ == "ledger":
             _ledger(hud, c, t, a, FW, FH, S, vertical)
         elif typ == "compare":
@@ -743,7 +752,7 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             if k > 0.01:
                 lx, ly = to_px(c["label_at"])
                 hud.text(lx, ly, c["label"].upper(), fontsize=_pt(40 * S) * max(0.2, k), color=to_rgba("#FFFFFF", a),
-                         ha="center", va="center", fontweight="bold", family=_SANS[0], zorder=9, path_effects=SHADOW)
+                         ha="center", va="center", fontweight="bold", family=_SANS, zorder=9, path_effects=SHADOW)
     for c in beat.get("cues", []):
         if c["type"] == "title" and float(c.get("alpha", 1.0)) > 0.01:
             _title(hud, c, FW, FH, vertical)
@@ -852,7 +861,7 @@ def _ledger(hud, c, t, a, FW, FH, S, vertical=False):
                                          facecolor=to_rgba("#CFE6F5", 0.35 * a * (1 - 0.6 * u)), edgecolor="none",
                                          zorder=10.6))
         nm = hud.text(cx, wy - 18 * S, name, fontsize=_pt(22 * S), color=to_rgba(INK, av * _ramp(t, 0.4, 0.8)),
-                      ha="center", va="top", family=_SANS[0], zorder=11, path_effects=SHADOW)
+                      ha="center", va="top", family=_SANS, zorder=11, path_effects=SHADOW)
         _fit_width(hud, nm, 0.94 * step / FW)
         L = L0
 
@@ -896,7 +905,7 @@ def _hull(hud, c, t, a, FW, FH, S):
                                      facecolor=to_rgba(col, a * k), edgecolor=to_rgba(INK, 0.8 * a * k), linewidth=1.4,
                                      zorder=11))
         hud.text(lx + sw + 12 * S, y1 + 30 * S + sw / 2, txt, fontsize=_pt(28 * S), color=to_rgba(INK, a * k),
-                 ha="left", va="center", fontweight="bold", family=_SANS[0], zorder=11, path_effects=SHADOW)
+                 ha="left", va="center", fontweight="bold", family=_SANS, zorder=11, path_effects=SHADOW)
         lx += 330 * S
 
 
@@ -917,17 +926,17 @@ def _compare(hud, c, t, a, FW, FH, S):
     y = y1 - 20 * S - rh / 2
     for j, hd in enumerate(c["heads"]):
         hud.text(cols[j + 1], y, hd["text"].upper(), fontsize=_pt(28 * S), color=to_rgba(_c(hd.get("color"), "white"), a),
-                 ha="center", va="center", fontweight="bold", family=_SANS[0], zorder=11)
+                 ha="center", va="center", fontweight="bold", family=_SANS, zorder=11)
     for i, (label, va_, vb_) in enumerate(rows):
         y -= rh
         r = _ramp(t, 0.3 + 0.18 * i, 0.55 + 0.18 * i)
         if r <= 0:
             continue
         hud.text(cols[0], y, label, fontsize=_pt(30 * S), color=to_rgba(INK, a * r), ha="center", va="center",
-                 family=_SANS[0], zorder=11)
+                 family=_SANS, zorder=11)
         for j, v in enumerate((va_, vb_)):
             hud.text(cols[j + 1], y, v, fontsize=_pt(40 * S), color=to_rgba("#FFFFFF", a * r), ha="center",
-                     va="center", fontweight="bold", family=_SANS[0], zorder=11)
+                     va="center", fontweight="bold", family=_SANS, zorder=11)
 
 
 def _title(hud, c, FW, FH, vertical=False):
@@ -959,7 +968,7 @@ def _title(hud, c, FW, FH, vertical=False):
             k = _back(wt / 0.38) if wt > 0 else 0.0
             on = min(1.0, max(0.0, wt) / 0.12)
             txt = hud.text(0, below - 10 * S, w["text"].upper(), fontsize=fs, color=to_rgba("#FFFFFF", a * on),
-                           ha="center", va="top", fontweight="bold", family=_SANS[0], zorder=22,
+                           ha="center", va="top", fontweight="bold", family=_SANS, zorder=22,
                            bbox=dict(boxstyle="round,pad=0.38,rounding_size=0.22",
                                      facecolor=to_rgba(COLORS["red"], 0.92 * a * on), edgecolor="none"))
             arts.append(txt)
@@ -1040,7 +1049,7 @@ def _hero_and_chip(hud, story, beat, FW, FH, vertical):
                                                pe.withStroke(linewidth=6, foreground=to_rgba("#06090C", 0.5 * hero))]),
                    0.9)
         _fit_width(hud, hud.text(hx, y - 10 * S, small, fontsize=_pt(28 * S), color=to_rgba("#F2C14E", hero),
-                                 ha="center", va="top", zorder=12, family=_SANS[0], fontweight="bold",
+                                 ha="center", va="top", zorder=12, family=_SANS, fontweight="bold",
                                  path_effects=SHADOW), 0.92)
     chip_a = 1.0 - hero
     if chip_a > 0.01 and not vertical:
@@ -1101,7 +1110,7 @@ def _captions(hud, beat, FW, FH):
         lit = w[0] <= now + 0.02
         cur_word = w[0] <= now < w[1] + 0.08
         txt = hud.text(0, 0, w[2], fontsize=fs, color="#F2C14E" if cur_word else ("#FFFFFF" if lit else "#E6E2DA"),
-                       ha="left", va="baseline", fontweight="bold", family=_SANS[0], zorder=13, path_effects=SHADOW)
+                       ha="left", va="baseline", fontweight="bold", family=_SANS, zorder=13, path_effects=SHADOW)
         arts.append(txt)
         widths.append(txt.get_window_extent(r).width)
     space = 14 * S

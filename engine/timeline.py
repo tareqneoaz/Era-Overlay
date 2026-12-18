@@ -445,6 +445,11 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
     if leave > 0:
         s["icons"] += [dict(ic, move=1.0, since=1e9, alpha=leave, hit=False) for ic in prev.get("icons", [])]
 
+    # Ancient formations (engine/squads.py): timed in seconds from the scene's start, like the icons
+    s["squads"] = [dict(q, since=since, alpha=min(arrive, near)) for q in cur.get("squads", [])]
+    if leave > 0:
+        s["squads"] += [dict(q, since=1e9, alpha=leave) for q in prev.get("squads", [])]
+
     # Glowing line traces (engine/trace.py): draw on as the clock arrives, name pops in; fade at the next beat
     s["traces"] = [dict(tr, t=1e9, alpha=0.35) for b in beats[:max(0, i - 1)] for tr in as_list(b.get("trace"))
                    if tr.get("persist")]

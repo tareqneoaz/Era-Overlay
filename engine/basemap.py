@@ -720,8 +720,10 @@ def draw_scale_and_credits(hud, view, palette, gis):
         parts.append("elevation: Mapzen Terrain Tiles")
     if gis.get("extra_credit"):
         parts.append(gis["extra_credit"])
+    if gis.get("map_credit"):            # story meta "map_credit": the film's own credit line (Thermopylae's chart)
+        parts = [gis["map_credit"]]
     if parts:
-        if "sat" not in gis["sources"]:
+        if "sat" not in gis["sources"] and not gis.get("map_credit"):
             parts.append("roads approximate")
         hud.text(30, 6, " · ".join(parts), fontsize=10, color=palette.get("map_muted", palette["text_muted"]), va="bottom",
                  **({"family": palette["label_font"]} if "label_font" in palette else {}),

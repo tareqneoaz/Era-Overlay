@@ -334,7 +334,9 @@ def draw_guns(ax, guns, faction_colors, palette):
                 if age < 0 or fire > stop:
                     continue
                 if arrows:
-                    _arrow_volley(ax, q, tgt, age, F, spread, arc, a, _rng(gi, k, q[0]), gn.get("water", True))
+                    _arrow_volley(ax, q, tgt, age, F, spread, arc, a, _rng(gi, k, q[0]), gn.get("water", True),
+                                  n=int(gn.get("arrow_n", 9)), length=float(gn.get("arrow_len", 15)),
+                                  color=gn.get("arrow_color"), src=float(gn.get("src_spread", 0.0)))
                     continue
                 g = _rng(gi, k, q[0])
                 hit = tgt + g.uniform(-1, 1, 2) * spread
@@ -354,12 +356,16 @@ def draw_guns(ax, guns, faction_colors, palette):
                 _bomb_burst(ax, hit, age - F, palette, big=1.0, water=gn.get("water", False))
 
 
-def _arrow_volley(ax, q, tgt, age, F, spread, arc, a, g, water=True):
+def _arrow_volley(ax, q, tgt, age, F, spread, arc, a, g, water=True, n=9, length=15.0, color=None, src=0.0):
     """A volley of about nine arrows on a high arc: short dark shafts with pale fletching; small splashes or
-    nothing where they land (the target is a road head or a ship, not an explosion)."""
-    for j in range(9):
+    nothing where they land (the target is a road head or a ship, not an explosion). `color` (e.g. off-white)
+    draws light shafts with a dark casing, for volleys over dark ground (Thermopylae, Dec 2026); `length` and
+    `n` make them longer and denser."""
+    q0 = q
+    for j in range(n):
         off = g.uniform(-1, 1, 2) * spread
         hit = tgt + off
+        q = q0 + g.uniform(-1, 1, 2) * src              # `src_spread`: archers spread along a line, not one point
         u = (age - g.uniform(0, 0.25)) / F
         if 0 < u < 1:
             lift = np.array([0.0, 1.0]) * arc * np.linalg.norm(hit - q)
@@ -367,9 +373,14 @@ def _arrow_volley(ax, q, tgt, age, F, spread, arc, a, g, water=True):
             u2 = max(0.0, u - 0.035)
             p1 = q + (hit - q) * u2 + lift * 4 * u2 * (1 - u2)
             d = (p0 - p1) / max(1e-6, np.linalg.norm(p0 - p1))
-            tail = p0 - d * 15
-            _line(ax, [tail, p0], "#1A1410", 2.4, a, 7.86)
-            _line(ax, [tail, tail + d * 4], "#EDE3C1", 2.8, a, 7.87)
+            tail = p0 - d * length
+            if color:
+                _line(ax, [tail, p0], "#0A0F18", 4.6, a * 0.8, 7.855)
+                _line(ax, [tail, p0], color, 2.4, a, 7.86)
+                _line(ax, [tail, tail + d * length * 0.27], "#C83E3B", 3.4, a, 7.87)
+            else:
+                _line(ax, [tail, p0], "#1A1410", 2.4, a, 7.86)
+                _line(ax, [tail, tail + d * 4], "#EDE3C1", 2.8, a, 7.87)
         elif water and 1 <= u < 1.5:
             k = (u - 1) / 0.5
             _circle(ax, hit, 3 + 7 * k, "#E6F2F5", a * 0.6 * (1 - k), 7.8)
@@ -545,4 +556,8 @@ def sound_events(beat, lead):
             if ic.get("type") in ("galley", "fireship"):       # an ancient hull goes down with a splash
                 cue = "splash_heavy"
             ev.append((cue, at, 1.1 if ic["fate"] == "explode" else 0.7, pan(ic["coordinates"])))
+    if beat.get("squads"):                                       # ancient formations: men driven into the water
+        from engine.squads import sound_events as squad_events
+        for at, cue, g in squad_events(beat):
+            ev.append((cue, at, g, 0.0))
     return ev

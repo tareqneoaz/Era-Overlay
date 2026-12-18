@@ -74,8 +74,18 @@ def draw_vertical_clock(story, beat, fit, card_box, palette, ink, muted, sans_b)
     card_box(x, top - 142 * VS, x + 480 * VS, top)
 
 
-# Book serif for every label; falls back gracefully on PCs without Garamond
-matplotlib.rcParams["font.family"] = ["Garamond", "Palatino Linotype", "DejaVu Serif"]
+# Book serif for every label; falls back gracefully on PCs without Garamond. Machines without the Windows fonts
+# (the cloud) use open look-alikes shipped in assets/fonts (SIL OFL): EB Garamond for Garamond, Microsoft's
+# Selawik (metric-compatible with Segoe UI) for Segoe UI; on the owner's PC the Windows fonts are found first.
+from matplotlib import font_manager as _fm
+_FONT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "fonts")
+if os.path.isdir(_FONT_DIR):
+    for _f in sorted(os.listdir(_FONT_DIR)):
+        if _f.endswith(".ttf"):
+            _fm.fontManager.addfont(os.path.join(_FONT_DIR, _f))
+SANS = ["Segoe UI", "Selawik", "DejaVu Sans"]
+SANS_FONTS = SANS                                   # module-level name (render_beat_frame has a local SANS)
+matplotlib.rcParams["font.family"] = ["Garamond", "EB Garamond", "Palatino Linotype", "DejaVu Serif"]
 
 # Which candidate spot each label used on the previous frame, so labels hold still while the camera moves
 _LABEL_MEMORY = {}
@@ -213,7 +223,7 @@ def satellite_palette(palette):
               "minimap_focus_edge": "#E8E4DA", "minimap_halo": "#0C1117", "minimap_label": "#7F8992",
               "minimap_tints": {1: "#2B3238", 2: "#2E353B", 3: "#2A3036", 4: "#30373D", 5: "#2C3339", 6: "#2F363C", 7: "#2D343A"},
               # Broadcast-style map lettering: clean sans in off-white with a soft dark shadow (no coloured glows)
-              "label_font": "Segoe UI", "label_ink": "#F5F3EE",
+              "label_font": SANS, "label_ink": "#F5F3EE",
               "label_shadow": [pe.withSimplePatchShadow(offset=(1.2, -1.2), shadow_rgbFace="#000000", alpha=0.55),
                                pe.withStroke(linewidth=2.6, foreground="#0B0F14", alpha=0.55)],
               "fallen_alpha": 0.5, "vignette": 0.24, "bottom_style": "fade", "fig_scale": 1.65, "figure_edge_w": 1.3, "bottom_scrim": 0.86, "unit_plate": False, "bottom_plain": True,
@@ -392,7 +402,7 @@ def draw_arrow(ax, placer, vec, color, palette):
     elif progress > 0.02:
         part, total_len = _cut_polyline(route, progress)
         if len(part) >= 2:
-            head_len = min(34.0, 0.45 * total_len * progress) * palette.get("arrow_scale", 1.0)
+            head_len = min(34.0, 0.45 * total_len * progress) * palette.get("arrow_scale", 1.0) * float(vec.get("scale", 1.0))
             head_w = head_len * 0.95
             seg = np.hypot(*np.diff(part, axis=0).T)
             cum = np.concatenate([[0], np.cumsum(seg)])
@@ -402,7 +412,8 @@ def draw_arrow(ax, placer, vec, color, palette):
             tang = np.gradient(body, axis=0)
             tang /= np.maximum(1e-9, np.hypot(*tang.T))[:, None]
             normal = np.stack([-tang[:, 1], tang[:, 0]], axis=1)
-            width = np.linspace(3.0, 7.5, len(body))[:, None] * palette.get("arrow_scale", 1.0)   # tapers tail to head
+            width = (np.linspace(3.0, 7.5, len(body))[:, None] * palette.get("arrow_scale", 1.0)   # tapers tail to head
+                     * float(vec.get("scale", 1.0)))             # vector "scale": a bolder arrow on a wide view
             left, right = body + normal * width, body - normal * width
             tip = part[-1]
             d = tip - body[-1]
@@ -573,7 +584,7 @@ def draw_callout(ax, placer, co, palette):
     placer.block((min(px, corner[0]) - 4, min(py, corner[1]) - 4, max(px, corner[0]) + 4, max(py, corner[1]) + 4))
 
 
-def draw_route(ax, route_vec, color, palette):
+def draw_route(ax, route_vec, color, palette, line="#FFFFFF"):
     """Route trail (vector key "route": true): a glowing dashed line along the move that draws itself with the
     arrow and then stays on the map for the rest of the film, so the whole campaign's path builds up."""
     a = float(route_vec.get("alpha", 1.0))
@@ -588,8 +599,11 @@ def draw_route(ax, route_vec, color, palette):
     glow = to_rgba(color)[:3]
     for lw, al in ((14, 0.12), (7, 0.30)):          # soft glow under the line
         ax.plot(xy[:, 0], xy[:, 1], color=glow, linewidth=lw, alpha=al * a, solid_capstyle="round", zorder=6.2)
-    ax.plot(xy[:, 0], xy[:, 1], color="#FFFFFF", linewidth=2.8, alpha=0.95 * a, linestyle=(0, (5, 4)),
-            dash_capstyle="round", zorder=6.3)
+    if line != "#FFFFFF":                            # a coloured dashed route: a thin white casing under it
+        ax.plot(xy[:, 0], xy[:, 1], color="#FFFFFF", linewidth=6.0, alpha=0.55 * a, linestyle=(0, (3.2, 2.6)),
+                dash_capstyle="round", zorder=6.25)
+    ax.plot(xy[:, 0], xy[:, 1], color=line, linewidth=2.8 if line == "#FFFFFF" else 4.2, alpha=0.95 * a,
+            linestyle=(0, (5, 4)) if line == "#FFFFFF" else (0, (3.2, 2.6)), dash_capstyle="round", zorder=6.3)
     if route_vec.get("live"):                        # the leading point while the move is under way
         ax.plot(*xy[-1], marker="o", markersize=7, color="#FFFFFF", markeredgecolor=glow, markeredgewidth=2,
                 alpha=a, zorder=6.4)
@@ -1113,7 +1127,20 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         v_col = faction_colors.get(vec.get("faction", "primary"), "#283868")
         if float(vec.get("alpha", 1.0)) < 0.01:          # faded out after its `until` word (engine/explainer.py)
             continue
-        if len(vec["coordinates"]) >= 2:
+        if len(vec["coordinates"]) >= 2 and vec.get("dashed"):
+            # an uncertain route (vector key "dashed": true; Thermopylae, the mountain path): a dashed line in the
+            # army colour that draws itself on, no bold arrow, its caption beside it
+            draw_route(ax, dict(vec, live=float(vec.get("progress", 1.0)) < 0.999), v_col, palette, line=v_col)
+            if vec.get("label") and float(vec.get("progress", 1.0)) > 0.3:
+                route = _arrow_route_px(ax, vec["coordinates"], vec.get("curve", 0.12))
+                mid = route[len(route) // 2]
+                ax.text(*ax.transData.inverted().transform(mid + np.array([0, 34])), vec["label"],
+                        fontsize=26 / 1.39, color=palette.get("label_ink", "#F5F3EE"), ha="center", va="bottom",
+                        fontweight="semibold", family=palette.get("label_font", SANS_FONTS), alpha=float(vec.get("alpha", 1.0)) * min(1.0, (float(vec.get("progress", 1.0)) - 0.3) / 0.3),
+                        path_effects=palette.get("label_shadow"), zorder=7.9)
+            for qx, qy in _arrow_route_px(ax, vec["coordinates"], vec.get("curve", 0.12))[::4]:
+                placer.block((qx - 7, qy - 7, qx + 7, qy + 7))
+        elif len(vec["coordinates"]) >= 2:
             draw_arrow(ax, placer, vec, v_col, palette)
 
     # Parachute drops (beat key "drops"): canopies open over scattered spots and leave dots where sticks landed
@@ -1128,6 +1155,11 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         for ic in beat["icons"]:
             qx, qy = to_px(ic["coordinates"])
             placer.block((qx - 24, qy - 14, qx + 24, qy + 14))
+
+    # Ancient formations that move on the narrator's words (engine/squads.py; Thermopylae)
+    if beat.get("squads"):
+        from engine.squads import draw_squads
+        draw_squads(ax, beat["squads"], faction_colors, palette, placer)
 
     # Living motion (engine/motion_fx.py): fires and smoke, artillery, flak, aircraft formations and attacks
     if beat.get("fires") or beat.get("guns") or beat.get("flak") or beat.get("flights"):
@@ -1259,6 +1291,8 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
             gis["sentinel_year"] = story["meta"]["sentinel"].get("year", 2024)
         if story["meta"].get("extra_credit"):
             gis["extra_credit"] = story["meta"]["extra_credit"]
+        if story["meta"].get("map_credit"):
+            gis["map_credit"] = story["meta"]["map_credit"]
         draw_scale_and_credits(hud, view, palette, gis)       # licence credits stay (fine print)
     elif not VERTICAL:
         # 5A. Top-Left Clock & Fixed-Scale Legend Card (every text is fitted to the card's inner width)
@@ -1303,7 +1337,9 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
         if story["meta"].get("sentinel"):
             gis["sentinel_year"] = story["meta"]["sentinel"].get("year", 2024)
         if story["meta"].get("extra_credit"):
-            gis["extra_credit"] = story["meta"]["extra_credit"]     # e.g. traced rivers from OpenStreetMap
+            gis["extra_credit"] = story["meta"]["extra_credit"]
+        if story["meta"].get("map_credit"):
+            gis["map_credit"] = story["meta"]["map_credit"]     # e.g. traced rivers from OpenStreetMap
         draw_scale_and_credits(hud, view, palette, gis)
 
     else:
@@ -1436,7 +1472,7 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
             if bs in ("frost", "slate"):
                 for a in arts:              # detail line in the clean upright sans, set before the box is measured
                     if a.get_color() == muted_c:
-                        a.set_fontfamily(palette.get("label_font", "Segoe UI"))
+                        a.set_fontfamily(palette.get("label_font", SANS_FONTS))
                         a.set_fontstyle("normal")
                         a.set_fontsize(min(a.get_fontsize(), 20))
             boxes = [a.get_window_extent(fit.renderer) for a in arts]
@@ -1452,7 +1488,7 @@ def render_beat_frame(story, beat, palette, out_png, progress=1.0, gis_dir=None,
                     if a.get_color() == muted:
                         # The detail line in the clean sans, upright and semibold: far easier to read on a photo
                         a.set_color("#F1EDE4")
-                        a.set_fontfamily(palette.get("label_font", "Segoe UI"))
+                        a.set_fontfamily(palette.get("label_font", SANS_FONTS))
                         a.set_fontstyle("normal")
                         a.set_fontweight("semibold")
                         a.set_fontsize(min(a.get_fontsize(), 20))
