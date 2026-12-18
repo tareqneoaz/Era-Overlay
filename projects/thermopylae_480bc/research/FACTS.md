@@ -17,6 +17,8 @@ Phocian Wall near Kolonos Hill (announced March 2026, work under way in November
   Greece." *Journal of Field Archaeology* 14(2): 181-198. doi:10.2307/530139. **Not read yet**: the open copy is
   on faculty.uml.edu, which this session cannot reach. Everything attributed to it below is through secondary
   pages and is marked so.
+- `[Ka]` The JSTOR abstract of `[K]` (jstor.org/stable/530139), pasted by the owner 18 Dec 2026. Only the abstract:
+  the paper's maps, core logs and figures are still unread.
 - `[RH]` Rapp, G. & Hill, C. L. (2006). *Geoarchaeology: The Earth-science Approach to Archaeological
   Interpretation*, 2nd ed., Yale University Press, p. 96 and fig. 3.19. **Not read**; quoted through Wikipedia.
 - `[W1]` Wikipedia, "Thermopylae"; `[W2]` Wikipedia, "Battle of Thermopylae"; `[W3]` Wikipedia, "Malian Gulf";
@@ -45,7 +47,7 @@ Status: verified / revised / unresolved (no unresolved claim may reach the final
 | T07 | The Malian Gulf had a daily tide; low ground around the gulf, "sometimes wide and sometimes very narrow" | fact (as reported) | `[H]` 7.198.1 | high | — | verified |
 | T08 | Near Trachis the plain between mountains and sea was widest: 22,000 plethra (of area) | fact (as reported) | `[H]` 7.199.1 | high | The figure is an area, not a width; leave it out of narration | verified |
 | T09 | In 279 BC Athenian triremes had trouble getting close because of "the mud that extends far out to sea"; Gauls drowned in the swamp | fact (as reported) | `[P]` 10.21.4 | high | Independent ancient witness that the coast was shallow and muddy, 200 years after the battle | verified |
-| T10 | The Spercheios river and smaller streams have filled the Malian Gulf with silt, turning the narrow pass into a wide plain | fact | `[W3]`; `[W4]`; `[K]` via `[R]` and search excerpts | medium | Two Wikipedia pages share one origin; `[K]` must be read to make this high | verified (medium) |
+| T10 | The Spercheios river and smaller streams have filled the Malian Gulf with silt, turning the narrow pass into a wide plain | fact | `[W3]`; `[W4]`; `[Ka]` ("seven core holes in sediments infilling the Gulf of Malia"; "extensive tectonic activity, fluctuations in sea level, and sediment deposition") | medium-high | The abstract confirms the infilling but names no river and gives no distance | verified (medium-high) |
 | T11 | Hot-spring travertine also built up the ground | fact | `[W1]` | medium | One source; `[K]` to confirm | unresolved |
 | T12 | The 480 BC ground surface is now buried under about 20 m of soil | estimate | `[W1]` | low | Uncited in Wikipedia; needs `[K]` | unresolved |
 | T13 | The shoreline advanced by up to about 2 km between 2500 BC and 480 BC | estimate | `[W1]` citing `[RH]` | low | Book not read | unresolved |
@@ -54,6 +56,11 @@ Status: verified / revised / unresolved (no unresolved claim may reach the final
 | T16 | The A1 motorway follows the 480 BC shoreline through the pass; the Leonidas monument is across the road from Kolonos Hill | interpretation | `[W1]` (uncited); `[W2]` photo caption: "the road to the right approximates the 480 BC shoreline" | low | **This is the overlay's strongest picture and its weakest source.** Needs `[K]`'s map before the film says it | unresolved |
 | T17 | Visitors miss that "the battle took place across the road from the monument" | interpretation | `[W2]` quoting Dore pp. 285-286 | low | Quote not seen in the original | unresolved |
 | T28 | **Our own measurement:** the battlefield point (`[W2]` infobox coordinates, Kolonos Hill area) lies about 5.0 km from today's coast | estimate | `[NE]` 10 m coastline, measured 18 Dec 2026 to the nearest coastline vertex | low | Coarse data and an approximate point: redo on OpenStreetMap coastline and Sentinel-2 with Kolonos Hill snapped. Say "about 5 km", never more exact | unresolved |
+| T41 | Kraft and colleagues drilled seven core holes in the sediments that fill the Gulf of Malia and from them reconstructed the shoreline of about 480 BC | fact | `[Ka]` | high | The reconstruction is theirs; ours will be a tracing of their map, drawn dashed and credited. The map itself is not read yet | verified (the claim); map unread |
+| T42 | Reconstructing the battle from today's landscape alone "is bound to be misleading": the area has seen extensive tectonic activity, changes in sea level and sediment deposition | interpretation (authors') | `[Ka]` | high | A good, quotable line for the film's premise, attributed to the geologists, not to us. Note: tectonics and sea level, not only silt | verified |
+| T43 | The sea once reached far to the west of the Malian embayment (a marine incursion in the Holocene, i.e. the last ~11,700 years), and the landscape at Thermopylae has changed considerably over time | fact | `[Ka]` | high | No dates or distances in the abstract | verified |
+| T44 | The shape and width of the middle gate (where the Greeks held the wall) varied over time | fact | `[Ka]` ("variations in the morphology of the middle gate with respect to the width of the pass") | high | The abstract gives no width: T04 stays unresolved | verified |
+| T45 | Geological evidence suggests the pass was **closed for long portions of recorded history**, so it may have mattered less as a route into southern Greece than its fame suggests | interpretation (authors') | `[Ka]` | medium | The abstract does not say what closed it (sea, marsh, landslides) or when. Say "geologists think the pass was often impassable", never more, until the paper is read | verified (as the authors' suggestion) |
 
 ## B. The battle
 
@@ -126,14 +133,16 @@ on 18 Dec 2026 (the mirror overpass.kumi.systems answered with a server error).
    explains the battle" must get this right.
 4. **"The motorway follows the ancient shore."** The best before-and-after picture, but so far only an uncited
    Wikipedia line and a photo caption support it.
-5. **"300 against a million."** Herodotus's own numbers are not credible to modern historians; a few thousand
+5. **A stronger hook than the coast alone (T45, from `[Ka]`):** the geologists who cored the plain think the pass
+   was closed for long stretches of history. Only a suggestion in an abstract until the paper is read.
+6. **"300 against a million."** Herodotus's own numbers are not credible to modern historians; a few thousand
    Greeks against tens of thousands to a few hundred thousand.
 
 ## Open items (next steps for TOPIC)
 1. Read `[K]` (Kraft et al. 1987) in full: the 480 BC shoreline map, the width at each gate, the burial depth,
    the dated cores. The only open copy (faculty.uml.edu) now answers 404 (18 Dec 2026); the paper is on JSTOR
-   (stable/530139). **Needs the owner to send the PDF.** Until then T04, T11-T14, T16-T17 stay unresolved and no
-   480 BC shoreline is drawn.
+   (stable/530139). The owner sent the abstract (18 Dec 2026, now `[Ka]`, T41-T45); the full PDF is still needed.
+   Until then T04, T11-T14, T16-T17 stay unresolved and no 480 BC shoreline is drawn.
 2. Snap every place to OpenStreetMap and draw today's coastline from OSM, then measure T28 properly
    (overpass-api.de is allowed but its connections drop in the proxy; retry in a later session).
 3. Ancient place positions: done from Pleiades (table above); Alpeni and Trachis are only rough points.
