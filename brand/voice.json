@@ -1,5 +1,5 @@
 {
- "status": "approved by the owner, 18 Dec 2026 (\"Keep George\", DIRECTIONS #72), after the two-minute test (projects/thermopylae_480bc/audio/test/test_eleven.mp3); the same voice and settings for every film unless the owner changes it",
+ "status": "George approved 18 Dec 2026 (#72); the owner then asked for a unique designed voice (#73): George stays only until a design is picked",
  "engine": "elevenlabs",
  "model": "eleven_v4",
  "voice_name": "George",
