@@ -20,8 +20,9 @@ WPS = 2.6
 HEADER = """# Thermopylae, 480 BC: full script draft, revision 2 (Gate 5B draft)
 
 **Status:** Claude's draft at the owner's request (#67), **revised after the owner's review of 18 Dec 2026**
-(Approach B: a vanished landscape, discovered through a famous battle). **Not approved.** Once the owner approves
-it, it is the owner's script, used as given. Nothing is recorded or generated from it until then.
+(Approach B: a vanished landscape, discovered through a famous battle). **Approved by the owner, 18 Dec 2026**
+("Approve voice and script", DIRECTIONS #75, Gate 5B): it is now the owner's script, used as given; the narration is
+generated from it in the Era Overlay Narrator voice and checked word by word.
 
 **Title (#63):** Battle of Thermopylae on the Map: Where Did the Sea Go?  **Thumbnail (#65, words #69):** THE SEA WAS HERE, A/B/C.
 (Owner, 18 Dec 2026: the title stays as approved; the thumbnail words change to THE SEA WAS HERE.)
@@ -366,8 +367,8 @@ def main():
     (HERE / "script.md").write_text(HEADER.format(words=total_words, runtime=runtime) + "\n".join(md) + FOOTER,
                                     encoding="utf-8")
     (HERE / "narration_draft.txt").write_text(
-        "# Thermopylae narration draft, revision 2 (Claude's draft at the owner's request, 18 Dec 2026; not yet "
-        "approved).\n# One block per segment. Angle-bracket tags are AI Studio cues; every other word is spoken.\n\n"
+        "# Thermopylae narration, revision 2 (drafted by Claude at the owner's request; approved by the owner "
+        "18 Dec 2026, DIRECTIONS #75).\n# One block per segment. Angle-bracket tags are AI Studio cues; every other word is spoken.\n\n"
         + "\n\n".join(plain) + "\n", encoding="utf-8")
     print(f"words {total_words}, running time about {runtime} (end screen included)")
 

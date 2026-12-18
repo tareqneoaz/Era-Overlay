@@ -10,8 +10,8 @@
   "speed": 0.94
  },
  "lines": [
-  "test"
+  "all"
  ],
- "note": "Generated so far: the two-minute test (segments 1-2) in research/voice_eleven.py into audio/test/ (test_eleven_narrator.wav; George's earlier test is test_eleven.wav). The whole film is generated only after the owner approves the script and this voice; then 'lines' becomes 'all'.",
- "voice_approved": "pending: the owner chose the design (#74) and hears the two-minute test next"
+ "note": "The whole film is generated with research/voice_eleven.py film into audio/test/film_eleven_narrator.wav and checked word by word; the take is never edited, only regenerated at the owner's request.",
+ "voice_approved": "2026-12-18, \"Approve voice and script\" (DIRECTIONS #75): Era Overlay Narrator, its two-minute test and script revision 2"
 }
