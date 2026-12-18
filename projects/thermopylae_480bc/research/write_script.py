@@ -128,8 +128,11 @@ SEGMENTS = [
         ("But look at Thermopylae today. <short pause> Fields. Open land. The nearest sea is more than four "
          "kilometres away.",
          "**Hold** on the fields. On *more than four* a red arrow runs north from Kolonos Hill to today's nearest "
-         "water; the view widens to follow it.",
-         "Hero date flips to TODAY; arrow tag **4.3 km**; credit: Contains modified Copernicus Sentinel data 2025",
+         "water; the view widens to follow it. As the arrow lands (about 0:12) the question appears on screen, "
+         "WHERE DID THE SEA GO?, so it is asked by 0:15 even though the spoken question comes at about 0:21 "
+         "(the voice test's timing).",
+         "Hero date flips to TODAY; arrow tag **4.3 km**; on-screen question WHERE DID THE SEA GO?; credit: "
+         "Contains modified Copernicus Sentinel data 2025",
          "wind_open; gulls_coast at the arrow's head", 0.5, "owner; T28, D04"),
         ("So where was the sea when this battle was fought?",
          "The map dims for the question.", "",

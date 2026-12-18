@@ -4,7 +4,14 @@
  "engine": "elevenlabs",
  "voice": "George (JBFqnCBsd6RMkjVDRZzb), chosen by Claude at the owner's request after a four-voice audition",
  "model": "eleven_v4",
- "settings": {"stability": 0.45, "similarity_boost": 0.8, "speed": 0.94},
- "lines": ["test"],
- "note": "Approved so far: the two-minute test (segments 1-2), generated with research/voice_eleven.py into audio/test/. The whole film is generated only after the owner approves the script and this voice; then 'lines' becomes 'all'."
+ "settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "speed": 0.94
+ },
+ "lines": [
+  "test"
+ ],
+ "note": "Approved so far: the two-minute test (segments 1-2), generated with research/voice_eleven.py into audio/test/. The whole film is generated only after the owner approves the script and this voice; then 'lines' becomes 'all'.",
+ "voice_approved": "2026-12-18, \"Keep George\" (DIRECTIONS #72), voice and pacing"
 }
