@@ -1,5 +1,7 @@
 # Thermopylae: title brief (era-overlay-engine TITLE, Gate 3)
 
+**Approved by the owner, 18 Dec 2026: "Battle of Thermopylae on the Map: Where Did the Sea Go?"** (suggestion #1, 55 characters; used exactly as given).
+
 18 Dec 2026. The owner writes the title (owner rule, 11 Dec 2026; used exactly as given). Claude's part: this
 brief, then a check of the owner's title against the rubric and the approved ledger (`FACTS.md`, Gate 2).
 

@@ -4,6 +4,7 @@ Started 18 Dec 2026, after Gate 1 of the IDEAS round (`brand/IDEAS.md`, directio
 **the pass beside the 480 BC sea, which is now a coastal plain**. No script, title or thumbnail text from the owner
 yet; this ledger is the research the owner can write from, and the list every later claim is checked against.
 
+**Gate 3 (title): approved 18 Dec 2026, "Battle of Thermopylae on the Map: Where Did the Sea Go?"** (DIRECTIONS #63).
 **Gate 2: approved by the owner, 18 Dec 2026** ("Approve ledger"; DIRECTIONS #62). The ledger stays open:
 every later claim goes into section D, and no unresolved claim passes Gate 5B.
 
@@ -128,8 +129,14 @@ Status: verified / revised / unresolved (no unresolved claim may reach the final
 
 ## D. Later claims (title, thumbnail, script, Shorts)
 
-None yet. Every claim a title, thumbnail, script line or Short makes (including what a map picture implies: the
+Every claim a title, thumbnail, script line or Short makes (including what a map picture implies: the
 coastline, the road, the path, dates, numbers) is added here with its status before Gate 5B or publishing.
+
+| ID | Claim | Made by | Rests on | Status |
+|---|---|---|---|---|
+| D01 | The sea was at Thermopylae in 480 BC and is no longer there ("Where Did the Sea Go?") | Title (Gate 3, 18 Dec 2026) | T01, T29, T46 (the sea 20-100 m from the cliffs); T28 (about 5 km away today) | verified |
+| D02 | The film shows the battle and the old coast on a map ("on the Map") | Title | Promise, not a fact: needs the traced 480 BC shoreline (open item 2) over today's map, dashed and credited | pending (must be delivered by the script and render) |
+| D03 | The answer the title promises: the land grew out into the gulf (Sperchios and other rivers' silt, hot-spring travertine), not the sea "leaving" | Title's question | T10, T11, T14, T48 | verified |
 
 ## Coordinate table (Lock 2)
 
