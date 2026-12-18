@@ -4,6 +4,9 @@ Started 18 Dec 2026, after Gate 1 of the IDEAS round (`brand/IDEAS.md`, directio
 **the pass beside the 480 BC sea, which is now a coastal plain**. No script, title or thumbnail text from the owner
 yet; this ledger is the research the owner can write from, and the list every later claim is checked against.
 
+**Gate 2: approved by the owner, 18 Dec 2026** ("Approve ledger"; DIRECTIONS #62). The ledger stays open:
+every later claim goes into section D, and no unresolved claim passes Gate 5B.
+
 News check, 18 Dec 2026: no war, disaster or dispute at the site. The Greek Ministry of Culture is restoring the
 Phocian Wall near Kolonos Hill (announced March 2026, work under way in November 2026); see T40.
 
