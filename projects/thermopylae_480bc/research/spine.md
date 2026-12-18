@@ -1,6 +1,7 @@
-# Thermopylae, 480 BC: spine and opening hooks (Gate 5A draft)
+# Thermopylae, 480 BC: spine and opening hooks (Gate 5A)
 
-**Status:** draft for the owner, 18 Dec 2026. Not approved. Nothing here is the script: the owner writes the raw
+**Status:** approved by the owner, 18 Dec 2026 ("Approve spine Hook A", DIRECTIONS #66): the spine as below, with
+Hook A. Nothing here is the script: the owner writes the raw
 script from this spine, and the owner's words are used as given. The sample lines under each hook are
 suggestions only, so the owner can see how the timings work.
 
