@@ -137,6 +137,7 @@ coastline, the road, the path, dates, numbers) is added here with its status bef
 | D01 | The sea was at Thermopylae in 480 BC and is no longer there ("Where Did the Sea Go?") | Title (Gate 3, 18 Dec 2026) | T01, T29, T46 (the sea 20-100 m from the cliffs); T28 (about 5 km away today) | verified |
 | D02 | The film shows the battle and the old coast on a map ("on the Map") | Title | Promise, not a fact: needs the traced 480 BC shoreline (open item 2) over today's map, dashed and credited | pending (must be delivered by the script and render) |
 | D03 | The answer the title promises: the land grew out into the gulf (Sperchios and other rivers' silt, hot-spring travertine), not the sea "leaving" | Title's question | T10, T11, T14, T48 | verified |
+| D04 | The plain in front of the pass was sea and is now fields ("SEA TO FIELDS") | Thumbnail words (layout lock, 18 Dec 2026) | T10, T46, T48; today's land use (fields) to be confirmed on the satellite photo used in the render | verified (fields: check at render) |
 
 ## Coordinate table (Lock 2)
 

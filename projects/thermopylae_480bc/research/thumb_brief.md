@@ -1,5 +1,8 @@
 # Thermopylae: thumbnail brief (era-overlay-engine THUMB; layout lock, then Gate 4 after the render check)
 
+**Layout lock, 18 Dec 2026 (owner: "SEA TO FIELDS all three"):** words **SEA TO FIELDS**, all three layouts A, B, C
+in a thumbnail test under the one title (DIRECTIONS #64). Gate 4 pending the render check.
+
 18 Dec 2026. Title (Gate 3): "Battle of Thermopylae on the Map: Where Did the Sea Go?". The owner gives the
 thumbnail words (owner rule, 11 Dec 2026); Claude designs the layouts around them.
 
