@@ -2,7 +2,7 @@
  "owner_words": "You have ElevenLabs, choose best fit voice and generate voice yourself",
  "date": "2026-12-18",
  "engine": "elevenlabs",
- "voice": "George (JBFqnCBsd6RMkjVDRZzb), chosen by Claude at the owner's request after a four-voice audition",
+ "voice": "Era Overlay Narrator (hiLfcLqLLeZsKhHlK9n6), designed with ElevenLabs Voice Design and chosen by the owner (\"Save Fireside\", DIRECTIONS #74); replaces George",
  "model": "eleven_v4",
  "settings": {
   "stability": 0.45,
@@ -12,6 +12,6 @@
  "lines": [
   "test"
  ],
- "note": "Approved so far: the two-minute test (segments 1-2), generated with research/voice_eleven.py into audio/test/. The whole film is generated only after the owner approves the script and this voice; then 'lines' becomes 'all'.",
- "voice_approved": "2026-12-18, \"Keep George\" (DIRECTIONS #72), voice and pacing"
+ "note": "Generated so far: the two-minute test (segments 1-2) in research/voice_eleven.py into audio/test/ (test_eleven_narrator.wav; George's earlier test is test_eleven.wav). The whole film is generated only after the owner approves the script and this voice; then 'lines' becomes 'all'.",
+ "voice_approved": "pending: the owner chose the design (#74) and hears the two-minute test next"
 }

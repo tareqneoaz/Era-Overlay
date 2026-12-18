@@ -1,9 +1,9 @@
 {
- "status": "George approved 18 Dec 2026 (#72); the owner then asked for a unique designed voice (#73): George stays only until a design is picked",
+ "status": "Era Overlay Narrator saved 18 Dec 2026 (\"Save Fireside\", #74), replacing George (#72); the two-minute test in this voice awaits the owner's yes",
  "engine": "elevenlabs",
  "model": "eleven_v4",
- "voice_name": "George",
- "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "voice_name": "Era Overlay Narrator",
+ "voice_id": "hiLfcLqLLeZsKhHlK9n6",
  "settings": {
   "stability": 0.45,
   "similarity_boost": 0.8,
@@ -11,8 +11,14 @@
  },
  "method": "projects/thermopylae_480bc/research/voice_eleven.py: one request per passage (split at long pauses), stitched with previous_text/next_text; short v4 tone tags in square brackets; edge silence trimmed and planned pauses placed (0.45 / 1.1 / 1.9 s, 2.2 s between segments); words checked by ElevenLabs speech-to-text",
  "alternatives_auditioned": {
+  "george": "JBFqnCBsd6RMkjVDRZzb",
   "brian": "nPczCjzI2devNBz1zQrb",
   "daniel": "onwK4e9ZLuTAKqWW03F9",
   "bill": "pqHfZKP75CvOlQylNhV4"
+ },
+ "voice_design": {
+  "tool": "ElevenLabs Voice Design (POST /v1/text-to-voice/design), projects/thermopylae_480bc/research/voice_design.py",
+  "description": "A warm, low British male documentary narrator in his fifties, rich and slightly gravelly, unhurried and intimate, like a storyteller by a fire. Clear diction, natural pauses. Studio-quality close-mic recording.",
+  "take": "fireside_2 of 9 previews (3 descriptions x 3)"
  }
 }

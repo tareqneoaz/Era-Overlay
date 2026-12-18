@@ -37,9 +37,11 @@ CANDIDATES = {           # ElevenLabs premade voices (the key cannot list the li
     "brian": "nPczCjzI2devNBz1zQrb",    # deep, resonant American narrator
     "daniel": "onwK4e9ZLuTAKqWW03F9",   # British broadcaster
     "bill": "pqHfZKP75CvOlQylNhV4",     # older American, documentary
+    "narrator": "hiLfcLqLLeZsKhHlK9n6", # "Era Overlay Narrator": the channel's own designed voice (Voice Design,
+                                        # "fireside" description, take 2; research/voice_design.py), saved 18 Dec 2026
 }
-CHOSEN = "george"        # chosen 18 Dec 2026 after the audition (audio/test/audition/report.json): British English
-                         # like the script, the widest loudness range of the four, a calmer pace than Brian
+CHOSEN = "narrator"      # owner, 18 Dec 2026: "Save Fireside" (DIRECTIONS #74). George (chosen after the audition,
+                         # audio/test/audition/report.json, #72) was a standard voice every ElevenLabs user has
 SETTINGS = {"stability": 0.45, "similarity_boost": 0.8, "speed": 0.94}
 
 TONE = {
@@ -226,7 +228,7 @@ def main():
         (out / "audition" / "report.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     elif cmd in ("test", "film"):
         n = 2 if cmd == "test" else len(VOICE)
-        name = "test_eleven" if cmd == "test" else "film_eleven"
+        name = ("test_eleven" if cmd == "test" else "film_eleven") + ("" if CHOSEN == "george" else f"_{CHOSEN}")
         work = out / f"_{name}"
         work.mkdir(parents=True, exist_ok=True)
         plan = chunks(n)                 # (text, silence after) per passage
