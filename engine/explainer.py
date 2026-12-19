@@ -766,6 +766,11 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             x, y = to_px(c["coordinates"]) if c.get("coordinates") else (
                 c["pos"][0] * FW, (min(0.68, max(0.36, c["pos"][1])) if vertical else c["pos"][1]) * FH)
             w, h = 54 * S, 170 * S
+            label = c.get("label", "")
+            if vertical:                           # a Short: the label on two lines, gauge and label inside the frame
+                import textwrap
+                label = textwrap.fill(label, 18)
+                x = min(max(x, FW * 0.30), FW * 0.70)
             k = _back(t / 0.4)
             lv0, lv1 = c.get("level", [1.0, 0.3])
             lv = lv0 + (lv1 - lv0) * _smooth(t / float(c.get("dur", 8.0)))
@@ -777,9 +782,10 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                 hud.add_patch(FancyBboxPatch((x - w / 2 + 6 * S, y + 6 * S), w - 12 * S, max(0.0, (h - 12 * S) * lv),
                                              boxstyle=f"round,pad=0,rounding_size={6 * S}",
                                              facecolor=to_rgba(col, 0.95 * a), edgecolor="none", zorder=10.5))
-            if c.get("label"):
-                hud.text(x, y - 12 * S, c["label"], fontsize=_pt(28 * S), color=to_rgba(INK, a * _ramp(t, 0.2, 0.5)),
-                         ha="center", va="top", fontweight="bold", family=_SANS, zorder=11, path_effects=SHADOW)
+            if label:
+                hud.text(x, y - 12 * S, label, fontsize=_pt(28 * S), color=to_rgba(INK, a * _ramp(t, 0.2, 0.5)),
+                         ha="center", va="top", fontweight="bold", family=_SANS, zorder=11, path_effects=SHADOW,
+                         multialignment="center")
         elif typ == "endframe":                     # the "Up next" frame for YouTube's end-screen video element
             u = _smooth(t / 0.6)
             fx0, fy0, fx1, fy1 = c.get("box", [0.36, 0.30, 0.72, 0.66])
@@ -1032,6 +1038,8 @@ def _title(hud, c, FW, FH, vertical=False):
     S = FH / 1080.0
     a, t = float(c.get("alpha", 1.0)), float(c.get("t", 1e9))
     fx, fy = c.get("pos", [0.5, 0.56])
+    if vertical:                                   # a Short's narrow frame: centred, or it runs off an edge,
+        fx, fy = 0.5, min(fy, 0.70)                # and below the headline band
     u = _smooth(t / 0.7)
     y = fy * FH - 46 * S * (1.0 - u)
     size = float(c.get("size", 92)) * (0.78 if vertical else 1.0)
