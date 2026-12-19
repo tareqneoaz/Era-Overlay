@@ -90,3 +90,4 @@ with the date and the owner's words. Never delete a line; mark it "replaced by" 
 | 24 | Standing | Satellite map with dark-glass HUD; no mascots, props, cartoon faces or AI images | Engine | Gate 3 |
 | 25 | Standing | PC has 7.6 GB: never build during another heavy render; never stop the owner's renders | Ask first | Before any build |
 | 26 | Standing | Every number sourced; ranges where sources disagree; estimates say "about" | Lock 1-2 | Gate 1, Gate 4 |
+| 85 | 19 Dec 2026 | "Approved": the complete Thermopylae film (7:52, 1080p60, -14.0 LUFS, peak -1.8 dBFS; narration checked by speech-to-text against the take, every segment within 0.03 s; score continuous through all six joins; the voice files byte-identical to `audio/import_orig/`) is approved as the final picture and sound; packaging (Gate 5) next | `output_master.mp4`, `research/rough_cut.py` | Gate 4 |

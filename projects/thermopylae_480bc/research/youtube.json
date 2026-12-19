@@ -7,12 +7,30 @@
  "description_top": "Battle of Thermopylae on the map: where did the sea go?\nIn 480 BC the Greeks held a narrow strip between a mountain and the sea. Today the hill of their last stand is more than 4 km from the water.\nThis map history puts the coast of 480 BC, reconstructed by geologists from drilled cores, back over today's satellite photo, follows the three days of the battle on that coast, and shows how rivers and hot springs built the wide plain in front of the pass, much of it only about 200 years old.",
  "chapter_intro": "The sea was here",
  "chapters": [
-  [1, "Was Herodotus wrong?"],
-  [2, "How narrow, and how sure?"],
-  [3, "Why the sea mattered in the battle"],
-  [4, "How did the sea disappear?"],
-  [5, "What is left"],
-  [6, "Next: Troy"]
+  [
+   1,
+   "Was Herodotus wrong?"
+  ],
+  [
+   2,
+   "How narrow, and how sure?"
+  ],
+  [
+   3,
+   "Why the sea mattered in the battle"
+  ],
+  [
+   4,
+   "How did the sea disappear?"
+  ],
+  [
+   5,
+   "What is left"
+  ],
+  [
+   6,
+   "The landscape they knew"
+  ]
  ],
  "description_body": "The coast of 480 BC is an approximate reconstruction after Kraft et al. (1987), traced by us from the map in G. Rapp's chapter (2013): about +/- 200-300 m out in the gulf, closer at the pass, where cores were drilled across the old shore; it is drawn as a soft band, not a line. The 1830 and 1876 coasts were read by us from the same figure. The battle is drawn illustratively: the figures show the sides and what the narration says, not numbers or exact positions; the wall's line, the Persian camp, the invasion arrow and the start of each attack are approximate; the mountain path is dashed because its route is not known. The rivers' mouths of 480 BC, the early-1800s branch of the Sperchios, the fan of silt and the width of the mud of 279 BC are illustrative; the delta (about 10 km) is measured at the river's mouth, not at the pass. The sections through the ground are diagrams, not to scale. The distance to today's sea (about 4.3 km) is our own measurement on Sentinel-2.",
  "sources": [
@@ -24,17 +42,40 @@
   "Wikipedia: \"Thermopylae\", \"Battle of Thermopylae\", \"Malian Gulf\", \"Spercheios\", \"Kolonos Hill\"",
   "Maps: contains modified Copernicus Sentinel data 2025; Copernicus DEM GLO-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; rivers (c) OpenStreetMap contributors (ODbL); Natural Earth (public domain), modern borders"
  ],
- "hashtags": ["#Thermopylae", "#AncientGreece", "#History"],
+ "hashtags": [
+  "#Thermopylae",
+  "#AncientGreece",
+  "#History"
+ ],
  "tags": [
-  "battle of thermopylae", "thermopylae", "thermopylae map", "thermopylae 480 bc", "leonidas", "300 spartans",
-  "spartans", "persian wars", "xerxes", "herodotus", "hot gates", "kolonos hill", "where did the sea go",
-  "ancient coastline", "coastline change", "malian gulf", "sperchios", "battlefield then and now",
-  "history on a map", "map history", "ancient greece", "ancient battle", "era overlay"
+  "battle of thermopylae",
+  "thermopylae",
+  "thermopylae map",
+  "thermopylae 480 bc",
+  "leonidas",
+  "300 spartans",
+  "spartans",
+  "persian wars",
+  "xerxes",
+  "herodotus",
+  "hot gates",
+  "kolonos hill",
+  "where did the sea go",
+  "ancient coastline",
+  "coastline change",
+  "malian gulf",
+  "sperchios",
+  "battlefield then and now",
+  "history on a map",
+  "map history",
+  "ancient greece",
+  "ancient battle",
+  "era overlay"
  ],
  "pinned_comment": "The pass the Greeks held is now a plain about 200 years old. Which battlefield should we lay over today's map next, after Troy?",
  "category": "Education",
  "playlist": "The battlefield has changed.",
  "audience": "not made for kids",
  "ai_use": "OWNER TO DECIDE: the narration is a designed ElevenLabs voice and the score is ElevenLabs Music; no realistic altered footage of real people or places",
- "end_screen": "The last 19 s: the hop from Thermopylae to Troy and an 'UP NEXT' frame bottom right (x 50-86%, y 54-90% from the top) for the Troy video once live (until then, the playlist or 'best for viewer'); Subscribe over Greece on the left."
+ "end_screen": "The last 18 s: the hop from Thermopylae to Troy and an 'UP NEXT' frame bottom right (x 50-86%, y 54-90% from the top) for the Troy video once live (until then, the playlist or 'best for viewer'); Subscribe over Greece on the left."
 }
