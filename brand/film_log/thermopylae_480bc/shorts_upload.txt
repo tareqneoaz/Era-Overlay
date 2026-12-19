@@ -1,0 +1,16 @@
+ERA OVERLAY (@EraOverlay) - SHORTS UPLOAD: THERMOPYLAE
+============================================================
+
+Drafts for the owner (workflow Gate 5). Link each to the full film with YouTube's "Related video" field.
+
+short_hook.mp4  (41 s)
+  Title: Thermopylae: Where Did the Sea Go? #shorts
+  Related video: Battle of Thermopylae on the Map: Where Did the Sea Go? (the full film)
+  Description: Where was the sea at Thermopylae in 480 BC, and where did it go? The full map story is in the film linked above. The 480 BC, 1830 and 1876 coasts are approximate reconstructions after Kraft et al. (1987); contains modified Copernicus Sentinel data 2025; rivers (c) OpenStreetMap contributors. The narration is a synthetic voice designed for this channel.
+  AI use: No (as for the full film: code-drawn map, no real person shown or voiced, no realistic generated scene; the score is background music).
+
+short_moment.mp4  (43 s)
+  Title: The Plain at Thermopylae Is Only About 200 Years Old #shorts
+  Related video: Battle of Thermopylae on the Map: Where Did the Sea Go? (the full film)
+  Description: Where was the sea at Thermopylae in 480 BC, and where did it go? The full map story is in the film linked above. The 480 BC, 1830 and 1876 coasts are approximate reconstructions after Kraft et al. (1987); contains modified Copernicus Sentinel data 2025; rivers (c) OpenStreetMap contributors. The narration is a synthetic voice designed for this channel.
+  AI use: No (as for the full film: code-drawn map, no real person shown or voiced, no realistic generated scene; the score is background music).

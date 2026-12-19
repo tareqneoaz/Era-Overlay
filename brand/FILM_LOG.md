@@ -55,6 +55,7 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 
 | Film (slug) | Length | Style | Final titles (A / B / C) | Thumbnails | Shorts |
 |---|---|---|---|---|---|
+| Battle of Thermopylae, 480 BC (`thermopylae_480bc`) | 7:52 | drawn chart over the real 10 m Sentinel-2 photo with the 480 BC sea painted back (Kraft et al. 1987) and fading to today's fields on a word; hoplite and Persian blocks on the old coast (drowning on the third day); cut-away cards (a drilled core, the pass in section, the spring rock building up); rivers and dated coasts drawn on with the line cue (480 BC, 1830, 1876, today); hero dates TODAY / 480 BC; captions; the channel's designed ElevenLabs voice "Fireside" (in place of the owner's recording, #71-#75); its own ElevenLabs score per segment, crossfaded at every join | "Battle of Thermopylae on the Map: Where Did the Sea Go?" (the owner's title) | thumbnail test under the one title, the owner's words "THE SEA WAS HERE": A zoom circle on the strip · B the coast walking away (480 BC, 1830, 1876, today) · C the buried pass in section | hook "Where Did the Sea Go?" 41 s (the opening, ending on the title) and moment "The Plain Is Only About 200 Years Old" 43 s (the coast steps), both from the film's own sound; no loop (it would need new narration); approved 19 Dec (#87) |
 | Siege of Tyre, 332 BC (`siege_of_tyre_332bc`) | 6:44 | drawn sea chart for a whole film: the 332 BC coast and the island, the causeway growing and widening, galleys, the fire ship and its diagram card, walls that rise, burn and breach, sand drift; the real Sentinel-2 photo and OSM streets for "today"; Natural Earth for regional views (Issus, Cyprus, Thermopylae); hero dates stepping TODAY / 332 BC; the owner's Charon take; its own ElevenLabs score per segment, crossfaded at every join | "Siege of Tyre: How an Island Became Mainland" (the owner's title) | thumbnail test under the one title, the owner's words "SEA TO SAND": A two panels 332 BC / TODAY · B today's photo with the old strait in blue · C diagonal wipe, 332 BC above, today below | the owner's own three Shorts (#53): "It Was an Island" 24.8 s, "A Floating Fire" 24.9 s, "The Hidden Sand" 21.9 s |
 | Pearl Harbor 1941 (hybrid look, `pearl_harbor_1941_v2`) | 11:43 | hybrid look (motion library + explainer layer on the owner's spoken words): opens in motion over the burning row, clean screen with captions, hero dates, word-cued tags, numbers, fills and camera moves; flights, flak, fires, ships under way and the battleship ledger; NASA + Sentinel-2 satellite; the owner's Charon take; its own ElevenLabs score per segment, crossfaded at every join | "Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed" (the owner's title) | thumbnail test under the one title, the owner's words "What Japan Missed": A the burning row from above with the tank farms and Navy Yard ringed · B the burning row close · C the row with the six-blue, two-grey ledger | approved by the owner 12 Dec (Gate 5): hook "Why Did Japan Strike?" (37 s, the film's opening + the three questions), moment "What Japan Missed" (54 s, scenes 31-33), loop "Pearl Harbor in 47 Seconds" (the owner's ten loop lines); all -14 LUFS |
 | Pearl Harbor 1941: why Japan struck and why the gamble failed (`pearl_harbor_1941`) | 11:48 | documentary explainer on NASA satellite in the new `ocean` grade + a Sentinel-2 pass over Pearl Harbor (`sentinel_prefer`), archival photo cards, chapter cards ("WHAT SURVIVED", "THE FLEET RECOVERED"), loss tally panel, damage markers instead of attack routes, clock that jumps for background and flash-forward, owner's script and AI Studio voice (Charon) | A "Pearl Harbor 1941: Why Japan Struck, and Why the Gamble Failed" / B "Pearl Harbor on the Map: What Japan Missed on 7 December 1941" / C "Why Japan's Pearl Harbor Gamble Failed: Carriers, Fuel and Salvage" (title trio) | A "2,403 KILLED" (Arizona photo + Battleship Row) · B "0 CARRIERS" (the empty carrier berths) · C "6 OF 8 BACK" (West Virginia photo + the salvaged battleships ringed) | hook 45 s, moment 41 s, loop 44 s |
@@ -68,6 +69,40 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 | Fredericksburg 1862 (`fredericksburg_1862`) | 5:50 | natural satellite | "Battle of Fredericksburg, Hour by Hour \| Satellite Battle Map (1862)" / "Fredericksburg: 14 Charges at Marye's Heights, Hour by Hour" / "Battle of Fredericksburg Explained on a Real Satellite Map (1862)" | A/B | none |
 | Gettysburg 1863 (`gettysburg_1863`) | 8:59 | parchment | "Battle of Gettysburg, Hour by Hour \| Animated Map (All 3 Days)" / "Gettysburg Day 1, 2 and 3 on an Animated Map, Hour by Hour" / "Pickett's Charge and All 3 Days of Gettysburg \| Animated Map" | A/B | none |
 | Waterloo 1815 demo (`example_waterloo_1815`) | 1:42 | parchment demo | "Battle of Waterloo, Hour by Hour \| Animated Map (18 June 1815)" / "Waterloo in Under 2 Minutes: The Whole Day on an Animated Map" / "How Napoleon Lost Waterloo, Hour by Hour \| Animated Map" | A/B | none |
+
+### Battle of Thermopylae, 480 BC (`thermopylae_480bc`, finished 19 Dec 2026)
+- The first ancient battle on the channel, and the first film narrated by the channel's own designed ElevenLabs voice
+  "Fireside" (#71-#77: the owner asked Claude to choose and then design the voice; the take was locked and never
+  changed). Owner's title (#63) and thumbnail words "THE SEA WAS HERE" (#69), used exactly. Script revision 2 as
+  the owner's script (#75); score cue sheet `research/music.json` (#78: harp, solo cello, string sea-swells,
+  timpani, E Dorian), one generated part per segment.
+- Gates: pilot = segment 4, the battle (#79); segments 1, 2, 3 and 5 previewed and approved (#80-#83); then "no need
+  to show each segment. complete full film" (#84): segments 6 and 7 drawn without previews; film approved (#85);
+  upload text approved (#86); Shorts approved (#87).
+- Master: 1080p60, 7:52 (471.98 s), -14.0 LUFS, peak -1.8 dBFS, LRA 3.1. Seven segments
+  (`engine/segment_render.py`) joined by `research/rough_cut.py` from their stems, the score crossfaded over 1.5 s
+  at every join (checked: no dip at any join). Speech-to-text of the master: 985 words, every segment's first and
+  last word within 0.03 s of the take; the voice files byte-identical to `audio/import_orig/`. The end screen is
+  the film's own last 18 s (the hop to Troy and an UP NEXT frame bottom right; start at 7:34). No opening or
+  closing title template: the film opens in motion on today's fields and the title lands on "to it".
+- Packaging: `research/youtube.json` and `research/upload_kit.py` -> `youtube_upload.txt` (chapters from the
+  segments; the film's notes printed once; AI use "No" by the house rule, the description says the narration is a
+  synthetic voice and the score ElevenLabs Music). Thumbnails `research/thumbnail_design.py` (A/B/C, #64-#65).
+  Shorts `research/shorts.py`: hook and moment from the film's own picture and mastered sound, captions from the
+  take's word timings with spoken dates shown as numbers; the hook drops the map title that repeated its
+  headline, the moment drops the fading spring-rock card at its start (engine: titles and gauges now fit a
+  Short's frame).
+- Engine added for this film: the ancient sea over the real photo (`meta.chart.photo_base`), hoplite/Persian
+  squads, cut-away diagram cards (`core`, `pass_section`, `travertine`), the `line` cue, `vanish_cue`, the
+  `endframe` cue (`brand/ANIMATION_STYLE.md`, 19 Dec entry).
+- **Not verified / open:** the 480 BC, 1830 and 1876 coasts are approximate reconstructions traced from Rapp's
+  Fig. 6 (after Kraft et al. 1987), as the description says; river mouths of 480 BC, the early-1800s branch, the
+  silt fan and the 279 BC mud width are illustrative; built with stand-in fonts in the cloud (EB Garamond, Selawik,
+  Inter Display Black); no formal Gate 4 motion audit was written (frames were checked at every join and in
+  segments 6-7 instead); at 7:31 the satellite photo shows as a square for under half a second during the
+  pull-out to the Aegean (left as a transition); the Shorts are at -13.7 and -13.8 LUFS; the owner has not picked
+  a lead thumbnail (A first); the end screen points to "best for viewer" until the Troy film is live; stats wanted
+  at 48 h and 7 days after upload (Gate 6 viewer review).
 
 ### Siege of Tyre, 332 BC (`siege_of_tyre_332bc`, rough cut approved 14 Dec 2026)
 - From the owner's script (`research/raw_script.txt`), title and thumbnail text exactly as given. Treatment
