@@ -58,7 +58,7 @@
    "fade_deg": 0.6,
    "pad_cells": 300
   },
-  "loss_note": "The coast of 480 BC is an approximate reconstruction after Kraft et al. (1987), traced by us from the map in G. Rapp, 'The Topography of the Pass at Thermopylae circa 480 BC' (2013), Fig. 6: about +/- 200-300 m out in the gulf, closer at the pass, where cores were drilled across the old shore; it is drawn as a soft band, not a line. Today's ground is Copernicus Sentinel-2 imagery (contains modified Copernicus Sentinel data 2025) with the Copernicus DEM GLO-30 (c) DLR/Airbus. The battle is drawn illustratively: the figures show the sides and what the narration says, not numbers or exact positions (one Greek figure stands for about 500 men); the wall's line, the Persian camp (a probable area, after Rapp and Green), the invasion arrow and the start of each attack are approximate; the mountain path is dashed because its route is not known. Kolonos Hill is placed from Pleiades (DARE). Wide views use Natural Earth (public domain) with modern borders. The arrowhead marks show that Persian arrowheads were found on the hill in 1939, not where."
+  "loss_note": "The coast of 480 BC is an approximate reconstruction after Kraft et al. (1987), traced by us from the map in G. Rapp, 'The Topography of the Pass at Thermopylae circa 480 BC' (2013), Fig. 6: about +/- 200-300 m out in the gulf, closer at the pass, where cores were drilled across the old shore; it is drawn as a soft band, not a line. Today's ground is Copernicus Sentinel-2 imagery (contains modified Copernicus Sentinel data 2025) with the Copernicus DEM GLO-30 (c) DLR/Airbus. The battle is drawn illustratively: the figures show the sides and what the narration says, not numbers or exact positions (one Greek figure stands for about 500 men); the wall's line, the Persian camp (a probable area, after Rapp and Green), the invasion arrow and the start of each attack are approximate; the mountain path is dashed because its route is not known. Kolonos Hill is placed from Pleiades (DARE); the distance to today's sea (about 4.3 km) is our own measurement on Sentinel-2. The core marks show that cores were drilled across the plain, not where. Wide views use Natural Earth (public domain) with modern borders. The arrowhead marks show that Persian arrowheads were found on the hill in 1939, not where."
  },
  "settlements": [],
  "roads": [],
@@ -70,10 +70,10 @@
    "narration_text": "In four eighty BC, Persian soldiers were driven into the sea at Thermopylae. Many drowned. That's what the ancient historian Herodotus tells us. But look at Thermopylae today. Fields. Open land. The nearest sea is more than four kilometres away. So where was the sea when this battle was fought? It didn't simply drain away. Back then, the sea stood a little higher than it does now. The answer is buried under these fields, and geologists have drilled down to it.",
    "hide_losses": true,
    "camera_bbox": [
-    22.47,
-    38.77,
-    22.61,
-    38.849
+    22.497,
+    38.781,
+    22.572,
+    38.823
    ],
    "chart": {
     "shore": 1.0,
@@ -95,9 +95,241 @@
    },
    "clock_main": "TODAY",
    "mood": "calm",
-   "_placeholder": "segment 1 (The sea was here): designed at Gate 3c from research/script.md",
+   "hold_after": 2.8,
+   "camera_cues": [
+    {
+     "at": "Thermopylae.",
+     "bbox": [
+      22.517,
+      38.785,
+      22.561,
+      38.8097
+     ],
+     "sec": 7.0
+    },
+    {
+     "at": "nearest",
+     "bbox": [
+      22.486,
+      38.783,
+      22.606,
+      38.851
+     ],
+     "sec": 2.6
+    }
+   ],
+   "hero_steps": [
+    {
+     "at": 0.0,
+     "main": "480 BC",
+     "sub": "Thermopylae",
+     "until": "But"
+    },
+    {
+     "at": "today.",
+     "main": "TODAY",
+     "sub": "Thermopylae, Greece",
+     "until": "So where"
+    }
+   ],
+   "cues": [
+    {
+     "type": "fade_up",
+     "sec": 1.4
+    },
+    {
+     "type": "sfx",
+     "at": 0.0,
+     "sfx": "sea_surf_shore",
+     "sfx_gain": 0.25
+    },
+    {
+     "type": "note",
+     "at": "Herodotus",
+     "text": "Herodotus, Histories 7.223",
+     "pos": [
+      0.5,
+      0.22
+     ],
+     "size": 40,
+     "arrow": false,
+     "until": "But"
+    },
+    {
+     "type": "sfx",
+     "at": "today.",
+     "sfx": "wind_open",
+     "sfx_gain": 0.6
+    },
+    {
+     "type": "measure",
+     "at": "more than",
+     "from": [
+      22.53829,
+      38.79651
+     ],
+     "to": [
+      22.5555,
+      38.833
+     ],
+     "color": "red",
+     "draw_sec": 1.4,
+     "label": "4.3 km",
+     "until": "It didn't"
+    },
+    {
+     "type": "tag",
+     "at": "more than",
+     "name": "KOLONOS HILL",
+     "coordinates": [
+      22.53829,
+      38.79651
+     ],
+     "color": "slate",
+     "side": "down",
+     "until": "It didn't"
+    },
+    {
+     "type": "sfx",
+     "at": "away.",
+     "sfx": "gulls_coast",
+     "sfx_gain": 0.5
+    },
+    {
+     "type": "title",
+     "at": "away.",
+     "text": "Where did the sea go?",
+     "size": 78,
+     "pos": [
+      0.28,
+      0.66
+     ],
+     "until": "It didn't"
+    },
+    {
+     "type": "dim",
+     "at": "So where",
+     "level": 0.45,
+     "under_text": true,
+     "until": "It didn't"
+    },
+    {
+     "type": "gauge",
+     "at": "higher",
+     "pos": [
+      0.74,
+      0.36
+     ],
+     "level": [
+      0.55,
+      0.72
+     ],
+     "dur": 1.6,
+     "color": "blue",
+     "label": "SEA LEVEL, 480 BC: SLIGHTLY HIGHER",
+     "until": "geologists"
+    },
+    {
+     "type": "ring",
+     "at": 34.15,
+     "coordinates": [
+      22.5385,
+      38.7995
+     ],
+     "r": 16,
+     "color": "gold",
+     "until": "to it"
+    },
+    {
+     "type": "ring",
+     "at": 34.449999999999996,
+     "coordinates": [
+      22.5388,
+      38.8045
+     ],
+     "r": 16,
+     "color": "gold",
+     "until": "to it"
+    },
+    {
+     "type": "ring",
+     "at": 34.75,
+     "coordinates": [
+      22.5392,
+      38.8095
+     ],
+     "r": 16,
+     "color": "gold",
+     "until": "to it"
+    },
+    {
+     "type": "ring",
+     "at": 35.05,
+     "coordinates": [
+      22.5396,
+      38.8145
+     ],
+     "r": 16,
+     "color": "gold",
+     "until": "to it"
+    },
+    {
+     "type": "sfx",
+     "at": 34.15,
+     "sfx": "stone_work",
+     "sfx_gain": 0.35
+    },
+    {
+     "type": "sfx",
+     "at": 34.449999999999996,
+     "sfx": "stone_work",
+     "sfx_gain": 0.35
+    },
+    {
+     "type": "sfx",
+     "at": 34.75,
+     "sfx": "stone_work",
+     "sfx_gain": 0.35
+    },
+    {
+     "type": "sfx",
+     "at": 35.05,
+     "sfx": "stone_work",
+     "sfx_gain": 0.35
+    },
+    {
+     "type": "tag",
+     "at": "geologists",
+     "name": "CORES (KRAFT ET AL. 1987)",
+     "coordinates": [
+      22.5396,
+      38.8145
+     ],
+     "color": "gold",
+     "side": "right",
+     "until": "to it"
+    },
+    {
+     "type": "dim",
+     "at": "to it",
+     "level": 0.5
+    },
+    {
+     "type": "title",
+     "at": "to it",
+     "text": "Battle of Thermopylae on the Map",
+     "sub": "Where Did the Sea Go?",
+     "size": 96,
+     "pos": [
+      0.5,
+      0.52
+     ],
+     "sfx": "whoosh_2",
+     "sfx_gain": 0.8
+    }
+   ],
    "clock_note": "Thermopylae, Greece",
-   "duration_sec": 38.07
+   "duration_sec": 40.87
   },
   {
    "beat_id": 1,

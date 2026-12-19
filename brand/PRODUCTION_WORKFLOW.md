@@ -94,6 +94,10 @@ not approved, the problem is fixed here, before any other segment is made.
 1. Claude shows its rows of the three-column script, with any change since Gate 2 marked.
 2. Claude sends a **fast preview**: the segment at low resolution (about 480p, 12 frames a second), with voice,
    music and effects, ready in minutes instead of hours.
+   Before any segment (preview, pilot or full quality) is sent, Claude runs speech-to-text on the finished file
+   and confirms the narration is in it, word for word and on time with the captions (Thermopylae, 19 Dec 2026:
+   the pilot went out with music and effects only, because the story had no voice files listed; the segment tool
+   now attaches the locked take itself and stops if a narrated scene has none).
 3. The owner approves the preview or asks for changes; changes are made and previewed again.
 4. Only after the owner's yes is the segment drawn at full quality, and Claude moves on to the next segment.
 

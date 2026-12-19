@@ -82,11 +82,40 @@ def draw(slug, idx, a, story, clips_dir, tag, silent):
                    check=True)
 
 
+def attach_narration(slug, sub):
+    """Every narrated scene gets its voice file before the mix. A story written by research/build_story.py has no
+    `vo_file` (only a full build stores it), and a segment mixed without one came out with music and effects only
+    (Thermopylae pilot, 19 Dec 2026). With `meta.voice: "import"` the owner's locked take is used (voice lock checked);
+    a narrated scene still without a voice stops the mix instead of leaving it silent."""
+    proj_dir = os.path.join("projects", slug)
+    vo_dir = os.path.join(proj_dir, "audio", "vo")
+    os.makedirs(vo_dir, exist_ok=True)
+    if sub["meta"].get("voice", "import") == "import":
+        from engine import voice_lock
+        voice_lock.snapshot_owner_take(proj_dir)
+        voice_lock.check_owner_take(proj_dir)
+        import_dir = os.path.join(proj_dir, "audio", "import")
+        for b in sub["beats"]:
+            if b.get("narration_text", "").strip() and not (b.get("vo_file") and os.path.exists(b["vo_file"])):
+                src = B.find_import_clip(import_dir, B.scene_clip_names(b["beat_id"]))
+                if src:
+                    out = os.path.join(vo_dir, f"beat_{b['beat_id']:03d}.mp3")
+                    B.import_clip(src, out)
+                    b["vo_file"] = out
+                    print(f"[Segment] scene {b['beat_id']}: narration {os.path.basename(src)}", flush=True)
+    silent = [b["beat_id"] for b in sub["beats"] if b.get("narration_text", "").strip()
+              and not (b.get("vo_file") and os.path.exists(b["vo_file"]))]
+    if silent:
+        raise SystemExit(f"[Segment] no narration file for scenes {silent}: run the full build's voiceover step "
+                         f"or save the recordings in audio/import")
+
+
 def mix(slug, idx, a, story, silent, tag, proj):
     # The film's own mix for these scenes only
     B.prepare_story(story)
     sub = copy.deepcopy(story)
     sub["beats"] = [sub["beats"][i] for i in idx]
+    attach_narration(slug, sub)
     if a.music:
         sub["meta"]["music"] = dict(sub["meta"].get("music") or {}, path=a.music)
 

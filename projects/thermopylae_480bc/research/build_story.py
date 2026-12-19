@@ -43,7 +43,9 @@ CAMP = [[22.438, 38.784], [22.478, 38.786], [22.488, 38.800], [22.470, 38.812], 
 MOUNTAIN_PATH = [[22.462, 38.796], [22.474, 38.776], [22.500, 38.764], [22.535, 38.762], [22.565, 38.770],
                  [22.580, 38.790]]    # nominal: the route is not known (T26, T58); drawn dashed
 INVASION = [[22.95, 41.05], [22.70, 40.30], [22.55, 39.60], [22.45, 38.95]]   # illustrative, from the north
-THERMO_SHORE_NOW = [22.5634, 38.8392]
+NEAREST_SEA = [22.5555, 38.8330]     # today's nearest water of the gulf from Kolonos: about 4.3 km (T28, Sentinel-2)
+CORES_N = [[22.5385, 38.7995], [22.5388, 38.8045], [22.5392, 38.8095], [22.5396, 38.8145]]   # illustrative: cores
+#           were drilled from Kolonos northward across the plain (D13); not the published hole positions
 
 # views (lon0, lat0, lon1, lat1); 1920x1080 frame
 GREECE = [19.2, 36.0, 27.6, 41.6]
@@ -53,6 +55,7 @@ PASS_W = [22.430, 38.770, 22.560, 38.843]     # the plain to the west and the pa
 WALLV = [22.497, 38.781, 22.572, 38.823]      # the wall and the strip (wide enough for the 10 m photo)
 MTNV = [22.430, 38.738, 22.610, 38.839]       # over the mountain: the path, the pass, Alpenoi
 KOLV = [22.517, 38.785, 22.561, 38.8097]     # Kolonos Hill, as close as the 10 m photo allows
+SEAV = [22.486, 38.783, 22.606, 38.851]      # Kolonos and today's nearest sea in one view
 
 GREEK, PERSIAN = "primary", "secondary"
 
@@ -81,7 +84,9 @@ meta = {
         "sides and what the narration says, not numbers or exact positions (one Greek figure stands for about 500 "
         "men); the wall's line, the Persian camp (a probable area, after Rapp and Green), the invasion arrow and "
         "the start of each attack are approximate; the mountain path is dashed because its route is not known. "
-        "Kolonos Hill is placed from Pleiades (DARE). Wide views use Natural Earth (public domain) with modern "
+        "Kolonos Hill is placed from Pleiades (DARE); the distance to today's sea (about 4.3 km) is our own "
+        "measurement on Sentinel-2. The core marks show that cores were drilled across the plain, not where."
+        " Wide views use Natural Earth (public domain) with modern "
         "borders. The arrowhead marks show that Persian arrowheads were found on the hill in 1939, not where."),
 }
 
@@ -122,8 +127,44 @@ def placeholder(k, name, **kw):
 
 
 # ------------------------------------------------------------------ segments 1-3 (placeholders; Gate 3c)
-segment1 = placeholder(0, "The sea was here", camera_bbox=PASS_MED, chart={"shore": 1, "wash": 0},
-                       clock_main="TODAY", mood="calm")
+# ------------------------------------------------------------------ segment 1: The sea was here (Gate 3c)
+# Script rows 0:00-0:36. Opens in motion on today's photo closing in on Kolonos; nothing drawn: the fields as they
+# are. The line to today's nearest sea (4.3 km, T28), the question in the dark, the sea-level gauge (T47, "slightly
+# higher", no number), the cores across the plain (T41, D13; illustrative positions), then the title (#63, exactly).
+segment1 = scene(
+    0, camera_bbox=WALLV, chart={"shore": 1, "wash": 0}, clock_main="TODAY", mood="calm", hold_after=2.8,
+    camera_cues=[{"at": "Thermopylae.", "bbox": KOLV, "sec": 7.0},
+                 {"at": "nearest", "bbox": SEAV, "sec": 2.6}],
+    hero_steps=[{"at": 0.0, "main": "480 BC", "sub": "Thermopylae", "until": "But"},
+                {"at": "today.", "main": "TODAY", "sub": "Thermopylae, Greece", "until": "So where"}],
+    cues=[{"type": "fade_up", "sec": 1.4},
+          sfx(0.0, "sea_surf_shore", 0.25),                  # faint: a sea that isn't there
+          {"type": "note", "at": "Herodotus", "text": "Herodotus, Histories 7.223", "pos": [0.5, 0.22], "size": 40,
+           "arrow": False, "until": "But"},
+          sfx("today.", "wind_open", 0.6),
+          # the line from the hill to today's nearest water; the view widens to follow it
+          {"type": "measure", "at": "more than", "from": KOLONOS, "to": NEAREST_SEA, "color": "red", "draw_sec": 1.4,
+           "label": "4.3 km", "until": "It didn't"},
+          {"type": "tag", "at": "more than", "name": "KOLONOS HILL", "coordinates": KOLONOS, "color": "slate",
+           "side": "down", "until": "It didn't"},
+          sfx("away.", "gulls_coast", 0.5),
+          # the question, asked on screen as the line lands; the dark for the spoken question
+          {"type": "title", "at": "away.", "text": "Where did the sea go?", "size": 78, "pos": [0.28, 0.66],
+           "until": "It didn't"},
+          {"type": "dim", "at": "So where", "level": 0.45, "under_text": True, "until": "It didn't"},
+          # back then the sea stood a little higher (T47: no number)
+          {"type": "gauge", "at": "higher", "pos": [0.74, 0.36], "level": [0.55, 0.72], "dur": 1.6,
+           "color": "blue", "label": "SEA LEVEL, 480 BC: SLIGHTLY HIGHER", "until": "geologists"},
+          # cores drilled across the plain, one after another (illustrative positions, D13)
+          *[{"type": "ring", "at": 34.15 + 0.3 * k, "coordinates": p, "r": 16, "color": "gold", "until": "to it"}
+            for k, p in enumerate(CORES_N)],
+          *[sfx(34.15 + 0.3 * k, "stone_work", 0.35) for k in range(len(CORES_N))],
+          {"type": "tag", "at": "geologists", "name": "CORES (KRAFT ET AL. 1987)", "coordinates": CORES_N[-1],
+           "color": "gold", "side": "right", "until": "to it"},
+          # the title over the dimmed map
+          {"type": "dim", "at": "to it", "level": 0.5},
+          {"type": "title", "at": "to it", "text": "Battle of Thermopylae on the Map", "sub": "Where Did the Sea Go?",
+           "size": 96, "pos": [0.5, 0.52], "sfx": "whoosh_2", "sfx_gain": 0.8}])
 segment2 = placeholder(1, "Was Herodotus wrong?", camera_bbox=GULF, chart={"shore": 0, "wash": 1},
                        clock_main="480 BC", mood="calm")
 segment3 = placeholder(2, "How narrow, and how sure?", camera_bbox=PASS_MED, chart={"shore": 0, "wash": 1},
