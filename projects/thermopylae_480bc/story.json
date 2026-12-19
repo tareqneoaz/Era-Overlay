@@ -337,10 +337,10 @@
    "narration_text": "Maybe Herodotus got it wrong. Scholars think he saw this place himself. He describes the road: a steep mountain on one side. On the other, marshes, and the sea. To find out where, geologists didn't look at the surface. They drilled through it. Each core is a column of the ground itself, layer on layer, from the fields down to the old sea floor. The geologists found something extraordinary. Beneath the modern plain, the old shoreline was still there. Around the time of the battle, the water reached almost to the foot of the mountains. Between the mountain and the sea was a narrow strip of land. This was the battlefield Herodotus described. One core even shows what lay at the water's edge around that era: a marsh.",
    "hide_losses": true,
    "camera_bbox": [
-    22.36,
-    38.74,
-    22.72,
-    38.94
+    22.517,
+    38.785,
+    22.561,
+    38.8097
    ],
    "chart": {
     "shore": 0.0,
@@ -358,13 +358,256 @@
     "plan": 0.0,
     "stakes": 0.0,
     "streets": 0.0,
-    "wash": 1.0
+    "wash": 0.0
    },
-   "clock_main": "480 BC",
+   "clock_main": "TODAY",
    "mood": "calm",
-   "_placeholder": "segment 2 (Was Herodotus wrong?): designed at Gate 3c from research/script.md",
+   "hold_after": 1.0,
+   "camera_cues": [
+    {
+     "at": "found",
+     "bbox": [
+      22.42,
+      38.752,
+      22.66,
+      38.88
+     ],
+     "sec": 3.2
+    },
+    {
+     "at": "Between",
+     "bbox": [
+      22.497,
+      38.781,
+      22.572,
+      38.823
+     ],
+     "sec": 2.8
+    }
+   ],
+   "hero_steps": [
+    {
+     "at": "Around the time",
+     "main": "480 BC",
+     "sub": "the shore, from the cores",
+     "until": "One core"
+    }
+   ],
+   "cues": [
+    {
+     "type": "tag",
+     "at": "mountain",
+     "name": "MOUNTAIN",
+     "coordinates": [
+      22.545,
+      38.7895
+     ],
+     "color": "slate",
+     "side": "down",
+     "until": "To find"
+    },
+    {
+     "type": "note",
+     "at": "describes",
+     "text": "“…marshes and sea” — Herodotus 7.176",
+     "pos": [
+      0.5,
+      0.8
+     ],
+     "size": 40,
+     "arrow": false,
+     "until": "To find"
+    },
+    {
+     "type": "chart",
+     "at": "marshes",
+     "dur": 1.2,
+     "to": {
+      "wash": 0.5
+     }
+    },
+    {
+     "type": "sfx",
+     "at": "marshes",
+     "sfx": "sea_surf_shore",
+     "sfx_gain": 0.3
+    },
+    {
+     "type": "chart",
+     "at": "To find",
+     "dur": 1.6,
+     "to": {
+      "wash": 0
+     }
+    },
+    {
+     "type": "dim",
+     "at": "They drilled",
+     "level": 0.45,
+     "under_text": true,
+     "until": "The geologists"
+    },
+    {
+     "type": "diagram",
+     "kind": "core",
+     "at": "They drilled",
+     "until": "The geologists",
+     "side": "right",
+     "title": "ONE OF 7 CORES (KRAFT ET AL. 1987)",
+     "layers": [
+      {
+       "name": "Fields (today)",
+       "color": "#7A8F3A",
+       "h": 0.5
+      },
+      {
+       "name": "Spring rock (travertine)",
+       "color": "#D8CFB8",
+       "h": 1.2
+      },
+      {
+       "name": "River silt and sand",
+       "color": "#A8865A",
+       "h": 1.4
+      },
+      {
+       "name": "Marsh mud",
+       "color": "#55693F",
+       "h": 0.8
+      },
+      {
+       "name": "Sea mud",
+       "color": "#3B5566",
+       "h": 1.1
+      }
+     ],
+     "sink_sec": 1.6,
+     "note": "illustrative column, not to scale"
+    },
+    {
+     "type": "sfx",
+     "at": "They drilled",
+     "sfx": "battle_rumble",
+     "sfx_gain": 0.35
+    },
+    {
+     "type": "chart",
+     "at": "found",
+     "dur": 3.0,
+     "to": {
+      "wash": 1
+     }
+    },
+    {
+     "type": "sfx",
+     "at": "found",
+     "sfx": "sea_surf_shore",
+     "sfx_gain": 0.6
+    },
+    {
+     "type": "tag",
+     "at": "old shoreline",
+     "name": "SHORE, ABOUT 480 BC (APPROX.)",
+     "coordinates": [
+      22.5,
+      38.8046
+     ],
+     "color": "blue",
+     "side": "up",
+     "until": "Between"
+    },
+    {
+     "type": "tag",
+     "at": "Between",
+     "name": "MOUNTAIN",
+     "coordinates": [
+      22.531,
+      38.7895
+     ],
+     "color": "slate",
+     "side": "down",
+     "until": "One core"
+    },
+    {
+     "type": "tag",
+     "at": "sea was",
+     "name": "SEA, 480 BC",
+     "coordinates": [
+      22.531,
+      38.803
+     ],
+     "color": "blue",
+     "side": "up",
+     "until": "One core"
+    },
+    {
+     "type": "tag",
+     "at": "narrow strip",
+     "name": "THE STRIP",
+     "coordinates": [
+      22.524,
+      38.7955
+     ],
+     "color": "gold",
+     "side": "left",
+     "until": "One core"
+    },
+    {
+     "type": "ring",
+     "at": "One core",
+     "coordinates": [
+      22.5386,
+      38.7966
+     ],
+     "r": 18,
+     "color": "gold"
+    },
+    {
+     "type": "diagram",
+     "kind": "core",
+     "at": "One core",
+     "side": "right",
+     "title": "CORE TP-2",
+     "layers": [
+      {
+       "name": "Fields (today)",
+       "color": "#7A8F3A",
+       "h": 0.5
+      },
+      {
+       "name": "Spring rock (travertine)",
+       "color": "#D8CFB8",
+       "h": 1.2
+      },
+      {
+       "name": "River silt and sand",
+       "color": "#A8865A",
+       "h": 1.4
+      },
+      {
+       "name": "Marsh mud",
+       "color": "#55693F",
+       "h": 0.8
+      },
+      {
+       "name": "Sea mud",
+       "color": "#3B5566",
+       "h": 1.1
+      }
+     ],
+     "highlight": 3,
+     "mark": "ABOUT 2,300 YEARS AGO",
+     "note": "illustrative column, not to scale"
+    },
+    {
+     "type": "sfx",
+     "at": "marsh.",
+     "sfx": "wind_open",
+     "sfx_gain": 0.4
+    }
+   ],
    "clock_note": "Thermopylae, Greece",
-   "duration_sec": 55.42
+   "duration_sec": 56.42
   },
   {
    "beat_id": 2,

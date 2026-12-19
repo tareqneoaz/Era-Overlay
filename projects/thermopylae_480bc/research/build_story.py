@@ -56,6 +56,15 @@ WALLV = [22.497, 38.781, 22.572, 38.823]      # the wall and the strip (wide eno
 MTNV = [22.430, 38.738, 22.610, 38.839]       # over the mountain: the path, the pass, Alpenoi
 KOLV = [22.517, 38.785, 22.561, 38.8097]     # Kolonos Hill, as close as the 10 m photo allows
 SEAV = [22.486, 38.783, 22.606, 38.851]      # Kolonos and today's nearest sea in one view
+PLAIN = [22.420, 38.752, 22.660, 38.880]     # the whole plain in front of the pass (the first reveal)
+TP2 = [22.5386, 38.7966]                     # core TP-2 at the old shore north of Kolonos: illustrative (D08, D13)
+SHORE_TAG = [22.5000, 38.8046]               # a point on the traced 480 BC shore, west of the pass
+
+CORE_LAYERS = [{"name": "Fields (today)", "color": "#7A8F3A", "h": 0.5},
+               {"name": "Spring rock (travertine)", "color": "#D8CFB8", "h": 1.2},
+               {"name": "River silt and sand", "color": "#A8865A", "h": 1.4},
+               {"name": "Marsh mud", "color": "#55693F", "h": 0.8},
+               {"name": "Sea mud", "color": "#3B5566", "h": 1.1}]     # T12, D08: illustrative, not to scale
 
 GREEK, PERSIAN = "primary", "secondary"
 
@@ -165,8 +174,48 @@ segment1 = scene(
           {"type": "dim", "at": "to it", "level": 0.5},
           {"type": "title", "at": "to it", "text": "Battle of Thermopylae on the Map", "sub": "Where Did the Sea Go?",
            "size": 96, "pos": [0.5, 0.52], "sfx": "whoosh_2", "sfx_gain": 0.8}])
-segment2 = placeholder(1, "Was Herodotus wrong?", camera_bbox=GULF, chart={"shore": 0, "wash": 1},
-                       clock_main="480 BC", mood="calm")
+# ------------------------------------------------------------------ segment 2: Was Herodotus wrong? (Gate 3c)
+# Script rows 0:41-1:36. Herodotus's road (7.176, T01; D09): the mountain named, a pale hint of water that fades;
+# the core sinks through the ground (T41, T12, D08; an illustrative column, not to scale); the first reveal: the
+# 480 BC sea fills in over today's plain (Kraft et al. 1987, approx.); the strip between the mountain and the sea;
+# core TP-2's marsh (D08).
+segment2 = scene(
+    1, camera_bbox=KOLV, chart={"shore": 0, "wash": 0}, clock_main="TODAY", mood="calm", hold_after=1.0,
+    camera_cues=[{"at": "found", "bbox": PLAIN, "sec": 3.2},
+                 {"at": "Between", "bbox": WALLV, "sec": 2.8}],
+    hero_steps=[{"at": "Around the time", "main": "480 BC", "sub": "the shore, from the cores", "until": "One core"}],
+    cues=[{"type": "tag", "at": "mountain", "name": "MOUNTAIN", "coordinates": [22.545, 38.7895], "color": "slate",
+           "side": "down", "until": "To find"},
+          {"type": "note", "at": "describes", "text": "\u201c\u2026marshes and sea\u201d \u2014 Herodotus 7.176",
+           "pos": [0.5, 0.80], "size": 40, "arrow": False, "until": "To find"},
+          # a hint, not yet the reconstruction: a pale wash breathes over the fields and fades
+          chart_cue("marshes", 1.2, wash=0.5),
+          sfx("marshes", "sea_surf_shore", 0.3),
+          chart_cue("To find", 1.6, wash=0),
+          # the core: a drill rod goes down through the ground, layer on layer, to the old sea floor
+          {"type": "dim", "at": "They drilled", "level": 0.45, "under_text": True, "until": "The geologists"},
+          {"type": "diagram", "kind": "core", "at": "They drilled", "until": "The geologists", "side": "right",
+           "title": "ONE OF 7 CORES (KRAFT ET AL. 1987)", "layers": CORE_LAYERS, "sink_sec": 1.6,
+           "note": "illustrative column, not to scale"},
+          sfx("They drilled", "battle_rumble", 0.35),
+          # the first reveal: the 480 BC sea fills in up to a soft band along the mountain foot
+          chart_cue("found", 3.0, wash=1),
+          sfx("found", "sea_surf_shore", 0.6),
+          {"type": "tag", "at": "old shoreline", "name": "SHORE, ABOUT 480 BC (APPROX.)", "coordinates": SHORE_TAG,
+           "color": "blue", "side": "up", "until": "Between"},
+          # the strip between the mountain and the sea
+          {"type": "tag", "at": "Between", "name": "MOUNTAIN", "coordinates": [22.531, 38.7895], "color": "slate",
+           "side": "down", "until": "One core"},
+          {"type": "tag", "at": "sea was", "name": "SEA, 480 BC", "coordinates": [22.531, 38.8030], "color": "blue",
+           "side": "up", "until": "One core"},
+          {"type": "tag", "at": "narrow strip", "name": "THE STRIP", "coordinates": [22.5240, 38.7955],
+           "color": "gold", "side": "left", "until": "One core"},
+          # core TP-2: a marsh at the water's edge around that era (D08: about 2,300 years ago, radiocarbon)
+          {"type": "ring", "at": "One core", "coordinates": TP2, "r": 18, "color": "gold"},
+          {"type": "diagram", "kind": "core", "at": "One core", "side": "right", "title": "CORE TP-2",
+           "layers": CORE_LAYERS, "highlight": 3, "mark": "ABOUT 2,300 YEARS AGO",
+           "note": "illustrative column, not to scale"},
+          sfx("marsh.", "wind_open", 0.4)])
 segment3 = placeholder(2, "How narrow, and how sure?", camera_bbox=PASS_MED, chart={"shore": 0, "wash": 1},
                        clock_main="480 BC", mood="calm")
 

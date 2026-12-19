@@ -578,12 +578,81 @@ def _draw_towers(ax, d, s):
 
 
 # ------------------------------------------------------------------ fire-ship diagram card (screen space)
+def _draw_core(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
+    """Cue {"type": "diagram", "kind": "core", "at": word, "title", "layers": [{"name", "color", "h"}], "note",
+    "side", "sink_sec", "highlight": layer index, "mark": text}: a drill core sinking through the ground on a dark
+    glass card (Thermopylae, Dec 2026). The column is drawn layer on layer; a drill rod goes down through it, each
+    layer lights and is named as the rod reaches it. With `highlight` the card pops up with every layer already
+    shown and only that layer lit, its `mark` beside it (one core's one finding). Not to scale: say so in `note`."""
+    from matplotlib.patches import FancyBboxPatch, Rectangle
+    S = FH / 1080.0
+    vertical = FH > FW
+    if vertical:
+        S = min(S, FW * 0.94 / 600)
+    w, h = 600 * S, 640 * S
+    x0 = (FW - w - 70 * S) if c.get("side", "right") == "right" else 70 * S
+    if vertical:
+        x0 = (FW - w) / 2
+    y0 = (FH - h) / 2 + 20 * S
+    k = _smooth(t / 0.4)
+    if k <= 0.01:
+        return
+    A = a * k
+    hud.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle=f"round,pad=0,rounding_size={12 * S}",
+                                 facecolor=to_rgba("#0E151D", 0.88 * A), edgecolor=to_rgba("#F5F3EE", 0.35 * A),
+                                 linewidth=1.0, zorder=11))
+    fam = list(fonts)
+    hud.text(x0 + w / 2, y0 + h - 34 * S, c.get("title", ""), fontsize=30 * S / 1.39, color=to_rgba("#F5F3EE", A),
+             ha="center", va="center", fontweight="bold", family=fam, zorder=11.5)
+    layers = c.get("layers", [])
+    tot = sum(float(L.get("h", 1.0)) for L in layers) or 1.0
+    cx0, cw = x0 + 44 * S, 150 * S
+    top, bot = y0 + h - 84 * S, y0 + 70 * S
+    hl = c.get("highlight")
+    sink = float(c.get("sink_sec", 1.1))
+    rod = min(1.0, max(0.0, (t - 0.6) / (sink * max(1, len(layers))))) if hl is None else 1.0
+    y = top
+    for i, L in enumerate(layers):
+        lh = (top - bot) * float(L.get("h", 1.0)) / tot
+        reach = (top - y) / (top - bot)
+        lit = _smooth((rod - reach) * (top - bot) / max(lh, 1e-6) * 1.5) if hl is None else (1.0 if i == hl else 0.0)
+        shown = 1.0 if hl is not None else (0.35 + 0.65 * lit)
+        hud.add_patch(Rectangle((cx0, y - lh), cw, lh, facecolor=to_rgba(L.get("color", "#8C7A5B"), A * shown),
+                                edgecolor=to_rgba("#0A0F18", A), linewidth=1.0, zorder=11.2))
+        if hl is not None and i != hl:
+            hud.add_patch(Rectangle((cx0, y - lh), cw, lh, facecolor=to_rgba("#0E151D", A * 0.55), edgecolor="none",
+                                    zorder=11.25))
+        name_a = A * (lit if hl is None else (1.0 if i == hl else 0.55))
+        if name_a > 0.01:
+            hud.text(cx0 + cw + 26 * S, y - lh / 2, L["name"], fontsize=(30 if i == hl else 26) * S / 1.39,
+                     color=to_rgba("#FFFFFF" if (hl is None or i == hl) else "#C9CDD2", name_a), ha="left",
+                     va="center", fontweight="bold" if i == hl else "normal", family=fam, zorder=11.5)
+        if hl is not None and i == hl and c.get("mark"):
+            m = _smooth((t - 0.5) / 0.5)
+            hud.add_patch(Rectangle((cx0 - 6 * S, y - lh - 3 * S), cw + 12 * S, lh + 6 * S, fill=False,
+                                    edgecolor=to_rgba("#F2C14E", A * m), linewidth=3.0, zorder=11.6))
+            hud.text(cx0 + cw + 26 * S, y - lh / 2 - 38 * S, c["mark"], fontsize=24 * S / 1.39,
+                     color=to_rgba("#F2C14E", A * m), ha="left", va="center", fontweight="bold", family=fam,
+                     zorder=11.5)
+        y -= lh
+    if hl is None:                                  # the drill rod going down the column's middle
+        ry = top + 26 * S - (top - bot + 26 * S) * rod
+        hud.add_patch(Rectangle((cx0 + cw / 2 - 7 * S, ry), 14 * S, top + 30 * S - ry,
+                                facecolor=to_rgba("#E8E4DA", A), edgecolor=to_rgba("#0A0F18", A), linewidth=1.2,
+                                zorder=11.4))
+    if c.get("note"):
+        hud.text(x0 + w / 2, y0 + 30 * S, c["note"], fontsize=20 * S / 1.39, color=to_rgba("#AEB4BB", A),
+                 ha="center", va="center", style="italic", family=fam, zorder=11.5)
+
+
 def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     """Cue {"type": "diagram", "kind": "fireship", "at": word, "side": "right"|"left", "labels": [3 strings],
     "fire_at": seconds after the word (optional)}: a side view of Arrian's fire ship (2.19.1-2) built up part by
     part on a dark glass card: the hull tipped bow-up by ballast in the stern, brushwood and pitch heaped forward,
     two masts with yards at the bow and cauldrons hanging from them; then it catches fire. One part every 0.8 s."""
     from matplotlib.patches import FancyBboxPatch, Circle as _C
+    if c.get("kind") == "core":
+        return _draw_core(hud, c, FW, FH, a, t, fonts)
     S = FH / 1080.0
     vertical = FH > FW
     if vertical:                       # a Short: the card fits the narrow frame and sits in the middle

@@ -307,6 +307,95 @@
     }
    ],
    "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-19",
+   "what": "sample_1",
+   "file": "projects/thermopylae_480bc/audio/music/sample_1.mp3",
+   "requests": [
+    {
+     "file": "projects/thermopylae_480bc/audio/music/sample_1_part1.mp3",
+     "song_id": "PiQpaP39HEL8Q8uJEtVM",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "Aegean colour: a plucked lyre-like concert harp, a solo cello melody, warm low strings",
+       "slow sea-swell textures: string tremolo rising and falling like waves, a faint bowed-cymbal shimmer",
+       "instrumental",
+       "spacious, patient and wondering, never bombastic",
+       "E minor, Dorian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass fanfare",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "1 The sea was here (end)",
+        "positive_local_styles": [
+         "a low held cello drone under soft sea-swell string tremolo",
+         "a lyre-like harp plays a slow four-note theme, sparse and questioning",
+         "quiet, curious, a little ominous",
+         "one soft low timpani roll swelling near the end, never silence",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drum loop",
+         "busy melody",
+         "fast tempo"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "2 Was Herodotus wrong?",
+        "positive_local_styles": [
+         "a gentle harp ostinato at about 72 bpm",
+         "the solo cello carries the four-note theme over warm low strings",
+         "inquisitive and unfolding",
+         "a lift of discovery in the last third, strings opening up",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "a quiet or sparse opening",
+         "drum loop"
+        ],
+        "duration_ms": 56420,
+        "lines": []
+       },
+       {
+        "section_name": "3 How narrow, and how sure? (start)",
+        "positive_local_styles": [
+         "a quiet low pulse of pizzicato basses at about 72 bpm",
+         "harp harmonics, thoughtful and precise",
+         "restrained tension rising toward the end"
+        ],
+        "negative_local_styles": [
+         "fading out",
+         "big drums"
+        ],
+        "duration_ms": 16000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
   }
  ]
 }
