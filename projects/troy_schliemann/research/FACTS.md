@@ -51,7 +51,8 @@ cut through.
    (VI-VIIa, about 1750-1180 BC) that his trench cut through (T15-T19). A cut-away card like Thermopylae's spring
    rock, drawn from published sections (pending: Easton 2002 plans; Schliemann's *Atlas* plates).
 2. **The bay that filled in** (the series thread, IDEAS round of 18 Dec): Troy I stood on the shore of a shallow
-   lagoon or bay; the Scamander and Simois filled it, so today the coast is several km away (T21-T24, pending K03).
+   bay about 5 km in from the Dardanelles; the Scamander delta filled it, marshy by the Late Bronze Age, and today
+   the coast is about 4 km north and 6.5 km west (T21-T24, Kayan 2023; shore lines drawn dashed).
 3. Recommended: (1) as the main overlay (it is what the title promises), (2) as one chapter that keeps the series
    promise and gives the satellite map its before-and-after. Uncertain lines dashed, as in Thermopylae.
 
