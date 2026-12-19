@@ -216,8 +216,38 @@ segment2 = scene(
            "layers": CORE_LAYERS, "highlight": 3, "mark": "ABOUT 2,300 YEARS AGO",
            "note": "illustrative column, not to scale"},
           sfx("marsh.", "wind_open", 0.4)])
-segment3 = placeholder(2, "How narrow, and how sure?", camera_bbox=PASS_MED, chart={"shore": 0, "wash": 1},
-                       clock_main="480 BC", mood="calm")
+# ------------------------------------------------------------------ segment 3: How narrow, and how sure? (Gate 3c)
+# Script rows 1:37-2:21. A cut across the pass (not to scale): about 10-20 m of strip (T04), no sea cliff, a gentle
+# slope to a marshy shore where boats could come in (T50); how sure: +/- 200-300 m out in the gulf (T41), cores
+# straight across the old shore at the pass (D13); Herodotus wasn't wrong (T46, T01).
+GULF_BAND = [22.470, 38.8174]          # a point on the traced 480 BC line out in the gulf
+CORES_X = [[22.5383, 38.7950]] + CORES_N   # from the mountain foot out across the old shore (D13; illustrative)
+segment3 = scene(
+    2, camera_bbox=WALLV, chart={"shore": 0, "wash": 1}, clock_main="480 BC", mood="calm", hero_until="How",
+    camera_cues=[{"at": "The line", "bbox": PLAIN, "sec": 3.0},
+                 {"at": "But at", "bbox": WALLV, "sec": 2.8},
+                 {"at": "So Herodotus", "bbox": PASS_MED, "sec": 3.2}],
+    cues=[{"type": "dim", "at": "was that", "level": 0.45, "under_text": True, "until": "A word"},
+          {"type": "diagram", "kind": "pass_section", "at": "was that", "until": "A word",
+           "steps": {"bracket": "about ten", "shore": "gentle"}, "width_label": "ABOUT 10-20 m",
+           "labels": {"mountain": "MOUNTAIN", "strip": "THE STRIP", "marsh": "MARSHY SHORE", "sea": "SHALLOW SEA"},
+           "note": "diagram, not to scale"},
+          sfx("boats", "oars_rowing", 0.3),
+          # how sure: a soft band, wide out in the gulf
+          {"type": "note", "at": "Out in", "text": "\u00b1 200-300 m out in the gulf", "coordinates": GULF_BAND,
+           "offset": [120, 150], "size": 38, "until": "But at"},
+          {"type": "ring", "at": "Out in", "coordinates": GULF_BAND, "r": 46, "color": "blue", "until": "But at"},
+          # at the pass: cores drilled straight across the old shore, from the mountain foot toward the sea
+          *[{"type": "ring", "at": 24.7 + 0.35 * k, "coordinates": p, "r": 16, "color": "gold",
+             "until": "So Herodotus"} for k, p in enumerate(CORES_X)],
+          *[sfx(24.7 + 0.35 * k, "stone_work", 0.3) for k in range(len(CORES_X))],
+          {"type": "tag", "at": "drilled", "name": "CORES ACROSS THE PASS", "coordinates": CORES_N[-1],
+           "color": "gold", "side": "right", "until": "So Herodotus"},
+          sfx("stone's throw", "sea_surf_shore", 0.45),
+          {"type": "tag", "at": "stone's throw", "name": "THE STRIP", "coordinates": [22.5240, 38.7955],
+           "color": "gold", "side": "left"},
+          {"type": "tag", "at": "battle was", "name": "THERMOPYLAE", "coordinates": KOLONOS, "color": "red",
+           "side": "down"}])
 
 # ------------------------------------------------------------------ segment 4: the pilot (Gate 3b)
 # Script rows 2:13-4:00 (research/script.md). Herodotus 7.176, 7.201-233; FACTS T05, T18, T20-T32, T54, T58.

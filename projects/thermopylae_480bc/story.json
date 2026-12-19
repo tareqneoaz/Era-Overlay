@@ -615,10 +615,10 @@
    "narration_text": "How narrow was that strip? Where the Greeks would make their stand, about ten to twenty metres. No sea cliff. Just a gentle slope down to a marshy shore, where boats could come in. A word on how sure this is. The line on this map is a reconstruction. Out in the gulf it could be off by a few hundred metres. But at the pass, the cores were drilled straight across the old shore, from the foot of the mountain out toward the sea. So Herodotus wasn't wrong. In four eighty BC the sea was a stone's throw from the road. And that is exactly why a battle was fought here.",
    "hide_losses": true,
    "camera_bbox": [
-    22.47,
-    38.77,
-    22.61,
-    38.849
+    22.497,
+    38.781,
+    22.572,
+    38.823
    ],
    "chart": {
     "shore": 0.0,
@@ -640,7 +640,223 @@
    },
    "clock_main": "480 BC",
    "mood": "calm",
-   "_placeholder": "segment 3 (How narrow, and how sure?): designed at Gate 3c from research/script.md",
+   "hero_until": "How",
+   "camera_cues": [
+    {
+     "at": "The line",
+     "bbox": [
+      22.42,
+      38.752,
+      22.66,
+      38.88
+     ],
+     "sec": 3.0
+    },
+    {
+     "at": "But at",
+     "bbox": [
+      22.497,
+      38.781,
+      22.572,
+      38.823
+     ],
+     "sec": 2.8
+    },
+    {
+     "at": "So Herodotus",
+     "bbox": [
+      22.47,
+      38.77,
+      22.61,
+      38.849
+     ],
+     "sec": 3.2
+    }
+   ],
+   "cues": [
+    {
+     "type": "dim",
+     "at": "was that",
+     "level": 0.45,
+     "under_text": true,
+     "until": "A word"
+    },
+    {
+     "type": "diagram",
+     "kind": "pass_section",
+     "at": "was that",
+     "until": "A word",
+     "steps": {
+      "bracket": "about ten",
+      "shore": "gentle"
+     },
+     "width_label": "ABOUT 10-20 m",
+     "labels": {
+      "mountain": "MOUNTAIN",
+      "strip": "THE STRIP",
+      "marsh": "MARSHY SHORE",
+      "sea": "SHALLOW SEA"
+     },
+     "note": "diagram, not to scale"
+    },
+    {
+     "type": "sfx",
+     "at": "boats",
+     "sfx": "oars_rowing",
+     "sfx_gain": 0.3
+    },
+    {
+     "type": "note",
+     "at": "Out in",
+     "text": "± 200-300 m out in the gulf",
+     "coordinates": [
+      22.47,
+      38.8174
+     ],
+     "offset": [
+      120,
+      150
+     ],
+     "size": 38,
+     "until": "But at"
+    },
+    {
+     "type": "ring",
+     "at": "Out in",
+     "coordinates": [
+      22.47,
+      38.8174
+     ],
+     "r": 46,
+     "color": "blue",
+     "until": "But at"
+    },
+    {
+     "type": "ring",
+     "at": 24.7,
+     "coordinates": [
+      22.5383,
+      38.795
+     ],
+     "r": 16,
+     "color": "gold",
+     "until": "So Herodotus"
+    },
+    {
+     "type": "ring",
+     "at": 25.05,
+     "coordinates": [
+      22.5385,
+      38.7995
+     ],
+     "r": 16,
+     "color": "gold",
+     "until": "So Herodotus"
+    },
+    {
+     "type": "ring",
+     "at": 25.4,
+     "coordinates": [
+      22.5388,
+      38.8045
+     ],
+     "r": 16,
+     "color": "gold",
+     "until": "So Herodotus"
+    },
+    {
+     "type": "ring",
+     "at": 25.75,
+     "coordinates": [
+      22.5392,
+      38.8095
+     ],
+     "r": 16,
+     "color": "gold",
+     "until": "So Herodotus"
+    },
+    {
+     "type": "ring",
+     "at": 26.099999999999998,
+     "coordinates": [
+      22.5396,
+      38.8145
+     ],
+     "r": 16,
+     "color": "gold",
+     "until": "So Herodotus"
+    },
+    {
+     "type": "sfx",
+     "at": 24.7,
+     "sfx": "stone_work",
+     "sfx_gain": 0.3
+    },
+    {
+     "type": "sfx",
+     "at": 25.05,
+     "sfx": "stone_work",
+     "sfx_gain": 0.3
+    },
+    {
+     "type": "sfx",
+     "at": 25.4,
+     "sfx": "stone_work",
+     "sfx_gain": 0.3
+    },
+    {
+     "type": "sfx",
+     "at": 25.75,
+     "sfx": "stone_work",
+     "sfx_gain": 0.3
+    },
+    {
+     "type": "sfx",
+     "at": 26.099999999999998,
+     "sfx": "stone_work",
+     "sfx_gain": 0.3
+    },
+    {
+     "type": "tag",
+     "at": "drilled",
+     "name": "CORES ACROSS THE PASS",
+     "coordinates": [
+      22.5396,
+      38.8145
+     ],
+     "color": "gold",
+     "side": "right",
+     "until": "So Herodotus"
+    },
+    {
+     "type": "sfx",
+     "at": "stone's throw",
+     "sfx": "sea_surf_shore",
+     "sfx_gain": 0.45
+    },
+    {
+     "type": "tag",
+     "at": "stone's throw",
+     "name": "THE STRIP",
+     "coordinates": [
+      22.524,
+      38.7955
+     ],
+     "color": "gold",
+     "side": "left"
+    },
+    {
+     "type": "tag",
+     "at": "battle was",
+     "name": "THERMOPYLAE",
+     "coordinates": [
+      22.53829,
+      38.79651
+     ],
+     "color": "red",
+     "side": "down"
+    }
+   ],
    "clock_note": "Thermopylae, Greece",
    "duration_sec": 43.76
   },

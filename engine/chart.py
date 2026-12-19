@@ -645,6 +645,89 @@ def _draw_core(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
                  ha="center", va="center", style="italic", family=fam, zorder=11.5)
 
 
+def _draw_pass_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
+    """Cue {"type": "diagram", "kind": "pass_section", "at": word, "steps": {"bracket": word, "shore": word},
+    "width_label", "labels": {"mountain", "strip", "marsh", "sea", "wall"}, "note"}: a cut across a coastal pass
+    (Thermopylae, Dec 2026), mountain on the left, sea on the right: the steep mountain, the flat strip with the
+    road and the wall, a gentle slope into a marshy shore and shallow water. On "bracket" a bracket spans the strip
+    with its width; on "shore" reeds rise along the marsh and a small boat rests at the water's edge. Never to
+    scale (say so in `note`)."""
+    from matplotlib.patches import FancyBboxPatch, Rectangle
+    S = FH / 1080.0
+    vertical = FH > FW
+    w, h = (min(1500 * S, FW * 0.96), 640 * S)
+    x0, y0 = (FW - w) / 2, (FH - h) / 2 + 30 * S
+    k = _smooth(t / 0.45)
+    if k <= 0.01:
+        return
+    A = a * k
+    fam = list(fonts)
+    steps = c.get("_steps") or {}
+
+    def step(key, lag=0.0):
+        return _smooth((t - float(steps.get(key, 1e9)) - lag) / 0.6)
+    hud.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle=f"round,pad=0,rounding_size={12 * S}",
+                                 facecolor=to_rgba("#0E151D", 0.9 * A), edgecolor=to_rgba("#F5F3EE", 0.35 * A),
+                                 linewidth=1.0, zorder=11))
+    L = c.get("labels", {})
+    gx = lambda f: x0 + w * f                                  # noqa: E731
+    gy = lambda f: y0 + h * f                                  # noqa: E731
+    base, road_y, sea_y = 0.20, 0.42, 0.36
+    # the mountain: a steep slope on the left
+    mt = [(gx(0.03), gy(base)), (gx(0.03), gy(0.90)), (gx(0.10), gy(0.86)), (gx(0.17), gy(0.70)),
+          (gx(0.22), gy(0.52)), (gx(0.25), gy(road_y)), (gx(0.25), gy(base))]
+    hud.add_patch(Polygon(mt, facecolor=to_rgba("#4E5A3C", A), edgecolor=to_rgba("#0A0F18", A), linewidth=1.2,
+                          zorder=11.2))
+    # the strip: flat ground, then a gentle slope down into the marsh and the sea floor
+    gr = [(gx(0.25), gy(base)), (gx(0.25), gy(road_y)), (gx(0.40), gy(road_y)), (gx(0.52), gy(sea_y + 0.02)),
+          (gx(0.66), gy(sea_y - 0.05)), (gx(0.97), gy(sea_y - 0.11)), (gx(0.97), gy(base))]
+    hud.add_patch(Polygon(gr, facecolor=to_rgba("#A8865A", A), edgecolor=to_rgba("#0A0F18", A), linewidth=1.2,
+                          zorder=11.2))
+    # shallow sea over the gentle slope
+    wa = [(gx(0.55), gy(sea_y)), (gx(0.97), gy(sea_y)), (gx(0.97), gy(sea_y - 0.11)), (gx(0.66), gy(sea_y - 0.05))]
+    hud.add_patch(Polygon(wa, facecolor=to_rgba("#3F98A8", 0.85 * A), edgecolor="none", zorder=11.3))
+    hud.plot([gx(0.55), gx(0.97)], [gy(sea_y), gy(sea_y)], color=to_rgba("#BFE6EE", A), linewidth=2.0, zorder=11.35)
+    # the wall ran across the strip, from the mountain foot toward the water: in this cut, a low block along it
+    hud.add_patch(Rectangle((gx(0.255), gy(road_y)), gx(0.395) - gx(0.255), 20 * S, facecolor=to_rgba("#D4A84F", A),
+                            edgecolor=to_rgba("#0A0F18", A), linewidth=1.0, zorder=11.45))
+    lab = dict(fontsize=30 * S / 1.39, family=fam, zorder=11.6, ha="center", va="center")
+    hud.text(gx(0.13), gy(0.95), L.get("mountain", "MOUNTAIN"), color=to_rgba("#F5F3EE", A), fontweight="bold", **lab)
+    hud.text(gx(0.325), gy(road_y + 0.33), L.get("strip", "THE STRIP, THE ROAD"), color=to_rgba("#F5F3EE", A),
+             fontweight="bold", **lab)
+    hud.text(gx(0.325), gy(road_y) + 40 * S, L.get("wall", "the wall across it"), color=to_rgba("#D4A84F", A),
+             **dict(lab, fontsize=26 * S / 1.39))
+    hud.text(gx(0.80), gy(sea_y + 0.10), L.get("sea", "SHALLOW SEA"), color=to_rgba("#BFE6EE", A), fontweight="bold",
+             **lab)
+    # the bracket over the strip and its width
+    u = step("bracket")
+    if u > 0.01:
+        bx0, bx1, by = gx(0.25), gx(0.40), gy(road_y + 0.17)
+        col = to_rgba("#F2C14E", A * u)
+        hud.plot([bx0, bx0, bx1, bx1], [by - 14 * S, by, by, by - 14 * S], color=col, linewidth=3.0, zorder=11.7)
+        hud.text((bx0 + bx1) / 2, by + 26 * S, c.get("width_label", ""), fontsize=36 * S / 1.39 * max(0.3, u),
+                 color=col, ha="center", va="center", fontweight="bold", family=fam, zorder=11.7)
+    # the marshy shore: reeds rise along the slope; a small boat rests at the water's edge
+    u = step("shore")
+    if u > 0.01:
+        rng = np.random.default_rng(5)
+        for j in range(22):
+            f = rng.uniform(0.42, 0.62)
+            yb = gy(road_y) - (gy(road_y) - gy(sea_y - 0.03)) * max(0.0, (f - 0.40) / 0.26)
+            hh = rng.uniform(26, 48) * S * u
+            hud.plot([gx(f), gx(f) + rng.uniform(-3, 3) * S], [yb, yb + hh], color=to_rgba("#8DB36A", A * u),
+                     linewidth=2.0, zorder=11.5)
+        hud.text(gx(0.53), gy(road_y + 0.16), L.get("marsh", "MARSH"), color=to_rgba("#B7D99A", A * u),
+                 fontweight="bold", **lab)
+        bxc, byc = gx(0.63), gy(sea_y) + 4 * S
+        boat = [(bxc - 60 * S, byc + 16 * S), (bxc + 60 * S, byc + 16 * S), (bxc + 42 * S, byc - 6 * S),
+                (bxc - 44 * S, byc - 6 * S)]
+        hud.add_patch(Polygon(boat, facecolor=to_rgba("#6B4A2A", A * u), edgecolor=to_rgba("#F5F3EE", A * u),
+                              linewidth=1.2, zorder=11.6))
+    if c.get("note"):
+        hud.text(x0 + w - 20 * S, y0 + 22 * S, c["note"], fontsize=22 * S / 1.39, color=to_rgba("#AEB4BB", A),
+                 ha="right", va="center", style="italic", family=fam, zorder=11.6)
+
+
 def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     """Cue {"type": "diagram", "kind": "fireship", "at": word, "side": "right"|"left", "labels": [3 strings],
     "fire_at": seconds after the word (optional)}: a side view of Arrian's fire ship (2.19.1-2) built up part by
@@ -653,6 +736,8 @@ def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     from matplotlib.patches import FancyBboxPatch, Circle as _C
     if c.get("kind") == "core":
         return _draw_core(hud, c, FW, FH, a, t, fonts)
+    if c.get("kind") == "pass_section":
+        return _draw_pass_section(hud, c, FW, FH, a, t, fonts)
     S = FH / 1080.0
     vertical = FH > FW
     if vertical:                       # a Short: the card fits the narrow frame and sits in the middle
