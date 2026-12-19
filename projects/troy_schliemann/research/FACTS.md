@@ -4,7 +4,8 @@ Film: **"The Engineer Who Dug Through the Ruins of Troy"** (the owner's title, 1
 title check below). Series: the films where the place changed under the story (Tyre -> Thermopylae -> Troy). The
 Thermopylae film ends "Next, we go to Troy".
 
-Draft of 19 Dec 2026. Status words: **verified** (read directly in a scholarly or primary source), **secondary**
+Draft of 19 Dec 2026; primary source `[S75]` read the same day (archive.org text of the 1875 English edition,
+letters cited by date and page; OCR errors corrected only where the printed sense is certain). Status words: **verified** (read directly in a scholarly or primary source), **secondary**
 (read in a reliable secondary source, primary not yet read), **pending** (needs a source that is not yet read).
 Source tags: `[W]` Wikipedia (raw wikitext read 19 Dec 2026; the article's own citation named), `[S75]` Schliemann,
 *Troy and its Remains* (1875), `[E14]` D. F. Easton, *Schliemann's Excavations at Troia 1870-1873* (2002/2014; the
@@ -23,15 +24,20 @@ Nolan's *The Odyssey* (2026). None of this is needed in the narration; it can go
 - The man who dug through the ruins, the great north-south trench, was **Heinrich Schliemann, a businessman**
   (merchant; an amateur archaeologist with a 1869 doctorate from Rostock), not an engineer (T01).
 - **An engineer was there**, but briefly: in 1872 the railway contractor Mr Piat lent Schliemann his engineer
-  **Adolphe Laurent** for about a month. Laurent calculated the earth to be moved (78,545 m3) and the earth moved
-  (about 8,500 m3 in the first 17 days of May 1872), and drew plans in April 1872 and at the end of 1873 (T08).
-  He measured the dig; he did not lead it.
+  **Adolphe Laurent** for a month (letter of 5 April 1872). Laurent calculated the earth to be moved (78,545 m3)
+  and the earth moved (about 8,500 m3 in the first 17 days of April 1872), drew a plan of the hill, left on
+  26 April 1872 to build the Piraeus-Lamia railway, came back in 1873 "to help me with my last works", and
+  "made the ground plans for me from first to last" (T08, verified in S75). He measured and mapped the dig; he
+  did not lead it, and Schliemann never calls him more than "my engineer".
 - **The trained builder was Wilhelm Dörpfeld**, an architect (Berlin Bauakademie, 1873-76), who joined in 1882 and
   excavated layer by layer, the opposite of digging through (T11-T13).
 Ways out, for the owner: (a) keep the title and tell the story of the man who dug, but the word "Engineer" would
 still be untrue of him; (b) change one word, e.g. "The Businessman Who Dug Through the Ruins of Troy" or "The
 Merchant Who Dug Through the Ruins of Troy"; (c) make the film about the measured dig, with Laurent's numbers as
 the spine (thin: one month); (d) make Dörpfeld the hero ("The Architect Who..."), which changes "dug through".
+A fifth way, (e), keeps the word true: make Laurent the film's eyes (his numbers and plans measure what the
+trench took out), with a title such as "The Engineer Who Measured the Destruction of Troy"; the sources give him
+only a few lines, so the film would still be Schliemann's story.
 Claude's suggestion: (b), because the story the sources carry is Schliemann's trench, and the overlay is what it
 cut through.
 
@@ -54,9 +60,15 @@ cut through.
 | T03 | Schliemann first sounded at Pınarbaşı (the hill then believed to be Troy, about 5 km south), was disappointed, and was persuaded by Calvert to dig Hisarlik | fact | `[W]` Heinrich Schliemann (citing Easton 1998, Classical World 91: 335-343; Bryce 2005 p. 37) | "Troy" section | medium | | secondary |
 | T04 | Schliemann visited Calvert in 1868 and got permission to dig; first trench April 1870 (unofficial); "official" digging from October-November 1871 on the north side of the hill | fact | `[W]` Troy (citing Schuchhardt 1889); `[W]` Schliemann's Trench (citing Easton 2014 pp. 43-45) | | medium | Start dates differ (1870 vs 1871): say "in 1870 ... in 1871 the real dig began" | secondary; pending E14 |
 | T05 | In 1868 the mound was about 200 m long, somewhat less than 150 m wide, and rose 31.2 m above the plain (38.5 m above sea level) | fact | `[W]` Troy | "Heinrich Schliemann" section | medium | Only one source; check in Schliemann/Dörpfeld | pending second source |
-| T06 | April 1872: Schliemann returned with battering rams and windlasses, dug a 70 m wide area between his 1871 trench and Calvert's trenches, widened his north-south trench and carried it through the southern end of the hill; in the middle he dug down to bedrock and hit two citadel walls (IIb, IIc) he called the "Tower of Ilion" | fact | `[W]` Schliemann's Trench (citing Easton 2014 p. 45) | "Excavation of the trench" | medium | 70 m is the area, not the trench's width | secondary; pending S75 |
+| T06 | April 1872: Schliemann returned with battering rams and windlasses, dug a 70 m wide area between his 1871 trench and Calvert's trenches, widened his north-south trench and carried it through the southern end of the hill; in the middle he dug down to bedrock and hit two citadel walls (IIb, IIc) he called the "Tower of Ilion" | fact | `[W]` Schliemann's Trench (citing Easton 2014 p. 45) | "Excavation of the trench" | medium | 70 m is the area, not the trench's width | secondary; S75 confirms the platform and trench (T08a, T08c); details pending E14 |
 | T07 | The north-south trench is about 17 m deep and still visible today | fact | `[W]` Schliemann's Trench (citing Cline 2018 p. 28; Cline 2017, Lapham's) | | medium | Width disputed: 40 m (Madain Project; World History Encyclopedia caption) vs 14 m (World History Encyclopedia article): show no width until E14 or S75 is read | pending (width) |
-| T08 | An engineer, Adolphe Laurent, lent by the railway contractor Piat (Piraeus-Larissa line) for about a month in 1872, calculated the earth to remove (78,545 m3) and the earth removed (about 8,500 m3 in 17 days of May 1872), and drew the April 1872 and end-1873 plans | fact | search summaries of `[S75]` (Heidelberg digitisation) and the UCL study of the notebooks (Easton) | S75 1872 letters; Atlas Taf. 116, 214 | low (not read directly) | Must be read in S75 before any number is used | pending S75 |
+| T08 | Schliemann's engineer was Adolphe Laurent, lent "for a month" (paid 500 fr.) by Mr Piat, contractor of the Piraeus-Lamia railway; Laurent calculated the earth to remove for the north platform at 78,545 m3 and the earth removed "in the seventeen days since the 1st of the month" at about 8,500 m3; he left on 26 April 1872 "for his month is up", having "made me a good plan of this hill"; he returned in 1873 "to help me with my last works, and to make some new plans" and "made the ground plans for me from first to last" | fact | `[S75]` letters of 5 Apr 1872 (p. 98), 25 Apr 1872 (pp. 105, 116-117), 17 Jun 1873 (pp. 349, 358) | quoted | high | OCR prints "Fiat" and "Lanira"; the book's own later lines read "Piraeus to Lamia". His first name and role are certain; nothing else about him is known to us | **verified** |
+| T08a | The north platform: cut into the steep north slope (40 degrees, 105 ft high, 131 ft above the sea), planned to run "through the entire hill, at an exact perpendicular depth of 14 meters", 79 m broad | fact | `[S75]` 5 Apr 1872 (p. 99) | quoted | high | A plan, in his words; how far it was finished is in E14 | **verified** (as planned) |
+| T08b | Workmen: an average of 120 (Apr 1872); 85 on the north platform and 45 on the south (May 1872); 120-130, then "constantly 150" (July 1872); 150-160 in 1873 | fact | `[S75]` letters of 25 Apr, 23 May, 13 Jul 1872; 16 Apr 1873 | | high | Always "about"; numbers change by letter | **verified** |
+| T08c | June 1872: an earthen wall fell and buried Georgios Photidas and a workman; both were cut out alive ("I myself cut out Georgios Photidas with my knife"); after it Schliemann decided "to cut a trench 98 feet broad at the top", carried along the native rock "through the entire hill" | fact | `[S75]` 18 Jun 1872 (pp. 147-149) | quoted | high | The lower width is unreadable in the OCR: no lower width on screen | **verified** |
+| T08d | 23 May 1872: a very ancient building "standing as it were in mid air. To my regret, however, it must in any case be pulled down, to allow us to dig still deeper." | quote (wrote, in a report from Hisarlik) | `[S75]` 23 May 1872 (p. 133) | | high | His words, translated in 1875 (ed. Philip Smith) | **verified** |
+| T08e | 1 March 1873: he "pulled down more than 130,000 cubic yards of debris from the most beautiful parts of the Pergamus" to find the temple of Athena | quote | `[S75]` 1 Mar 1873 (p. 241) | | high | 130,000 cubic yards is about 100,000 m3: say "about 100,000 cubic metres" or quote him | **verified** |
+| T08f | Schliemann noted a layer of copper and lead slag at an average depth of 9 m and took it for the burning of Troy; Laurent agreed | fact | `[S75]` 17 Jun 1873 (p. 349) | | high | His reading, not today's | **verified** |
 | T09 | Seasons: 1871-73, 1878-79, 1882, 1890; in 1878-79 and 1882 he deepened the north-south trench | fact | `[W]` Schliemann's Trench (citing Easton 2014 p. 63); `[W]` Troy | | medium | | secondary |
 | T10 | Digging through to bedrock, Schliemann destroyed much of the site; he removed what he thought insignificant without recording it; most of Troy III-V was destroyed so he could expose Troy II | interpretation (consensus) | `[W]` Schliemann's Trench (citing Staatliche Museen Berlin 2022; Vaughan 1959; Freely 2000; Stiebing 1994; Smithsonian 2022); `[W]` Troy (citing Uncovering Troy, Archaeology magazine) | | medium | Keep to "much of"; no percentage | secondary |
 | T11 | Wilhelm Dörpfeld, trained architect (Berlin Bauakademie 1873-76), joined Schliemann at Troy in 1882 and again 1888-90 | fact | `[W]` Wilhelm Dörpfeld | Career | medium | That section is marked "unreferenced" on Wikipedia | pending second source |
@@ -77,10 +89,10 @@ cut through.
 ## C. The bay that filled in (the series thread)
 | ID | Claim | Type | Source | Passage | Strength | Care | Status |
 |---|---|---|---|---|---|---|---|
-| T21 | Troy I was founded about 3000 BC on the eastern shore of a shallow lagoon/bay | fact | `[W]` Troy (citing Jablonka 2011) | Troy I | medium | | pending K03 |
+| T21 | Troy I was founded about 3000 BC on the eastern shore of a shallow lagoon/bay | fact | `[W]` Troy (citing Jablonka 2012, Oxford Handbook of the Bronze Age Aegean pp. 849-861; Rose 2014 pp. 9-12) | Troy I | medium | | secondary; pending K03 or Kayan |
 | T22 | The bay (Troia embayment) reached its greatest extent about 7000-5000 years ago and was filled by the Scamander (Karamenderes) and Simois (Dümrek) | fact | `[K03]` (abstract and press summaries only) | | low | | pending K03 |
 | T23 | In the Late Bronze Age the shore lay much closer to Troy than today; a sheltered bay and a lagoon west of the Sigeum ridge (Kesik plain) | interpretation | `[K03]`; Science News, Nature news (2003) | | low | Disputed reconstruction (dating, sea-level curve; IDEAS note) | pending K03 |
-| T24 | Distance from Hisarlik to today's coast | measurement | own measurement on Sentinel-2 / OSM (to do) | | | Measure, as at Thermopylae | to do |
+| T24 | Today the nearest coast is about 4.3 km north of Hisarlik (the Dardanelles shore) and the Aegean about 6.5 km west | measurement | own measurement, Natural Earth 10 m coastline, 19 Dec 2026 | | medium (coarse coastline) | Re-measure on Sentinel-2/OSM before the script; say "about 4 km" and "about 6 km" | measured |
 
 ## D. Later claims (title, thumbnail, script, Shorts)
 | ID | Claim | Status |
@@ -94,8 +106,12 @@ cut through.
 | Troy (Ilion/Troia), Hisarlik | 39.95744, 26.23852 | Pleiades 550595 (read 19 Dec 2026) | main pin |
 | Pınarbaşı (Bunarbashi) | to do | Pleiades / OSM | Schliemann's first guess |
 
-## Sources not yet read (hosts blocked in this environment on 19 Dec 2026)
-- Schliemann, *Troy and its Remains* (1875), public domain: archive.org, Project Gutenberg, Heidelberg digitisation.
+## Sources not yet read (19 Dec 2026)
+- Read: Schliemann, *Troy and its Remains* (1875, archive.org text), see T08-T08f.
 - Easton's study of Schliemann's notebooks (UCL thesis, discovery-pp.ucl.ac.uk).
-- Kraft, Rapp, Kayan & Luce (2003), the bay reconstruction (literature.wolkersdorfer.info copy).
+- Kraft, Rapp, Kayan & Luce (2003), the bay reconstruction (literature.wolkersdorfer.info copy needs a login).
+- Kayan, "Landscape Development and Changing Environment of Troia" (2019, Springer chapter) and "Geoarchaeological
+  Research at Troia and its Environs" (2014): wolkersdorfer copies refused (403); ancientportsantiques.com copies
+  (Kayan 1991, 2023) and an EGU 2018 poster with shoreline maps for 3500, 2250 and 1500 BC (presentations.copernicus.org)
+  on hosts this environment blocks. Any one of these would move T21-T23 to verified; the owner may have a PDF.
 - World History Encyclopedia, "Discovery of Troy" (worldhistory.org).
