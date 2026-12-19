@@ -131,9 +131,13 @@ def plan(story, name):
 
 def vertical_edits(story_v):
     """Changes for the phone frame only (the film is unchanged): the hook's headline asks "Where did the sea go?",
-    so the same question as a title over the map is left out."""
+    so the same question as a title over the map is left out; the moment opens without the fading diagram."""
     b = story_v["beats"][0]
     b["cues"] = [c for c in b["cues"] if not (c.get("type") == "title" and c.get("text") == "Where did the sea go?")]
+    # the moment starts on "Even so", where the film's spring-rock card is still fading out: a Short must not open
+    # on half a diagram, so the card stays in the film only
+    b = story_v["beats"][4]
+    b["cues"] = [c for c in b["cues"] if not (c.get("type") == "diagram" and c.get("kind") == "travertine")]
     return story_v
 
 
