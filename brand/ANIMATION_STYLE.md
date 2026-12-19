@@ -382,6 +382,14 @@ Each scene has:
 ---
 
 ## Change log (add an entry after every film)
+- **19 Dec 2026, `thermopylae_480bc` (pilot approved, #79; the first ancient battle):**
+  - **New: the ancient sea over the real photo** (`meta.chart.photo_base`, `engine/chart.py`): the 10 m Sentinel-2 photo of today is the map, and the coast of the battle's time (`gis/shore_states.npz`, traced from a published reconstruction, Kraft et al. 1987) is washed over it in deep teal; the band along the old shore narrows near the key place (`band_near`); a word cue (`chart_cue` with `wash: 0`) fades the old sea away on the reveal line so today's farmland appears. Use it whenever a coast, river or lake has moved since the event; disclose "approx." in the map credit (`meta.map_credit`).
+  - **New: ancient formations** (`engine/squads.py`, beat `squads`): `hoplite` and `persian` figures (40 px) in blocks with `moves`, `waves` (surges toward a point and back), `falls`, `drown` (figures slide into the water with splash rings and a heavy splash effect) and `fades`, all on spoken words. Keep every block on the land of the time (check against the old coast mask, not today's).
+  - **New: uncertain routes dashed** (vector `dashed: true`): a dashed line in the army colour with a white casing that draws itself on, no bold arrow, its caption saying "route uncertain".
+  - **New: a light arrow storm** (guns `kind: "arrows"` with `arrow_color`, `arrow_len`, `arrow_n`, `src_spread`): off-white shafts with a dark casing and red fletching from archers spread along a line, readable over dark ground on a phone; keep `dur` short so the storm ends before the next idea.
+  - **New: vector `scale`** (a bolder arrow on a wide view) and compare panel `cols` (column centres, for a long range such as "tens of thousands to ~300,000").
+  - **Night:** a `dim` with `under_text: true` at about 0.45, so the note and path stay readable.
+  - **Cloud renders:** EB Garamond and Selawik (SIL OFL, `assets/fonts/`) stand in for Garamond and Segoe UI when those are not installed.
 - **11 Dec 2026, `pearl_harbor_1941` (the owner's own script, a documentary explainer):**
   - **Owner's brief: "Do not animate reconstructed attack routes or tactical movements."** The attack is told by stamps, restrained damage markers at the berths and airfields, and real photographs; no arrows over Oahu. Use this approach whenever the sources cannot carry routes or the story is "why", not "how".
   - **New: archival photo cards** (`engine/cards.py`, beat `photo` `{img, caption, credit, side, anchor?, focus?, width}` or a list shown in turn across the move). Public-domain photographs only (NARA, NHHC, Library of Congress via Commons, 960 px standard thumbnails); a slow push-in to about 6% so the hold never freezes; caption 33 px, credit fine print; map labels keep clear of the card.
