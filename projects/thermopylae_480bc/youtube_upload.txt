@@ -1,0 +1,54 @@
+====================================================================
+ERA OVERLAY (@EraOverlay) - YOUTUBE UPLOAD PACKAGE: THERMOPYLAE
+====================================================================
+
+1. TITLE (55 characters; the owner's, exactly)
+   Battle of Thermopylae on the Map: Where Did the Sea Go?
+
+2. DESCRIPTION (copy everything between the lines; 3576 of 5000 characters)
+--------------------------------------------------------------------
+Battle of Thermopylae on the map: where did the sea go?
+In 480 BC the Greeks held a narrow strip between a mountain and the sea. Today the hill of their last stand is more than 4 km from the water.
+This map history puts the coast of 480 BC, reconstructed by geologists from drilled cores, back over today's satellite photo, follows the three days of the battle on that coast, and shows how rivers and hot springs built the wide plain in front of the pass, much of it only about 200 years old.
+
+CHAPTERS
+0:00 The sea was here
+0:40 Was Herodotus wrong?
+1:37 How narrow, and how sure?
+2:21 Why the sea mattered in the battle
+4:12 How did the sea disappear?
+6:19 What is left
+7:09 The landscape they knew
+
+HOW THIS FILM IS MADE / NOTES
+The coast of 480 BC is an approximate reconstruction after Kraft et al. (1987), traced by us from the map in G. Rapp, 'The Topography of the Pass at Thermopylae circa 480 BC' (2013), Fig. 6: about +/- 200-300 m out in the gulf, closer at the pass, where cores were drilled across the old shore; it is drawn as a soft band, not a line. Today's ground is Copernicus Sentinel-2 imagery (contains modified Copernicus Sentinel data 2025) with the Copernicus DEM GLO-30 (c) DLR/Airbus. The battle is drawn illustratively: the figures show the sides and what the narration says, not numbers or exact positions (one Greek figure stands for about 500 men); the wall's line, the Persian camp (a probable area, after Rapp and Green), the invasion arrow and the start of each attack are approximate; the mountain path is dashed because its route is not known. Kolonos Hill is placed from Pleiades (DARE); the distance to today's sea (about 4.3 km) is our own measurement on Sentinel-2. The core marks show that cores were drilled across the plain, not where. Wide views use Natural Earth (public domain) with modern borders. The arrowhead marks show that Persian arrowheads were found on the hill in 1939, not where. Rivers: OpenStreetMap (ODbL); their mouths of 480 BC are drawn where today's courses meet the reconstructed coast, and the Sperchios branch of the early 1800s, the fan of silt and the width of the mud of 279 BC are illustrative; the delta measure (about 10 km) is at the river's mouth, not at the pass. The section through the spring rock is a diagram, not to scale. The 1830 and 1876 coasts were read by us from Rapp's Fig. 6 (after Kraft et al. 1987).
+The narration is a synthetic voice designed for this channel (ElevenLabs), and the score was made with ElevenLabs Music; every map, line and figure is drawn by code from the sources below (no AI images).
+
+SOURCES
+Herodotus, Histories 7.172-239 (A. D. Godley translation, Perseus Digital Library)
+Pausanias, Description of Greece 10.20-22 (W. H. S. Jones translation)
+Kraft, J. C., Rapp, G., Szemler, G. J., Tziavos, C. & Kase, E. W. (1987). The pass at Thermopylae, Greece. Journal of Field Archaeology 14(2): 181-198. doi:10.2307/530139
+Rapp, G. (2013). The Topography of the Pass at Thermopylae circa 480 BC. In C. A. Matthew & M. Trundle (eds.), Beyond the Gates of Fire (Pen & Sword)
+Pleiades gazetteer (CC BY): Thermopylae 541140, Ilium/Troia 550595
+Wikipedia: "Thermopylae", "Battle of Thermopylae", "Malian Gulf", "Spercheios", "Kolonos Hill"
+Maps: contains modified Copernicus Sentinel data 2025; Copernicus DEM GLO-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; rivers (c) OpenStreetMap contributors (ODbL); Natural Earth (public domain), modern borders
+
+#Thermopylae #AncientGreece #History
+--------------------------------------------------------------------
+
+3. TAGS (paste into the Tags box; 348 of 500 characters)
+battle of thermopylae, thermopylae, thermopylae map, thermopylae 480 bc, leonidas, 300 spartans, spartans, persian wars, xerxes, herodotus, hot gates, kolonos hill, where did the sea go, ancient coastline, coastline change, malian gulf, sperchios, battlefield then and now, history on a map, map history, ancient greece, ancient battle, era overlay
+
+4. PINNED COMMENT (post and pin right after publishing)
+The pass the Greeks held is now a plain about 200 years old. Which battlefield should we lay over today's map next, after Troy?
+
+5. YOUTUBE STUDIO SETTINGS
+   - Thumbnails: upload thumb_A.png, then add thumb_B.png and thumb_C.png under "Test & Compare" as a THUMBNAIL
+     test, all under the one title (words "THE SEA WAS HERE").
+   - Category: Education.  Language: English.  Audience: not made for kids.
+   - "AI use" (altered or synthetic content): No, by the house rule (build_full_video upload kit): none of YouTube's four cases applies (no real person shown or voiced, no real footage altered, no realistic scene generated, music not the focus); the description says the narration is a synthetic voice. The owner may override.
+   - Video chapters: on (automatic from the timestamps in the description).
+   - End screen: start it at 7:34 (film ends 7:51; 18 s). Drag the video element exactly over the
+     framed UP NEXT panel at the bottom right (the Troy film once it is live; until then "best for viewer"), and
+     the Subscribe element over Greece on the left, clear of the Thermopylae-Troy line.
+   - Playlist: "The battlefield has changed."

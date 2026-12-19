@@ -1,5 +1,5 @@
 {
- "_status": "DRAFT by Claude, 19 Dec 2026, for the owner's approval at packaging. The title and the thumbnail words are the owner's (#63, #69), used exactly.",
+ "_status": "APPROVED by the owner, 19 Dec 2026 (DIRECTIONS #86). The title and the thumbnail words are the owner's (#63, #69), used exactly.",
  "titles": [
   "Battle of Thermopylae on the Map: Where Did the Sea Go?"
  ],
@@ -32,7 +32,7 @@
    "The landscape they knew"
   ]
  ],
- "description_body": "The coast of 480 BC is an approximate reconstruction after Kraft et al. (1987), traced by us from the map in G. Rapp's chapter (2013): about +/- 200-300 m out in the gulf, closer at the pass, where cores were drilled across the old shore; it is drawn as a soft band, not a line. The 1830 and 1876 coasts were read by us from the same figure. The battle is drawn illustratively: the figures show the sides and what the narration says, not numbers or exact positions; the wall's line, the Persian camp, the invasion arrow and the start of each attack are approximate; the mountain path is dashed because its route is not known. The rivers' mouths of 480 BC, the early-1800s branch of the Sperchios, the fan of silt and the width of the mud of 279 BC are illustrative; the delta (about 10 km) is measured at the river's mouth, not at the pass. The sections through the ground are diagrams, not to scale. The distance to today's sea (about 4.3 km) is our own measurement on Sentinel-2.",
+ "description_body": "The coast of 480 BC is an approximate reconstruction after Kraft et al. (1987), traced by us from the map in G. Rapp's chapter (2013): about +/- 200-300 m out in the gulf, closer at the pass, where cores were drilled across the old shore; it is drawn as a soft band, not a line. The 1830 and 1876 coasts were read by us from the same figure. The battle is drawn illustratively: the figures show the sides and what the narration says, not numbers or exact positions; the wall's line, the Persian camp, the invasion arrow and the start of each attack are approximate; the mountain path is dashed because its route is not known. The rivers' mouths of 480 BC, the early-1800s branch of the Sperchios, the fan of silt and the width of the mud of 279 BC are illustrative; the delta (about 10 km) is measured at the river's mouth, not at the pass. The sections through the ground are diagrams, not to scale. The distance to today's sea (about 4.3 km) is our own measurement on Sentinel-2. The narration is a synthetic voice designed for this channel (ElevenLabs), and the score was made with ElevenLabs Music; every map, line and figure is drawn by code from the sources below (no AI images).",
  "sources": [
   "Herodotus, Histories 7.172-239 (A. D. Godley translation, Perseus Digital Library)",
   "Pausanias, Description of Greece 10.20-22 (W. H. S. Jones translation)",
@@ -76,6 +76,9 @@
  "category": "Education",
  "playlist": "The battlefield has changed.",
  "audience": "not made for kids",
- "ai_use": "OWNER TO DECIDE: the narration is a designed ElevenLabs voice and the score is ElevenLabs Music; no realistic altered footage of real people or places",
- "end_screen": "The last 18 s: the hop from Thermopylae to Troy and an 'UP NEXT' frame bottom right (x 50-86%, y 54-90% from the top) for the Troy video once live (until then, the playlist or 'best for viewer'); Subscribe over Greece on the left."
+ "ai_use": "No, by the house rule (build_full_video upload kit): none of YouTube's four cases applies (no real person shown or voiced, no real footage altered, no realistic scene generated, music not the focus); the description says the narration is a synthetic voice. The owner may override.",
+ "end_screen": "The last 18 s: the hop from Thermopylae to Troy and an 'UP NEXT' frame bottom right (x 50-86%, y 54-90% from the top) for the Troy video once live (until then, the playlist or 'best for viewer'); Subscribe over Greece on the left.",
+ "test": "thumbnails",
+ "made_with": "The narration is a synthetic voice designed for this channel (ElevenLabs), and the score was made with ElevenLabs Music; every map, line and figure is drawn by code from the sources below (no AI images).",
+ "_note_description": "description_body is not printed: every point in it is in story meta.loss_note, which the kit prints in full under NOTES, followed by made_with."
 }
