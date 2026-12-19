@@ -728,6 +728,109 @@ def _draw_pass_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
                  ha="right", va="center", style="italic", family=fam, zorder=11.6)
 
 
+def _draw_travertine(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
+    """Cue {"type": "diagram", "kind": "travertine", "at": word, "steps": {"steam", "stack", "label", "dock",
+    "depth"}, "layers": n, "layer_sec", "labels": {"ground", "rock", "today", "springs", "mountain"}, "depth_label",
+    "note"}: a cut through the middle gate (Thermopylae, Dec 2026). The mountain on the left, the hot springs at its
+    foot, the ground of 480 BC low in the card (a dashed gold line). On "steam" the springs steam; on "stack" pale
+    spring rock (travertine) builds up in layers over the old ground, spreading out from the springs, one layer
+    every `layer_sec`, up to today's fields; on "label" the rock is named; on "depth" a bracket gives the depth from
+    today's ground down to 480 BC; on "dock" the card shrinks to the right half so the map shows beside it. Never
+    to scale (say so in `note`)."""
+    from matplotlib.patches import FancyBboxPatch, Circle
+    S = FH / 1080.0
+    steps = c.get("_steps") or {}
+
+    def step(key, lag=0.0, dur=0.6):
+        return _smooth((t - float(steps.get(key, 1e9)) - lag) / dur)
+    k = _smooth(t / 0.45)
+    if k <= 0.01:
+        return
+    A = a * k
+    fam = list(fonts)
+    d = step("dock", dur=1.2)
+    m = 1.0 - 0.36 * d                                          # docked: 64% size, on the right
+    fm = max(0.84, m)                                           # type stays phone-readable when docked
+    w, h = min(1500 * S, FW * 0.96) * m, 640 * S * m
+    x0 = (FW - w) / 2 * (1 - d) + (FW - w - 60 * S) * d
+    y0 = ((FH - h) / 2 + 30 * S) * (1 - d) + (FH - h) / 2 * d
+    hud.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle=f"round,pad=0,rounding_size={12 * S}",
+                                 facecolor=to_rgba("#0E151D", 0.9 * A), edgecolor=to_rgba("#F5F3EE", 0.35 * A),
+                                 linewidth=1.0, zorder=11))
+    L = c.get("labels", {})
+    gx = lambda f: x0 + w * f                                  # noqa: E731
+    gy = lambda f: y0 + h * f                                  # noqa: E731
+    base, old, top, foot = 0.10, 0.30, 0.64, 0.16
+    lab = dict(fontsize=30 * S * fm / 1.39, family=fam, zorder=11.6, ha="center", va="center", fontweight="bold")
+    # the mountain
+    mt = [(gx(0.02), gy(base)), (gx(0.02), gy(0.92)), (gx(0.08), gy(0.88)), (gx(0.13), gy(0.74)),
+          (gx(foot), gy(top + 0.02)), (gx(foot), gy(base))]
+    hud.add_patch(Polygon(mt, facecolor=to_rgba("#4E5A3C", A), edgecolor=to_rgba("#0A0F18", A), linewidth=1.2,
+                          zorder=11.2))
+    hud.text(gx(0.085), gy(0.96), L.get("mountain", "MOUNTAIN"), color=to_rgba("#F5F3EE", A), **lab)
+    # the old ground (480 BC) and the sea floor beyond it
+    hud.add_patch(Polygon([(gx(foot), gy(base)), (gx(foot), gy(old)), (gx(0.97), gy(old - 0.04)),
+                           (gx(0.97), gy(base))], facecolor=to_rgba("#7A5E3C", A), edgecolor="none", zorder=11.15))
+    # travertine layers on top of it, spreading from the springs
+    n = int(c.get("layers", 6))
+    lsec = float(c.get("layer_sec", 0.9))
+    t_stack = t - float(steps.get("stack", 1e9))
+    pre = float(c.get("pre_layers", 1))                         # a thin first crust already there at the start
+    for j in range(n):
+        u = 1.0 if j < pre else _smooth((t_stack - (j - pre) * lsec) / (lsec * 1.3))
+        if u <= 0.01:
+            continue
+        ya, yb = old + (top - old) * j / n, old + (top - old) * (j + 1) / n
+        reach = foot + (0.97 - foot) * u * (1.0 - 0.10 * j / n)
+        shade = ("#E4DCC6", "#D6CCB2")[j % 2]
+        hud.add_patch(Polygon([(gx(foot), gy(ya)), (gx(foot), gy(yb)), (gx(reach - 0.03), gy(yb - 0.012)),
+                               (gx(reach), gy(ya))], facecolor=to_rgba(shade, A), edgecolor=to_rgba("#9C927A", A),
+                              linewidth=0.8, zorder=11.25))
+    done = _smooth((t_stack - (n - pre) * lsec) / 0.8)
+    if done > 0.01:                                             # today's fields on top
+        hud.plot([gx(foot), gx(0.97)], [gy(top), gy(top - 0.012)], color=to_rgba("#7A8F3A", A * done),
+                 linewidth=6 * S * m, zorder=11.3, solid_capstyle="butt")
+        hud.text(gx(0.83), gy(top + 0.07), L.get("today", "TODAY'S GROUND"), color=to_rgba("#B7D99A", A * done),
+                 **lab)
+    # the ground of 480 BC: a dashed gold line that stays visible under the rock
+    hud.plot([gx(foot), gx(0.97)], [gy(old), gy(old - 0.04)], color=to_rgba("#F2C14E", A), linewidth=3.2 * S * m,
+             linestyle=(0, (3, 2)), zorder=11.4)
+    hud.text(gx(0.62), gy(old - 0.09), L.get("ground", "GROUND OF 480 BC"), color=to_rgba("#F2C14E", A), **lab)
+    # the hot springs at the mountain foot, steaming
+    sp = step("steam")
+    sx, sy = gx(foot + 0.035), gy(old + (top - old) * min(1.0, max(pre / n, (t_stack / lsec + pre) / n)
+                                                          if t_stack > 0 else pre / n)) + 4 * S
+    hud.add_patch(Polygon([(sx - 34 * S * m, sy), (sx + 34 * S * m, sy), (sx + 22 * S * m, sy - 10 * S * m),
+                           (sx - 22 * S * m, sy - 10 * S * m)], facecolor=to_rgba("#6FC3D0", A),
+                          edgecolor="none", zorder=11.45))
+    if sp > 0.01:
+        for j in range(5):                                      # wisps rising and drifting, looping
+            ph = ((t * 0.45) + j / 5) % 1.0
+            yy = sy + (30 + 150 * ph) * S * m
+            xx = sx + (j - 2) * 10 * S * m + 18 * math.sin(ph * 5 + j) * S * m
+            hud.add_patch(Circle((xx, yy), (8 + 22 * ph) * S * m, facecolor=to_rgba("#E8EEF0", 0.35 * A * sp * (1 - ph)),
+                                 edgecolor="none", zorder=11.5))
+        hud.text(sx + 26 * S * m, sy + 210 * S * m, L.get("springs", "HOT SPRINGS"), color=to_rgba("#BFE6EE", A * sp),
+                 **dict(lab, ha="left"))
+    u = step("label")
+    if u > 0.01:
+        hud.text(gx(0.58), gy((old + top) / 2), L.get("rock", "TRAVERTINE (MOSTLY AFTER 480 BC)"),
+                 color=to_rgba("#2A2116", A * u), **dict(lab, fontsize=lab["fontsize"] * (0.8 + 0.2 * u)))
+    u = step("depth")
+    if u > 0.01:                                                # today's ground down to the old one
+        bx = gx(0.93)
+        col = to_rgba("#F5F3EE", A * u)
+        hud.plot([bx - 12 * S, bx, bx, bx - 12 * S], [gy(top), gy(top), gy(old - 0.035), gy(old - 0.035)],
+                 color=col, linewidth=3.0, zorder=11.7)
+        hud.text(bx - 22 * S, gy((old + top) / 2), c.get("depth_label", ""), color=col, ha="right", va="center",
+                 fontsize=36 * S * fm / 1.39, fontweight="bold", family=fam, zorder=11.7,
+                 bbox=dict(boxstyle="round,pad=0.3,rounding_size=0.2", facecolor=to_rgba("#0E151D", 0.8 * A * u),
+                           edgecolor="none"))
+    if c.get("note"):
+        hud.text(x0 + w - 20 * S, y0 + 22 * S, c["note"], fontsize=22 * S * fm / 1.39, color=to_rgba("#AEB4BB", A),
+                 ha="right", va="center", style="italic", family=fam, zorder=11.6)
+
+
 def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     """Cue {"type": "diagram", "kind": "fireship", "at": word, "side": "right"|"left", "labels": [3 strings],
     "fire_at": seconds after the word (optional)}: a side view of Arrian's fire ship (2.19.1-2) built up part by
@@ -738,6 +841,8 @@ def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
         return _draw_core(hud, c, FW, FH, a, t, fonts)
     if c.get("kind") == "pass_section":
         return _draw_pass_section(hud, c, FW, FH, a, t, fonts)
+    if c.get("kind") == "travertine":
+        return _draw_travertine(hud, c, FW, FH, a, t, fonts)
     S = FH / 1080.0
     vertical = FH > FW
     if vertical:                       # a Short: the card fits the narrow frame and sits in the middle

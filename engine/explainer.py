@@ -277,6 +277,8 @@ def _resolve_motion(b, when, lead):
             ic["hit_at"] = when(ic["hit_cue"], "hit")
         if "appear_cue" in ic:                         # the symbol fades in on a word (e.g. once the camera is close)
             ic["appear_at"] = when(ic["appear_cue"], "appear")
+        if "vanish_cue" in ic:                         # and fades out on another (Thermopylae, Dec 2026)
+            ic["vanish_at"] = when(ic["vanish_cue"], "vanish")
         if "burning_cue" in ic:                        # the fire ship is set alight on a word (Tyre, Dec 2026)
             ic["burning_at"] = when(ic["burning_cue"], "burning")
     for sq in b.get("squads", []):                    # ancient formations (engine/squads.py) on their words
@@ -472,6 +474,70 @@ def _tag(hud, x, y, text, color, k, alpha, side="up", size=30):
     _keep_in(hud, txt, pad=0.32)
 
 
+def _line_cue(hud, c, t, a, to_px, S):
+    """Cue {"type": "line", "line": [[lon, lat], ...], "at": word}: a river, channel or dated coastline that draws
+    itself on along its length (Thermopylae, Dec 2026). Keys: color (a COLORS name or hex; default blue), width (px,
+    default 3.4), dashed (a dated or uncertain line), draw_sec (default 1.6), flow (n silt grains drifting down the
+    line to its end once drawn; flow_color, flow_sec = seconds for one grain to run the line), head (a bright dot
+    at the end, e.g. a river mouth), label + label_side + label_at ([lon, lat]; default the line's end; a tag in
+    the label's colour, label_color), until."""
+    pts = np.array([to_px(p) for p in c["line"]], float)
+    if len(pts) < 2:
+        return
+    cum = np.r_[0.0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]
+    L = max(1e-6, cum[-1])
+    ds = float(c.get("draw_sec", 1.6))
+    u = _smooth(t / ds) if ds > 0 else 1.0
+
+    def upto(d):
+        k = int(np.searchsorted(cum, d))
+        if k <= 0:
+            return pts[:1]
+        if k >= len(pts):
+            return pts
+        f = (d - cum[k - 1]) / max(1e-6, cum[k] - cum[k - 1])
+        return np.vstack([pts[:k], pts[k - 1] + (pts[k] - pts[k - 1]) * f])
+
+    def at(d):
+        return upto(d)[-1]
+
+    part = upto(u * L)
+    col = _c(c.get("color"), "blue")
+    lw = float(c.get("width", 3.4)) * S
+    kw = dict(linestyle=(0, (3.2, 2.2)), dash_capstyle="round") if c.get("dashed") else dict(solid_capstyle="round")
+    if len(part) >= 2:
+        hud.plot(part[:, 0], part[:, 1], color=to_rgba(col, 0.95 * a), linewidth=lw, zorder=7.8,
+                 solid_joinstyle="round",
+                 path_effects=[pe.withStroke(linewidth=lw + 7 * S, foreground=to_rgba(col, 0.22 * a)),
+                               pe.withStroke(linewidth=lw + 2.6 * S, foreground=to_rgba("#06090C", 0.55 * a)),
+                               pe.Normal()], **kw)
+    if u < 0.999:                                    # the moving head while it draws
+        hx, hy = part[-1]
+        hud.add_patch(Circle((hx, hy), 5.5 * S, facecolor=to_rgba("#FFFFFF", a), edgecolor=to_rgba(col, a),
+                             linewidth=2.0, zorder=7.9))
+    elif c.get("head"):
+        k = _back((t - ds) / 0.35)
+        hud.add_patch(Circle(tuple(pts[-1]), 7.5 * S * max(0.2, k), facecolor=to_rgba(col, a),
+                             edgecolor=to_rgba("#FFFFFF", a), linewidth=2.2, zorder=7.9))
+    if c.get("flow") and t > ds * 0.5:               # silt grains drifting down the river to its mouth
+        n = int(c["flow"])
+        sec = float(c.get("flow_sec", 4.0))
+        fcol = c.get("flow_color", "#C89A5A")
+        g = np.random.default_rng(int(c.get("seed", 3)))
+        jit = g.normal(0, 3.0 * S, (n, 2))
+        fade = min(1.0, (t - ds * 0.5) / 0.6)
+        for i in range(n):
+            f = ((t / sec) + i / n) % 1.0
+            x, y = at(f * u * L) + jit[i]
+            hud.add_patch(Circle((x, y), 5.5 * S, facecolor=to_rgba(fcol, a * fade * min(1.0, 4 * (1 - f) + 0.2)),
+                                 edgecolor=to_rgba("#2A1C0C", 0.6 * a * fade), linewidth=0.6, zorder=7.85))
+    if c.get("label") and t > ds * 0.9:
+        x, y = to_px(c["label_at"]) if c.get("label_at") else pts[-1]
+        k = _back((t - ds * 0.9) / 0.38)
+        _tag(hud, x, y, c["label"], c.get("label_color", c.get("color", "blue")), k, a, c.get("label_side", "up"),
+             size=c.get("size", 30) * S)
+
+
 def _keep_in(hud, txt, pad=0.0, margin=14):
     """Slides a label sideways so it (and its box) stays inside the frame; the ring stays on the place. Needed in
     the narrow vertical frame of a Short (Pearl Harbor v2: "Lexington", "Fuel tank farms" ran off the edge)."""
@@ -552,6 +618,8 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
                              color=to_rgba("#E6F2F5", 0.7 * a * (1 - 0.6 * u)), linewidth=1.4, zorder=7.6)
                 hud.add_patch(Circle((x, y), 4.2 * S, facecolor=to_rgba("#F5F3EE", a),
                                      edgecolor=to_rgba("#0A0F18", a), linewidth=0.8, zorder=7.7))
+        elif typ == "line":
+            _line_cue(hud, c, t, a, to_px, S)
         elif typ == "ring":
             x, y = to_px(c["coordinates"])
             u = _smooth(t / 0.55)

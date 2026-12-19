@@ -485,6 +485,110 @@
     }
    ],
    "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-19",
+   "what": "sample_4",
+   "file": "projects/thermopylae_480bc/audio/music/sample_4.mp3",
+   "requests": [
+    {
+     "file": "projects/thermopylae_480bc/audio/music/sample_4_part1.mp3",
+     "song_id": "QCgD53DE7gFWoRFu5hSP",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "Aegean colour: a plucked lyre-like concert harp, a solo cello melody, warm low strings",
+       "slow sea-swell textures: string tremolo rising and falling like waves, a faint bowed-cymbal shimmer",
+       "instrumental",
+       "spacious, patient and wondering, never bombastic",
+       "E minor, Dorian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass fanfare",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "4 Why the sea mattered in the battle (end)",
+        "positive_local_styles": [
+         "a slow march on timpani and deep orchestral bass drum at about 84 bpm",
+         "a driving col legno low string ostinato",
+         "builds to a heavy climax of full strings and timpani about four fifths through (the last stand)",
+         "then eases to a single low held cello note, the sea-swell tremolo returning",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "brass fanfare",
+         "electronic beats",
+         "silence"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "5 How did the sea disappear? (1/2)",
+        "positive_local_styles": [
+         "the four-note theme returns on cello, fuller, over a quickening harp ostinato",
+         "strings swell like a slow rising tide",
+         "builds steadily to a broad, warm peak near the end, then settles",
+         "wonder and momentum",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "fading out"
+        ],
+        "duration_ms": 63305,
+        "lines": []
+       },
+       {
+        "section_name": "5 How did the sea disappear? (2/2)",
+        "positive_local_styles": [
+         "the four-note theme returns on cello, fuller, over a quickening harp ostinato",
+         "strings swell like a slow rising tide",
+         "builds steadily to a broad, warm peak near the end, then settles",
+         "wonder and momentum",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "fading out"
+        ],
+        "duration_ms": 63305,
+        "lines": []
+       },
+       {
+        "section_name": "6 What is left (start)",
+        "positive_local_styles": [
+         "quiet: the theme on solo harp with a soft cello line beneath",
+         "spacious and reflective, the sea-swell tremolo far away"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence"
+        ],
+        "duration_ms": 16000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
   }
  ]
 }
