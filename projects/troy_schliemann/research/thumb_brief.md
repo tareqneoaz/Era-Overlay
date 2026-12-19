@@ -74,3 +74,4 @@ against the Beşik headland, Beşik beach and the Karamenderes bend, within abou
 Changes from the brief: B's second label sits on today's Aegean shore with a pointer (the strait coast was under the
 headline); B has no river drawn (OpenStreetMap could not be reached for the Karamenderes course; the cause shown is the
 trench).
+**Gate 4 approved by the owner, 19 Dec 2026 ("Approve all three"; DIRECTIONS #91).**
