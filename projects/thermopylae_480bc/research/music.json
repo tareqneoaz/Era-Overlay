@@ -589,6 +589,160 @@
     }
    ],
    "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-19",
+   "what": "sample_5",
+   "file": "projects/thermopylae_480bc/audio/music/sample_5.mp3",
+   "requests": [
+    {
+     "file": "projects/thermopylae_480bc/audio/music/sample_5_part1.mp3",
+     "song_id": "4Wp5sEliCWqnKteGPIBf",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "Aegean colour: a plucked lyre-like concert harp, a solo cello melody, warm low strings",
+       "slow sea-swell textures: string tremolo rising and falling like waves, a faint bowed-cymbal shimmer",
+       "instrumental",
+       "spacious, patient and wondering, never bombastic",
+       "E minor, Dorian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass fanfare",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "5 How did the sea disappear? (end)",
+        "positive_local_styles": [
+         "the four-note theme returns on cello, fuller, over a quickening harp ostinato",
+         "strings swell like a slow rising tide",
+         "builds steadily to a broad, warm peak near the end, then settles",
+         "wonder and momentum",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "fading out"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "6 What is left",
+        "positive_local_styles": [
+         "quiet: the theme on solo harp with a soft cello line beneath",
+         "spacious and reflective, the sea-swell tremolo far away",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence"
+        ],
+        "duration_ms": 49800,
+        "lines": []
+       },
+       {
+        "section_name": "7 End (start)",
+        "positive_local_styles": [
+         "the theme resolves warmly on low strings and harp",
+         "a calm final cadence held under the last words, never silence"
+        ],
+        "negative_local_styles": [
+         "abrupt ending",
+         "drums"
+        ],
+        "duration_ms": 16000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-19",
+   "what": "sample_6",
+   "file": "projects/thermopylae_480bc/audio/music/sample_6.mp3",
+   "requests": [
+    {
+     "file": "projects/thermopylae_480bc/audio/music/sample_6_part1.mp3",
+     "song_id": "jdC5zWOsf3Z2y0d5qF92",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore",
+       "Aegean colour: a plucked lyre-like concert harp, a solo cello melody, warm low strings",
+       "slow sea-swell textures: string tremolo rising and falling like waves, a faint bowed-cymbal shimmer",
+       "instrumental",
+       "spacious, patient and wondering, never bombastic",
+       "E minor, Dorian colour",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass fanfare",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "6 What is left (end)",
+        "positive_local_styles": [
+         "quiet: the theme on solo harp with a soft cello line beneath",
+         "spacious and reflective, the sea-swell tremolo far away",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "7 End",
+        "positive_local_styles": [
+         "the theme resolves warmly on low strings and harp",
+         "a calm final cadence held under the last words, never silence"
+        ],
+        "negative_local_styles": [
+         "abrupt ending",
+         "drums"
+        ],
+        "duration_ms": 42900,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
   }
  ]
 }

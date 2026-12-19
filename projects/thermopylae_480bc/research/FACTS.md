@@ -162,6 +162,7 @@ on 18 Dec 2026 (the mirror overpass.kumi.systems answered with a server error).
 | Anthela (Anthele) | 38.79617, 22.50961 (OSM outline, Pleiades 540640) | Pleiades 540640 | about 20 m (OSM outline) |
 | Alpenos (Alpeni) | 38.80185, 22.58608 | Pleiades 540624, DARMC | **10 km** accuracy: a rough point only; do not pin it as exact |
 | Trachis / Herakleia | 38.79204, 22.44758 | Pleiades 541157, DARMC | **10 km** accuracy: rough |
+| Troy (Ilium/Troia), end screen pin only | 39.95744, 26.23852 | Pleiades 550595 representative point, read 19 Dec 2026 | pin for the "Up next" lead only |
 | Phoenix stream | — | Pleiades 541049 (Barrington Atlas map square only) | unlocated: do not draw |
 | Asopus gorge, the Anopaea path, Artemisium | — | — | to find; the path's route is uncertain (T26) |
 

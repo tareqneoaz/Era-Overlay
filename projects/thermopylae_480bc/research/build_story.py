@@ -521,9 +521,62 @@ segment5 = scene(
         {"type": "title", "at": "only about", "text": "THE PLAIN IS ABOUT 200 YEARS OLD", "size": 60,
          "pos": [0.5, 0.90]},
     ])
-segment6 = placeholder(5, "What is left", camera_bbox=PASS_MED, chart={"shore": 1, "wash": 0},
-                       clock_main="TODAY", mood="calm")
-segment7 = placeholder(6, "End", camera_bbox=GULF, chart={"shore": 1, "wash": 0}, clock_main="TODAY", mood="calm")
+# ------------------------------------------------------------------ segment 6: What is left (Gate 3c-4, #84)
+# Script rows 5:50-6:35. The section returns: the old ground underneath (T12); from Kolonos today you look up at a
+# bank of spring rock, in 480 BC down as much as 20 m (D10, T12; diagram not to scale); the 1955 stone with the
+# epitaph (T36, Herodotus 7.228; T38); the geologists: "bound to be misleading" (T42, Kraft et al. 1987); the sea put
+# back (the reconstruction, approx.).
+segment6 = scene(
+    5, camera_bbox=KOLV, clock_main="TODAY", mood="calm", hero_until=0.1, hold_after=2.6,
+    camera_cues=[{"at": "The geologists", "bbox": SEAV, "sec": 3.2}],
+    cues=[{"type": "dim", "at": 0.0, "level": 0.45, "under_text": True, "until": "On the hill"},
+          {"type": "diagram", "kind": "travertine", "at": 0.0, "until": "On the hill", "layers": 7, "pre_layers": 7,
+           "steps": {"steam": 0.0, "stack": 0.0, "bank": "Stand", "eye": "look up", "down": "looking down",
+                     "depth": "as much"},
+           "viewer": {"x": 0.60}, "depth_x": 0.47, "depth_label": "UP TO 20 m",
+           "note": "diagram, not to scale"},
+          sfx("springs,", "wind_open", 0.3),
+          # the stone on the hill and the epitaph Herodotus recorded
+          {"type": "tag", "at": "stone", "name": "STONE OF 1955 (EPITAPH)", "coordinates": KOLONOS, "color": "gold",
+           "side": "up", "until": "The geologists"},
+          {"type": "dim", "at": "Foreigner", "level": 0.42, "under_text": True, "until": "The geologists"},
+          {"type": "title", "at": "Foreigner", "text": "\u201cForeigner, go tell the Spartans", "size": 64,
+           "pos": [0.5, 0.36], "until": "The geologists"},
+          {"type": "title", "at": "that we", "text": "that we lie here, obedient to their commands.\u201d", "size": 64,
+           "sub": "the epitaph, Herodotus 7.228", "pos": [0.5, 0.26], "until": "The geologists"},
+          # the geologists' warning, and the sea put back
+          {"type": "note", "at": "plainly", "text": "\u201c\u2026is bound to be misleading\u201d \u2014 Kraft et al. 1987",
+           "pos": [0.5, 0.80], "size": 40, "arrow": False, "until": "To see"},
+          chart_cue("put the sea", 2.6, shore=0, wash=1),
+          sfx("put the sea", "sea_surf_shore", 0.65)])
+
+# ------------------------------------------------------------------ segment 7: End (Gate 3c-4, #84)
+# Script rows 6:35-7:11. A slow pull-back from Kolonos over the fields to the whole gulf; the sea fades to its dashed
+# line; the mountain and the hill still here, the sea 4.3 km away (T28); then east across the Aegean to Troy (pin
+# only: Pleiades 550595) and the "Up next" frame for YouTube's end screen (about 19 s).
+TROY = [26.23852, 39.95744]          # Pleiades 550595, Ilium/Troia (representative point)
+AEGEAN = [21.2, 37.3, 27.3, 41.2]
+segment7 = scene(
+    6, camera_bbox=PASS_MED, clock_main="TODAY", mood="calm", hero_until=0.1, hold_after=18.0,
+    camera_cues=[{"at": "The men", "bbox": GULF, "sec": 13.0},
+                 {"at": "Next,", "bbox": AEGEAN, "sec": 4.0}],
+    cues=[{"type": "tag", "at": "mountain", "name": "MOUNTAIN", "coordinates": [22.545, 38.7845], "color": "slate",
+           "side": "down", "until": "But the sea"},
+          {"type": "tag", "at": "Kolonos", "name": "KOLONOS HILL", "coordinates": KOLONOS, "color": "red",
+           "side": "up", "until": "Next,"},
+          chart_cue("pushed", 2.6, wash=0),
+          {"type": "line", "at": "pushed", "line": SHORES["480 BC"], "color": "#8FD8F0", "width": 3.0, "dashed": True,
+           "draw_sec": 2.2, "until": "Next,"},
+          {"type": "measure", "at": "kilometres", "from": KOLONOS, "to": NEAREST_SEA, "color": "red", "draw_sec": 1.2,
+           "label": "4.3 km", "until": "Next,"},
+          sfx("pushed", "wind_open", 0.5),
+          {"type": "tag", "at": "go to", "name": "THERMOPYLAE", "coordinates": KOLONOS, "color": "red", "side": "down"},
+          {"type": "line", "at": "go to", "line": [KOLONOS, [24.4, 39.75], TROY], "color": "white", "width": 3.0,
+           "dashed": True, "draw_sec": 1.6},
+          {"type": "tag", "at": "Troy.", "name": "TROY", "coordinates": TROY, "color": "red", "side": "up"},
+          sfx("Troy.", "whoosh_2", 0.6),
+          {"type": "endframe", "at": 23.4, "box": [0.50, 0.10, 0.86, 0.46], "header": "UP NEXT",
+           "sub": "Troy"}])
 
 # ------------------------------------------------------------------ the film
 beats = [segment1, segment2, segment3, segment4, segment5, segment6, segment7]

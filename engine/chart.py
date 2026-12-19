@@ -816,11 +816,57 @@ def _draw_travertine(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     if u > 0.01:
         hud.text(gx(0.58), gy((old + top) / 2), L.get("rock", "TRAVERTINE (MOSTLY AFTER 480 BC)"),
                  color=to_rgba("#2A2116", A * u), **dict(lab, fontsize=lab["fontsize"] * (0.8 + 0.2 * u)))
+    vw = c.get("viewer")                     # the eye line from Kolonos Hill (segment 6): today up, in 480 BC down
+    if vw:
+        vx = float(vw.get("x", 0.70))
+        oy = lambda f: old - 0.04 * (f - foot) / (0.97 - foot)            # noqa: E731  old ground under x
+        u = step("bank", dur=1.0)
+        if u > 0.01:                         # the thick bank of spring rock toward the springs, above today's ground
+            hud.add_patch(Polygon([(gx(foot), gy(top)), (gx(foot), gy(top + 0.17 * u)),
+                                   (gx(foot + 0.12), gy(top + 0.16 * u)), (gx(foot + 0.22), gy(top + 0.10 * u)),
+                                   (gx(0.50), gy(top))], facecolor=to_rgba("#DDD3BA", A),
+                                  edgecolor=to_rgba("#9C927A", A), linewidth=0.8, zorder=11.27))
+        hw = 0.075                           # Kolonos Hill: rock rising from the old ground, its top just above today's
+        hud.add_patch(Polygon([(gx(vx - hw), gy(oy(vx - hw))), (gx(vx - 0.03), gy(top + 0.035)),
+                               (gx(vx + 0.03), gy(top + 0.035)), (gx(vx + hw), gy(oy(vx + hw)))],
+                              facecolor=to_rgba("#6A6153", A), edgecolor=to_rgba("#0A0F18", A), linewidth=1.0,
+                              zorder=11.28))
+        hud.text(gx(vx), gy(old + (top - old) * 0.45), L.get("hill", "KOLONOS\nHILL"), color=to_rgba("#F5F3EE", A),
+                 **dict(lab, linespacing=1.0))
+        px_, py_ = gx(vx), gy(top + 0.035)
+        ph = 58 * S * fm                     # a standing figure
+        hud.plot([px_, px_], [py_, py_ + ph * 0.62], color=to_rgba("#F5F3EE", A), linewidth=4 * S, zorder=11.6,
+                 solid_capstyle="round")
+        hud.plot([px_ - 9 * S, px_, px_ + 9 * S], [py_, py_ + ph * 0.3, py_], color=to_rgba("#F5F3EE", A),
+                 linewidth=3.4 * S, zorder=11.6, solid_capstyle="round")
+        hud.add_patch(Circle((px_, py_ + ph * 0.8), ph * 0.15, facecolor=to_rgba("#F5F3EE", A), edgecolor="none",
+                             zorder=11.6))
+        ex, ey = px_, py_ + ph * 0.8
+
+        def sight(tx, ty, col, u, dashed, text, ha, lift=0.0):
+            xe, ye = ex + (tx - ex) * u, ey + (ty - ey) * u
+            kw = dict(linestyle=(0, (3, 2))) if dashed else {}
+            hud.plot([ex, xe], [ey, ye], color=to_rgba(col, A), linewidth=3.4 * S, zorder=11.65,
+                     path_effects=[pe.withStroke(linewidth=6.5 * S, foreground=to_rgba("#06090C", 0.6 * A))], **kw)
+            if u > 0.95:
+                hud.add_patch(Circle((tx, ty), 7 * S, facecolor=to_rgba(col, A), edgecolor="none", zorder=11.66))
+                hud.text(tx + (14 if ha == "left" else -14) * S, ty + lift * S, text, color=to_rgba(col, A),
+                         **dict(lab, ha=ha, zorder=11.7, bbox=dict(boxstyle="round,pad=0.25,rounding_size=0.2",
+                                                                    facecolor=to_rgba("#0E151D", 0.75 * A),
+                                                                    edgecolor="none")))
+        u = step("eye", dur=0.9)
+        if u > 0.01:
+            sight(gx(foot + 0.10), gy(top + 0.155), "#F5F3EE", u, False, L.get("up", "TODAY: LOOK UP"), "left")
+        u = step("down", dur=0.9)
+        if u > 0.01:
+            sight(gx(vx + 0.16), gy(oy(vx + 0.16)), "#F2C14E", u, True, L.get("down", "480 BC: LOOK DOWN"), "left",
+                  lift=40)
     u = step("depth")
     if u > 0.01:                                                # today's ground down to the old one
-        bx = gx(0.93)
+        bx = gx(float(c.get("depth_x", 0.93)))
         col = to_rgba("#F5F3EE", A * u)
-        hud.plot([bx - 12 * S, bx, bx, bx - 12 * S], [gy(top), gy(top), gy(old - 0.035), gy(old - 0.035)],
+        yb_ = gy(old - 0.04 * (float(c.get("depth_x", 0.93)) - foot) / (0.97 - foot))
+        hud.plot([bx - 12 * S, bx, bx, bx - 12 * S], [gy(top), gy(top), yb_, yb_],
                  color=col, linewidth=3.0, zorder=11.7)
         hud.text(bx - 22 * S, gy((old + top) / 2), c.get("depth_label", ""), color=col, ha="right", va="center",
                  fontsize=36 * S * fm / 1.39, fontweight="bold", family=fam, zorder=11.7,

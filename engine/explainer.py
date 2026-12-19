@@ -780,6 +780,25 @@ def draw_overlay(fig, ax, hud, story, beat, palette, FW, FH, vertical=False):
             if c.get("label"):
                 hud.text(x, y - 12 * S, c["label"], fontsize=_pt(28 * S), color=to_rgba(INK, a * _ramp(t, 0.2, 0.5)),
                          ha="center", va="top", fontweight="bold", family=_SANS, zorder=11, path_effects=SHADOW)
+        elif typ == "endframe":                     # the "Up next" frame for YouTube's end-screen video element
+            u = _smooth(t / 0.6)
+            fx0, fy0, fx1, fy1 = c.get("box", [0.36, 0.30, 0.72, 0.66])
+            X0, Y0, X1, Y1 = fx0 * FW, fy0 * FH, fx1 * FW, fy1 * FH
+            hud.add_patch(FancyBboxPatch((X0, Y0), X1 - X0, Y1 - Y0, boxstyle="square,pad=0",
+                                         facecolor=to_rgba("#0A0806", 0.45 * a * u),
+                                         edgecolor=to_rgba(INK, 0.45 * a * u), linewidth=1.5, zorder=9))
+            arm = 46 * S
+            for xx, yy, sx, sy in ((X0, Y0, 1, 1), (X1, Y0, -1, 1), (X0, Y1, 1, -1), (X1, Y1, -1, -1)):
+                xx, yy = xx - 10 * S * sx, yy - 10 * S * sy
+                hud.plot([xx + arm * sx, xx, xx], [yy, yy, yy + arm * sy], color=to_rgba(INK, a * u), linewidth=4,
+                         solid_capstyle="round", zorder=9.1)
+            hud.text(X0, Y1 + 30 * S, c.get("header", "UP NEXT"), fontsize=_pt(30 * S), color=to_rgba(INK, a * u),
+                     ha="left", va="bottom", fontweight="bold", family=_SANS, zorder=9.2,
+                     bbox=dict(boxstyle="round,pad=0.35,rounding_size=0.2", facecolor=to_rgba("#0A0806", 0.8 * a * u),
+                               edgecolor="none"))
+            if c.get("sub"):
+                hud.text((X0 + X1) / 2, Y0 - 26 * S, c["sub"], fontsize=_pt(48 * S), style="italic",
+                         color=to_rgba(INK, a * u), ha="center", va="top", zorder=9.2, path_effects=SHADOW)
         elif typ == "window":
             u = _smooth(t / float(c.get("dur", 2.5)))
             b0, b1 = c["from"], c["to"]
