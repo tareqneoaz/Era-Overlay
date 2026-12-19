@@ -58,3 +58,19 @@ treasure claim ("GOLD", "PRIAM'S"; the treasure is Troy II, T14), "ENGINEER" (D0
 At 168 px wide and in grayscale: the red trench and the headline must differ clearly in brightness from their
 background; the coast and the bay line must match the real map (overlay check against OSM); the cause (the trench)
 must still read; bottom-right empty; numbers match the film.
+
+**Layout lock, 19 Dec 2026 (owner: "DUG TOO DEEP all three"):** words **DUG TOO DEEP**, all three layouts A, B, C in a
+thumbnail test under the one title (DIRECTIONS #90). Gate 4 pending the render check below and the owner's yes.
+
+## Renders (19 Dec 2026, first drafts; `research/thumbnail_design.py`, previews/thumbs_168.png)
+Data: Copernicus Sentinel-2 L2A (S2A_35TME_20250821, `research/fetch_s2.py`); the bay about 5000-4500 years ago
+traced from Kayan 2023 Fig. 17 (`research/kayan_bay.py`: north-up, scale bar 71.5 px/km, anchored on Troy; checked
+against the Beşik headland, Beşik beach and the Karamenderes bend, within about 0.3 km).
+| | Reads at 168 px | Grayscale | Rules | Weak point |
+|---|---|---|---|---|
+| A | Words, the red cut and the bands read; the chips read as two small tags | Cut dark against light bands | Two labels; bottom-right is rock only | Layer thicknesses and floor width illustrative (17 m depth and 30 m top width to scale) |
+| B | Words, the circle and the red trench read; the old bay reads as water | Old bay lighter than fields | Two labels; bottom-right fields only | The hill in the circle is a drawn plan; the river (the bay's filler) is not drawn; the bay line is Kayan's generalised map |
+| C | Words and the notch read; the cut is the smallest of the three | Hill and cut hold | Two labels; bottom-right plain only | Heights exaggerated 2.5 times; mound shape and floor width illustrative |
+Changes from the brief: B's second label sits on today's Aegean shore with a pointer (the strait coast was under the
+headline); B has no river drawn (OpenStreetMap could not be reached for the Karamenderes course; the cause shown is the
+trench).
