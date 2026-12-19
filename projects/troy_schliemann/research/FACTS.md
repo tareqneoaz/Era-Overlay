@@ -9,7 +9,10 @@ letters cited by date and page; OCR errors corrected only where the printed sens
 (read in a reliable secondary source, primary not yet read), **pending** (needs a source that is not yet read).
 Source tags: `[W]` Wikipedia (raw wikitext read 19 Dec 2026; the article's own citation named), `[S75]` Schliemann,
 *Troy and its Remains* (1875), `[E14]` D. F. Easton, *Schliemann's Excavations at Troia 1870-1873* (2002/2014; the
-notebooks), `[K03]` Kraft, Rapp, Kayan & Luce (2003), Geology 31(2): 163-166, `[EB]` EBSCO Research Starters.
+notebooks), `[K03]` Kraft, Rapp, Kayan & Luce (2003), Geology 31(2): 163-166, `[EB]` EBSCO Research Starters, `[K23]` İ. Kayan (2023), "Troya ve çevresinde paleocoğrafya araştırmaları..." in
+Aslan & Öner (eds.), *Arkeoloji-Paleocoğrafya-Jeoarkeoloji Araştırmaları II*, Ege University, pp. 11-60 (updated Turkish
+version of Kayan 2014, *Troia 1987-2012*), `[K91]` İ. Kayan (1991), Studia Troica 1 (Beşik plain); copies kept in the
+git-ignored `sources/private/`.
 Two pages repeating one account count as one source.
 
 ## News check (19 Dec 2026)
@@ -89,9 +92,9 @@ cut through.
 ## C. The bay that filled in (the series thread)
 | ID | Claim | Type | Source | Passage | Strength | Care | Status |
 |---|---|---|---|---|---|---|---|
-| T21 | Troy I was founded about 3000 BC on the eastern shore of a shallow lagoon/bay | fact | `[W]` Troy (citing Jablonka 2012, Oxford Handbook of the Bronze Age Aegean pp. 849-861; Rose 2014 pp. 9-12) | Troy I | medium | | secondary; pending K03 or Kayan |
-| T22 | The bay (Troia embayment) reached its greatest extent about 7000-5000 years ago and was filled by the Scamander (Karamenderes) and Simois (Dümrek) | fact | `[K03]` (abstract and press summaries only) | | low | | pending K03 |
-| T23 | In the Late Bronze Age the shore lay much closer to Troy than today; a sheltered bay and a lagoon west of the Sigeum ridge (Kesik plain) | interpretation | `[K03]`; Science News, Nature news (2003) | | low | Disputed reconstruction (dating, sea-level curve; IDEAS note) | pending K03 |
+| T21 | Troy I was founded about 3000 BC on the eastern shore of a shallow lagoon/bay; in its early periods (Troy I-III) Troy stood on the shore of the bay at the mouth of the Karamenderes (Scamander), about 5 km in from the Dardanelles, at the end of a ridge 25-30 m high | fact | `[K23]` Kayan 2023 p. 12-13 (Turkish, translated by Claude); `[W]` Troy (citing Jablonka 2012; Rose 2014) | conclusions 1 | high | | **verified** |
+| T22 | From the core drillings (330 cores): (1) Early-Middle Holocene (Neolithic, Chalcolithic) a marine bay ran far up the lower Karamenderes valley; (2) in the Bronze Age the delta grew faster because the sea fell slightly; (3) later, slower delta growth and flood silt built today's plain. The sea reached furthest inland about 7000 years ago and today's level about 6000 years ago | fact | `[K23]` Kayan 2023 abstract and Fig. 4-5 caption; `[K91]` Kayan 1991, Studia Troica 1 (sea about 2 m lower about 1200 BC, measured at Beşik Bay) | | high | Dates are radiocarbon "years before present": say "about" | **verified** |
+| T23 | By the Late Bronze Age (Troy VI) the land around Troy was a delta coast partly covered with marshes; the shallow water off the shore and strong north winds made it hard for ships of the time to reach it from the sea; by Hellenistic-Roman times the shoreline had moved away and Troy lay inland | interpretation | `[K23]` Kayan 2023 conclusions 1-2 (translated by Claude) | | high | Kraft 2003's "sheltered harbour bay" is a different, contested reading: the film follows Kayan, draws the Bronze Age shore dashed, and never shows ships in a harbour at Troy | **verified** (Kayan's reading) |
 | T24 | Today the nearest coast is about 4.3 km north of Hisarlik (the Dardanelles shore) and the Aegean about 6.5 km west | measurement | own measurement, Natural Earth 10 m coastline, 19 Dec 2026 | | medium (coarse coastline) | Re-measure on Sentinel-2/OSM before the script; say "about 4 km" and "about 6 km" | measured |
 
 ## D. Later claims (title, thumbnail, script, Shorts)
@@ -113,5 +116,6 @@ cut through.
 - Kayan, "Landscape Development and Changing Environment of Troia" (2019, Springer chapter) and "Geoarchaeological
   Research at Troia and its Environs" (2014): wolkersdorfer copies refused (403); ancientportsantiques.com copies
   (Kayan 1991, 2023) and an EGU 2018 poster with shoreline maps for 3500, 2250 and 1500 BC (presentations.copernicus.org)
-  on hosts this environment blocks. Any one of these would move T21-T23 to verified; the owner may have a PDF.
+  on hosts this environment blocks. Kayan 2023 and 1991 were read after the hosts were allowed (T21-T23 verified); the EGU poster is a general Aegean
+  overview and is not used.
 - World History Encyclopedia, "Discovery of Troy" (worldhistory.org).
