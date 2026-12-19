@@ -1,7 +1,8 @@
 # Troy: fact ledger (era-overlay-engine TOPIC, Gate 2 draft)
 
-Film: **"The Engineer Who Dug Through the Ruins of Troy"** (the owner's title, 19 Dec 2026, used exactly; see the
-title check below). Series: the films where the place changed under the story (Tyre -> Thermopylae -> Troy). The
+Film: **"The Businessman Who Dug Through the Ruins of Troy"** (title approved by the owner on 19 Dec 2026,
+DIRECTIONS #88; it replaces the owner's first title "The Engineer Who Dug Through the Ruins of Troy" after the title
+check below). Series: the films where the place changed under the story (Tyre -> Thermopylae -> Troy). The
 Thermopylae film ends "Next, we go to Troy".
 
 Draft of 19 Dec 2026; primary source `[S75]` read the same day (archive.org text of the 1875 English edition,
@@ -101,7 +102,7 @@ cut through.
 ## D. Later claims (title, thumbnail, script, Shorts)
 | ID | Claim | Status |
 |---|---|---|
-| D01 | Title: the man who dug through the ruins was an engineer | **fails as worded** for Schliemann (T01, T08); owner to decide (title check above) |
+| D01 | Title: the man who dug through the ruins was a businessman | **passes**: Schliemann was a German businessman (merchant) turned amateur archaeologist (T01; `[W]` Troy "German businessman"); approved title, DIRECTIONS #88. The first title's "Engineer" failed (T08: Laurent measured, Schliemann dug) |
 | D02 | Title: he "dug through the ruins" | supported for Schliemann's trench (T06, T07, T10) |
 
 ## Coordinates (Lock 2 table)
