@@ -3,7 +3,7 @@ format (engine/explainer.py: script words with the times they were heard at). He
 speech-to-text (scribe_v1, word timestamps) instead of offline faster-whisper, which this cloud session lacks;
 the alignment onto the script's spelling is the engine's own (explainer.align).
 
-    python projects/troy_schliemann/research/words.py
+    python projects/troy_schliemann/research/words.py [beat ...]
 """
 import json
 import os
@@ -38,7 +38,10 @@ def main():
     blocks = script_blocks()
     assert len(blocks) == len(FILES), (len(blocks), len(FILES))
     os.makedirs(os.path.join(PROJ, "audio", "words"), exist_ok=True)
+    only = {int(a) for a in sys.argv[1:]}          # e.g. "1": only beat_001 (after one segment's line was redone)
     for k, (name, text) in enumerate(zip(FILES, blocks)):
+        if only and k not in only:
+            continue
         src = os.path.join(PROJ, "audio", "import", name)
         h = heard(src)
         words = align(text, h)

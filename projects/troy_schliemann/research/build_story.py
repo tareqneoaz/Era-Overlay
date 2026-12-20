@@ -149,8 +149,8 @@ segment1 = scene(
 # ------------------------------------------------------------------ segment 2: A hill on a plain that was a bay
 # Script rows 0:45-1:53. Locate: Türkiye's border draws on (modern borders), down to the plain on today's Sentinel-2
 # photo; the strait named. 1868: Pınarbaşı, the hill most travellers took for Troy (OSM: Ballı Dağ mound above the
-# village, about 10 km SSE of Hisarlik; the narration's "about five kilometres" follows [W] Troy, so no distance is
-# lettered on screen; raised with the owner); it greys out on "disappointed" (T03). Calvert (T02) and the mound (T05);
+# village, about 10 km SSE of Hisarlik; the narration says "about ten kilometres", changed from [W] Troy's "about
+# five" at the owner's yes, #100; no distance is lettered on screen); it greys out on "disappointed" (T03). Calvert (T02) and the mound (T05);
 # the bay of about 2500 BC comes back and drains to today's coast (Kayan 2023, T21-T23); today's sea 4.45 km north
 # (T24, re-measured); the hill Schliemann would cut open, the trench's line once across it (D02, approx.).
 BALLI = [26.28976, 39.87575]          # OSM node 11201398669, Ballı Dağ Höyüğü (the Pınarbaşı hill)

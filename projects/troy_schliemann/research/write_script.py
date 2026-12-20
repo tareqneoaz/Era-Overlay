@@ -144,10 +144,10 @@ SEGMENTS = [
          "strait named as it is said.",
          "Stamp: HISARLIK (TROY) 39.96 N, 26.24 E; credit: Contains modified Copernicus Sentinel data 2025",
          "wind_open", 0.6, "coordinates"),
-        ("In eighteen sixty-eight, most travellers put Homer's Troy on another hill, about five kilometres south, at "
+        ("In eighteen sixty-eight, most travellers put Homer's Troy on another hill, about ten kilometres south, at "
          "Pınarbaşı. Schliemann dug there, and was disappointed.",
          "[storytelling]",
-         "A pin at Pınarbaşı (approx.); a short dashed line from Hisarlik to it, 5 km tag. On *disappointed* the "
+         "A pin at Pınarbaşı (approx.); a short dashed line from Hisarlik to it (no distance tag; the line was changed from five to ten kilometres at the owner's yes, #100). On *disappointed* the "
          "pin greys out.",
          "Pin: PINARBAŞI (approx.)", "-", 0.5, "T03"),
         ("A local man had a better idea. Frank Calvert's family owned part of a low mound called Hisarlik, and he "

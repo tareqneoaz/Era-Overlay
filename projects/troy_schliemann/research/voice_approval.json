@@ -14,5 +14,15 @@
  ],
  "note": "Script revision 2 approved at Gate 5B (DIRECTIONS #94). The whole film is generated with research/voice_eleven.py film into audio/test/film_eleven_narrator.wav and checked word by word with speech-to-text; the take is never edited, only regenerated at the owner's request.",
  "voice_approved": "2026-12-20, \"Lock take, music next\" (DIRECTIONS #95): the take of script revision 2 in the Era Overlay Narrator voice",
- "locked": "2026-12-20, \"Lock take, music next\" (DIRECTIONS #95): audio/import/hook.wav, 01-06.wav, full.wav, cut at the 2.2 s segment gaps of audio/test/film_eleven_narrator.wav (6:38); snapshot in audio/import_orig/"
+ "locked": "2026-12-20, \"Lock take, music next\" (DIRECTIONS #95): audio/import/hook.wav, 01-06.wav, full.wav, cut at the 2.2 s segment gaps of audio/test/film_eleven_narrator.wav (6:38); snapshot in audio/import_orig/",
+ "changes": [
+  {
+   "date": "2026-12-20",
+   "owner_words": "Okay (DIRECTIONS #100)",
+   "row": 6,
+   "from": "about five kilometres south",
+   "to": "about ten kilometres south",
+   "files": "audio/import/01.wav and full.wav rebuilt from audio/test/rows (row 6 regenerated, all other rows unchanged); snapshot audio/import_orig/ updated; old files in audio/import_superseded_five_km/"
+  }
+ ]
 }
