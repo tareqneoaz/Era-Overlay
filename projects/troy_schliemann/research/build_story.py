@@ -116,7 +116,7 @@ segment5 = placeholder(4, "Why the bottom?", camera_bbox=TROYV, clock_main="1873
 # attack, T18a), everything else dims; the Troy VI wall (sloping limestone, over 9 m high, T19); the trench's red
 # edge glows where it passes the gold bands (T12a: "overlooked"); DUG TOO DEEP (the thumbnail's words, #90).
 SECTION = {
-    "type": "diagram", "kind": "mound_section", "at": 0.0, "layers": LAYERS, "split": {"VII": ["VIIa", "VIIb"]},
+    "type": "diagram", "kind": "mound_section", "at": "architect", "layers": LAYERS, "split": {"VII": ["VIIa", "VIIb"]},
     "trench": {"x": 0.64, "top_w": 0.36, "floor_w": 0.16, "label": "SCHLIEMANN'S TRENCH"},
     "steps": {"bands": "layer by", "names": "Nine cities", "oldest": "oldest", "youngest": "youngest",
               "two": "second", "bracket": "thousand years", "six": "Troy Six", "sevena": "Seven A",
@@ -142,8 +142,8 @@ SECTION = {
     "note": "Diagram, not to scale"}
 segment6 = scene(
     5, camera_bbox=TROYV, chart={"shore": 1, "wash": 0}, clock_main="1882", clock_note="Troy (Hisarlık), Türkiye",
-    mood="calm", hero_until=0.1, hold_after=2.4,
-    cues=[{"type": "dim", "at": 0.0, "level": 0.55, "under_text": True},
+    mood="calm", hero_until="architect", hold_after=2.4,
+    cues=[{"type": "dim", "at": "architect", "level": 0.55, "under_text": True},
           SECTION])
 
 # ------------------------------------------------------------------ segment 7 (placeholder; Gate 3c)

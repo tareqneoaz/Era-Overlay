@@ -338,7 +338,7 @@ def _mark(hud, kind, xs, yt, yb, a, S):
                      solid_joinstyle="miter")
     else:
         for k in range(26):
-            i = int(rng.uniform(0.14, 0.96) * n)
+            i = int(rng.uniform(0.2, 0.96) * n)
             y = yb[i] + (yt[i] - yb[i]) * rng.uniform(0.25, 0.8)
             r = rng.uniform(6, 14) * S
             from matplotlib.patches import Ellipse

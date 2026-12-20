@@ -263,19 +263,19 @@
    "clock_main": "1882",
    "clock_note": "Troy (Hisarlık), Türkiye",
    "mood": "calm",
-   "hero_until": 0.1,
+   "hero_until": "architect",
    "hold_after": 2.4,
    "cues": [
     {
      "type": "dim",
-     "at": 0.0,
+     "at": "architect",
      "level": 0.55,
      "under_text": true
     },
     {
      "type": "diagram",
      "kind": "mound_section",
-     "at": 0.0,
+     "at": "architect",
      "layers": [
       {
        "name": "I",
