@@ -43,8 +43,10 @@ troy, heinrich schliemann, schliemann, schliemann troy, excavation of troy, hisa
 Schliemann's trench is still there today, about 17 m deep, and every dig since has worked around it. Was he a pioneer or a destroyer? Tell us below.
 
 5. YOUTUBE STUDIO SETTINGS
-   - Thumbnails: upload thumb_A.png, then add thumb_B.png and thumb_C.png under "Test & Compare" as a THUMBNAIL
-     test, all under the one title (words "DUG TOO DEEP").
+   - Thumbnails (words "DUG TOO DEEP", all under the one title): Test & Compare takes at most three, so run
+     two rounds. Round 1: upload thumb_A.png, then add thumb_B.png and thumb_C.png under "Test & Compare" as a
+     THUMBNAIL test. Round 2, once YouTube names a winner: a new test of that winner against thumb_D.png (the
+     owner's own design, added 20 Dec 2026).
    - Category: Education.  Language: English.  Audience: not made for kids.
    - "AI use" (altered or synthetic content): No, by the house rule (as Thermopylae): no real person is shown speaking or voiced, no real footage altered, no realistic scene generated, music not the focus; the description says the narration is a synthetic voice. The owner may override.
    - Video chapters: on (automatic from the timestamps in the description).

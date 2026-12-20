@@ -78,5 +78,6 @@
  "ai_use": "No, by the house rule (as Thermopylae): no real person is shown speaking or voiced, no real footage altered, no realistic scene generated, music not the focus; the description says the narration is a synthetic voice. The owner may override.",
  "end_screen": "The last 18 s: the pull back over the plain and an 'UP NEXT' frame on the LEFT over the Aegean (x 8-44%, y 54-90% from the top) for the Thermopylae film (or 'best for viewer'); Subscribe on the right, clear of the TROY tag.",
  "made_with": "The narration is a synthetic voice designed for this channel (ElevenLabs), and the score was made with ElevenLabs Music; every map, line and figure is drawn by code from the sources below (no AI images).",
- "_note_description": "The description body is story meta.loss_note, printed in full under NOTES, followed by made_with."
+ "_note_description": "The description body is story meta.loss_note, printed in full under NOTES, followed by made_with.",
+ "thumbnail_test": "Two rounds (Test & Compare takes at most three): A/B/C first, then the winner against D, the owner's own design (DIRECTIONS #104)."
 }

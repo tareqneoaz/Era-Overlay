@@ -53,8 +53,10 @@ ERA OVERLAY (@EraOverlay) - YOUTUBE UPLOAD PACKAGE: TROY
 {yt["pinned_comment"]}
 
 5. YOUTUBE STUDIO SETTINGS
-   - Thumbnails: upload thumb_A.png, then add thumb_B.png and thumb_C.png under "Test & Compare" as a THUMBNAIL
-     test, all under the one title (words "{yt["thumbnail_text"]}").
+   - Thumbnails (words "{yt["thumbnail_text"]}", all under the one title): Test & Compare takes at most three, so run
+     two rounds. Round 1: upload thumb_A.png, then add thumb_B.png and thumb_C.png under "Test & Compare" as a
+     THUMBNAIL test. Round 2, once YouTube names a winner: a new test of that winner against thumb_D.png (the
+     owner's own design, added 20 Dec 2026).
    - Category: {yt["category"]}.  Language: English.  Audience: not made for kids.
    - "AI use" (altered or synthetic content): {yt["ai_use"]}
    - Video chapters: on (automatic from the timestamps in the description).
