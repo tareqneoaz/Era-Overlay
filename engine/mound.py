@@ -537,6 +537,8 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
         u = _back(since(ch_["step"]) / 0.4) * off(ch_)
         if u > 0.01:
             fx_, fy_ = ch_.get("pos", [0.78, 0.6])
+            if vertical:                    # a Short: the right column is gone, so the chip is centred (Troy hook)
+                fx_ = 0.5
             hud.text(fx_ * FW, fy_ * FH, ch_["text"], fontsize=34 * S * max(0.3, min(1.0, u)) / 1.39,
                      color=to_rgba("#FFFFFF", A * min(1.0, u)), ha="center", va="center", fontweight="bold",
                      family=fam, zorder=11.9,
