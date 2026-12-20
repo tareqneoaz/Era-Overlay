@@ -273,8 +273,14 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
                 hud.text(bx + 22 * S, (y_a + y_b) / 2, br["label"], fontsize=36 * S / 1.39, color=col, ha="left",
                          va="center", fontweight="bold", family=fam, zorder=11.8)
     # callouts: a dot on the band's edge, a leader to the right column, a bold title and a smaller line
+    # a Short has one place for callouts (above the section): only the newest is shown there, the one before it
+    # fading as it arrives; the lit bands and their numerals carry the earlier ones (Troy moment Short, Dec 2026)
+    live = [co for co in c.get("callouts", []) if since(co["step"]) >= 0 and off(co) > 0.01]
+    newest = min(live, key=lambda co: since(co["step"])) if live else None
     for co in c.get("callouts", []):
         u = _back(since(co["step"]) / 0.45) * off(co)
+        if lab_x is None and newest is not None and co is not newest:
+            u *= 1.0 - min(1.0, _smooth(since(newest["step"]) / 0.35))
         if u <= 0.01:
             continue
         x, y = at_edge(co["band"])
