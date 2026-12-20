@@ -1,0 +1,228 @@
+{
+ "note": "Cue sheet for Troy (owner: \"Lock take, music next\", 20 Dec 2026, DIRECTIONS #95). One continuous score, never a break (#9). Section beats are 0-based scene indices (01.wav = scene 0); before story.json exists they are timed from the locked narration in audio/import (hook.wav = the opening, 'intro'); once the story makes the hook scene 0, they shift by one, as Thermopylae's did. Sameness: the last three scores are Thermopylae (harp, solo cello, string sea-swells, timpani, E Dorian), Tyre (frame drums, oud-like lute, duduk-like reed, choir, D Phrygian) and Pearl Harbor v2 (strings and low brass, D minor), so Troy is a chamber score in G minor: clarinet and bass clarinet, alto flute, a small string section with pizzicato and col legno, and tuned struck metal (the script's 'single struck-metal note'); no harp, no timpani, no choir, no reed, no frame drums, no brass. Its theme is a five-note figure that steps downward, like a cut going down through layers; it is heard in full only once, at the overlay in segment 6.",
+ "global": [
+  "cinematic documentary underscore, intimate chamber ensemble",
+  "clarinet and bass clarinet, alto flute, a small string section (pizzicato, col legno, soft tremolo)",
+  "tuned struck metal: a single crotale or anvil-like ringing note, used sparingly",
+  "a five-note melodic theme that steps downward",
+  "instrumental",
+  "measured, precise and curious, quietly uneasy, never bombastic",
+  "G minor",
+  "continuous, never stops"
+ ],
+ "avoid": [
+  "vocals",
+  "lyrics",
+  "choir",
+  "piano",
+  "harp",
+  "timpani",
+  "duduk or oriental reed",
+  "oud",
+  "frame drums",
+  "brass",
+  "electronic beats",
+  "synth bass",
+  "trailer braams",
+  "rock guitar",
+  "heroic epic action music",
+  "sudden silence",
+  "pauses or breaks"
+ ],
+ "sections": [
+  {
+   "name": "1 Dug too deep",
+   "beats": "intro",
+   "styles": [
+    "a low held drone on bass clarinet and cellos",
+    "a single ringing struck-metal note near the start, left to decay",
+    "the downward five-note theme hinted once on clarinet, unfinished",
+    "quiet, uneasy, patient",
+    "a soft low swell and one deep low hit near the end, never silence"
+   ],
+   "avoid": [
+    "drum loop",
+    "busy melody",
+    "fast tempo"
+   ]
+  },
+  {
+   "name": "2 A hill on a plain that was a bay",
+   "beats": [
+    0,
+    0
+   ],
+   "styles": [
+    "open and airy: the five-note theme on alto flute, sparse, over soft high string harmonics",
+    "a slow gentle pulse at about 66 bpm",
+    "wide, windswept, a sense of distance and of a lost coastline",
+    "a gentle lift in the last third"
+   ],
+   "avoid": [
+    "a quiet or sparse opening",
+    "drum loop"
+   ]
+  },
+  {
+   "name": "3 The businessman's dig",
+   "beats": [
+    1,
+    1
+   ],
+   "styles": [
+    "a working rhythm at about 96 bpm: low pizzicato pulse and a dry ticking col legno figure",
+    "a busy clarinet ostinato like machinery, measured and methodical",
+    "industrious and confident, growing busier toward the end"
+   ],
+   "avoid": [
+    "fading out",
+    "big drums"
+   ]
+  },
+  {
+   "name": "4 Through the ruins",
+   "beats": [
+    2,
+    2
+   ],
+   "styles": [
+    "tighter and darker: low string tremolo and a bass clarinet pulse at about 96 bpm",
+    "short low string stabs and a deep struck-metal hit about a third of the way through (the collapse)",
+    "rising tension, then heavy and grave toward the end"
+   ],
+   "avoid": [
+    "timpani",
+    "brass",
+    "electronic beats",
+    "silence"
+   ]
+  },
+  {
+   "name": "5 Why the bottom?",
+   "beats": [
+    3,
+    3
+   ],
+   "styles": [
+    "thoughtful: the theme on clarinet over warm sustained strings at about 70 bpm",
+    "a growing sense of certainty, the strings slowly fuller",
+    "an uneasy low undertone creeping in near the end"
+   ],
+   "avoid": [
+    "drums",
+    "fading out"
+   ]
+  },
+  {
+   "name": "6 Too deep",
+   "beats": [
+    4,
+    4
+   ],
+   "styles": [
+    "the turn: slower, clearer, strings and clarinet",
+    "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+    "then holds a single sustained low note under the last line"
+   ],
+   "avoid": [
+    "drums",
+    "silence"
+   ]
+  },
+  {
+   "name": "7 What is left",
+   "beats": [
+    5,
+    5
+   ],
+   "styles": [
+    "quiet: the theme on solo alto flute with a soft string pad beneath",
+    "spacious and reflective, resolving warmly to a calm final cadence held under the last words, never silence"
+   ],
+   "avoid": [
+    "abrupt ending",
+    "drums"
+   ]
+  }
+ ],
+ "generated": [
+  {
+   "when": "2026-12-20",
+   "what": "sample_0",
+   "file": "projects/troy_schliemann/audio/music/sample_0.mp3",
+   "requests": [
+    {
+     "file": "projects/troy_schliemann/audio/music/sample_0_part1.mp3",
+     "song_id": "tQ26JnZdrnWyCPfVFkCW",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore, intimate chamber ensemble",
+       "clarinet and bass clarinet, alto flute, a small string section (pizzicato, col legno, soft tremolo)",
+       "tuned struck metal: a single crotale or anvil-like ringing note, used sparingly",
+       "a five-note melodic theme that steps downward",
+       "instrumental",
+       "measured, precise and curious, quietly uneasy, never bombastic",
+       "G minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "harp",
+       "timpani",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "1 Dug too deep",
+        "positive_local_styles": [
+         "a low held drone on bass clarinet and cellos",
+         "a single ringing struck-metal note near the start, left to decay",
+         "the downward five-note theme hinted once on clarinet, unfinished",
+         "quiet, uneasy, patient",
+         "a soft low swell and one deep low hit near the end, never silence",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drum loop",
+         "busy melody",
+         "fast tempo"
+        ],
+        "duration_ms": 36507,
+        "lines": []
+       },
+       {
+        "section_name": "2 A hill on a plain that was a bay (start)",
+        "positive_local_styles": [
+         "open and airy: the five-note theme on alto flute, sparse, over soft high string harmonics",
+         "a slow gentle pulse at about 66 bpm",
+         "wide, windswept, a sense of distance and of a lost coastline",
+         "a gentle lift in the last third"
+        ],
+        "negative_local_styles": [
+         "a quiet or sparse opening",
+         "drum loop"
+        ],
+        "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  }
+ ]
+}
