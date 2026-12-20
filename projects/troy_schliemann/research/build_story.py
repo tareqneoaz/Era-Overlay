@@ -75,7 +75,7 @@ meta = {
         "measures shown are those Schliemann and Laurent reported. The burnt layer is shown on Troy II, where "
         "Schliemann placed it; layer depths are not to scale. The trench line in plan, the Troy VI wall line and the "
         "lower town's outline are approximate, drawn from the published site plans; the lower town's shape is "
-        "illustrative. Pinarbasi village and the Balli Dag mound are placed from OpenStreetMap (c) OpenStreetMap "
+        "illustrative. Pınarbaşı village and the Ballı Dağ mound are placed from OpenStreetMap (c) OpenStreetMap "
         "contributors, ODbL. Wide views use Natural Earth (public domain) with modern borders."),
 }
 

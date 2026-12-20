@@ -1,0 +1,82 @@
+{
+ "_status": "DRAFT for the owner (Gate 5), 20 Dec 2026. The title (#88) and the thumbnail words (DUG TOO DEEP) are the owner's, used exactly.",
+ "titles": [
+  "The Businessman Who Dug Through the Ruins of Troy"
+ ],
+ "thumbnail_text": "DUG TOO DEEP",
+ "description_top": "Heinrich Schliemann was a rich businessman, self-taught in archaeology, when he dug through the ruins of Troy.\nThis map history follows his dig at Hisarlik in north-west Türkiye from 1870 to 1873, in his own numbers: the engineer's 78,545 cubic metres to remove, a trench about 17 m deep down to the rock, and about 100,000 cubic metres of what he called debris.\nThen a section through the hill shows the nine cities, one on top of another, and why the Troy he was looking for was not at the bottom.",
+ "chapter_intro": "He dug too deep",
+ "chapters": [
+  [
+   1,
+   "A hill on a plain that was a bay"
+  ],
+  [
+   2,
+   "The businessman's dig"
+  ],
+  [
+   3,
+   "Through the ruins"
+  ],
+  [
+   4,
+   "Why dig to the bottom?"
+  ],
+  [
+   5,
+   "Nine cities, one hill"
+  ],
+  [
+   6,
+   "What is left"
+  ]
+ ],
+ "sources": [
+  "H. Schliemann (1875), Troy and its Remains (English edition; letters cited by date and page)",
+  "Kayan, İ. (2023). Troya ve çevresinde paleocoğrafya araştırmaları. In R. Aslan & E. Öner (eds.), Arkeoloji-Paleocoğrafya-Jeoarkeoloji Araştırmaları II, Ege University, pp. 11-60",
+  "Kayan, İ. (1991). Studia Troica 1 (the Beşik plain)",
+  "EBSCO Research Starters: Heinrich Schliemann",
+  "Wikipedia: \"Troy\", \"Heinrich Schliemann\", \"Schliemann's Trench\", \"Priam's Treasure\", \"Frank Calvert\", \"Wilhelm Dörpfeld\"",
+  "Maps: contains modified Copernicus Sentinel data 2025; Copernicus DEM GLO-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; (c) OpenStreetMap contributors (ODbL); Natural Earth (public domain), modern borders",
+  "Photographs: Heinrich Schliemann by Ed. Schultze, Heidelberg (public domain, Wikimedia Commons); Wilhelm Dörpfeld, 1910 (public domain, Wikimedia Commons)"
+ ],
+ "hashtags": [
+  "#Troy",
+  "#Archaeology",
+  "#History"
+ ],
+ "tags": [
+  "troy",
+  "heinrich schliemann",
+  "schliemann",
+  "schliemann troy",
+  "excavation of troy",
+  "hisarlik",
+  "schliemann's trench",
+  "priam's treasure",
+  "troy ii",
+  "troy vi",
+  "nine cities of troy",
+  "trojan war",
+  "homer",
+  "iliad",
+  "frank calvert",
+  "wilhelm dörpfeld",
+  "archaeology history",
+  "ancient troy",
+  "troy turkey",
+  "troy on a map",
+  "map history",
+  "history on a map",
+  "era overlay"
+ ],
+ "pinned_comment": "Schliemann's trench is still there today, about 17 m deep, and every dig since has worked around it. Was he a pioneer or a destroyer? Tell us below.",
+ "category": "Education",
+ "playlist": "The battlefield has changed.",
+ "audience": "not made for kids",
+ "ai_use": "No, by the house rule (as Thermopylae): no real person is shown speaking or voiced, no real footage altered, no realistic scene generated, music not the focus; the description says the narration is a synthetic voice. The owner may override.",
+ "end_screen": "The last 18 s: the pull back over the plain and an 'UP NEXT' frame on the LEFT over the Aegean (x 8-44%, y 54-90% from the top) for the Thermopylae film (or 'best for viewer'); Subscribe on the right, clear of the TROY tag.",
+ "made_with": "The narration is a synthetic voice designed for this channel (ElevenLabs), and the score was made with ElevenLabs Music; every map, line and figure is drawn by code from the sources below (no AI images).",
+ "_note_description": "The description body is story meta.loss_note, printed in full under NOTES, followed by made_with."
+}
