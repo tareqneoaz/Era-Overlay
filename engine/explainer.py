@@ -335,8 +335,8 @@ def apply_state(story, s, cur, prev, since, leave):
             if c.get("_grey") is not None:
                 out[-1]["tg"] = 1e9 if held else since - c["_grey"]
             out[-1]["since"] = 1e9 if held else since
-    if prev is not cur:
-        for c in prev.get("cues", []):
+    if prev is not cur and not prev.get("_opening"):   # an open-in-motion film's "previous" scene is a copy of its
+        for c in prev.get("cues", []):                    # first: its end-state cues never leak into frame 1 (Troy)
             if c.get("type") in ("dim", "flash"):
                 continue
             if c.get("keep"):

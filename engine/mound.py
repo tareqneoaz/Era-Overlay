@@ -88,6 +88,30 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     mid = (sx0 + sx1) / 2
     surf = edge_y + (peak_y - edge_y) * (1 - ((xs - mid) / ((sx1 - sx0) / 2)) ** 2)
 
+    sec = hud
+    cam = c.get("camera")
+    if cam:                                 # a camera inside the section: an inset axes over the card, zoomed
+        sec = hud.inset_axes([cx0, cy0, cw, ch], transform=hud.transData, zorder=11.1)
+        sec.axis("off")
+        sec.patch.set_alpha(0.0)
+        ccx, ccy = cx0 + cw / 2, cy0 + ch / 2
+
+        def key_view(k):
+            z = float(k.get("z", 1.0))
+            fx, fy = k.get("focus", [0.5, 0.5])
+            px, py = sx0 + fx * (sx1 - sx0), rock_y + fy * (peak_y - rock_y)
+            w, h = cw / z, ch / z
+            x0 = min(max(px - w / 2, cx0), cx0 + cw - w)
+            y0 = min(max(py - h / 2, cy0), cy0 + ch - h)
+            return np.array([x0, y0, w, h])
+        v = key_view(cam[0])
+        for k_ in cam[1:]:
+            u = _smooth(since(k_["step"]) / float(k_.get("dur", 2.0))) if k_.get("step") in steps else 0.0
+            if u > 0:
+                v = v + (key_view(k_) - v) * u
+        sec.set_xlim(v[0], v[0] + v[2])
+        sec.set_ylim(v[1], v[1] + v[3])
+
     def boundary(z):                       # depth z (from the top, in the layers' units) -> y along xs
         f = z / tot
         return surf * (1 - f) + rock_y * f
@@ -99,7 +123,7 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
         tops[L["name"]] = (z, z + float(L.get("h", 1.0)))
         z += float(L.get("h", 1.0))
     nb = len(layers)
-    built = since("bands")
+    built = 1e3 if c.get("prebuilt") else since("bands")
     lights = [L for L in c.get("light", []) if since(L["step"]) > -1e8]
     dimming = max([on(L["step"]) * off(L) for L in lights if L.get("dim_others")] + [0.0])
     lit = {}
@@ -121,11 +145,11 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
             dim = dimming * (1 - g)
             col = np.array(base[:3]) * (1 - 0.55 * dim)
             alpha = A * (0.18 + 0.82 * shown)
-            hud.add_patch(Polygon(np.c_[np.r_[xs, xs[::-1]], np.r_[yt, yb[::-1]]], closed=True,
+            sec.add_patch(Polygon(np.c_[np.r_[xs, xs[::-1]], np.r_[yt, yb[::-1]]], closed=True,
                                   facecolor=to_rgba(col, alpha), edgecolor="none", zorder=11.2))
             if g > 0.01:
                 lc = next((x.get("color", GOLD) for x in lights if x["band"] == name), GOLD)
-                hud.add_patch(Polygon(np.c_[np.r_[xs, xs[::-1]], np.r_[yt, yb[::-1]]], closed=True,
+                sec.add_patch(Polygon(np.c_[np.r_[xs, xs[::-1]], np.r_[yt, yb[::-1]]], closed=True,
                                       facecolor=to_rgba(lc, 0.62 * A * g), edgecolor=to_rgba(lc, A * g),
                                       linewidth=2.4, zorder=11.3))
                 mark = next((x.get("mark") for x in lights if x["band"] == name), None)
@@ -133,20 +157,20 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
                     _mark(hud, mark, xs, yt, yb, A * g, S)
         if shown > 0.01:                            # the band's lower boundary, drawn left to right
             n = max(2, int(len(xs) * shown))
-            hud.plot(xs[:n], y_bot[:n], color=to_rgba("#0A0F18", 0.8 * A), linewidth=1.6 * S, zorder=11.35)
+            sec.plot(xs[:n], y_bot[:n], color=to_rgba("#0A0F18", 0.8 * A), linewidth=1.6 * S, zorder=11.35)
         if L["name"] in split and shown > 0.5:
             ym = (y_top + y_bot) / 2
-            hud.plot(xs, ym, color=to_rgba("#0A0F18", 0.35 * A), linewidth=1.0 * S, linestyle=(0, (4, 3)),
+            sec.plot(xs, ym, color=to_rgba("#0A0F18", 0.35 * A), linewidth=1.0 * S, linestyle=(0, (4, 3)),
                      zorder=11.35)
     # bedrock and the grass line
-    hud.add_patch(Rectangle((sx0, cy0 + 24 * S), sx1 - sx0, rock_y - cy0 - 24 * S,
+    sec.add_patch(Rectangle((sx0, cy0 + 24 * S), sx1 - sx0, rock_y - cy0 - 24 * S,
                             facecolor=to_rgba("#4A4C50", A), edgecolor="none", zorder=11.2))
     for hx in np.arange(sx0 - 40 * S, sx1, 34 * S):
         x_a, x_b = max(sx0, hx), min(sx1, hx + 40 * S)
         if x_b > x_a:
-            hud.plot([x_a, x_b], [cy0 + 24 * S + (x_a - hx) * 0.0, rock_y - 4 * S], color=to_rgba("#3A3C40", A),
+            sec.plot([x_a, x_b], [cy0 + 24 * S + (x_a - hx) * 0.0, rock_y - 4 * S], color=to_rgba("#3A3C40", A),
                      linewidth=2.0 * S, zorder=11.25)
-    hud.plot(xs, surf, color=to_rgba("#7E9A4E", A), linewidth=5 * S, zorder=11.4, solid_capstyle="round")
+    sec.plot(xs, surf, color=to_rgba("#7E9A4E", A), linewidth=5 * S, zorder=11.4, solid_capstyle="round")
     # numerals inside the bands, on the left
     nm = since("names")
     for i, L in enumerate(layers):
@@ -157,7 +181,7 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
         j = 6
         yc = (boundary(z0)[j] + boundary(z1)[j]) / 2
         g = max([lit.get(L["name"], 0.0)] + [lit.get(p, 0.0) for p in split.get(L["name"], [])])
-        hud.text(xs[j] + 14 * S, yc, L.get("label", L["name"]), fontsize=30 * S * max(0.3, u) / 1.39,
+        sec.text(xs[j] + 14 * S, yc, L.get("label", L["name"]), fontsize=30 * S * max(0.3, u) / 1.39,
                  color=to_rgba("#FFFFFF", A * (1 - 0.5 * dimming * (1 - g))), ha="left", va="center",
                  fontweight="bold", family=fam, zorder=11.7,
                  path_effects=[pe.withStroke(linewidth=4 * S, foreground=to_rgba("#000000", 0.6 * A))])
@@ -169,13 +193,13 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
         ys = lambda x: float(np.interp(x, xs, surf))      # noqa: E731
         cut = np.array([(tx - hw, ys(tx - hw)), (tx - fw, rock_y), (tx + fw, rock_y), (tx + hw, ys(tx + hw))])
         void = np.vstack([cut, [(tx + hw, cy0 + ch - 10 * S), (tx - hw, cy0 + ch - 10 * S)]])
-        hud.add_patch(Polygon(void[:4], closed=True, facecolor=to_rgba("#0B1016", 0.94 * A), edgecolor="none",
+        sec.add_patch(Polygon(void[:4], closed=True, facecolor=to_rgba("#0B1016", 0.94 * A), edgecolor="none",
                               zorder=11.5))
         gl = c.get("glow")
         glow = on(gl["step"], 0.8) * off(gl) if gl else 0.0
-        hud.plot(cut[:, 0], cut[:, 1], color=to_rgba("#000000", 0.7 * A), linewidth=10 * S, zorder=11.55,
+        sec.plot(cut[:, 0], cut[:, 1], color=to_rgba("#000000", 0.7 * A), linewidth=10 * S, zorder=11.55,
                  solid_joinstyle="round")
-        hud.plot(cut[:, 0], cut[:, 1], color=to_rgba(RED, A), linewidth=5.5 * S, zorder=11.6,
+        sec.plot(cut[:, 0], cut[:, 1], color=to_rgba(RED, A), linewidth=5.5 * S, zorder=11.6,
                  solid_joinstyle="round")
         if glow > 0.01:                             # the cut's edge glows where it passes the named bands
             pulse = 0.75 + 0.25 * math.sin(6.0 * since(gl["step"]))
@@ -195,13 +219,13 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
                     f0, f1 = z0 / tot, z1 / tot
                     seg = np.array([(xt + (xb - xt) * f, yt_ + (yb_ - yt_) * f) for f in (f0, f1)])
                     for lw, al in ((26, 0.18), (16, 0.35), (8, 1.0)):
-                        hud.plot(seg[:, 0], seg[:, 1], color=to_rgba("#FF6A5A" if lw == 8 else RED,
+                        sec.plot(seg[:, 0], seg[:, 1], color=to_rgba("#FF6A5A" if lw == 8 else RED,
                                                                        al * A * glow * pulse),
                                  linewidth=lw * S, zorder=11.65, solid_capstyle="round")
         if tr.get("label"):
             u = on("bands", 0.5) * (1 - on(c["headline"]["step"], 0.4) if c.get("headline") else 1.0)
             if u > 0.01:
-                hud.text(tx, ys(tx) + 30 * S, tr["label"], fontsize=24 * S / 1.39, color=to_rgba(RED, A * u),
+                sec.text(tx, ys(tx) + 30 * S, tr["label"], fontsize=24 * S / 1.39, color=to_rgba(RED, A * u),
                          ha="center", va="bottom", fontweight="bold", family=fam, zorder=11.7,
                          path_effects=[pe.withStroke(linewidth=4 * S, foreground=to_rgba("#000000", 0.7 * A))])
 
@@ -278,6 +302,68 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
             hud.text(hx + 14 * s, wy + 56 * s, wl.get("label", ""), fontsize=27 * S / 1.39,
                      color=to_rgba(GOLD, A * u), ha="left", va="center", fontweight="bold", family=fam,
                      zorder=11.85, linespacing=1.15)
+    # a building left standing on a pillar of earth inside the cut (Schliemann, 23 May 1872); it glows, then falls
+    pl = c.get("pillar")
+    if tr and pl:
+        fall = on(pl["crumble"], 1.4) if pl.get("crumble") else 0.0
+        px = tx + (fw * 2) * (float(pl.get("x", 0.5)) - 0.5)
+        pwid = (sx1 - sx0) * float(pl.get("w", 0.05))
+        top_f = float(pl.get("top", 0.45))                       # the pillar's top, as a fraction of the depth
+        p_top = rock_y + (ys(px) - rock_y) * (1 - top_f)
+        p_top_now = p_top - (p_top - rock_y) * 0.55 * fall      # it slumps as it is carried away
+        for L in layers:                                          # the pillar is the hill's own layers
+            z0, z1 = tops[L["name"]]
+            yt_, yb_ = rock_y + (ys(px) - rock_y) * (1 - z0 / tot), rock_y + (ys(px) - rock_y) * (1 - z1 / tot)
+            yt_ = min(yt_, p_top_now)
+            if yt_ > yb_:
+                sec.add_patch(Rectangle((px - pwid / 2, yb_), pwid, yt_ - yb_, facecolor=to_rgba(L["color"], A),
+                                        edgecolor="none", zorder=11.52))
+        sec.add_patch(Rectangle((px - pwid / 2, rock_y), pwid, p_top_now - rock_y, fill=False,
+                                edgecolor=to_rgba("#0A0F18", 0.8 * A), linewidth=1.2, zorder=11.53))
+        bw, bh = pwid * 1.25, 34 * S
+        glow = on(pl["glow"], 0.5) * (1 - fall) if pl.get("glow") else 0.0
+        if fall < 0.98:
+            rng = np.random.default_rng(3)
+            for j in range(4):                                    # stone courses, falling apart as it goes
+                for q in range(3):
+                    x_ = px - bw / 2 + q * bw / 3
+                    y_ = p_top + j * bh / 4
+                    dx, dy = rng.uniform(-1, 1) * 60 * S * fall, -fall * (y_ - rock_y) * rng.uniform(0.6, 1.0)
+                    sec.add_patch(Rectangle((x_ + dx, y_ + dy), bw / 3 - 2 * S, bh / 4 - 2 * S,
+                                            facecolor=to_rgba("#D9CFB5", A * (1 - fall)),
+                                            edgecolor=to_rgba("#3A3226", A * (1 - fall)), linewidth=0.8,
+                                            zorder=11.54))
+            if glow > 0.01:
+                for lw, al in ((22, 0.18), (12, 0.35), (4, 0.9)):
+                    sec.add_patch(Rectangle((px - bw / 2, p_top), bw, bh, fill=False,
+                                            edgecolor=to_rgba(GOLD, al * A * glow), linewidth=lw * S, zorder=11.55))
+        if 0.02 < fall < 1.0 or (pl.get("crumble") and 0 < since(pl["crumble"]) < 3.0):
+            from matplotlib.patches import Circle
+            rng = np.random.default_rng(9)
+            tt = max(0.0, since(pl["crumble"]))
+            for j in range(14):                                   # dust rising out of the cut
+                r = (12 + 40 * tt) * S * rng.uniform(0.5, 1.0)
+                cxp = px + rng.uniform(-1, 1) * (30 + 50 * tt) * S
+                cyp = p_top_now + rng.uniform(0, 1) * (20 + 60 * tt) * S
+                sec.add_patch(Circle((cxp, cyp), r, facecolor=to_rgba("#CDBB98", 0.22 * A * max(0.0, 1 - tt / 3)),
+                                     edgecolor="none", zorder=11.56))
+    # chips: short names on the card (a person, a role)
+    for ch_ in c.get("chips", []):
+        u = _back(since(ch_["step"]) / 0.4) * off(ch_)
+        if u > 0.01:
+            fx_, fy_ = ch_.get("pos", [0.78, 0.6])
+            hud.text(fx_ * FW, fy_ * FH, ch_["text"], fontsize=34 * S * max(0.3, min(1.0, u)) / 1.39,
+                     color=to_rgba("#FFFFFF", A * min(1.0, u)), ha="center", va="center", fontweight="bold",
+                     family=fam, zorder=11.9,
+                     bbox=dict(boxstyle="round,pad=0.4,rounding_size=0.25",
+                               facecolor=to_rgba(ch_.get("color", RED), 0.92 * A * min(1.0, u)), edgecolor="none"))
+    # a veil over the card (the film's title rises over it)
+    vl = c.get("veil")
+    if vl:
+        u = on(vl["step"], 0.8) * off(vl)
+        if u > 0.01:
+            hud.add_patch(Rectangle((cx0, cy0), cw, ch, facecolor=to_rgba("#06090C", float(vl.get("level", 0.6)) * u * A),
+                                    edgecolor="none", zorder=11.95))
     # a portrait (licensed photograph) in the right column while the section is introduced
     po = c.get("portrait")
     if po and lab_x is not None:

@@ -101,8 +101,45 @@ def placeholder(k, name, **kw):
 
 
 # ------------------------------------------------------------------ segments 1-5 (placeholders; Gate 3c)
-segment1 = placeholder(0, "Dug too deep (hook)", camera_bbox=TROYV, chart={"shore": 1, "wash": 0},
-                       clock_main="1872", mood="calm")
+# ------------------------------------------------------------------ segment 1: Dug too deep (hook; Gate 3c)
+# Script rows 0:00-0:34. Opens in motion inside the section (thumbnail A), close on a building left standing on a
+# pillar of earth in the cut: his own words of 23 May 1872 (T08d; Schliemann 1875, p. 133). On "standing" the
+# building glows; on "trench" the camera pulls back to the whole cut; the question by about 0:15; HEINRICH
+# SCHLIEMANN, MERCHANT on "businessman" (T01); on "carried away" the building falls and dust rises (T10); on "very
+# bottom" the camera drops down the cut to the rock (T08g); the title rises over the veiled section (#88).
+TRENCH = {"x": 0.64, "top_w": 0.36, "floor_w": 0.16, "label": "SCHLIEMANN'S TRENCH"}
+HOOK_SECTION = {
+    "type": "diagram", "kind": "mound_section", "at": -1.6, "layers": LAYERS, "split": {"VII": ["VIIa", "VIIb"]},
+    "trench": dict(TRENCH, label=None), "prebuilt": True,
+    "steps": {"standing": "standing", "back": "trench.", "merchant": "businessman", "carried": "carried",
+              "ask": "So how", "bottom": "very bottom", "veil": 34.3},
+    "pillar": {"x": 0.42, "w": 0.08, "top": 0.42, "glow": "standing", "crumble": "carried"},
+    "camera": [{"z": 2.3, "focus": [0.62, 0.56]},
+               {"step": "back", "z": 1.0, "focus": [0.5, 0.5], "dur": 2.0},
+               {"step": "bottom", "z": 2.1, "focus": [0.63, 0.08], "dur": 1.8}],
+    "chips": [{"step": "merchant", "text": "HEINRICH SCHLIEMANN, MERCHANT", "pos": [0.80, 0.52], "until": "ask"}],
+    "veil": {"step": "veil", "level": 0.62},
+    "note": "Diagram, not to scale"}
+segment1 = scene(
+    0, camera_bbox=TROYV, chart={"shore": 1, "wash": 0}, clock_main="1872", clock_note="Troy (Hisarlık), Türkiye",
+    mood="calm", hero=False, hold_after=4.6,   # no big date: the film opens inside the section, the chip says 1872
+    cues=[{"type": "fade_up", "sec": 1.2},
+          {"type": "dim", "at": -1.6, "level": 0.55, "under_text": True},
+          HOOK_SECTION,
+          sfx(0.0, "stone_work", 0.25),
+          sfx(0.0, "wind_open", 0.35),
+          # his own words, in full, held from the first frame to the end of the next sentence (about 13 s), gone before the
+          # question rises in the same place
+          {"type": "title", "at": -1.6, "text": "\u201cTo my regret, however, it must in any case be pulled down,\nto "
+           "allow us to dig still deeper.\u201d", "size": 50, "sub": "Heinrich Schliemann, 23 May 1872",
+           "pos": [0.5, 0.75], "until": "trench."},
+          # the question, on screen by about 0:15 and held until it has been spoken
+          {"type": "title", "at": "archaeologist.", "text": "How did he destroy so much of Troy?", "size": 60,
+           "pos": [0.5, 0.85], "until": "He was looking"},
+          sfx("carried", "wall_collapse", 0.35),
+          # the title over the veiled section
+          {"type": "title", "at": 34.5, "text": "The Businessman Who Dug Through the Ruins of Troy", "size": 74,
+           "pos": [0.5, 0.50], "sfx": "ui_hit", "sfx_gain": 0.8}])
 segment2 = placeholder(1, "A hill on a plain that was a bay", camera_bbox=PLAIN, clock_main="TODAY", mood="calm")
 segment3 = placeholder(2, "The businessman's dig", camera_bbox=TROYV, clock_main="1872", mood="calm")
 segment4 = placeholder(3, "Through the ruins", camera_bbox=TROYV, clock_main="1872", mood="calm")
@@ -117,7 +154,7 @@ segment5 = placeholder(4, "Why the bottom?", camera_bbox=TROYV, clock_main="1873
 # edge glows where it passes the gold bands (T12a: "overlooked"); DUG TOO DEEP (the thumbnail's words, #90).
 SECTION = {
     "type": "diagram", "kind": "mound_section", "at": "architect", "layers": LAYERS, "split": {"VII": ["VIIa", "VIIb"]},
-    "trench": {"x": 0.64, "top_w": 0.36, "floor_w": 0.16, "label": "SCHLIEMANN'S TRENCH"},
+    "trench": TRENCH,
     "steps": {"bands": "layer by", "names": "Nine cities", "oldest": "oldest", "youngest": "youngest",
               "two": "second", "bracket": "thousand years", "six": "Troy Six", "sevena": "Seven A",
               "wall": "sloping", "eyes": "Schliemann's eyes", "glow": "overlooked", "deep": "dug too deep"},

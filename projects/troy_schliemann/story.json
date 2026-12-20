@@ -86,10 +86,200 @@
     "wash": 0.0
    },
    "clock_main": "1872",
+   "clock_note": "Troy (Hisarlık), Türkiye",
    "mood": "calm",
-   "_placeholder": "segment 1 (Dug too deep (hook)): designed at Gate 3c from research/script.md",
-   "clock_note": "Troy, Türkiye",
-   "duration_sec": 36.11
+   "hero": false,
+   "hold_after": 4.6,
+   "cues": [
+    {
+     "type": "fade_up",
+     "sec": 1.2
+    },
+    {
+     "type": "dim",
+     "at": -1.6,
+     "level": 0.55,
+     "under_text": true
+    },
+    {
+     "type": "diagram",
+     "kind": "mound_section",
+     "at": -1.6,
+     "layers": [
+      {
+       "name": "I",
+       "h": 1.5,
+       "color": "#72604A"
+      },
+      {
+       "name": "II",
+       "h": 2.0,
+       "color": "#8E5C44"
+      },
+      {
+       "name": "III",
+       "h": 1.5,
+       "color": "#846A52"
+      },
+      {
+       "name": "IV",
+       "h": 1.5,
+       "color": "#907658"
+      },
+      {
+       "name": "V",
+       "h": 1.5,
+       "color": "#9C8260"
+      },
+      {
+       "name": "VI",
+       "h": 3.0,
+       "color": "#B89A70"
+      },
+      {
+       "name": "VII",
+       "h": 2.0,
+       "color": "#AE9474"
+      },
+      {
+       "name": "VIII",
+       "h": 1.5,
+       "color": "#BCA684"
+      },
+      {
+       "name": "IX",
+       "h": 2.5,
+       "color": "#CDBB98"
+      }
+     ],
+     "split": {
+      "VII": [
+       "VIIa",
+       "VIIb"
+      ]
+     },
+     "trench": {
+      "x": 0.64,
+      "top_w": 0.36,
+      "floor_w": 0.16,
+      "label": null
+     },
+     "prebuilt": true,
+     "steps": {
+      "standing": "standing",
+      "back": "trench.",
+      "merchant": "businessman",
+      "carried": "carried",
+      "ask": "So how",
+      "bottom": "very bottom",
+      "veil": 34.3
+     },
+     "pillar": {
+      "x": 0.42,
+      "w": 0.08,
+      "top": 0.42,
+      "glow": "standing",
+      "crumble": "carried"
+     },
+     "camera": [
+      {
+       "z": 2.3,
+       "focus": [
+        0.62,
+        0.56
+       ]
+      },
+      {
+       "step": "back",
+       "z": 1.0,
+       "focus": [
+        0.5,
+        0.5
+       ],
+       "dur": 2.0
+      },
+      {
+       "step": "bottom",
+       "z": 2.1,
+       "focus": [
+        0.63,
+        0.08
+       ],
+       "dur": 1.8
+      }
+     ],
+     "chips": [
+      {
+       "step": "merchant",
+       "text": "HEINRICH SCHLIEMANN, MERCHANT",
+       "pos": [
+        0.8,
+        0.52
+       ],
+       "until": "ask"
+      }
+     ],
+     "veil": {
+      "step": "veil",
+      "level": 0.62
+     },
+     "note": "Diagram, not to scale"
+    },
+    {
+     "type": "sfx",
+     "at": 0.0,
+     "sfx": "stone_work",
+     "sfx_gain": 0.25
+    },
+    {
+     "type": "sfx",
+     "at": 0.0,
+     "sfx": "wind_open",
+     "sfx_gain": 0.35
+    },
+    {
+     "type": "title",
+     "at": -1.6,
+     "text": "“To my regret, however, it must in any case be pulled down,\nto allow us to dig still deeper.”",
+     "size": 50,
+     "sub": "Heinrich Schliemann, 23 May 1872",
+     "pos": [
+      0.5,
+      0.75
+     ],
+     "until": "trench."
+    },
+    {
+     "type": "title",
+     "at": "archaeologist.",
+     "text": "How did he destroy so much of Troy?",
+     "size": 60,
+     "pos": [
+      0.5,
+      0.85
+     ],
+     "until": "He was looking"
+    },
+    {
+     "type": "sfx",
+     "at": "carried",
+     "sfx": "wall_collapse",
+     "sfx_gain": 0.35
+    },
+    {
+     "type": "title",
+     "at": 34.5,
+     "text": "The Businessman Who Dug Through the Ruins of Troy",
+     "size": 74,
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "sfx": "ui_hit",
+     "sfx_gain": 0.8
+    }
+   ],
+   "duration_sec": 40.71
   },
   {
    "beat_id": 1,
