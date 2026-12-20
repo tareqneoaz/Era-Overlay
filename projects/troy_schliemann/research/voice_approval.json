@@ -1,0 +1,16 @@
+{
+ "owner_words": "Approve script",
+ "date": "2026-12-20",
+ "engine": "elevenlabs",
+ "voice": "Era Overlay Narrator (hiLfcLqLLeZsKhHlK9n6), the channel's designed voice (\"Save Fireside\", DIRECTIONS #74), chosen for this film at the spine (DIRECTIONS #92)",
+ "model": "eleven_v4",
+ "settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "speed": 0.94
+ },
+ "lines": [
+  "all"
+ ],
+ "note": "Script revision 2 approved at Gate 5B (DIRECTIONS #94). The whole film is generated with research/voice_eleven.py film into audio/test/film_eleven_narrator.wav and checked word by word with speech-to-text; the take is never edited, only regenerated at the owner's request."
+}
