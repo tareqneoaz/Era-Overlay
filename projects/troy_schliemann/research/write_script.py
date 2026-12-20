@@ -1,7 +1,8 @@
 """Writes the Troy script draft (research/script.md) and its narration-only copy (research/narration_draft.txt) from
 the rows below, so timings and word counts stay right after any edit.
 
-Draft 1 (19 Dec 2026), from the approved spine (research/spine.md, Hook A, DIRECTIONS #92).
+Draft 1 (19 Dec 2026), from the approved spine (research/spine.md, Hook A, DIRECTIONS #92); revision 2
+(20 Dec 2026) after the owner's script audit (84/100, DIRECTIONS #93).
 Each row: (narration, tone, map action, on-screen data, sound, pause_after_seconds, claim IDs).
 - Narration is written as it is spoken ("eighteen seventy-two"); the screen shows 1872. Angle-bracket tags
   (<short pause>, <breath>) are pacing cues and are not counted as words.
@@ -16,10 +17,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WPS = 2.4
 
-HEADER = """# Troy: full script draft 1 (Gate 5B draft)
+HEADER = """# Troy: full script, revision 2 (Gate 5B draft)
 
-**Status:** Claude's draft from the approved spine (Hook A; DIRECTIONS #92), for the owner's review. Nothing is
-recorded until the owner approves it; then the narration is generated in the Era Overlay Narrator voice
+**Status:** Claude's draft from the approved spine (Hook A; DIRECTIONS #92), **revised after the owner's audit of
+20 Dec 2026** (84/100; "precision, not reinvention"; DIRECTIONS #93). Nothing is recorded until the owner approves it; then the narration is generated in the Era Overlay Narrator voice
 (ElevenLabs, "Fireside") and checked word by word.
 
 **Title (#88):** The Businessman Who Dug Through the Ruins of Troy.  **Thumbnail (#91):** DUG TOO DEEP, A/B/C.
@@ -27,6 +28,19 @@ recorded until the owner approves it; then the narration is generated in the Era
 **Built by** `research/write_script.py` (edit the rows there and run it; it rewrites this file and
 `narration_draft.txt`). Claim IDs refer to `research/FACTS.md` (approved #89, rows T08g, T08h and T12a added 19 Dec
 2026 from the same sources).
+
+## What changed in revision 2 (the audit's points)
+| Audit point | What the script does now |
+|---|---|
+| 1. Troy VI and VIIa told as one | Told apart: Troy VI fell about 1300 BC, most likely in an earthquake (collapsed masonry, subsidence; not burned); Troy VIIa, rebuilt by survivors, was destroyed about 1180 BC with signs of an enemy attack (scorch marks) (T18a). "Which layer, if any, the stories remember" is still debated (T18). Schliemann "overlooked" the later cities (the source's word, T12a) instead of "looked straight past them" |
+| 2. "Both men lived" from silence | Now verified in his own words: at the close of the dig, "no one has been killed, and no one has even been seriously hurt" (17 June 1873, p. 357; T08c) |
+| 3. 79 m vs 30 m | Named apart: the 79 m **terrace** was his first plan (April 1872); after the collapse he cut one **trench**, 98 ft (about 30 m) across, inside it; on screen the trench is drawn inside the faint terrace band, both widths labelled |
+| 4. The last line | The audit's line, used as given: "Schliemann found Troy. But the Troy he believed he had found was buried somewhere else in the hill." |
+| 5. Segment 3 an inventory | Doctorate, strike and working hours cut from the narration (hours on screen); engineer and foremen in one line ("Railway men."); the tool list is one silent ledger card under one spoken number (400 francs a day). Segment 3 is about 30 s shorter |
+| 6. The treasure's link | "Every find made him surer ... To him, it was proof that this was King Priam's city", then "His certainty was growing. So was his mistake." |
+| 7. Balance | "He had made Troy famous, and the digging has hardly stopped since" (later digs 1893-94, 1932-38, 1988-2005, 2014-), then "But every team since has worked around his trench" |
+| 8. Fewer names | Sophia unnamed in the narration ("his wife"; on screen only); the foremen's railway named on screen only |
+| Kept, as the audit asked | The opening quote, "He was a businessman", the bay, the counters, the building pulled down, "Debris, to him.", the section, "He had dug too deep.", the quiet end |
 
 ## The film in one line per segment
 *How did the man who made Troy famous destroy so much of it?* → *Why this hill?* → *How did a businessman dig?* →
@@ -75,12 +89,16 @@ FOOTER = """
   businessman").
 - The platform's 14 m and 79 m are his plan (T08a): said as "the plan". Laurent's 78,545 m3 and about 8,500 m3 in
   17 days, 120 men, five to six (T08, T08b, T08h).
-- "Both men lived": both were cut out with breathing space (T08c); he does not report a death.
+- "Both men lived": both were cut out with breathing space, and at the close of the dig he wrote that "no one has
+  been killed, and no one has even been seriously hurt" (T08c).
 - 130,000 cubic yards is said as "about a hundred thousand cubic metres" (T08e).
 - His belief: "I could swear ... I am among the ruins of the Homeric Troy" at 8-10 m (T08g, June 1872); the burnt
   layer at about 9 m (T08f); Troy II as Homer's (T17).
-- Troy VI and VII: Schliemann "overlooked" them (T12a). The script does **not** say the trench destroyed Troy VI
-  (only the outermost Troy VI terrace is well preserved, and our sources do not say why).
+- Troy VI and VIIa told apart (T18a): VI about 1300 BC, earthquake most likely (alternatives: uprising, attack; not
+  burned, no victims found); VIIa about 1180 BC, signs of enemy attack (scorch marks). Schliemann "overlooked" them
+  (T12a). The script does **not** say the trench destroyed Troy VI (only the outermost Troy VI terrace is well
+  preserved, and our sources do not say why).
+- The 79 m terrace was his first plan; the 30 m trench is what he cut after the June collapse (T08a, T08c).
 - "The age the stories describe", never "the Trojan War happened" (T18). The treasure: "in 1873", no day; the
   shawl story untrue, as he later admitted (T14).
 - About four kilometres to today's nearest sea (T24, Natural Earth; to re-measure on Sentinel-2 before the render).
@@ -156,55 +174,45 @@ SEGMENTS = [
          "[serious]", "Push in on the mound; the trench's line flickers once across it.", "-", "-", 1.0, "D02"),
     ]),
     ("3", "The businessman's dig", "score: a working rhythm (low pulse, a ticking figure)", [
-        ("Schliemann had made a fortune in trade. By thirty-six he was rich enough to retire. He took a doctorate in "
-         "eighteen sixty-nine, and turned to Homer's Troy.",
+        ("Schliemann had made a fortune in trade. By thirty-six he was rich enough to retire. In eighteen seventy he "
+         "dug a first trench into the hill, and in eighteen seventy-one the real digging began.",
          "[storytelling]",
-         "Portrait card (public domain photograph, anchored beside the mound).",
-         "Card: HEINRICH SCHLIEMANN (1822-1890)", "-", 0.5, "T01"),
-        ("He dug a first trench in eighteen seventy. The real digging began in eighteen seventy-one, on the north "
-         "side of the hill.",
+         "Portrait card (public domain photograph, anchored beside the mound); a short trench line draws on at the "
+         "north edge as the dates tick.",
+         "Card: HEINRICH SCHLIEMANN (1822-1890), MERCHANT; dates 1870, 1871", "stone_work", 0.5, "T01, T04"),
+        ("In April eighteen seventy-two he came back with something new. Railway men. <short pause> A railway "
+         "builder lent him an engineer, Adolphe Laurent, for one month, and a railway director lent him two "
+         "foremen.",
          "[matter-of-fact]",
-         "Plan view of the hill; a short trench line draws on at the north edge.",
-         "Dates 1870, 1871 tick on the clock", "stone_work", 0.4, "T04"),
-        ("In April eighteen seventy-two he came back with something new. A railway builder lent him an engineer, "
-         "Adolphe Laurent, for one month.",
+         "A small card slides in: the engineer (no picture known), two foreman figures beside it.",
+         "Card: ADOLPHE LAURENT, ENGINEER (lent for a month) · 2 FOREMEN (Piraeus-Athens railway)",
+         "-", 0.5, "T08, T08j"),
+        ("His first plan was a vast terrace, cut into the north slope and through the entire hill, seventy-nine "
+         "metres wide and fourteen metres down.",
          "[matter-of-fact]",
-         "A small card slides in: the engineer, no picture (none known).",
-         "Card: ADOLPHE LAURENT, ENGINEER (lent for a month)", "-", 0.5, "T08"),
-        ("A railway director lent him two foremen as well. <short pause> The dig was going to be run like a "
-         "building site.",
-         "[matter-of-fact]",
-         "Two small foreman figures join the engineer's card.",
-         "Tag: 2 FOREMEN (lent by J. Latham, Piraeus-Athens railway)", "-", 0.5, "T08j"),
-        ("The plan was a platform, cut through the entire hill, fourteen metres down and seventy-nine metres wide.",
-         "[matter-of-fact]",
-         "The platform draws on in plan across the north slope; then the view tilts into the section and the "
-         "platform's floor appears as a level line 14 m down.",
-         "Measure: 79 m wide; 14 m down (his plan)", "-", 0.4, "T08a"),
+         "**The terrace (platform), drawn wide:** a broad pale band across the north side of the hill in plan, its "
+         "79 m width measured; then the section shows its floor as a level line 14 m down. It stays on screen, "
+         "faint, so the narrower trench later reads against it.",
+         "Measure: TERRACE 79 m WIDE, 14 m DOWN (his plan, April 1872)", "-", 0.4, "T08a"),
         ("Laurent worked out what had to go. <short pause> Seventy-eight thousand, five hundred and forty-five cubic "
          "metres of earth.",
          "[precisely]",
          "A counter appears over the hill.",
          "Number: 78,545 m3 (Laurent, April 1872)", "-", 0.6, "T08"),
-        ("Seventeen days later he measured what was gone. About eight thousand five hundred cubic metres. About a "
-         "hundred and twenty men, from five in the morning until six at night.",
+        ("Seventeen days later he measured what was gone. About eight thousand five hundred cubic metres, moved by "
+         "about a hundred and twenty men.",
          "[matter-of-fact]",
-         "The counter rolls up to 8,500 while the clock runs 17 days; tiny diggers fill the platform line.",
-         "Number: ~8,500 m3 in 17 days; ~120 MEN; 5:00-18:00", "stone_work, a busy bed", 0.6, "T08, T08b, T08h"),
-        ("When the local workmen went on strike, he hired a hundred and twenty men from other villages for the next "
-         "morning, <short pause> and made the working day an hour longer.",
-         "[dryly]",
-         "The diggers on the platform swap colour; the clock's day stretches by an hour.",
-         "Tag: WORKING DAY +1 HOUR", "-", 0.5, "T08h"),
-        ("By the summer he had battering rams, chains and windlasses, twenty-four great iron levers, more than two "
-         "hundred spades and pickaxes, eighty-eight wheelbarrows, and horse carts. <short pause> It cost him more "
-         "than four hundred francs a day.",
+         "The counter rolls up to 8,500 while the clock runs 17 days; tiny diggers fill the terrace line.",
+         "Number: ~8,500 m3 in 17 days; ~120 MEN; WORKDAY 5:00-18:00", "stone_work, a busy bed", 0.6,
+         "T08, T08b, T08h"),
+        ("By the summer, the dig cost him more than four hundred francs a day.",
          "[matter-of-fact]",
-         "An inventory list ticks down the side like a ledger, each line with a small code-drawn icon.",
-         "Ledger card: 24 IRON LEVERS · 108 SPADES · 103 PICKAXES · 88 WHEELBARROWS · >400 FRANCS A DAY (July 1872)",
-         "-", 0.6, "T08i"),
-        ("This was a dig measured like a railway cutting. <short pause> In cubic metres.",
-         "[dryly]", "Hold on the counter; the hill visibly lower along the platform.", "-", "-", 1.0, "T08"),
+         "**One visual ledger** ticks down the side (no narration over the items): his own list of July 1872.",
+         "Ledger card: BATTERING RAMS · WINDLASSES · 24 IRON LEVERS · 108 SPADES · 103 PICKAXES · 88 WHEELBARROWS "
+         "· >400 FRANCS A DAY (July 1872)",
+         "-", 1.0, "T08i"),
+        ("This was an excavation run like a railway cutting. <short pause> Measured in cubic metres.",
+         "[dryly]", "Hold on the counter; the hill visibly lower along the terrace.", "-", "-", 1.0, "T08, T08j"),
     ]),
     ("4", "Through the ruins", "score: tighter; low strings", [
         ("And there were things in the way. In May, the workmen uncovered a very ancient building, standing, he "
@@ -219,12 +227,14 @@ SEGMENTS = [
          "[urgent]",
          "A slab of the cut's wall slides in; two small figures vanish; a beat; they reappear.",
          "Date: JUNE 1872", "wall_collapse, close", 0.8, "T08c"),
-        ("Then he made the cut wider. A trench ninety-eight feet across at the top, about thirty metres, carried "
-         "down to the rock, through the entire hill.",
+        ("After that, he changed the plan. Not the whole terrace at once, but one trench, ninety-eight feet across "
+         "at the top, about thirty metres, carried down to the rock, through the entire hill.",
          "[firmly]",
-         "**The trench:** the cut widens to its full top width and runs on through the section to the rock; plan "
-         "inset shows it crossing the hill north to south.",
-         "Measure: 98 FT (~30 m) across the top; ~17 m deep", "stone_work", 0.6, "T08c, T06, T07"),
+         "**The trench:** inside the faint 79 m terrace band, the 30 m trench draws on in red and runs north to "
+         "south across the hill (plan); in the section it cuts down to the rock. Both widths labelled side by side "
+         "for a beat.",
+         "Measure: TRENCH 98 FT (~30 m) ACROSS THE TOP vs TERRACE 79 m; ~17 m DEEP", "stone_work", 0.6,
+         "T08c, T06, T07"),
         ("By March eighteen seventy-three, by his own count, he had pulled down more than a hundred and thirty "
          "thousand cubic yards of debris. <short pause> About a hundred thousand cubic metres.",
          "[matter-of-fact]",
@@ -258,14 +268,16 @@ SEGMENTS = [
          "Hold on the glowing band.",
          "Quote card: \"I could swear that ... I am among the ruins of the Homeric Troy\" (18 June 1872)",
          "-", 0.8, "T08g"),
-        ("Deep in the hill stood old walls and a gate. He called them the Tower of Ilion. In eighteen seventy-three "
-         "he found a hoard of gold and silver, and named it Priam's Treasure.",
+        ("Every find made him surer. Deep in the hill stood old walls and a gate. He called them the Tower of "
+         "Ilion. In eighteen seventy-three he found a hoard of gold and silver, and named it Priam's Treasure. "
+         "<short pause> To him, it was proof that this was King Priam's city.",
          "[storytelling]",
          "The Troy II band lights; walls drawn in it; a small gold marker at the findspot (approx.).",
          "Labels: TROY II; PRIAM'S TREASURE, 1873 (findspot approx.)", "-", 0.5, "T06, T14, T17"),
-        ("His story that his wife Sophia carried it out in her shawl was not true. <short pause> She was not there.",
+        ("Even his story of how it was found was not true. His wife, he said, carried it out in her shawl. "
+         "<short pause> She was not there.",
          "[dryly]", "-", "Note: SOPHIA WAS IN ATHENS", "-", 0.6, "T14"),
-        ("He had found his Troy. <short pause> Or so he thought.",
+        ("His certainty was growing. <short pause> So was his mistake.",
          "[quietly]", "Hold on the Troy II band.", "-", "-", 1.2, "T17"),
     ]),
     ("6", "Too deep", "score: the turn; slower, the theme in full at the overlay", [
@@ -283,31 +295,39 @@ SEGMENTS = [
          "[serious]",
          "Troy II's band lights red; a bracket spans up from it to the Troy VI band: ~1,000 YEARS.",
          "Bracket: ~1,000 YEARS", "-", 0.6, "T16, T17"),
-        ("That age matches layers higher up, Troy Six and Seven A. Both show signs of violent destruction. "
-         "<short pause> Schliemann had looked straight past them.",
+        ("That age lies higher in the hill. <short pause> Troy Six, a great walled city, fell around thirteen hundred "
+         "BC, most likely in an earthquake. Troy Seven A, rebuilt by its survivors, was destroyed around eleven "
+         "eighty BC, and its ruins show signs of an enemy attack.",
          "[serious]",
-         "**Overlay moment:** the Troy VI and VIIa bands light gold, high above Troy II, the trench running down "
-         "past them; everything else dims. **Hold.**",
-         "Labels: TROY VI, VIIa: THE AGE THE STORIES DESCRIBE", "a low swell", 1.0, "T18, T12a"),
-        ("Dörpfeld found Troy Six's great walls of sloping limestone, more than nine metres high, and became "
-         "convinced that this, not Schliemann's city, was Homer's Troy.",
+         "**Overlay moment:** the Troy VI band lights gold with a crack through it (VI, ~1300 BC: COLLAPSE, "
+         "EARTHQUAKE LIKELY); then the VIIa band above it lights with scorch marks (VIIa, ~1180 BC: ATTACK, "
+         "SCORCH MARKS), both high above Troy II; everything else dims. **Hold.**",
+         "Labels: TROY VI ~1300 BC: EARTHQUAKE LIKELY · TROY VIIa ~1180 BC: SIGNS OF ATTACK",
+         "a low swell", 0.8, "T18, T18a"),
+        ("Dörpfeld uncovered Troy Six's great walls of sloping limestone, and became convinced that this, not "
+         "Schliemann's city, was Homer's Troy. Scholars still debate which layer, if any, the stories remember.",
          "[thoughtful]",
          "Inset: the Troy VI wall drawn in profile beside the section, sloping, with a 9 m tick.",
-         "Measure: WALL >9 m HIGH (Troy VI)", "-", 0.6, "T19, T12a"),
+         "Measure: WALL >9 m HIGH (Troy VI)", "-", 0.6, "T19, T12a, T18"),
+        ("Schliemann's eyes had been on Troy Two. The later cities above it, he overlooked.",
+         "[serious]", "The trench's red edge glows where it passes the gold bands.", "-", "-", 0.8, "T12a"),
         ("He had dug too deep.",
          "[very slowly]", "Hold on the whole section: the cut, the gold bands, Troy II far below.",
          "Words: DUG TOO DEEP (the thumbnail's)", "score holds", 1.6, "T10, T17, T18"),
     ]),
     ("7", "What is left", "score: quiet, the theme on a single instrument", [
-        ("Schliemann died in eighteen ninety. Later teams found that the Troy of the late Bronze Age had a lower "
-         "town spread out below the citadel, protected by a ditch.",
+        ("Schliemann died in eighteen ninety. He had made Troy famous, and the digging has hardly stopped since. "
+         "Later teams found that the Troy of the late Bronze Age had a lower town below the citadel, protected by "
+         "a ditch.",
          "[reflective]",
-         "Back to the satellite photo; the lower town's area shades softly south of the mound (approx.).",
-         "Tag: LOWER TOWN (approx.)", "wind_open", 0.6, "T12, T20"),
-        ("His trench is still there, about seventeen metres deep, cut through the middle of the hill.",
+         "Back to the satellite photo; dates of later digs tick on the clock (1893-94, 1932-38, 1988-2005, "
+         "2014-); the lower town's area shades softly south of the mound (approx.).",
+         "Tag: LOWER TOWN (approx.)", "wind_open", 0.6, "T12, T20, news check"),
+        ("But every team since has worked around his trench. It is still there, about seventeen metres deep, cut "
+         "through the middle of the hill.",
          "[quietly]",
          "Plan view: the trench line glows across the mound.",
-         "Measure: ~17 m deep", "-", 0.6, "T07"),
+         "Measure: ~17 m deep", "-", 0.6, "T07, T10"),
         ("Part of those great walls still stands, at the edge of the hill.",
          "[quietly]",
          "The Troy VI wall line glows along the mound's edge in plan (approx.).",
@@ -316,10 +336,11 @@ SEGMENTS = [
          "[reflective]",
          "A last flash of the old bay's dashed shore over the fields, fading.",
          "-", "-", 0.8, "T21, T24"),
-        ("Schliemann found the hill. <short pause> But the city he was looking for was never at the bottom.",
+        ("Schliemann found Troy. <short pause> But the Troy he believed he had found was buried somewhere else in "
+         "the hill.",
          "[warmly]",
          "Slow pull back over the plain; end screen.",
-         "End screen", "score resolves", 15.0, "T17, T18"),
+         "End screen", "score resolves", 15.0, "owner's review; T17, T18"),
     ]),
 ]
 
@@ -366,7 +387,7 @@ def main():
     (HERE / "script.md").write_text(HEADER.format(words=total_words, runtime=runtime) + "\n".join(md) + FOOTER,
                                     encoding="utf-8")
     (HERE / "narration_draft.txt").write_text(
-        "# Troy narration, draft 1 (drafted by Claude from the approved spine, 19 Dec 2026; not yet approved).\n"
+        "# Troy narration, revision 2 (Claude's draft from the approved spine, revised after the owner's audit, 20 Dec 2026; not yet approved).\n"
         "# One block per segment; every word is spoken.\n\n" + "\n\n".join(plain) + "\n", encoding="utf-8")
     print(f"words {total_words}, running time about {runtime} (end screen included)")
 

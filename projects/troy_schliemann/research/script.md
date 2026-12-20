@@ -1,14 +1,27 @@
-# Troy: full script draft 1 (Gate 5B draft)
+# Troy: full script, revision 2 (Gate 5B draft)
 
-**Status:** Claude's draft from the approved spine (Hook A; DIRECTIONS #92), for the owner's review. Nothing is
-recorded until the owner approves it; then the narration is generated in the Era Overlay Narrator voice
+**Status:** Claude's draft from the approved spine (Hook A; DIRECTIONS #92), **revised after the owner's audit of
+20 Dec 2026** (84/100; "precision, not reinvention"; DIRECTIONS #93). Nothing is recorded until the owner approves it; then the narration is generated in the Era Overlay Narrator voice
 (ElevenLabs, "Fireside") and checked word by word.
 
 **Title (#88):** The Businessman Who Dug Through the Ruins of Troy.  **Thumbnail (#91):** DUG TOO DEEP, A/B/C.
-**Length:** 955 words, about 7:30 with holds and the end screen (estimate at 2.4 words a second).
+**Length:** 969 words, about 7:35 with holds and the end screen (estimate at 2.4 words a second).
 **Built by** `research/write_script.py` (edit the rows there and run it; it rewrites this file and
 `narration_draft.txt`). Claim IDs refer to `research/FACTS.md` (approved #89, rows T08g, T08h and T12a added 19 Dec
 2026 from the same sources).
+
+## What changed in revision 2 (the audit's points)
+| Audit point | What the script does now |
+|---|---|
+| 1. Troy VI and VIIa told as one | Told apart: Troy VI fell about 1300 BC, most likely in an earthquake (collapsed masonry, subsidence; not burned); Troy VIIa, rebuilt by survivors, was destroyed about 1180 BC with signs of an enemy attack (scorch marks) (T18a). "Which layer, if any, the stories remember" is still debated (T18). Schliemann "overlooked" the later cities (the source's word, T12a) instead of "looked straight past them" |
+| 2. "Both men lived" from silence | Now verified in his own words: at the close of the dig, "no one has been killed, and no one has even been seriously hurt" (17 June 1873, p. 357; T08c) |
+| 3. 79 m vs 30 m | Named apart: the 79 m **terrace** was his first plan (April 1872); after the collapse he cut one **trench**, 98 ft (about 30 m) across, inside it; on screen the trench is drawn inside the faint terrace band, both widths labelled |
+| 4. The last line | The audit's line, used as given: "Schliemann found Troy. But the Troy he believed he had found was buried somewhere else in the hill." |
+| 5. Segment 3 an inventory | Doctorate, strike and working hours cut from the narration (hours on screen); engineer and foremen in one line ("Railway men."); the tool list is one silent ledger card under one spoken number (400 francs a day). Segment 3 is about 30 s shorter |
+| 6. The treasure's link | "Every find made him surer ... To him, it was proof that this was King Priam's city", then "His certainty was growing. So was his mistake." |
+| 7. Balance | "He had made Troy famous, and the digging has hardly stopped since" (later digs 1893-94, 1932-38, 1988-2005, 2014-), then "But every team since has worked around his trench" |
+| 8. Fewer names | Sophia unnamed in the narration ("his wife"; on screen only); the foremen's railway named on screen only |
+| Kept, as the audit asked | The opening quote, "He was a businessman", the bay, the counters, the building pulled down, "Debris, to him.", the section, "He had dug too deep.", the quiet end |
 
 ## The film in one line per segment
 *How did the man who made Troy famous destroy so much of it?* → *Why this hill?* → *How did a businessman dig?* →
@@ -45,64 +58,62 @@ recorded until the owner approves it; then the narration is generated in the Era
 | 1:29 | But why would a city stand here, four kilometres from the sea? Because it wasn't always that far. Drill cores show that early Troy stood on the shore of a shallow bay. The river filled it with silt, and the coast moved away. | [curious] | **The bay comes back:** the camera pulls back; the old bay fills in teal up to the dashed shore at the foot of the ridge (Kayan's map), then drains back to today's coast as *the coast moved away* is said. **Hold.** | Tag: BAY, ABOUT 3000-2500 BC (after Kayan, approx.); arrow tag ~4 km TO THE SEA TODAY | sea_surf_shore, faint, fading out | T21, T22, T23, T24 |
 | 1:48 | This is the hill Schliemann would cut open. | [serious] | Push in on the mound; the trench's line flickers once across it. | - | - | D02 |
 
-## Segment 3: The businessman's dig (1:53-3:37). Score: a working rhythm (low pulse, a ticking figure)
+## Segment 3: The businessman's dig (1:53-3:04). Score: a working rhythm (low pulse, a ticking figure)
 
 | Time | Narration | Tone | Map action | On-screen data | Sound | Claims |
 |---|---|---|---|---|---|---|
-| 1:53 | Schliemann had made a fortune in trade. By thirty-six he was rich enough to retire. He took a doctorate in eighteen sixty-nine, and turned to Homer's Troy. | [storytelling] | Portrait card (public domain photograph, anchored beside the mound). | Card: HEINRICH SCHLIEMANN (1822-1890) | - | T01 |
-| 2:04 | He dug a first trench in eighteen seventy. The real digging began in eighteen seventy-one, on the north side of the hill. | [matter-of-fact] | Plan view of the hill; a short trench line draws on at the north edge. | Dates 1870, 1871 tick on the clock | stone_work | T04 |
-| 2:14 | In April eighteen seventy-two he came back with something new. A railway builder lent him an engineer, Adolphe Laurent, for one month. | [matter-of-fact] | A small card slides in: the engineer, no picture (none known). | Card: ADOLPHE LAURENT, ENGINEER (lent for a month) | - | T08 |
-| 2:24 | A railway director lent him two foremen as well. The dig was going to be run like a building site. | [matter-of-fact] | Two small foreman figures join the engineer's card. | Tag: 2 FOREMEN (lent by J. Latham, Piraeus-Athens railway) | - | T08j |
-| 2:33 | The plan was a platform, cut through the entire hill, fourteen metres down and seventy-nine metres wide. | [matter-of-fact] | The platform draws on in plan across the north slope; then the view tilts into the section and the platform's floor appears as a level line 14 m down. | Measure: 79 m wide; 14 m down (his plan) | - | T08a |
-| 2:40 | Laurent worked out what had to go. Seventy-eight thousand, five hundred and forty-five cubic metres of earth. | [precisely] | A counter appears over the hill. | Number: 78,545 m3 (Laurent, April 1872) | - | T08 |
-| 2:48 | Seventeen days later he measured what was gone. About eight thousand five hundred cubic metres. About a hundred and twenty men, from five in the morning until six at night. | [matter-of-fact] | The counter rolls up to 8,500 while the clock runs 17 days; tiny diggers fill the platform line. | Number: ~8,500 m3 in 17 days; ~120 MEN; 5:00-18:00 | stone_work, a busy bed | T08, T08b, T08h |
-| 3:01 | When the local workmen went on strike, he hired a hundred and twenty men from other villages for the next morning, and made the working day an hour longer. | [dryly] | The diggers on the platform swap colour; the clock's day stretches by an hour. | Tag: WORKING DAY +1 HOUR | - | T08h |
-| 3:14 | By the summer he had battering rams, chains and windlasses, twenty-four great iron levers, more than two hundred spades and pickaxes, eighty-eight wheelbarrows, and horse carts. It cost him more than four hundred francs a day. | [matter-of-fact] | An inventory list ticks down the side like a ledger, each line with a small code-drawn icon. | Ledger card: 24 IRON LEVERS · 108 SPADES · 103 PICKAXES · 88 WHEELBARROWS · >400 FRANCS A DAY (July 1872) | - | T08i |
-| 3:30 | This was a dig measured like a railway cutting. In cubic metres. | [dryly] | Hold on the counter; the hill visibly lower along the platform. | - | - | T08 |
+| 1:53 | Schliemann had made a fortune in trade. By thirty-six he was rich enough to retire. In eighteen seventy he dug a first trench into the hill, and in eighteen seventy-one the real digging began. | [storytelling] | Portrait card (public domain photograph, anchored beside the mound); a short trench line draws on at the north edge as the dates tick. | Card: HEINRICH SCHLIEMANN (1822-1890), MERCHANT; dates 1870, 1871 | stone_work | T01, T04 |
+| 2:07 | In April eighteen seventy-two he came back with something new. Railway men. A railway builder lent him an engineer, Adolphe Laurent, for one month, and a railway director lent him two foremen. | [matter-of-fact] | A small card slides in: the engineer (no picture known), two foreman figures beside it. | Card: ADOLPHE LAURENT, ENGINEER (lent for a month) · 2 FOREMEN (Piraeus-Athens railway) | - | T08, T08j |
+| 2:21 | His first plan was a vast terrace, cut into the north slope and through the entire hill, seventy-nine metres wide and fourteen metres down. | [matter-of-fact] | **The terrace (platform), drawn wide:** a broad pale band across the north side of the hill in plan, its 79 m width measured; then the section shows its floor as a level line 14 m down. It stays on screen, faint, so the narrower trench later reads against it. | Measure: TERRACE 79 m WIDE, 14 m DOWN (his plan, April 1872) | - | T08a |
+| 2:32 | Laurent worked out what had to go. Seventy-eight thousand, five hundred and forty-five cubic metres of earth. | [precisely] | A counter appears over the hill. | Number: 78,545 m3 (Laurent, April 1872) | - | T08 |
+| 2:40 | Seventeen days later he measured what was gone. About eight thousand five hundred cubic metres, moved by about a hundred and twenty men. | [matter-of-fact] | The counter rolls up to 8,500 while the clock runs 17 days; tiny diggers fill the terrace line. | Number: ~8,500 m3 in 17 days; ~120 MEN; WORKDAY 5:00-18:00 | stone_work, a busy bed | T08, T08b, T08h |
+| 2:50 | By the summer, the dig cost him more than four hundred francs a day. | [matter-of-fact] | **One visual ledger** ticks down the side (no narration over the items): his own list of July 1872. | Ledger card: BATTERING RAMS · WINDLASSES · 24 IRON LEVERS · 108 SPADES · 103 PICKAXES · 88 WHEELBARROWS · >400 FRANCS A DAY (July 1872) | - | T08i |
+| 2:57 | This was an excavation run like a railway cutting. Measured in cubic metres. | [dryly] | Hold on the counter; the hill visibly lower along the terrace. | - | - | T08, T08j |
 
-## Segment 4: Through the ruins (3:37-4:46). Score: tighter; low strings
+## Segment 4: Through the ruins (3:04-4:16). Score: tighter; low strings
 
 | Time | Narration | Tone | Map action | On-screen data | Sound | Claims |
 |---|---|---|---|---|---|---|
-| 3:37 | And there were things in the way. In May, the workmen uncovered a very ancient building, standing, he wrote, as it were in mid air. | [tense] | Section view: the cut deepens band by band; the building on its pillar of earth appears. | Quote: "standing as it were in mid air" (23 May 1872) | - | T08d |
-| 3:48 | It was pulled down. | [quietly] | The building crumbles into the cut. | - | wall_collapse | T08d |
-| 3:50 | In June, a wall of earth gave way inside the cutting and buried two men. Schliemann cut one of them out with his own knife. Both men lived. | [urgent] | A slab of the cut's wall slides in; two small figures vanish; a beat; they reappear. | Date: JUNE 1872 | wall_collapse, close | T08c |
-| 4:04 | Then he made the cut wider. A trench ninety-eight feet across at the top, about thirty metres, carried down to the rock, through the entire hill. | [firmly] | **The trench:** the cut widens to its full top width and runs on through the section to the rock; plan inset shows it crossing the hill north to south. | Measure: 98 FT (~30 m) across the top; ~17 m deep | stone_work | T08c, T06, T07 |
-| 4:15 | By March eighteen seventy-three, by his own count, he had pulled down more than a hundred and thirty thousand cubic yards of debris. About a hundred thousand cubic metres. | [matter-of-fact] | The counter returns and rolls up. | Quote: "more than 130,000 cubic yards of debris" (1 March 1873); ~100,000 m3 | - | T08e |
-| 4:28 | Debris, to him. To anyone who came after, the walls and floors of older towns. Much of it was never recorded. | [dryly] | The bands that were inside the cut show as faint ghosts, then fade. | - | - | T10 |
-| 4:38 | And he came back. In eighteen seventy-eight, and again in eighteen eighty-two, he made the trench deeper still. | [serious] | The cut's floor steps down once more; the clock jumps to 1878, then 1882. | Dates: 1878-79, 1882 | stone_work | T09 |
+| 3:04 | And there were things in the way. In May, the workmen uncovered a very ancient building, standing, he wrote, as it were in mid air. | [tense] | Section view: the cut deepens band by band; the building on its pillar of earth appears. | Quote: "standing as it were in mid air" (23 May 1872) | - | T08d |
+| 3:15 | It was pulled down. | [quietly] | The building crumbles into the cut. | - | wall_collapse | T08d |
+| 3:17 | In June, a wall of earth gave way inside the cutting and buried two men. Schliemann cut one of them out with his own knife. Both men lived. | [urgent] | A slab of the cut's wall slides in; two small figures vanish; a beat; they reappear. | Date: JUNE 1872 | wall_collapse, close | T08c |
+| 3:31 | After that, he changed the plan. Not the whole terrace at once, but one trench, ninety-eight feet across at the top, about thirty metres, carried down to the rock, through the entire hill. | [firmly] | **The trench:** inside the faint 79 m terrace band, the 30 m trench draws on in red and runs north to south across the hill (plan); in the section it cuts down to the rock. Both widths labelled side by side for a beat. | Measure: TRENCH 98 FT (~30 m) ACROSS THE TOP vs TERRACE 79 m; ~17 m DEEP | stone_work | T08c, T06, T07 |
+| 3:45 | By March eighteen seventy-three, by his own count, he had pulled down more than a hundred and thirty thousand cubic yards of debris. About a hundred thousand cubic metres. | [matter-of-fact] | The counter returns and rolls up. | Quote: "more than 130,000 cubic yards of debris" (1 March 1873); ~100,000 m3 | - | T08e |
+| 3:58 | Debris, to him. To anyone who came after, the walls and floors of older towns. Much of it was never recorded. | [dryly] | The bands that were inside the cut show as faint ghosts, then fade. | - | - | T10 |
+| 4:08 | And he came back. In eighteen seventy-eight, and again in eighteen eighty-two, he made the trench deeper still. | [serious] | The cut's floor steps down once more; the clock jumps to 1878, then 1882. | Dates: 1878-79, 1882 | stone_work | T09 |
 
-## Segment 5: Why the bottom? (4:46-5:43). Score: the theme, thoughtful
-
-| Time | Narration | Tone | Map action | On-screen data | Sound | Claims |
-|---|---|---|---|---|---|---|
-| 4:46 | Why dig so deep? Because Schliemann believed Homer's Troy lay far below the ruins of the Greek and Roman city, down near the rock. | [thoughtful] | Section: the top bands labelled GREEK AND ROMAN ILION; an arrow runs down the cut to the lowest bands. | Quote: "It is above all things necessary for me to reach the primary soil" (5 April 1872) | - | T08g |
-| 4:57 | About nine metres down, his men reached a layer of burnt slag. He took it for the burning of Troy. | [storytelling] | A dark band glows ember-red across the section at about 9 m. | Label: BURNT LAYER, ~9 m | fire_large, very faint | T08f |
-| 5:06 | In June eighteen seventy-two he wrote, I could swear that I am among the ruins of the Homeric Troy. | [reading plainly] | Hold on the glowing band. | Quote card: "I could swear that ... I am among the ruins of the Homeric Troy" (18 June 1872) | - | T08g |
-| 5:15 | Deep in the hill stood old walls and a gate. He called them the Tower of Ilion. In eighteen seventy-three he found a hoard of gold and silver, and named it Priam's Treasure. | [storytelling] | The Troy II band lights; walls drawn in it; a small gold marker at the findspot (approx.). | Labels: TROY II; PRIAM'S TREASURE, 1873 (findspot approx.) | - | T06, T14, T17 |
-| 5:29 | His story that his wife Sophia carried it out in her shawl was not true. She was not there. | [dryly] | - | Note: SOPHIA WAS IN ATHENS | - | T14 |
-| 5:38 | He had found his Troy. Or so he thought. | [quietly] | Hold on the Troy II band. | - | - | T17 |
-
-## Segment 6: Too deep (5:43-6:37). Score: the turn; slower, the theme in full at the overlay
+## Segment 5: Why the bottom? (4:16-5:22). Score: the theme, thoughtful
 
 | Time | Narration | Tone | Map action | On-screen data | Sound | Claims |
 |---|---|---|---|---|---|---|
-| 5:43 | In eighteen eighty-two an architect joined the dig, Wilhelm Dörpfeld. He read the hill layer by layer. | [clearly] | Card: Dörpfeld (public domain photograph). The section's bands draw their boundaries one by one. | Card: WILHELM DÖRPFELD, ARCHITECT | - | T11, T12 |
-| 5:51 | Nine cities, one on top of another. The oldest, from around three thousand BC. The youngest, Roman Ilion. | [clearly] | Each band names itself, I at the bottom to IX at the top. | Labels: TROY I-IX; ~3000 BC ... AD 500 | - | T15, T16 |
-| 5:59 | The city Schliemann called Homer's Troy was the second from the bottom. It is roughly a thousand years older than the age the stories of the Trojan War describe. | [serious] | Troy II's band lights red; a bracket spans up from it to the Troy VI band: ~1,000 YEARS. | Bracket: ~1,000 YEARS | - | T16, T17 |
-| 6:12 | That age matches layers higher up, Troy Six and Seven A. Both show signs of violent destruction. Schliemann had looked straight past them. | [serious] | **Overlay moment:** the Troy VI and VIIa bands light gold, high above Troy II, the trench running down past them; everything else dims. **Hold.** | Labels: TROY VI, VIIa: THE AGE THE STORIES DESCRIBE | a low swell | T18, T12a |
-| 6:23 | Dörpfeld found Troy Six's great walls of sloping limestone, more than nine metres high, and became convinced that this, not Schliemann's city, was Homer's Troy. | [thoughtful] | Inset: the Troy VI wall drawn in profile beside the section, sloping, with a 9 m tick. | Measure: WALL >9 m HIGH (Troy VI) | - | T19, T12a |
-| 6:34 | He had dug too deep. | [very slowly] | Hold on the whole section: the cut, the gold bands, Troy II far below. | Words: DUG TOO DEEP (the thumbnail's) | score holds | T10, T17, T18 |
+| 4:16 | Why dig so deep? Because Schliemann believed Homer's Troy lay far below the ruins of the Greek and Roman city, down near the rock. | [thoughtful] | Section: the top bands labelled GREEK AND ROMAN ILION; an arrow runs down the cut to the lowest bands. | Quote: "It is above all things necessary for me to reach the primary soil" (5 April 1872) | - | T08g |
+| 4:27 | About nine metres down, his men reached a layer of burnt slag. He took it for the burning of Troy. | [storytelling] | A dark band glows ember-red across the section at about 9 m. | Label: BURNT LAYER, ~9 m | fire_large, very faint | T08f |
+| 4:36 | In June eighteen seventy-two he wrote, I could swear that I am among the ruins of the Homeric Troy. | [reading plainly] | Hold on the glowing band. | Quote card: "I could swear that ... I am among the ruins of the Homeric Troy" (18 June 1872) | - | T08g |
+| 4:45 | Every find made him surer. Deep in the hill stood old walls and a gate. He called them the Tower of Ilion. In eighteen seventy-three he found a hoard of gold and silver, and named it Priam's Treasure. To him, it was proof that this was King Priam's city. | [storytelling] | The Troy II band lights; walls drawn in it; a small gold marker at the findspot (approx.). | Labels: TROY II; PRIAM'S TREASURE, 1873 (findspot approx.) | - | T06, T14, T17 |
+| 5:06 | Even his story of how it was found was not true. His wife, he said, carried it out in her shawl. She was not there. | [dryly] | - | Note: SOPHIA WAS IN ATHENS | - | T14 |
+| 5:18 | His certainty was growing. So was his mistake. | [quietly] | Hold on the Troy II band. | - | - | T17 |
 
-## Segment 7: What is left (6:37-7:30). Score: quiet, the theme on a single instrument
+## Segment 6: Too deep (5:22-6:34). Score: the turn; slower, the theme in full at the overlay
 
 | Time | Narration | Tone | Map action | On-screen data | Sound | Claims |
 |---|---|---|---|---|---|---|
-| 6:37 | Schliemann died in eighteen ninety. Later teams found that the Troy of the late Bronze Age had a lower town spread out below the citadel, protected by a ditch. | [reflective] | Back to the satellite photo; the lower town's area shades softly south of the mound (approx.). | Tag: LOWER TOWN (approx.) | wind_open | T12, T20 |
-| 6:50 | His trench is still there, about seventeen metres deep, cut through the middle of the hill. | [quietly] | Plan view: the trench line glows across the mound. | Measure: ~17 m deep | - | T07 |
-| 6:57 | Part of those great walls still stands, at the edge of the hill. | [quietly] | The Troy VI wall line glows along the mound's edge in plan (approx.). | - | - | T19 |
-| 7:03 | The bay that once reached this hill is fields now. | [reflective] | A last flash of the old bay's dashed shore over the fields, fading. | - | - | T21, T24 |
-| 7:08 | Schliemann found the hill. But the city he was looking for was never at the bottom. | [warmly] | Slow pull back over the plain; end screen. | End screen | score resolves | T17, T18 |
+| 5:22 | In eighteen eighty-two an architect joined the dig, Wilhelm Dörpfeld. He read the hill layer by layer. | [clearly] | Card: Dörpfeld (public domain photograph). The section's bands draw their boundaries one by one. | Card: WILHELM DÖRPFELD, ARCHITECT | - | T11, T12 |
+| 5:30 | Nine cities, one on top of another. The oldest, from around three thousand BC. The youngest, Roman Ilion. | [clearly] | Each band names itself, I at the bottom to IX at the top. | Labels: TROY I-IX; ~3000 BC ... AD 500 | - | T15, T16 |
+| 5:38 | The city Schliemann called Homer's Troy was the second from the bottom. It is roughly a thousand years older than the age the stories of the Trojan War describe. | [serious] | Troy II's band lights red; a bracket spans up from it to the Troy VI band: ~1,000 YEARS. | Bracket: ~1,000 YEARS | - | T16, T17 |
+| 5:51 | That age lies higher in the hill. Troy Six, a great walled city, fell around thirteen hundred BC, most likely in an earthquake. Troy Seven A, rebuilt by its survivors, was destroyed around eleven eighty BC, and its ruins show signs of an enemy attack. | [serious] | **Overlay moment:** the Troy VI band lights gold with a crack through it (VI, ~1300 BC: COLLAPSE, EARTHQUAKE LIKELY); then the VIIa band above it lights with scorch marks (VIIa, ~1180 BC: ATTACK, SCORCH MARKS), both high above Troy II; everything else dims. **Hold.** | Labels: TROY VI ~1300 BC: EARTHQUAKE LIKELY · TROY VIIa ~1180 BC: SIGNS OF ATTACK | a low swell | T18, T18a |
+| 6:11 | Dörpfeld uncovered Troy Six's great walls of sloping limestone, and became convinced that this, not Schliemann's city, was Homer's Troy. Scholars still debate which layer, if any, the stories remember. | [thoughtful] | Inset: the Troy VI wall drawn in profile beside the section, sloping, with a 9 m tick. | Measure: WALL >9 m HIGH (Troy VI) | - | T19, T12a, T18 |
+| 6:24 | Schliemann's eyes had been on Troy Two. The later cities above it, he overlooked. | [serious] | The trench's red edge glows where it passes the gold bands. | - | - | T12a |
+| 6:30 | He had dug too deep. | [very slowly] | Hold on the whole section: the cut, the gold bands, Troy II far below. | Words: DUG TOO DEEP (the thumbnail's) | score holds | T10, T17, T18 |
+
+## Segment 7: What is left (6:34-7:35). Score: quiet, the theme on a single instrument
+
+| Time | Narration | Tone | Map action | On-screen data | Sound | Claims |
+|---|---|---|---|---|---|---|
+| 6:34 | Schliemann died in eighteen ninety. He had made Troy famous, and the digging has hardly stopped since. Later teams found that the Troy of the late Bronze Age had a lower town below the citadel, protected by a ditch. | [reflective] | Back to the satellite photo; dates of later digs tick on the clock (1893-94, 1932-38, 1988-2005, 2014-); the lower town's area shades softly south of the mound (approx.). | Tag: LOWER TOWN (approx.) | wind_open | T12, T20, news check |
+| 6:51 | But every team since has worked around his trench. It is still there, about seventeen metres deep, cut through the middle of the hill. | [quietly] | Plan view: the trench line glows across the mound. | Measure: ~17 m deep | - | T07, T10 |
+| 7:02 | Part of those great walls still stands, at the edge of the hill. | [quietly] | The Troy VI wall line glows along the mound's edge in plan (approx.). | - | - | T19 |
+| 7:07 | The bay that once reached this hill is fields now. | [reflective] | A last flash of the old bay's dashed shore over the fields, fading. | - | - | T21, T24 |
+| 7:12 | Schliemann found Troy. But the Troy he believed he had found was buried somewhere else in the hill. | [warmly] | Slow pull back over the plain; end screen. | End screen | score resolves | owner's review; T17, T18 |
 
 ---
 
@@ -134,12 +145,16 @@ recorded until the owner approves it; then the narration is generated in the Era
   businessman").
 - The platform's 14 m and 79 m are his plan (T08a): said as "the plan". Laurent's 78,545 m3 and about 8,500 m3 in
   17 days, 120 men, five to six (T08, T08b, T08h).
-- "Both men lived": both were cut out with breathing space (T08c); he does not report a death.
+- "Both men lived": both were cut out with breathing space, and at the close of the dig he wrote that "no one has
+  been killed, and no one has even been seriously hurt" (T08c).
 - 130,000 cubic yards is said as "about a hundred thousand cubic metres" (T08e).
 - His belief: "I could swear ... I am among the ruins of the Homeric Troy" at 8-10 m (T08g, June 1872); the burnt
   layer at about 9 m (T08f); Troy II as Homer's (T17).
-- Troy VI and VII: Schliemann "overlooked" them (T12a). The script does **not** say the trench destroyed Troy VI
-  (only the outermost Troy VI terrace is well preserved, and our sources do not say why).
+- Troy VI and VIIa told apart (T18a): VI about 1300 BC, earthquake most likely (alternatives: uprising, attack; not
+  burned, no victims found); VIIa about 1180 BC, signs of enemy attack (scorch marks). Schliemann "overlooked" them
+  (T12a). The script does **not** say the trench destroyed Troy VI (only the outermost Troy VI terrace is well
+  preserved, and our sources do not say why).
+- The 79 m terrace was his first plan; the 30 m trench is what he cut after the June collapse (T08a, T08c).
 - "The age the stories describe", never "the Trojan War happened" (T18). The treasure: "in 1873", no day; the
   shawl story untrue, as he later admitted (T14).
 - About four kilometres to today's nearest sea (T24, Natural Earth; to re-measure on Sentinel-2 before the render).
