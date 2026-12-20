@@ -1,5 +1,5 @@
 {
- "note": "Cue sheet for Troy (owner: \"Lock take, music next\", 20 Dec 2026, DIRECTIONS #95). One continuous score, never a break (#9). Section beats are 0-based scene indices (01.wav = scene 0); before story.json exists they are timed from the locked narration in audio/import (hook.wav = the opening, 'intro'); once the story makes the hook scene 0, they shift by one, as Thermopylae's did. Sameness: the last three scores are Thermopylae (harp, solo cello, string sea-swells, timpani, E Dorian), Tyre (frame drums, oud-like lute, duduk-like reed, choir, D Phrygian) and Pearl Harbor v2 (strings and low brass, D minor), so Troy is a chamber score in G minor: clarinet and bass clarinet, alto flute, a small string section with pizzicato and col legno, and tuned struck metal (the script's 'single struck-metal note'); no harp, no timpani, no choir, no reed, no frame drums, no brass. Its theme is a five-note figure that steps downward, like a cut going down through layers; it is heard in full only once, at the overlay in segment 6.",
+ "note": "Cue sheet for Troy (owner: \"Lock take, music next\", 20 Dec 2026, DIRECTIONS #95). One continuous score, never a break (#9). Section beats are 0-based story scene indices: scene 0 is the opening (hook.wav), scenes 1-6 are 01.wav-06.wav (one scene per segment); the Gate 3a sample was timed from the recording with the hook as 'intro' before story.json existed. Sameness: the last three scores are Thermopylae (harp, solo cello, string sea-swells, timpani, E Dorian), Tyre (frame drums, oud-like lute, duduk-like reed, choir, D Phrygian) and Pearl Harbor v2 (strings and low brass, D minor), so Troy is a chamber score in G minor: clarinet and bass clarinet, alto flute, a small string section with pizzicato and col legno, and tuned struck metal (the script's 'single struck-metal note'); no harp, no timpani, no choir, no reed, no frame drums, no brass. Its theme is a five-note figure that steps downward, like a cut going down through layers; it is heard in full only once, at the overlay in segment 6. After two segment-6 parts came back with about 5 s of silence every 14 s (20 Dec 2026), the global style asks for a sustained low string pad under everything and the avoid list adds rests between phrases; the sound the owner approved is unchanged.",
  "global": [
   "cinematic documentary underscore, intimate chamber ensemble",
   "clarinet and bass clarinet, alto flute, a small string section (pizzicato, col legno, soft tremolo)",
@@ -8,6 +8,7 @@
   "instrumental",
   "measured, precise and curious, quietly uneasy, never bombastic",
   "G minor",
+  "a sustained low string pad underneath at all times, so the music never drops out between phrases",
   "continuous, never stops"
  ],
  "avoid": [
@@ -27,121 +28,146 @@
   "rock guitar",
   "heroic epic action music",
   "sudden silence",
-  "pauses or breaks"
+  "pauses or breaks",
+  "rests between phrases",
+  "silent gaps",
+  "stop-start phrasing"
  ],
  "sections": [
   {
    "name": "1 Dug too deep",
-   "beats": "intro",
-   "styles": [
-    "a low held drone on bass clarinet and cellos",
-    "a single ringing struck-metal note near the start, left to decay",
-    "the downward five-note theme hinted once on clarinet, unfinished",
-    "quiet, uneasy, patient",
-    "a soft low swell and one deep low hit near the end, never silence"
-   ],
-   "avoid": [
-    "drum loop",
-    "busy melody",
-    "fast tempo"
-   ]
-  },
-  {
-   "name": "2 A hill on a plain that was a bay",
    "beats": [
     0,
     0
    ],
    "styles": [
-    "open and airy: the five-note theme on alto flute, sparse, over soft high string harmonics",
-    "a slow gentle pulse at about 66 bpm",
-    "wide, windswept, a sense of distance and of a lost coastline",
-    "a gentle lift in the last third"
+    "a low held drone on bass clarinet and cellos",
+    "a single ringing struck-metal note near the start, left to decay",
+    "the downward five-note theme hinted once on clarinet, unfinished",
+    "quiet, uneasy, patient",
+    "a soft low swell and one deep low hit near the end, never silence",
+    "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
    ],
    "avoid": [
-    "a quiet or sparse opening",
-    "drum loop"
+    "drum loop",
+    "busy melody",
+    "fast tempo",
+    "silence",
+    "rests"
    ]
   },
   {
-   "name": "3 The businessman's dig",
+   "name": "2 A hill on a plain that was a bay",
    "beats": [
     1,
     1
    ],
    "styles": [
-    "a working rhythm at about 96 bpm: low pizzicato pulse and a dry ticking col legno figure",
-    "a busy clarinet ostinato like machinery, measured and methodical",
-    "industrious and confident, growing busier toward the end"
+    "open and airy: the five-note theme on alto flute, sparse, over soft high string harmonics",
+    "a slow gentle pulse at about 66 bpm",
+    "wide, windswept, a sense of distance and of a lost coastline",
+    "a gentle lift in the last third",
+    "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
    ],
    "avoid": [
-    "fading out",
-    "big drums"
+    "a quiet or sparse opening",
+    "drum loop",
+    "silence",
+    "rests"
    ]
   },
   {
-   "name": "4 Through the ruins",
+   "name": "3 The businessman's dig",
    "beats": [
     2,
     2
    ],
    "styles": [
-    "tighter and darker: low string tremolo and a bass clarinet pulse at about 96 bpm",
-    "short low string stabs and a deep struck-metal hit about a third of the way through (the collapse)",
-    "rising tension, then heavy and grave toward the end"
+    "a working rhythm at about 96 bpm: low pizzicato pulse and a dry ticking col legno figure",
+    "a busy clarinet ostinato like machinery, measured and methodical",
+    "industrious and confident, growing busier toward the end",
+    "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
    ],
    "avoid": [
-    "timpani",
-    "brass",
-    "electronic beats",
-    "silence"
+    "fading out",
+    "big drums",
+    "silence",
+    "rests"
    ]
   },
   {
-   "name": "5 Why the bottom?",
+   "name": "4 Through the ruins",
    "beats": [
     3,
     3
    ],
    "styles": [
-    "thoughtful: the theme on clarinet over warm sustained strings at about 70 bpm",
-    "a growing sense of certainty, the strings slowly fuller",
-    "an uneasy low undertone creeping in near the end"
+    "tighter and darker: low string tremolo and a bass clarinet pulse at about 96 bpm",
+    "short low string stabs and a deep struck-metal hit about a third of the way through (the collapse)",
+    "rising tension, then heavy and grave toward the end",
+    "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
    ],
    "avoid": [
-    "drums",
-    "fading out"
+    "timpani",
+    "brass",
+    "electronic beats",
+    "silence",
+    "rests"
    ]
   },
   {
-   "name": "6 Too deep",
+   "name": "5 Why the bottom?",
    "beats": [
     4,
     4
    ],
    "styles": [
-    "the turn: slower, clearer, strings and clarinet",
-    "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
-    "then holds a single sustained low note under the last line"
+    "thoughtful: the theme on clarinet over warm sustained strings at about 70 bpm",
+    "a growing sense of certainty, the strings slowly fuller",
+    "an uneasy low undertone creeping in near the end",
+    "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
    ],
    "avoid": [
     "drums",
-    "silence"
+    "fading out",
+    "silence",
+    "rests"
    ]
   },
   {
-   "name": "7 What is left",
+   "name": "6 Too deep",
    "beats": [
     5,
     5
    ],
    "styles": [
+    "the turn: slower, clearer, strings and clarinet",
+    "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+    "then holds a single sustained low note under the last line",
+    "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
+   ],
+   "avoid": [
+    "drums",
+    "silence",
+    "rests"
+   ]
+  },
+  {
+   "name": "7 What is left",
+   "beats": [
+    6,
+    6
+   ],
+   "styles": [
     "quiet: the theme on solo alto flute with a soft string pad beneath",
-    "spacious and reflective, resolving warmly to a calm final cadence held under the last words, never silence"
+    "spacious and reflective, resolving warmly to a calm final cadence held under the last words, never silence",
+    "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
    ],
    "avoid": [
     "abrupt ending",
-    "drums"
+    "drums",
+    "silence",
+    "rests"
    ]
   }
  ],
@@ -214,6 +240,690 @@
         "negative_local_styles": [
          "a quiet or sparse opening",
          "drum loop"
+        ],
+        "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-20",
+   "what": "sample_5",
+   "file": "projects/troy_schliemann/audio/music/sample_5.mp3",
+   "requests": [
+    {
+     "file": "projects/troy_schliemann/audio/music/sample_5_part1.mp3",
+     "song_id": "b6eJ7keP7t22MIMF51VX",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore, intimate chamber ensemble",
+       "clarinet and bass clarinet, alto flute, a small string section (pizzicato, col legno, soft tremolo)",
+       "tuned struck metal: a single crotale or anvil-like ringing note, used sparingly",
+       "a five-note melodic theme that steps downward",
+       "instrumental",
+       "measured, precise and curious, quietly uneasy, never bombastic",
+       "G minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "harp",
+       "timpani",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "5 Why the bottom? (end)",
+        "positive_local_styles": [
+         "thoughtful: the theme on clarinet over warm sustained strings at about 70 bpm",
+         "a growing sense of certainty, the strings slowly fuller",
+         "an uneasy low undertone creeping in near the end",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "fading out"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "6 Too deep",
+        "positive_local_styles": [
+         "the turn: slower, clearer, strings and clarinet",
+         "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+         "then holds a single sustained low note under the last line",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence"
+        ],
+        "duration_ms": 76090,
+        "lines": []
+       },
+       {
+        "section_name": "7 What is left (start)",
+        "positive_local_styles": [
+         "quiet: the theme on solo alto flute with a soft string pad beneath",
+         "spacious and reflective, resolving warmly to a calm final cadence held under the last words, never silence"
+        ],
+        "negative_local_styles": [
+         "abrupt ending",
+         "drums"
+        ],
+        "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-20",
+   "what": "sample_5",
+   "file": "projects/troy_schliemann/audio/music/sample_5.mp3",
+   "requests": [
+    {
+     "file": "projects/troy_schliemann/audio/music/sample_5_part1.mp3",
+     "song_id": "XtwciUMgcg7FuY83zaO2",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore, intimate chamber ensemble",
+       "clarinet and bass clarinet, alto flute, a small string section (pizzicato, col legno, soft tremolo)",
+       "tuned struck metal: a single crotale or anvil-like ringing note, used sparingly",
+       "a five-note melodic theme that steps downward",
+       "instrumental",
+       "measured, precise and curious, quietly uneasy, never bombastic",
+       "G minor",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "harp",
+       "timpani",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks"
+      ],
+      "sections": [
+       {
+        "section_name": "5 Why the bottom? (end)",
+        "positive_local_styles": [
+         "thoughtful: the theme on clarinet over warm sustained strings at about 70 bpm",
+         "a growing sense of certainty, the strings slowly fuller",
+         "an uneasy low undertone creeping in near the end",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "fading out"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "6 Too deep",
+        "positive_local_styles": [
+         "the turn: slower, clearer, strings and clarinet",
+         "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+         "then holds a single sustained low note under the last line",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence"
+        ],
+        "duration_ms": 76090,
+        "lines": []
+       },
+       {
+        "section_name": "7 What is left (start)",
+        "positive_local_styles": [
+         "quiet: the theme on solo alto flute with a soft string pad beneath",
+         "spacious and reflective, resolving warmly to a calm final cadence held under the last words, never silence"
+        ],
+        "negative_local_styles": [
+         "abrupt ending",
+         "drums"
+        ],
+        "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-20",
+   "what": "sample_5",
+   "file": "projects/troy_schliemann/audio/music/sample_5.mp3",
+   "requests": [
+    {
+     "file": "projects/troy_schliemann/audio/music/sample_5_part1.mp3",
+     "song_id": "bCCAp9Ep35kZmdedAxLT",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore, intimate chamber ensemble",
+       "clarinet and bass clarinet, alto flute, a small string section (pizzicato, col legno, soft tremolo)",
+       "tuned struck metal: a single crotale or anvil-like ringing note, used sparingly",
+       "a five-note melodic theme that steps downward",
+       "instrumental",
+       "measured, precise and curious, quietly uneasy, never bombastic",
+       "G minor",
+       "a sustained low string pad underneath at all times, so the music never drops out between phrases",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "harp",
+       "timpani",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks",
+       "rests between phrases",
+       "silent gaps",
+       "stop-start phrasing"
+      ],
+      "sections": [
+       {
+        "section_name": "5 Why the bottom? (end)",
+        "positive_local_styles": [
+         "thoughtful: the theme on clarinet over warm sustained strings at about 70 bpm",
+         "a growing sense of certainty, the strings slowly fuller",
+         "an uneasy low undertone creeping in near the end",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "fading out"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "6 Too deep",
+        "positive_local_styles": [
+         "the turn: slower, clearer, strings and clarinet",
+         "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+         "then holds a single sustained low note under the last line",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence"
+        ],
+        "duration_ms": 76090,
+        "lines": []
+       },
+       {
+        "section_name": "7 What is left (start)",
+        "positive_local_styles": [
+         "quiet: the theme on solo alto flute with a soft string pad beneath",
+         "spacious and reflective, resolving warmly to a calm final cadence held under the last words, never silence"
+        ],
+        "negative_local_styles": [
+         "abrupt ending",
+         "drums"
+        ],
+        "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-20",
+   "what": "sample_5",
+   "file": "projects/troy_schliemann/audio/music/sample_5.mp3",
+   "requests": [
+    {
+     "file": "projects/troy_schliemann/audio/music/sample_5_part1.mp3",
+     "song_id": "yDHfLzAwm89sV3YuItJY",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore, intimate chamber ensemble",
+       "clarinet and bass clarinet, alto flute, a small string section (pizzicato, col legno, soft tremolo)",
+       "tuned struck metal: a single crotale or anvil-like ringing note, used sparingly",
+       "a five-note melodic theme that steps downward",
+       "instrumental",
+       "measured, precise and curious, quietly uneasy, never bombastic",
+       "G minor",
+       "a sustained low string pad underneath at all times, so the music never drops out between phrases",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "harp",
+       "timpani",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks",
+       "rests between phrases",
+       "silent gaps",
+       "stop-start phrasing"
+      ],
+      "sections": [
+       {
+        "section_name": "5 Why the bottom? (end)",
+        "positive_local_styles": [
+         "thoughtful: the theme on clarinet over warm sustained strings at about 70 bpm",
+         "a growing sense of certainty, the strings slowly fuller",
+         "an uneasy low undertone creeping in near the end",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "fading out",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "6 Too deep",
+        "positive_local_styles": [
+         "the turn: slower, clearer, strings and clarinet",
+         "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+         "then holds a single sustained low note under the last line",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 76090,
+        "lines": []
+       },
+       {
+        "section_name": "7 What is left (start)",
+        "positive_local_styles": [
+         "quiet: the theme on solo alto flute with a soft string pad beneath",
+         "spacious and reflective, resolving warmly to a calm final cadence held under the last words, never silence",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
+        ],
+        "negative_local_styles": [
+         "abrupt ending",
+         "drums",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-20",
+   "what": "sample_5",
+   "file": "projects/troy_schliemann/audio/music/sample_5.mp3",
+   "requests": [
+    {
+     "file": "projects/troy_schliemann/audio/music/sample_5_part1.mp3",
+     "song_id": "YrYBhB4ivJRvsUlCJPwb",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore, intimate chamber ensemble",
+       "clarinet and bass clarinet, alto flute, a small string section (pizzicato, col legno, soft tremolo)",
+       "tuned struck metal: a single crotale or anvil-like ringing note, used sparingly",
+       "a five-note melodic theme that steps downward",
+       "instrumental",
+       "measured, precise and curious, quietly uneasy, never bombastic",
+       "G minor",
+       "a sustained low string pad underneath at all times, so the music never drops out between phrases",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "harp",
+       "timpani",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks",
+       "rests between phrases",
+       "silent gaps",
+       "stop-start phrasing"
+      ],
+      "sections": [
+       {
+        "section_name": "5 Why the bottom? (end)",
+        "positive_local_styles": [
+         "thoughtful: the theme on clarinet over warm sustained strings at about 70 bpm",
+         "a growing sense of certainty, the strings slowly fuller",
+         "an uneasy low undertone creeping in near the end",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "fading out",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 12000,
+        "lines": []
+       },
+       {
+        "section_name": "6 Too deep (1/3)",
+        "positive_local_styles": [
+         "the turn: slower, clearer, strings and clarinet",
+         "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+         "then holds a single sustained low note under the last line",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 25363,
+        "lines": []
+       },
+       {
+        "section_name": "6 Too deep (2/3)",
+        "positive_local_styles": [
+         "the turn: slower, clearer, strings and clarinet",
+         "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+         "then holds a single sustained low note under the last line",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 25363,
+        "lines": []
+       },
+       {
+        "section_name": "6 Too deep (3/3)",
+        "positive_local_styles": [
+         "the turn: slower, clearer, strings and clarinet",
+         "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+         "then holds a single sustained low note under the last line",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 25363,
+        "lines": []
+       },
+       {
+        "section_name": "7 What is left (start)",
+        "positive_local_styles": [
+         "quiet: the theme on solo alto flute with a soft string pad beneath",
+         "spacious and reflective, resolving warmly to a calm final cadence held under the last words, never silence",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
+        ],
+        "negative_local_styles": [
+         "abrupt ending",
+         "drums",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-20",
+   "what": "sample_5",
+   "file": "projects/troy_schliemann/audio/music/sample_5.mp3",
+   "requests": [
+    {
+     "file": "projects/troy_schliemann/audio/music/sample_5_part1.mp3",
+     "song_id": "B0sNmn4cXTrobZ0noqbs",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore, intimate chamber ensemble",
+       "clarinet and bass clarinet, alto flute, a small string section (pizzicato, col legno, soft tremolo)",
+       "tuned struck metal: a single crotale or anvil-like ringing note, used sparingly",
+       "a five-note melodic theme that steps downward",
+       "instrumental",
+       "measured, precise and curious, quietly uneasy, never bombastic",
+       "G minor",
+       "a sustained low string pad underneath at all times, so the music never drops out between phrases",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "harp",
+       "timpani",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks",
+       "rests between phrases",
+       "silent gaps",
+       "stop-start phrasing"
+      ],
+      "sections": [
+       {
+        "section_name": "5 Why the bottom? (end)",
+        "positive_local_styles": [
+         "thoughtful: the theme on clarinet over warm sustained strings at about 70 bpm",
+         "a growing sense of certainty, the strings slowly fuller",
+         "an uneasy low undertone creeping in near the end",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "fading out",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 6000,
+        "lines": []
+       },
+       {
+        "section_name": "6 Too deep",
+        "positive_local_styles": [
+         "the turn: slower, clearer, strings and clarinet",
+         "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+         "then holds a single sustained low note under the last line",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 76090,
+        "lines": []
+       },
+       {
+        "section_name": "7 What is left (start)",
+        "positive_local_styles": [
+         "quiet: the theme on solo alto flute with a soft string pad beneath",
+         "spacious and reflective, resolving warmly to a calm final cadence held under the last words, never silence",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
+        ],
+        "negative_local_styles": [
+         "abrupt ending",
+         "drums",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 22000,
+        "lines": []
+       }
+      ]
+     }
+    }
+   ],
+   "source": "ElevenLabs Music (music_v1), paid plan"
+  },
+  {
+   "when": "2026-12-20",
+   "what": "sample_5",
+   "file": "projects/troy_schliemann/audio/music/sample_5.mp3",
+   "requests": [
+    {
+     "file": "projects/troy_schliemann/audio/music/sample_5_part1.mp3",
+     "song_id": "2kBLb8pk1TK94JByfYQN",
+     "plan": {
+      "positive_global_styles": [
+       "cinematic documentary underscore, intimate chamber ensemble",
+       "clarinet and bass clarinet, alto flute, a small string section (pizzicato, col legno, soft tremolo)",
+       "tuned struck metal: a single crotale or anvil-like ringing note, used sparingly",
+       "a five-note melodic theme that steps downward",
+       "instrumental",
+       "measured, precise and curious, quietly uneasy, never bombastic",
+       "G minor",
+       "a sustained low string pad underneath at all times, so the music never drops out between phrases",
+       "continuous, never stops"
+      ],
+      "negative_global_styles": [
+       "vocals",
+       "lyrics",
+       "choir",
+       "piano",
+       "harp",
+       "timpani",
+       "duduk or oriental reed",
+       "oud",
+       "frame drums",
+       "brass",
+       "electronic beats",
+       "synth bass",
+       "trailer braams",
+       "rock guitar",
+       "heroic epic action music",
+       "sudden silence",
+       "pauses or breaks",
+       "rests between phrases",
+       "silent gaps",
+       "stop-start phrasing"
+      ],
+      "sections": [
+       {
+        "section_name": "6 Too deep",
+        "positive_local_styles": [
+         "the turn: slower, clearer, strings and clarinet",
+         "the five-note downward theme heard in full on strings about two thirds through, broad and sorrowful",
+         "then holds a single sustained low note under the last line",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests",
+         "runs straight into the next section with no pause, no fade and no ending"
+        ],
+        "negative_local_styles": [
+         "drums",
+         "silence",
+         "rests"
+        ],
+        "duration_ms": 76090,
+        "lines": []
+       },
+       {
+        "section_name": "7 What is left (start)",
+        "positive_local_styles": [
+         "quiet: the theme on solo alto flute with a soft string pad beneath",
+         "spacious and reflective, resolving warmly to a calm final cadence held under the last words, never silence",
+         "legato strings sustain continuously under the melody, a dense unbroken texture with no rests"
+        ],
+        "negative_local_styles": [
+         "abrupt ending",
+         "drums",
+         "silence",
+         "rests"
         ],
         "duration_ms": 22000,
         "lines": []

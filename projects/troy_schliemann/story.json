@@ -1,0 +1,484 @@
+{
+ "meta": {
+  "title": "The Businessman Who Dug Through the Ruins of Troy",
+  "map_style": "chart",
+  "base_mosaic": false,
+  "hud": "clean",
+  "captions": true,
+  "timeline_bar": false,
+  "unit_legend": false,
+  "master_bbox": [
+   21.2,
+   36.8,
+   30.2,
+   42.2
+  ],
+  "minimap_bbox": [
+   21.2,
+   36.8,
+   30.2,
+   42.2
+  ],
+  "map_credit": "contains modified Copernicus Sentinel data 2025 · Copernicus DEM · bay of about 2500 BC after Kayan 2023 (approx.) · Natural Earth",
+  "open_in_motion": {
+   "zoom": 1.06
+  },
+  "voice": "import",
+  "sound_style": "punchy",
+  "fx_gain": 0.55,
+  "palette": {
+   "faction_primary_navy": "#4D8DFF",
+   "faction_secondary_crimson": "#F0473E"
+  },
+  "music": {
+   "source": "file",
+   "path": "projects/troy_schliemann/audio/music/score.mp3",
+   "owner_words": "Approve music sample (Gate 3a, 20 Dec 2026, DIRECTIONS #96)",
+   "cue_sheet": "projects/troy_schliemann/research/music.json"
+  },
+  "chart": {
+   "states": "shore_states.npz",
+   "stages": [
+    "bc2500",
+    "today"
+   ],
+   "today": "chart_today.npz",
+   "lines": "shore_lines.json",
+   "photo_base": true,
+   "band_m": 400,
+   "wide_deg": 0.9,
+   "fade_deg": 0.6,
+   "pad_cells": 300
+  },
+  "loss_note": "The section through the hill is a diagram, not to scale: the nine cities' order and dates follow the published sequence (Troy I about 3000 BC to Troy IX, Roman Ilion, to about AD 500), but the thickness of each layer, the shape of Schliemann's trench and the Troy VI wall inset are illustrative. Dates are approximate and differ slightly between sources. The bay of about 2500 BC is an approximate reconstruction after Kayan (2023), traced by us from his palaeogeographic map; today's ground is Copernicus Sentinel-2 imagery (contains modified Copernicus Sentinel data 2025) with the Copernicus DEM GLO-30 (c) DLR/Airbus. Wilhelm Dörpfeld's photograph: unknown photographer, from a 1910 newspaper, public domain (Wikimedia Commons). Wide views use Natural Earth (public domain) with modern borders."
+ },
+ "settlements": [],
+ "roads": [],
+ "corps": [],
+ "beats": [
+  {
+   "beat_id": 0,
+   "datetime": "1900-01-01",
+   "narration_text": "\"To my regret, however, it must in any case be pulled down, to allow us to dig still deeper.\" Heinrich Schliemann wrote that in May eighteen seventy-two, about a building standing in the middle of his trench. He was not a trained archaeologist. He was a businessman. And the deeper he dug into the hill of Troy, the more of Troy he carried away. So how does the man who made Troy famous end up destroying so much of it? He was looking for one city. And he was sure it lay at the very bottom.",
+   "hide_losses": true,
+   "camera_bbox": [
+    26.215,
+    39.9473,
+    26.262,
+    39.9676
+   ],
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "clock_main": "1872",
+   "mood": "calm",
+   "_placeholder": "segment 1 (Dug too deep (hook)): designed at Gate 3c from research/script.md",
+   "clock_note": "Troy, Türkiye",
+   "duration_sec": 36.11
+  },
+  {
+   "beat_id": 1,
+   "datetime": "1900-01-01",
+   "narration_text": "This is the plain of Troy today, in north-west Türkiye, near the mouth of the Dardanelles. In eighteen sixty-eight, most travellers put Homer's Troy on another hill, about five kilometres south, at Pınarbaşı. Schliemann dug there, and was disappointed. A local man had a better idea. Frank Calvert's family owned part of a low mound called Hisarlik, and he had already dug into it. He thought it was ancient Ilion, the Greek and Roman city of Troy. Calvert talked Schliemann into digging there instead. The mound was about two hundred metres long, and rose some thirty metres above the plain. But why would a city stand here, four kilometres from the sea? Because it wasn't always that far. Drill cores show that early Troy stood on the shore of a shallow bay. The river filled it with silt, and the coast moved away. This is the hill Schliemann would cut open.",
+   "hide_losses": true,
+   "camera_bbox": [
+    26.12,
+    39.905,
+    26.33,
+    40.0255
+   ],
+   "clock_main": "TODAY",
+   "mood": "calm",
+   "_placeholder": "segment 2 (A hill on a plain that was a bay): designed at Gate 3c from research/script.md",
+   "clock_note": "Troy, Türkiye",
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "duration_sec": 60.5
+  },
+  {
+   "beat_id": 2,
+   "datetime": "1900-01-01",
+   "narration_text": "Schliemann had made a fortune in trade. By thirty-six he was rich enough to retire. In eighteen seventy he dug a first trench into the hill, and in eighteen seventy-one the real digging began. In April eighteen seventy-two he came back with something new. Railway men. A railway builder lent him an engineer, Adolphe Laurent, for one month, and a railway director lent him two foremen. His first plan was a vast terrace, cut into the north slope and through the entire hill, seventy-nine metres wide and fourteen metres down. Laurent worked out what had to go. Seventy-eight thousand, five hundred and forty-five cubic metres of earth. Seventeen days later he measured what was gone. About eight thousand five hundred cubic metres, moved by about a hundred and twenty men. By the summer, the dig cost him more than four hundred francs a day. This was an excavation run like a railway cutting. Measured in cubic metres.",
+   "hide_losses": true,
+   "camera_bbox": [
+    26.215,
+    39.9473,
+    26.262,
+    39.9676
+   ],
+   "clock_main": "1872",
+   "mood": "calm",
+   "_placeholder": "segment 3 (The businessman's dig): designed at Gate 3c from research/script.md",
+   "clock_note": "Troy, Türkiye",
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "duration_sec": 65.84
+  },
+  {
+   "beat_id": 3,
+   "datetime": "1900-01-01",
+   "narration_text": "And there were things in the way. In May, the workmen uncovered a very ancient building, standing, he wrote, as it were in mid air. It was pulled down. In June, a wall of earth gave way inside the cutting and buried two men. Schliemann cut one of them out with his own knife. Both men lived. After that, he changed the plan. Not the whole terrace at once, but one trench, ninety-eight feet across at the top, about thirty metres, carried down to the rock, through the entire hill. By March eighteen seventy-three, by his own count, he had pulled down more than a hundred and thirty thousand cubic yards of debris. About a hundred thousand cubic metres. Debris, to him. To anyone who came after, the walls and floors of older towns. Much of it was never recorded. And he came back. In eighteen seventy-eight, and again in eighteen eighty-two, he made the trench deeper still.",
+   "hide_losses": true,
+   "camera_bbox": [
+    26.215,
+    39.9473,
+    26.262,
+    39.9676
+   ],
+   "clock_main": "1872",
+   "mood": "calm",
+   "_placeholder": "segment 4 (Through the ruins): designed at Gate 3c from research/script.md",
+   "clock_note": "Troy, Türkiye",
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "duration_sec": 64.64
+  },
+  {
+   "beat_id": 4,
+   "datetime": "1900-01-01",
+   "narration_text": "Why dig so deep? Because Schliemann believed Homer's Troy lay far below the ruins of the Greek and Roman city, down near the rock. About nine metres down, his men reached a layer of burnt slag. He took it for the burning of Troy. In June eighteen seventy-two he wrote, I could swear that I am among the ruins of the Homeric Troy. Every find made him surer. Deep in the hill stood old walls and a gate. He called them the Tower of Ilion. In eighteen seventy-three he found a hoard of gold and silver, and named it Priam's Treasure. To him, it was proof that this was King Priam's city. Even his story of how it was found was not true. His wife, he said, carried it out in her shawl. She was not there. His certainty was growing. So was his mistake.",
+   "hide_losses": true,
+   "camera_bbox": [
+    26.215,
+    39.9473,
+    26.262,
+    39.9676
+   ],
+   "clock_main": "1873",
+   "mood": "calm",
+   "_placeholder": "segment 5 (Why the bottom?): designed at Gate 3c from research/script.md",
+   "clock_note": "Troy, Türkiye",
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "duration_sec": 57.65
+  },
+  {
+   "beat_id": 5,
+   "datetime": "1900-01-01",
+   "narration_text": "In eighteen eighty-two an architect joined the dig, Wilhelm Dörpfeld. He read the hill layer by layer. Nine cities, one on top of another. The oldest, from around three thousand BC. The youngest, Roman Ilion. The city Schliemann called Homer's Troy was the second from the bottom. It is roughly a thousand years older than the age the stories of the Trojan War describe. That age lies higher in the hill. Troy Six, a great walled city, fell around thirteen hundred BC, most likely in an earthquake. Troy Seven A, rebuilt by its survivors, was destroyed around eleven eighty BC, and its ruins show signs of an enemy attack. Dörpfeld uncovered Troy Six's great walls of sloping limestone, and became convinced that this, not Schliemann's city, was Homer's Troy. Scholars still debate which layer, if any, the stories remember. Schliemann's eyes had been on Troy Two. The later cities above it, he overlooked. He had dug too deep.",
+   "hide_losses": true,
+   "camera_bbox": [
+    26.215,
+    39.9473,
+    26.262,
+    39.9676
+   ],
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "clock_main": "1882",
+   "clock_note": "Troy (Hisarlık), Türkiye",
+   "mood": "calm",
+   "hero_until": 0.1,
+   "hold_after": 2.4,
+   "cues": [
+    {
+     "type": "dim",
+     "at": 0.0,
+     "level": 0.55,
+     "under_text": true
+    },
+    {
+     "type": "diagram",
+     "kind": "mound_section",
+     "at": 0.0,
+     "layers": [
+      {
+       "name": "I",
+       "h": 1.5,
+       "color": "#72604A"
+      },
+      {
+       "name": "II",
+       "h": 2.0,
+       "color": "#8E5C44"
+      },
+      {
+       "name": "III",
+       "h": 1.5,
+       "color": "#846A52"
+      },
+      {
+       "name": "IV",
+       "h": 1.5,
+       "color": "#907658"
+      },
+      {
+       "name": "V",
+       "h": 1.5,
+       "color": "#9C8260"
+      },
+      {
+       "name": "VI",
+       "h": 3.0,
+       "color": "#B89A70"
+      },
+      {
+       "name": "VII",
+       "h": 2.0,
+       "color": "#AE9474"
+      },
+      {
+       "name": "VIII",
+       "h": 1.5,
+       "color": "#BCA684"
+      },
+      {
+       "name": "IX",
+       "h": 2.5,
+       "color": "#CDBB98"
+      }
+     ],
+     "split": {
+      "VII": [
+       "VIIa",
+       "VIIb"
+      ]
+     },
+     "trench": {
+      "x": 0.64,
+      "top_w": 0.36,
+      "floor_w": 0.16,
+      "label": "SCHLIEMANN'S TRENCH"
+     },
+     "steps": {
+      "bands": "layer by",
+      "names": "Nine cities",
+      "oldest": "oldest",
+      "youngest": "youngest",
+      "two": "second",
+      "bracket": "thousand years",
+      "six": "Troy Six",
+      "sevena": "Seven A",
+      "wall": "sloping",
+      "eyes": "Schliemann's eyes",
+      "glow": "overlooked",
+      "deep": "dug too deep"
+     },
+     "portrait": {
+      "img": "projects/troy_schliemann/research/photos/doerpfeld_1910.jpg",
+      "name": "WILHELM DÖRPFELD",
+      "role": "architect, at Troy from 1882",
+      "credit": "public domain (1910)",
+      "until": "names"
+     },
+     "callouts": [
+      {
+       "step": "oldest",
+       "band": "I",
+       "title": "TROY I",
+       "sub": "from about 3000 BC",
+       "until": "two"
+      },
+      {
+       "step": "youngest",
+       "band": "IX",
+       "title": "TROY IX",
+       "sub": "Roman Ilion, to about AD 500",
+       "until": "two"
+      },
+      {
+       "step": "two",
+       "band": "II",
+       "title": "TROY II  ~2500-2300 BC",
+       "sub": "Schliemann's \"Homer's Troy\"",
+       "color": "#E0483F"
+      },
+      {
+       "step": "six",
+       "band": "VI",
+       "title": "TROY VI  ~1300 BC",
+       "sub": "collapse: earthquake likely",
+       "color": "#F2C14E",
+       "dy": -34
+      },
+      {
+       "step": "sevena",
+       "band": "VIIa",
+       "title": "TROY VIIa  ~1180 BC",
+       "sub": "signs of attack: scorch marks",
+       "color": "#F2C14E",
+       "dy": 46
+      }
+     ],
+     "bracket": {
+      "step": "bracket",
+      "from": "II",
+      "to": "VI",
+      "label": "~1,000 YEARS",
+      "until": "six"
+     },
+     "light": [
+      {
+       "step": "two",
+       "band": "II",
+       "color": "#E0483F"
+      },
+      {
+       "step": "six",
+       "band": "VI",
+       "color": "#F2C14E",
+       "mark": "crack",
+       "dim_others": true
+      },
+      {
+       "step": "sevena",
+       "band": "VIIa",
+       "color": "#F2C14E",
+       "mark": "scorch",
+       "dim_others": true
+      }
+     ],
+     "wall": {
+      "step": "wall",
+      "label": "TROY VI WALL\nover 9 m high",
+      "until": "eyes"
+     },
+     "glow": {
+      "step": "glow",
+      "bands": [
+       "VI",
+       "VIIa"
+      ]
+     },
+     "headline": {
+      "step": "deep",
+      "text": "DUG TOO DEEP"
+     },
+     "note": "Diagram, not to scale"
+    }
+   ],
+   "duration_sec": 76.09
+  },
+  {
+   "beat_id": 6,
+   "datetime": "1900-01-01",
+   "narration_text": "Schliemann died in eighteen ninety. He had made Troy famous, and the digging has hardly stopped since. Later teams found that the Troy of the late Bronze Age had a lower town below the citadel, protected by a ditch. But every team since has worked around his trench. It is still there, about seventeen metres deep, cut through the middle of the hill. Part of those great walls still stands, at the edge of the hill. The bay that once reached this hill is fields now. Schliemann found Troy. But the Troy he believed he had found was buried somewhere else in the hill.",
+   "hide_losses": true,
+   "camera_bbox": [
+    26.215,
+    39.9473,
+    26.262,
+    39.9676
+   ],
+   "clock_main": "TODAY",
+   "mood": "calm",
+   "hold_after": 15.0,
+   "_placeholder": "segment 7 (What is left): designed at Gate 3c from research/script.md",
+   "clock_note": "Troy, Türkiye",
+   "chart": {
+    "shore": 1.0,
+    "bank": 0.0,
+    "photo": 0.0,
+    "road": 0.0,
+    "road_w": 1.0,
+    "island": 0.0,
+    "walls": 0.0,
+    "breach": 0.0,
+    "towers": 0.0,
+    "burnt": 0.0,
+    "drift": 0.0,
+    "haul": 0.0,
+    "plan": 0.0,
+    "stakes": 0.0,
+    "streets": 0.0,
+    "wash": 0.0
+   },
+   "duration_sec": 56.35
+  }
+ ]
+}

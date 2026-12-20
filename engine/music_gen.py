@@ -24,6 +24,10 @@ after it); the full score is generated again from the real story once the scenes
                                                                           # the score, so it never opens quietly
     python engine/music_gen.py --project <slug>                 # the whole score, after the sample is approved
 
+A short run-in (6-12 s) can make the model repeat that first section's length with seconds of digital silence
+between repeats (Troy segment 6, 20 Dec 2026: gaps every 14 s with a 12 s run-in, every 7 s with 6 s); always check
+a part with silencedetect, and if it drops out, make it without --run-in.
+
 Every sample is also laid under the owner's own lines for that section (read only, ducked, -14 LUFS):
 audio/music/sample_<n>_with_voice.mp3 is what the owner judges at Gate 3a.
 

@@ -889,6 +889,9 @@ def draw_diagram(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
         return _draw_pass_section(hud, c, FW, FH, a, t, fonts)
     if c.get("kind") == "travertine":
         return _draw_travertine(hud, c, FW, FH, a, t, fonts)
+    if c.get("kind") == "mound_section":                  # Troy: the hill cut through (engine/mound.py)
+        from engine.mound import draw_mound_section
+        return draw_mound_section(hud, c, FW, FH, a, t, fonts)
     S = FH / 1080.0
     vertical = FH > FW
     if vertical:                       # a Short: the card fits the narrow frame and sits in the middle
