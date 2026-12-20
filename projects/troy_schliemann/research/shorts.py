@@ -48,10 +48,13 @@ CUE_FOCUS = {}
 SHORTS = {
     "hook": {"kicker": "TROY · 1872", "headline": "DIGGING THROUGH TROY", "accent": ["TROY"],
              "beat": 0, "start": 0.0, "end": None,
-             "title": "The Businessman Who Dug Through Troy #shorts"},
+             "title": "The Businessman Who Dug Through Troy #shorts",
+             "desc": "How did the man who made Troy famous end up destroying so much of it?"},
     "moment": {"kicker": "TROY · NINE CITIES", "headline": "DUG TOO DEEP", "accent": ["DEEP"],
                "beat": 5, "start": ("city", -0.5), "end": None,
-               "title": "Schliemann Dug Too Deep at Troy #shorts"},
+               "title": "Schliemann Dug Too Deep at Troy #shorts",
+               "desc": "Nine cities, one on top of another: Schliemann's Troy was the second from the bottom, about a "
+                       "thousand years older than the age the stories of the Trojan War describe."},
 }
 
 # spoken dates and layers -> as written on screen (the voice is unchanged)
@@ -168,8 +171,7 @@ def upload_text(results):
     for name, (spec, total) in results.items():
         lines += [f"short_{name}.mp4  ({total:.0f} s)", f"  Title: {spec['title']}",
                   f"  Related video: {FILM_TITLE} (the full film)",
-                  "  Description: How did the man who made Troy famous end up destroying so much of it? The full map "
-                  "story is in the film linked above. The section through the hill is a diagram, not to scale; "
+                  "  Description: " + spec.get("desc", "") + " The full map story is in the film linked above. The section through the hill is a diagram, not to scale; "
                   "contains modified Copernicus Sentinel data 2025. The narration is a synthetic voice designed for "
                   "this channel.",
                   "  AI use: No (as for the full film: code-drawn map, no real person shown or voiced, no realistic "
