@@ -1,0 +1,4 @@
+Bangers (bangers-400-normal.ttf)
+Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+Licensed under the SIL Open Font License, Version 1.1: https://scripts.sil.org/OFL
+Downloaded from Google Fonts (fonts.gstatic.com, version 2.100) on 20 Dec 2026 for the Troy thumbnail.
