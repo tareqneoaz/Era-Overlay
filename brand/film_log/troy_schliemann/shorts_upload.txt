@@ -1,0 +1,16 @@
+ERA OVERLAY (@EraOverlay) - SHORTS UPLOAD: TROY
+============================================================
+
+Drafts for the owner (workflow Gate 5). Link each to the full film with YouTube's "Related video" field.
+
+short_hook.mp4  (41 s)
+  Title: The Businessman Who Dug Through Troy #shorts
+  Related video: The Businessman Who Dug Through the Ruins of Troy (the full film)
+  Description: How did the man who made Troy famous end up destroying so much of it? The full map story is in the film linked above. The section through the hill is a diagram, not to scale; contains modified Copernicus Sentinel data 2025. The narration is a synthetic voice designed for this channel.
+  AI use: No (as for the full film: code-drawn map, no real person shown or voiced, no realistic generated scene; the score is background music).
+
+short_moment.mp4  (58 s)
+  Title: Schliemann Dug Too Deep at Troy #shorts
+  Related video: The Businessman Who Dug Through the Ruins of Troy (the full film)
+  Description: Nine cities, one on top of another: Schliemann's Troy was the second from the bottom, about a thousand years older than the age the stories of the Trojan War describe. The full map story is in the film linked above. The section through the hill is a diagram, not to scale; contains modified Copernicus Sentinel data 2025. The narration is a synthetic voice designed for this channel.
+  AI use: No (as for the full film: code-drawn map, no real person shown or voiced, no realistic generated scene; the score is background music).

@@ -1,0 +1,54 @@
+====================================================================
+ERA OVERLAY (@EraOverlay) - YOUTUBE UPLOAD PACKAGE: TROY
+====================================================================
+
+1. TITLE (49 characters; the owner's, exactly)
+   The Businessman Who Dug Through the Ruins of Troy
+
+2. DESCRIPTION (copy everything between the lines; 3431 of 5000 characters)
+--------------------------------------------------------------------
+Heinrich Schliemann was a rich businessman, self-taught in archaeology, when he dug through the ruins of Troy.
+This map history follows his dig at Hisarlik in north-west Türkiye from 1870 to 1873, in his own numbers: the engineer's 78,545 cubic metres to remove, a trench about 17 m deep down to the rock, and about 100,000 cubic metres of what he called debris.
+Then a section through the hill shows the nine cities, one on top of another, and why the Troy he was looking for was not at the bottom.
+
+CHAPTERS
+0:00 He dug too deep
+0:40 A hill on a plain that was a bay
+1:42 The businessman's dig
+2:50 Through the ruins
+3:56 Why dig to the bottom?
+4:55 Nine cities, one hill
+6:11 What is left
+
+HOW THIS FILM IS MADE / NOTES
+The section through the hill is a diagram, not to scale: the nine cities' order and dates follow the published sequence (Troy I about 3000 BC to Troy IX, Roman Ilion, to about AD 500), but the thickness of each layer, the shape of Schliemann's trench and the Troy VI wall inset are illustrative. Dates are approximate and differ slightly between sources. The bay of about 2500 BC is an approximate reconstruction after Kayan (2023), traced by us from his palaeogeographic map; today's ground is Copernicus Sentinel-2 imagery (contains modified Copernicus Sentinel data 2025) with the Copernicus DEM GLO-30 (c) DLR/Airbus. Wilhelm Dörpfeld's photograph: unknown photographer, from a 1910 newspaper, public domain (Wikimedia Commons). Heinrich Schliemann's photograph: Ed. Schultze, Hofphotograph, Heidelberg, from his Selbstbiographie (1892), public domain (Wikimedia Commons), cropped. The workers, the dig's progress and the terrace plan are drawn as a diagram: the figures stand for the workforce, not its number; the volumes and measures shown are those Schliemann and Laurent reported. The burnt layer is shown on Troy II, where Schliemann placed it; layer depths are not to scale. The trench line in plan, the Troy VI wall line and the lower town's outline are approximate, drawn from the published site plans; the lower town's shape is illustrative. Pınarbaşı village and the Ballı Dağ mound are placed from OpenStreetMap (c) OpenStreetMap contributors, ODbL. Wide views use Natural Earth (public domain) with modern borders.
+The narration is a synthetic voice designed for this channel (ElevenLabs), and the score was made with ElevenLabs Music; every map, line and figure is drawn by code from the sources below (no AI images).
+
+SOURCES
+H. Schliemann (1875), Troy and its Remains (English edition; letters cited by date and page)
+Kayan, İ. (2023). Troya ve çevresinde paleocoğrafya araştırmaları. In R. Aslan & E. Öner (eds.), Arkeoloji-Paleocoğrafya-Jeoarkeoloji Araştırmaları II, Ege University, pp. 11-60
+Kayan, İ. (1991). Studia Troica 1 (the Beşik plain)
+EBSCO Research Starters: Heinrich Schliemann
+Wikipedia: "Troy", "Heinrich Schliemann", "Schliemann's Trench", "Priam's Treasure", "Frank Calvert", "Wilhelm Dörpfeld"
+Maps: contains modified Copernicus Sentinel data 2025; Copernicus DEM GLO-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; (c) OpenStreetMap contributors (ODbL); Natural Earth (public domain), modern borders
+Photographs: Heinrich Schliemann by Ed. Schultze, Heidelberg (public domain, Wikimedia Commons); Wilhelm Dörpfeld, 1910 (public domain, Wikimedia Commons)
+
+#Troy #Archaeology #History
+--------------------------------------------------------------------
+
+3. TAGS (paste into the Tags box; 328 of 500 characters)
+troy, heinrich schliemann, schliemann, schliemann troy, excavation of troy, hisarlik, schliemann's trench, priam's treasure, troy ii, troy vi, nine cities of troy, trojan war, homer, iliad, frank calvert, wilhelm dörpfeld, archaeology history, ancient troy, troy turkey, troy on a map, map history, history on a map, era overlay
+
+4. PINNED COMMENT (post and pin right after publishing)
+Schliemann's trench is still there today, about 17 m deep, and every dig since has worked around it. Was he a pioneer or a destroyer? Tell us below.
+
+5. YOUTUBE STUDIO SETTINGS
+   - Thumbnails: upload thumb_A.png, then add thumb_B.png and thumb_C.png under "Test & Compare" as a THUMBNAIL
+     test, all under the one title (words "DUG TOO DEEP").
+   - Category: Education.  Language: English.  Audience: not made for kids.
+   - "AI use" (altered or synthetic content): No, by the house rule (as Thermopylae): no real person is shown speaking or voiced, no real footage altered, no realistic scene generated, music not the focus; the description says the narration is a synthetic voice. The owner may override.
+   - Video chapters: on (automatic from the timestamps in the description).
+   - End screen: start it at 6:53 (film ends 7:11; 18 s). Drag the video element exactly over the
+     framed UP NEXT panel on the left over the Aegean (the Thermopylae film, or "best for viewer"), and the
+     Subscribe element on the right, clear of the TROY tag.
+   - Playlist: "The battlefield has changed."

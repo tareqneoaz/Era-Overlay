@@ -55,6 +55,7 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 
 | Film (slug) | Length | Style | Final titles (A / B / C) | Thumbnails | Shorts |
 |---|---|---|---|---|---|
+| The Businessman Who Dug Through the Ruins of Troy (`troy_schliemann`) | 7:11 | the dig told inside a code-drawn section through the hill (`mound_section`: nine cities as bands, the cut deepening on the spoken words, the terrace plan, workers, a slip, counters and his tool list, lit bands and dated callouts) between real 10 m Sentinel-2 views of the plain with the bay of about 2500 BC painted back (Kayan 2023) and draining to today's coast; Türkiye locate with the border draw-on; public-domain portraits of Schliemann and Dörpfeld; quotes from his letters as titles; hero dates and a date chip; captions; the channel's designed ElevenLabs voice "Fireside"; its own ElevenLabs chamber score (G minor) per segment, crossfaded at every join | "The Businessman Who Dug Through the Ruins of Troy" (the owner's title, #88) | thumbnail test under the one title, the owner's words "DUG TOO DEEP": A the cut through nine cities · B zoom circle on the scar in the hill · C the hill in 1868 and cut, side by side (approved 19 Dec) | hook "The Businessman Who Dug Through Troy" 40.7 s (the opening, ending on the title) and moment "Schliemann Dug Too Deep at Troy" 57.7 s (the nine cities, "He had dug too deep"), both from the film's own sound; no loop; approved 20 Dec (#103) |
 | Battle of Thermopylae, 480 BC (`thermopylae_480bc`) | 7:52 | drawn chart over the real 10 m Sentinel-2 photo with the 480 BC sea painted back (Kraft et al. 1987) and fading to today's fields on a word; hoplite and Persian blocks on the old coast (drowning on the third day); cut-away cards (a drilled core, the pass in section, the spring rock building up); rivers and dated coasts drawn on with the line cue (480 BC, 1830, 1876, today); hero dates TODAY / 480 BC; captions; the channel's designed ElevenLabs voice "Fireside" (in place of the owner's recording, #71-#75); its own ElevenLabs score per segment, crossfaded at every join | "Battle of Thermopylae on the Map: Where Did the Sea Go?" (the owner's title) | thumbnail test under the one title, the owner's words "THE SEA WAS HERE": A zoom circle on the strip · B the coast walking away (480 BC, 1830, 1876, today) · C the buried pass in section | hook "Where Did the Sea Go?" 41 s (the opening, ending on the title) and moment "The Plain Is Only About 200 Years Old" 43 s (the coast steps), both from the film's own sound; no loop (it would need new narration); approved 19 Dec (#87) |
 | Siege of Tyre, 332 BC (`siege_of_tyre_332bc`) | 6:44 | drawn sea chart for a whole film: the 332 BC coast and the island, the causeway growing and widening, galleys, the fire ship and its diagram card, walls that rise, burn and breach, sand drift; the real Sentinel-2 photo and OSM streets for "today"; Natural Earth for regional views (Issus, Cyprus, Thermopylae); hero dates stepping TODAY / 332 BC; the owner's Charon take; its own ElevenLabs score per segment, crossfaded at every join | "Siege of Tyre: How an Island Became Mainland" (the owner's title) | thumbnail test under the one title, the owner's words "SEA TO SAND": A two panels 332 BC / TODAY · B today's photo with the old strait in blue · C diagonal wipe, 332 BC above, today below | the owner's own three Shorts (#53): "It Was an Island" 24.8 s, "A Floating Fire" 24.9 s, "The Hidden Sand" 21.9 s |
 | Pearl Harbor 1941 (hybrid look, `pearl_harbor_1941_v2`) | 11:43 | hybrid look (motion library + explainer layer on the owner's spoken words): opens in motion over the burning row, clean screen with captions, hero dates, word-cued tags, numbers, fills and camera moves; flights, flak, fires, ships under way and the battleship ledger; NASA + Sentinel-2 satellite; the owner's Charon take; its own ElevenLabs score per segment, crossfaded at every join | "Pearl Harbor 1941: Why Japan Struck — and Why the Gamble Failed" (the owner's title) | thumbnail test under the one title, the owner's words "What Japan Missed": A the burning row from above with the tank farms and Navy Yard ringed · B the burning row close · C the row with the six-blue, two-grey ledger | approved by the owner 12 Dec (Gate 5): hook "Why Did Japan Strike?" (37 s, the film's opening + the three questions), moment "What Japan Missed" (54 s, scenes 31-33), loop "Pearl Harbor in 47 Seconds" (the owner's ten loop lines); all -14 LUFS |
@@ -69,6 +70,44 @@ Small copies of each film's final thumbnails and its upload texts are kept in `b
 | Fredericksburg 1862 (`fredericksburg_1862`) | 5:50 | natural satellite | "Battle of Fredericksburg, Hour by Hour \| Satellite Battle Map (1862)" / "Fredericksburg: 14 Charges at Marye's Heights, Hour by Hour" / "Battle of Fredericksburg Explained on a Real Satellite Map (1862)" | A/B | none |
 | Gettysburg 1863 (`gettysburg_1863`) | 8:59 | parchment | "Battle of Gettysburg, Hour by Hour \| Animated Map (All 3 Days)" / "Gettysburg Day 1, 2 and 3 on an Animated Map, Hour by Hour" / "Pickett's Charge and All 3 Days of Gettysburg \| Animated Map" | A/B | none |
 | Waterloo 1815 demo (`example_waterloo_1815`) | 1:42 | parchment demo | "Battle of Waterloo, Hour by Hour \| Animated Map (18 June 1815)" / "Waterloo in Under 2 Minutes: The Whole Day on an Animated Map" / "How Napoleon Lost Waterloo, Hour by Hour \| Animated Map" | A/B | none |
+
+### The Businessman Who Dug Through the Ruins of Troy (`troy_schliemann`, finished 20 Dec 2026)
+- The third "the place changed under the story" film (Tyre -> Thermopylae -> Troy), and the first about a dig rather
+  than a battle. The owner's first title "The Engineer Who..." failed the title check (Schliemann was a businessman;
+  the engineer Laurent was lent for a month), so the owner chose "The Businessman Who Dug Through the Ruins of Troy"
+  (#88); thumbnail words DUG TOO DEEP. Ledger (#89), script revision 2 after the owner's audit (#94), the Fireside take
+  locked (#95), score cue sheet `research/music.json` (#96: clarinet and bass clarinet, alto flute, small strings with
+  pizzicato and col legno, tuned struck metal, a five-note downward theme, G minor).
+- Gates: pilot = segment 6 "Too deep" (#97); segment 1 previewed and approved (#98); then "No need to ask approval for
+  other segments" (#99): segments 2-5 and 7 designed, checked and drawn without previews; the Pınarbaşı line
+  regenerated from "about five" to "about ten kilometres south" at the owner's yes (#100: OpenStreetMap puts the
+  village ~8 km and the Ballı Dağ mound ~10 km from Hisarlik; only that sentence regenerated); rough cut approved
+  (#101), upload text (#102), Shorts (#103).
+- Master: 1080p60, 7:11 (431.3 s), -14.0 LUFS, peak -2.0 dBFS, LRA 3.4. Seven segments joined by
+  `research/rough_cut.py` from their stems, the score crossfaded 1.5 s at every join. Speech-to-text of the master:
+  all 985 script words ("north-west" heard as "northwest"). Gate 4 report `research/gate4_report.md` (motion, voice,
+  effects, joins, directions). The film opens inside the section on Schliemann's "pulled down ... to dig still
+  deeper" (no title card template); the end screen is the film's own last 18 s (the pull back over the plain, UP NEXT
+  on the left over the Aegean; start at 6:53).
+- Fixed before sending the rough cut: section scenes flickered through to the map at two joins (`cut_in`), and the
+  date chip flashed an older date for 0.1 s at three joins (now continues from the previous scene's last date).
+  In the Shorts: the section callouts stacked on one line (now the newest only) and a label ran off the upright
+  frame (chips centred).
+- Packaging: `research/youtube.json` and `research/upload_kit.py` -> `youtube_upload.txt` (chapters from the
+  segments, notes = loss_note, AI use "No" by the house rule, the description says the narration is a synthetic
+  voice and the score ElevenLabs Music). Thumbnails `research/thumbnail_design.py` (A/B/C). Shorts
+  `research/shorts.py` (hook and moment, captions from the take's word timings with dates and layers written as on
+  screen: "1180 BC", "Troy VI").
+- Engine added for this film (`brand/ANIMATION_STYLE.md`, 20 Dec entries): `engine/mound.py` (`mound_section`:
+  camera, pillar, chips, veil, trench `dig`, terrace, workers, slip, ghost, arrow, markers, counters, ledger,
+  `cut_in`), hero steps `chip_only`, highlight `end`, the open-in-motion first-frame fix, the date chip continuing
+  across joins.
+- **Not verified / open:** the bay of about 2500 BC is traced from Kayan's map (approx.); the section is a diagram,
+  not to scale, and shows the burnt layer on Troy II where Schliemann placed it; the lower town, the Troy VI wall line
+  and the trench line in plan are approximate; `[W]` Troy's "about 5 km" to Pınarbaşı disagrees with OpenStreetMap
+  (the film says about ten); built with stand-in fonts in the cloud; segment 7 has a faint surf where the script
+  listed wind; the owner has not picked a lead thumbnail (A first); Thermopylae's end screen can now point to Troy
+  once it is live; stats wanted at 48 h and 7 days after upload (Gate 6 viewer review).
 
 ### Battle of Thermopylae, 480 BC (`thermopylae_480bc`, finished 19 Dec 2026)
 - The first ancient battle on the channel, and the first film narrated by the channel's own designed ElevenLabs voice
