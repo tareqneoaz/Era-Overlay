@@ -69,7 +69,14 @@ meta = {
         "after Kayan (2023), traced by us from his palaeogeographic map; today's ground is Copernicus Sentinel-2 "
         "imagery (contains modified Copernicus Sentinel data 2025) with the Copernicus DEM GLO-30 (c) DLR/Airbus. "
         "Wilhelm Dörpfeld's photograph: unknown photographer, from a 1910 newspaper, public domain (Wikimedia "
-        "Commons). Wide views use Natural Earth (public domain) with modern borders."),
+        "Commons). Heinrich Schliemann's photograph: Ed. Schultze, Hofphotograph, Heidelberg, from his "
+        "Selbstbiographie (1892), public domain (Wikimedia Commons), cropped. The workers, the dig's progress and the "
+        "terrace plan are drawn as a diagram: the figures stand for the workforce, not its number; the volumes and "
+        "measures shown are those Schliemann and Laurent reported. The burnt layer is shown on Troy II, where "
+        "Schliemann placed it; layer depths are not to scale. The trench line in plan, the Troy VI wall line and the "
+        "lower town's outline are approximate, drawn from the published site plans; the lower town's shape is "
+        "illustrative. Pinarbasi village and the Balli Dag mound are placed from OpenStreetMap (c) OpenStreetMap "
+        "contributors, ODbL. Wide views use Natural Earth (public domain) with modern borders."),
 }
 
 
