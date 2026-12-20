@@ -103,7 +103,7 @@ cut through.
 | T21 | Troy I was founded about 3000 BC on the eastern shore of a shallow lagoon/bay; in its early periods (Troy I-III) Troy stood on the shore of the bay at the mouth of the Karamenderes (Scamander), about 5 km in from the Dardanelles, at the end of a ridge 25-30 m high | fact | `[K23]` Kayan 2023 p. 12-13 (Turkish, translated by Claude); `[W]` Troy (citing Jablonka 2012; Rose 2014) | conclusions 1 | high | | **verified** |
 | T22 | From the core drillings (330 cores): (1) Early-Middle Holocene (Neolithic, Chalcolithic) a marine bay ran far up the lower Karamenderes valley; (2) in the Bronze Age the delta grew faster because the sea fell slightly; (3) later, slower delta growth and flood silt built today's plain. The sea reached furthest inland about 7000 years ago and today's level about 6000 years ago | fact | `[K23]` Kayan 2023 abstract and Fig. 4-5 caption; `[K91]` Kayan 1991, Studia Troica 1 (sea about 2 m lower about 1200 BC, measured at Beşik Bay) | | high | Dates are radiocarbon "years before present": say "about" | **verified** |
 | T23 | By the Late Bronze Age (Troy VI) the land around Troy was a delta coast partly covered with marshes; the shallow water off the shore and strong north winds made it hard for ships of the time to reach it from the sea; by Hellenistic-Roman times the shoreline had moved away and Troy lay inland | interpretation | `[K23]` Kayan 2023 conclusions 1-2 (translated by Claude) | | high | Kraft 2003's "sheltered harbour bay" is a different, contested reading: the film follows Kayan, draws the Bronze Age shore dashed, and never shows ships in a harbour at Troy | **verified** (Kayan's reading) |
-| T24 | Today the nearest coast is about 4.3 km north of Hisarlik (the Dardanelles shore) and the Aegean about 6.5 km west | measurement | own measurement, Natural Earth 10 m coastline, 19 Dec 2026 | | medium (coarse coastline) | Re-measure on Sentinel-2/OSM before the script; say "about 4 km" and "about 6 km" | measured |
+| T24 | Today the nearest coast is about 4.3 km north of Hisarlik (the Dardanelles shore) and the Aegean about 6.5 km west | measurement | own measurement, Natural Earth 10 m coastline, 19 Dec 2026 | | medium | Re-measured 20 Dec 2026 on the film's Sentinel-2 coast mask (`gis/shore_states.npz` today): nearest coast 4.45 km N (Dardanelles shore at 39.998 N, 26.237 E), the coast west about 5.8 km; "about four kilometres" holds | measured |
 
 ## D. Later claims (title, thumbnail, script, Shorts)
 | ID | Claim | Status |
@@ -115,7 +115,8 @@ cut through.
 | Place | Lat, lon | Source | Use |
 |---|---|---|---|
 | Troy (Ilion/Troia), Hisarlik | 39.95744, 26.23852 | Pleiades 550595 (read 19 Dec 2026) | main pin |
-| Pınarbaşı (Bunarbashi) | to do | Pleiades / OSM | Schliemann's first guess |
+| Pınarbaşı (Bunarbashi), village | 39.88803, 26.27151 | OpenStreetMap node 695652966 (read 20 Dec 2026) | Schliemann's first guess; about 8.2 km SSE of Hisarlik |
+| Ballı Dağ mound above Pınarbaşı (the hill Le Chevalier proposed as Troy) | 39.87575, 26.28976 | OpenStreetMap node 11201398669, "Ballı Dağ Höyüğü" (read 20 Dec 2026) | about 10.1 km SSE of Hisarlik. **Conflict:** `[W]` Troy says "a mound approximately 5 km south"; the measured distance is 8-10 km, and the locked narration says "about five kilometres" (raised with the owner, 20 Dec 2026); on screen no distance tag |
 
 ## Sources not yet read (19 Dec 2026)
 - Read: Schliemann, *Troy and its Remains* (1875, archive.org text), see T08-T08f.

@@ -148,11 +148,13 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
             sec.add_patch(Polygon(np.c_[np.r_[xs, xs[::-1]], np.r_[yt, yb[::-1]]], closed=True,
                                   facecolor=to_rgba(col, alpha), edgecolor="none", zorder=11.2))
             if g > 0.01:
-                lc = next((x.get("color", GOLD) for x in lights if x["band"] == name), GOLD)
+                now = [x for x in lights if x["band"] == name and on(x["step"]) * off(x) > 0.01] or \
+                    [x for x in lights if x["band"] == name]
+                lc = now[-1].get("color", GOLD)            # the latest light on this band (ember, then red)
                 sec.add_patch(Polygon(np.c_[np.r_[xs, xs[::-1]], np.r_[yt, yb[::-1]]], closed=True,
                                       facecolor=to_rgba(lc, 0.62 * A * g), edgecolor=to_rgba(lc, A * g),
                                       linewidth=2.4, zorder=11.3))
-                mark = next((x.get("mark") for x in lights if x["band"] == name), None)
+                mark = now[-1].get("mark")
                 if mark:
                     _mark(hud, mark, xs, yt, yb, A * g, S)
         if shown > 0.01:                            # the band's lower boundary, drawn left to right
@@ -191,16 +193,26 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
         tx = sx0 + (sx1 - sx0) * float(tr.get("x", 0.62))
         hw, fw = (sx1 - sx0) * float(tr.get("top_w", 0.34)) / 2, (sx1 - sx0) * float(tr.get("floor_w", 0.16)) / 2
         ys = lambda x: float(np.interp(x, xs, surf))      # noqa: E731
-        cut = np.array([(tx - hw, ys(tx - hw)), (tx - fw, rock_y), (tx + fw, rock_y), (tx + hw, ys(tx + hw))])
-        void = np.vstack([cut, [(tx + hw, cy0 + ch - 10 * S), (tx - hw, cy0 + ch - 10 * S)]])
-        sec.add_patch(Polygon(void[:4], closed=True, facecolor=to_rgba("#0B1016", 0.94 * A), edgecolor="none",
-                              zorder=11.5))
+        # how far down the cut goes (1 = the rock): `dig` steps it down on words, from `f0`
+        f = float(tr.get("f0", 1.0))
+        for d in tr.get("dig", []):
+            if d.get("step") in steps:
+                f += (float(d["f"]) - f) * _smooth(since(d["step"]) / float(d.get("dur", 1.6)))
+        f = max(0.0, min(1.0, f))
+        floor_y = ys(tx) + (rock_y - ys(tx)) * f
+        fw_now = hw + (fw - hw) * f
+        cut = np.array([(tx - hw, ys(tx - hw)), (tx - fw_now, floor_y), (tx + fw_now, floor_y), (tx + hw, ys(tx + hw))])
+        ghost = on(c["ghost"]["step"], 0.8) * off(c["ghost"]) if c.get("ghost") else 0.0
+        if f > 0.005:
+            sec.add_patch(Polygon(cut, closed=True, facecolor=to_rgba("#0B1016", 0.94 * A * (1 - 0.62 * ghost)),
+                                  edgecolor="none", zorder=11.5))
         gl = c.get("glow")
         glow = on(gl["step"], 0.8) * off(gl) if gl else 0.0
-        sec.plot(cut[:, 0], cut[:, 1], color=to_rgba("#000000", 0.7 * A), linewidth=10 * S, zorder=11.55,
-                 solid_joinstyle="round")
-        sec.plot(cut[:, 0], cut[:, 1], color=to_rgba(RED, A), linewidth=5.5 * S, zorder=11.6,
-                 solid_joinstyle="round")
+        if f > 0.005:
+            sec.plot(cut[:, 0], cut[:, 1], color=to_rgba("#000000", 0.7 * A), linewidth=10 * S, zorder=11.55,
+                     solid_joinstyle="round")
+            sec.plot(cut[:, 0], cut[:, 1], color=to_rgba(RED, A), linewidth=5.5 * S, zorder=11.6,
+                     solid_joinstyle="round")
         if glow > 0.01:                             # the cut's edge glows where it passes the named bands
             pulse = 0.75 + 0.25 * math.sin(6.0 * since(gl["step"]))
             for name in gl.get("bands", []):
@@ -306,6 +318,8 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     pl = c.get("pillar")
     if tr and pl:
         fall = on(pl["crumble"], 1.4) if pl.get("crumble") else 0.0
+        appear = on(pl["appear"], 0.8) if pl.get("appear") else 1.0     # it comes into view as the cut deepens
+        A_pl, A = A, A * appear * ((1 - on(pl["gone"], 0.8)) if pl.get("gone") else 1.0)   # cleared away
         px = tx + (fw * 2) * (float(pl.get("x", 0.5)) - 0.5)
         pwid = (sx1 - sx0) * float(pl.get("w", 0.05))
         top_f = float(pl.get("top", 0.45))                       # the pillar's top, as a fraction of the depth
@@ -315,10 +329,11 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
             z0, z1 = tops[L["name"]]
             yt_, yb_ = rock_y + (ys(px) - rock_y) * (1 - z0 / tot), rock_y + (ys(px) - rock_y) * (1 - z1 / tot)
             yt_ = min(yt_, p_top_now)
+            yb_ = max(yb_, floor_y)
             if yt_ > yb_:
                 sec.add_patch(Rectangle((px - pwid / 2, yb_), pwid, yt_ - yb_, facecolor=to_rgba(L["color"], A),
                                         edgecolor="none", zorder=11.52))
-        sec.add_patch(Rectangle((px - pwid / 2, rock_y), pwid, p_top_now - rock_y, fill=False,
+        sec.add_patch(Rectangle((px - pwid / 2, max(rock_y, floor_y)), pwid, p_top_now - max(rock_y, floor_y), fill=False,
                                 edgecolor=to_rgba("#0A0F18", 0.8 * A), linewidth=1.2, zorder=11.53))
         bw, bh = pwid * 1.25, 34 * S
         glow = on(pl["glow"], 0.5) * (1 - fall) if pl.get("glow") else 0.0
@@ -347,6 +362,168 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
                 cyp = p_top_now + rng.uniform(0, 1) * (20 + 60 * tt) * S
                 sec.add_patch(Circle((cxp, cyp), r, facecolor=to_rgba("#CDBB98", 0.22 * A * max(0.0, 1 - tt / 3)),
                                      edgecolor="none", zorder=11.56))
+        A = A_pl
+    # the planned terrace (April 1872): a broad level cut, dashed; `progress` lowers the hill inside it on words
+    te = c.get("terrace")
+    if te:
+        u = on(te["step"], 0.8) * off(te)
+        if u > 0.01:
+            faint = 1.0 - 0.6 * on(te["faint"], 0.8) if te.get("faint") else 1.0
+            x0_ = sx0 + (sx1 - sx0) * (float(te.get("x", 0.6)) - float(te.get("w", 0.7)) / 2)
+            x1_ = sx0 + (sx1 - sx0) * (float(te.get("x", 0.6)) + float(te.get("w", 0.7)) / 2)
+            x0_, x1_ = max(sx0, x0_), min(sx1, x1_)
+            y_d = peak_y - (peak_y - rock_y) * float(te.get("depth", 0.82))
+            xx = np.linspace(x0_, x1_, 60)
+            top = np.interp(xx, xs, surf)
+            p = 0.0
+            for d in te.get("progress", []):
+                if d.get("step") in steps:
+                    p += (float(d["p"]) - p) * _smooth(since(d["step"]) / float(d.get("dur", 2.0)))
+            if p > 0.005:                           # the ground already carried away inside the terrace
+                low = top - (top - y_d) * p
+                sec.add_patch(Polygon(np.c_[np.r_[xx, xx[::-1]], np.r_[top, low[::-1]]], closed=True,
+                                      facecolor=to_rgba("#0B1016", 0.9 * A * u), edgecolor="none", zorder=11.45))
+                wk = c.get("workers")
+                if wk and on(wk["step"], 0.4) * off(wk) > 0.01:
+                    wu = on(wk["step"], 0.4) * off(wk)
+                    n = int(wk.get("n", 9))
+                    for j in range(n):
+                        xw = x0_ + (x1_ - x0_) * (0.08 + 0.84 * (j + 0.5) / n)
+                        yw = float(np.interp(xw, xx, low))
+                        bob = 3 * S * math.sin(5.0 * t + j * 1.7)
+                        _figure(sec, xw, yw, 22 * S, A * u * wu, bob, swing=math.sin(5.0 * t + j * 1.7))
+            outline = np.array([(x0_, float(np.interp(x0_, xs, surf))), (x0_, y_d), (x1_, y_d),
+                                (x1_, float(np.interp(x1_, xs, surf)))])
+            sec.add_patch(Polygon(np.r_[outline, outline[::-1][1:-1]], closed=False, fill=True,
+                                  facecolor=to_rgba(GOLD, 0.10 * A * u * faint), edgecolor="none", zorder=11.44))
+            sec.plot(outline[:, 0], outline[:, 1], color=to_rgba(GOLD, A * u * faint), linewidth=3.0 * S,
+                     linestyle=(0, (5, 3)), zorder=11.62)
+            mu = (on(te["w_step"], 0.6) if te.get("w_step") else 0.0) * off(te) * faint
+            if mu > 0.01 and te.get("w_label"):     # width above the hill, depth down its side
+                ya = peak_y + 46 * S
+                col = to_rgba(GOLD, A * mu)
+                sec.annotate("", xy=(x0_, ya), xytext=(x1_, ya), zorder=11.8,
+                             arrowprops=dict(arrowstyle="<|-|>", color=col, lw=2.6 * S, shrinkA=0, shrinkB=0,
+                                             mutation_scale=18 * S))
+                sec.text((x0_ + x1_) / 2, ya + 12 * S, te["w_label"], fontsize=30 * S / 1.39, color=col,
+                         ha="center", va="bottom", fontweight="bold", family=fam, zorder=11.8,
+                         path_effects=[pe.withStroke(linewidth=4 * S, foreground=to_rgba("#000000", 0.7 * A))])
+            mu = (on(te["d_step"], 0.6) if te.get("d_step") else 0.0) * off(te) * faint
+            if mu > 0.01 and te.get("d_label"):
+                xd = x0_ - 18 * S
+                col = to_rgba(GOLD, A * mu)
+                y_top0 = float(np.interp(x0_, xs, surf))
+                sec.annotate("", xy=(xd, y_d), xytext=(xd, peak_y), zorder=11.8,
+                             arrowprops=dict(arrowstyle="<|-|>", color=col, lw=2.6 * S, shrinkA=0, shrinkB=0,
+                                             mutation_scale=18 * S))
+                sec.plot([xd - 8 * S, x0_], [peak_y, peak_y], color=col, linewidth=1.4 * S, zorder=11.8,
+                         linestyle=(0, (2, 2)))
+                sec.text(xd - 14 * S, (y_d + peak_y) / 2, te["d_label"], fontsize=30 * S / 1.39, color=col,
+                         ha="right", va="center", fontweight="bold", family=fam, zorder=11.8,
+                         path_effects=[pe.withStroke(linewidth=4 * S, foreground=to_rgba("#000000", 0.7 * A))])
+                _ = y_top0
+    # a wall of earth gives way inside the cut and buries two men; they are cut out alive (June 1872)
+    sl = c.get("slip")
+    if tr and sl and f > 0.005:
+        u = on(sl["show"], 0.4) * off(sl) if sl.get("show") else 1.0
+        if u > 0.01:
+            slide = on(sl["step"], 0.7)
+            back = on(sl["back"], 0.6) if sl.get("back") else 0.0
+            side = 1 if sl.get("side", "right") == "right" else -1
+            xw_top = tx + side * hw
+            xw_bot = tx + side * fw_now
+            yt0 = ys(xw_top)
+            # the slab: the lower part of the cut's wall, sliding down onto the floor
+            fa, fb = 0.45, 1.0
+            pa = (xw_top + (xw_bot - xw_top) * fa, yt0 + (floor_y - yt0) * fa)
+            pb = (xw_bot, floor_y)
+            inward = -side * (fw_now * 0.9) * slide
+            drop = (pb[1] - pa[1]) * 0.55 * slide
+            slab = np.array([pa, (pa[0] + side * 60 * S, pa[1]), (pb[0] + side * 30 * S, floor_y), pb])
+            moved = slab + np.array([inward, 0.0])
+            moved[:2, 1] += drop                    # its top slumps as it slides in
+            if slide > 0.01:
+                sec.add_patch(Polygon(moved, closed=True, facecolor=to_rgba("#9C8260", A * u),
+                                      edgecolor=to_rgba("#3A3226", A * u), linewidth=1.2, zorder=11.58))
+            hidden = slide * (1 - back)
+            for j in range(2):
+                xf = tx + side * fw_now * (0.35 + 0.3 * j)
+                yf = floor_y + (40 * S if back > 0.01 else 0.0) * back
+                if 1 - hidden > 0.01:
+                    _figure(sec, xf, yf, 26 * S, A * u * (1 - hidden), 0.0, swing=0.0)
+            if back > 0.01 and since(sl["back"]) < 2.2:
+                from matplotlib.patches import Circle
+                rr = (20 + 50 * min(1.0, since(sl["back"]) / 1.2)) * S
+                sec.add_patch(Circle((tx + side * fw_now * 0.5, floor_y + 50 * S), rr, fill=False,
+                                     edgecolor=to_rgba(GOLD, A * u * max(0.0, 1 - since(sl["back"]) / 2.2)),
+                                     linewidth=3 * S, zorder=11.7))
+    # an arrow down the cut to the lowest bands (his aim: the bottom)
+    ar = c.get("arrow")
+    if tr and ar:
+        u = on(ar["step"], 1.2) * off(ar)
+        if u > 0.01:
+            y0_ = ys(tx) + 16 * S
+            y1_ = y0_ + (rock_y + 40 * S - y0_) * u
+            col = to_rgba(ar.get("color", "#FFFFFF"), A * min(1.0, off(ar) * 1.4))
+            sec.annotate("", xy=(tx, y1_), xytext=(tx, y0_), zorder=11.75,
+                         arrowprops=dict(arrowstyle="-|>", color=col, lw=6 * S, mutation_scale=34 * S,
+                                         shrinkA=0, shrinkB=0))
+            if ar.get("label"):
+                sec.text(tx + 26 * S, y0_ - 6 * S, ar["label"], fontsize=30 * S / 1.39, color=col, ha="left",
+                         va="center", fontweight="bold", family=fam, zorder=11.75,
+                         path_effects=[pe.withStroke(linewidth=4 * S, foreground=to_rgba("#000000", 0.7 * A))])
+    # markers in a band (a findspot, approx.)
+    for mk in c.get("markers", []):
+        u = _back(since(mk["step"]) / 0.45) * off(mk)
+        if u <= 0.01:
+            continue
+        z0, z1 = band_y(mk["band"])
+        xm = sx0 + (sx1 - sx0) * float(mk.get("x", 0.5))
+        bt, bb = boundary(z0), boundary(z1)
+        ym = (float(np.interp(xm, xs, bt)) + float(np.interp(xm, xs, bb))) / 2
+        r = 13 * S * max(0.3, min(1.0, u))
+        col = mk.get("color", GOLD)
+        sec.add_patch(Polygon([(xm, ym + r), (xm + r, ym), (xm, ym - r), (xm - r, ym)], closed=True,
+                              facecolor=to_rgba(col, A * min(1.0, u)), edgecolor=to_rgba("#000000", 0.8 * A),
+                              linewidth=1.4, zorder=11.8))
+        if mk.get("label"):
+            sec.text(xm + 22 * S, ym, mk["label"], fontsize=27 * S / 1.39, color=to_rgba(col, A * min(1.0, u)),
+                     ha="left", va="center", fontweight="bold", family=fam, zorder=11.8,
+                     path_effects=[pe.withStroke(linewidth=4 * S, foreground=to_rgba("#000000", 0.75 * A))])
+    # big counters and a ledger in the right column (cubic metres, his list of tools)
+    for cn in c.get("counters", []):
+        u = _back(since(cn["step"]) / 0.45) * off(cn)
+        if u <= 0.01:
+            continue
+        k_ = _smooth(since(cn["step"]) / float(cn.get("dur", 1.8)))
+        v0 = float(cn.get("from", 0))
+        val = v0 + (float(cn["to"]) - v0) * k_
+        txt = cn.get("fmt", "{:,.0f}").format(round(val / float(cn.get("round", 1))) * float(cn.get("round", 1)))
+        fx_, fy_ = cn.get("pos", [0.80, 0.62])
+        aa = A * min(1.0, u)
+        hud.text(fx_ * FW, fy_ * FH, txt, fontsize=72 * S * max(0.3, min(1.0, u)) / 1.39,
+                 color=to_rgba(cn.get("color", "#FFFFFF"), aa), ha="center", va="bottom", fontweight="bold",
+                 family=fam, zorder=11.9,
+                 path_effects=[pe.withStroke(linewidth=6 * S, foreground=to_rgba("#000000", 0.7 * aa))])
+        if cn.get("sub"):
+            hud.text(fx_ * FW, fy_ * FH - 10 * S, cn["sub"], fontsize=27 * S / 1.39, color=to_rgba(INK, aa * 0.92),
+                     ha="center", va="top", family=fam, zorder=11.9, linespacing=1.25)
+    lg = c.get("ledger")
+    if lg:
+        u = on(lg["step"], 0.5) * off(lg)
+        if u > 0.01:
+            fx_, fy_ = lg.get("pos", [0.80, 0.80])
+            x_, y_ = fx_ * FW, fy_ * FH
+            hud.text(x_, y_, lg.get("title", ""), fontsize=30 * S / 1.39, color=to_rgba(GOLD, A * u), ha="center",
+                     va="top", fontweight="bold", family=fam, zorder=11.9)
+            for j, row in enumerate(lg["rows"]):
+                ru = _smooth((since(lg["step"]) - 0.4 - float(lg.get("each", 0.45)) * j) / 0.3) * off(lg)
+                if ru <= 0.01:
+                    continue
+                last = j == len(lg["rows"]) - 1
+                hud.text(x_, y_ - (52 + 40 * j + (10 if last else 0)) * S, row,
+                         fontsize=(34 if last else 28) * S / 1.39, color=to_rgba("#FFFFFF" if last else INK, A * ru),
+                         ha="center", va="top", fontweight="bold" if last else "normal", family=fam, zorder=11.9)
     # chips: short names on the card (a person, a role)
     for ch_ in c.get("chips", []):
         u = _back(since(ch_["step"]) / 0.4) * off(ch_)
@@ -422,6 +599,15 @@ def _mark(hud, kind, xs, yt, yb, a, S):
             p = np.array(pts)
             hud.plot(p[:, 0], p[:, 1], color=to_rgba("#1A1208", a), linewidth=3.0 * S, zorder=11.32,
                      solid_joinstyle="miter")
+    elif kind == "walls":                           # stubs of walls standing in the band (Troy II)
+        for k in range(9):
+            i = int(n * (0.30 + 0.07 * k))
+            if i >= n:
+                break
+            h = (yt[i] - yb[i]) * 0.78
+            hud.add_patch(Rectangle((xs[i] - 5 * S, yb[i] + (yt[i] - yb[i]) * 0.11), 10 * S, h,
+                                    facecolor=to_rgba("#E8DCC0", a), edgecolor=to_rgba("#2A2018", a), linewidth=1.0,
+                                    zorder=11.32))
     else:
         for k in range(26):
             i = int(rng.uniform(0.2, 0.96) * n)
@@ -430,3 +616,22 @@ def _mark(hud, kind, xs, yt, yb, a, S):
             from matplotlib.patches import Ellipse
             hud.add_patch(Ellipse((xs[i], y), r * 2.6, r, facecolor=to_rgba("#140C06", 0.75 * a),
                                   edgecolor="none", zorder=11.32))
+
+
+def _figure(ax, x, y, h, a, bob=0.0, swing=0.0):
+    """A small workman standing on ground at (x, y), `h` tall, with a pick that swings."""
+    from matplotlib.patches import Circle
+    y = y + bob * 0.3
+    col = to_rgba("#F5F3EE", a)
+    edge = to_rgba("#0A0F18", a)
+    ax.plot([x - 0.18 * h, x, x + 0.18 * h], [y, y + 0.42 * h, y], color=edge, linewidth=0.16 * h + 1.6,
+            zorder=11.66, solid_capstyle="round")
+    ax.plot([x - 0.18 * h, x, x + 0.18 * h], [y, y + 0.42 * h, y], color=col, linewidth=0.16 * h, zorder=11.67,
+            solid_capstyle="round")
+    ax.plot([x, x], [y + 0.42 * h, y + 0.80 * h], color=edge, linewidth=0.2 * h + 1.6, zorder=11.66,
+            solid_capstyle="round")
+    ax.plot([x, x], [y + 0.42 * h, y + 0.80 * h], color=col, linewidth=0.2 * h, zorder=11.67, solid_capstyle="round")
+    ax.add_patch(Circle((x, y + 0.92 * h), 0.12 * h, facecolor=col, edgecolor=edge, linewidth=1.0, zorder=11.67))
+    ang = math.radians(40 + 35 * swing)
+    hx, hy = x + 0.42 * h * math.cos(ang), y + 0.72 * h + 0.42 * h * math.sin(ang) * 0.6
+    ax.plot([x, hx], [y + 0.70 * h, hy], color=to_rgba("#C9A46A", a), linewidth=0.09 * h + 0.6, zorder=11.68)

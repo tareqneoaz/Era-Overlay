@@ -8,16 +8,16 @@
   "timeline_bar": false,
   "unit_legend": false,
   "master_bbox": [
-   21.2,
-   36.8,
-   30.2,
-   42.2
+   24.2,
+   34.6,
+   45.6,
+   43.9
   ],
   "minimap_bbox": [
-   21.2,
-   36.8,
-   30.2,
-   42.2
+   24.2,
+   34.6,
+   45.6,
+   43.9
   ],
   "map_credit": "contains modified Copernicus Sentinel data 2025 · Copernicus DEM · bay of about 2500 BC after Kayan 2023 (approx.) · Natural Earth",
   "open_in_motion": {
@@ -287,15 +287,11 @@
    "narration_text": "This is the plain of Troy today, in north-west Türkiye, near the mouth of the Dardanelles. In eighteen sixty-eight, most travellers put Homer's Troy on another hill, about five kilometres south, at Pınarbaşı. Schliemann dug there, and was disappointed. A local man had a better idea. Frank Calvert's family owned part of a low mound called Hisarlik, and he had already dug into it. He thought it was ancient Ilion, the Greek and Roman city of Troy. Calvert talked Schliemann into digging there instead. The mound was about two hundred metres long, and rose some thirty metres above the plain. But why would a city stand here, four kilometres from the sea? Because it wasn't always that far. Drill cores show that early Troy stood on the shore of a shallow bay. The river filled it with silt, and the coast moved away. This is the hill Schliemann would cut open.",
    "hide_losses": true,
    "camera_bbox": [
-    26.12,
-    39.905,
-    26.33,
-    40.0255
+    24.2,
+    34.6,
+    45.6,
+    43.9
    ],
-   "clock_main": "TODAY",
-   "mood": "calm",
-   "_placeholder": "segment 2 (A hill on a plain that was a bay): designed at Gate 3c from research/script.md",
-   "clock_note": "Troy, Türkiye",
    "chart": {
     "shore": 1.0,
     "bank": 0.0,
@@ -314,7 +310,341 @@
     "streets": 0.0,
     "wash": 0.0
    },
-   "duration_sec": 60.5
+   "clock_main": "TODAY",
+   "clock_note": "Troy (Hisarlık), Türkiye",
+   "mood": "calm",
+   "hold_after": 1.6,
+   "highlight": [
+    {
+     "country": "Turkey",
+     "start": 0.4,
+     "end": 3.0
+    }
+   ],
+   "camera_cues": [
+    {
+     "at": "north-west",
+     "bbox": [
+      26.05,
+      39.855,
+      26.4,
+      40.075
+     ],
+     "sec": 3.4
+    },
+    {
+     "at": "eighteen sixty-eight",
+     "bbox": [
+      26.098,
+      39.85,
+      26.4,
+      39.98
+     ],
+     "sec": 2.4
+    },
+    {
+     "at": "The mound",
+     "bbox": [
+      26.215,
+      39.9473,
+      26.262,
+      39.9676
+     ],
+     "sec": 2.2
+    },
+    {
+     "at": "But why",
+     "bbox": [
+      26.12,
+      39.905,
+      26.33,
+      40.0255
+     ],
+     "sec": 2.4
+    },
+    {
+     "at": "This is the hill",
+     "bbox": [
+      26.215,
+      39.9473,
+      26.262,
+      39.9676
+     ],
+     "sec": 2.2
+    }
+   ],
+   "hero_steps": [
+    {
+     "at": "eighteen sixty-eight",
+     "main": "1868",
+     "sub": "the plain of Troy",
+     "until": "at"
+    }
+   ],
+   "cues": [
+    {
+     "type": "tag",
+     "at": "Troy",
+     "name": "TÜRKİYE (MODERN BORDERS)",
+     "coordinates": [
+      34.5,
+      39.2
+     ],
+     "color": "slate",
+     "side": "right",
+     "until": "near"
+    },
+    {
+     "type": "tag",
+     "at": "plain",
+     "name": "HISARLIK (TROY) · 39.96 N, 26.24 E",
+     "coordinates": [
+      26.23852,
+      39.95744
+     ],
+     "color": "red",
+     "side": "down",
+     "until": "eighteen sixty-eight"
+    },
+    {
+     "type": "tag",
+     "at": "Dardanelles.",
+     "name": "DARDANELLES",
+     "coordinates": [
+      26.32,
+      40.045
+     ],
+     "color": "blue",
+     "side": "up",
+     "until": "eighteen sixty-eight"
+    },
+    {
+     "type": "sfx",
+     "at": "Dardanelles.",
+     "sfx": "wind_open",
+     "sfx_gain": 0.5
+    },
+    {
+     "type": "tag",
+     "at": "most travellers",
+     "name": "HISARLIK",
+     "coordinates": [
+      26.23852,
+      39.95744
+     ],
+     "color": "slate",
+     "side": "down",
+     "until": "A local man"
+    },
+    {
+     "type": "line",
+     "at": "another hill",
+     "line": [
+      [
+       26.23852,
+       39.95744
+      ],
+      [
+       26.28976,
+       39.87575
+      ]
+     ],
+     "color": "#F5F3EE",
+     "width": 3.0,
+     "dashed": true,
+     "draw_sec": 1.4,
+     "until": "disappointed."
+    },
+    {
+     "type": "tag",
+     "at": "Pınarbaşı.",
+     "name": "PINARBAŞI",
+     "coordinates": [
+      26.28976,
+      39.87575
+     ],
+     "color": "red",
+     "side": "up",
+     "until": "disappointed."
+    },
+    {
+     "type": "tag",
+     "at": "disappointed.",
+     "name": "PINARBAŞI",
+     "coordinates": [
+      26.28976,
+      39.87575
+     ],
+     "color": "slate",
+     "side": "up",
+     "until": "The mound"
+    },
+    {
+     "type": "ring",
+     "at": "low mound",
+     "coordinates": [
+      26.23852,
+      39.95744
+     ],
+     "r": 30,
+     "color": "gold",
+     "until": "The mound"
+    },
+    {
+     "type": "tag",
+     "at": "Frank",
+     "name": "FRANK CALVERT, DUG HERE 1865",
+     "coordinates": [
+      26.23852,
+      39.95744
+     ],
+     "color": "gold",
+     "side": "down",
+     "until": "The mound"
+    },
+    {
+     "type": "line",
+     "at": "talked",
+     "line": [
+      [
+       26.28976,
+       39.87575
+      ],
+      [
+       26.23852,
+       39.95744
+      ]
+     ],
+     "color": "#F2C14E",
+     "width": 4.0,
+     "draw_sec": 1.2,
+     "until": "The mound"
+    },
+    {
+     "type": "measure",
+     "at": "two hundred",
+     "from": [
+      26.23735,
+      39.95744
+     ],
+     "to": [
+      26.23969,
+      39.95744
+     ],
+     "color": "gold",
+     "draw_sec": 1.0,
+     "label": "~200 m",
+     "until": "But why"
+    },
+    {
+     "type": "note",
+     "at": "thirty metres",
+     "text": "rises ~31 m above the plain",
+     "coordinates": [
+      26.23852,
+      39.95744
+     ],
+     "offset": [
+      170,
+      120
+     ],
+     "size": 38,
+     "until": "But why"
+    },
+    {
+     "type": "measure",
+     "at": "four kilometres",
+     "from": [
+      26.23852,
+      39.95744
+     ],
+     "to": [
+      26.2369,
+      39.9977
+     ],
+     "color": "red",
+     "draw_sec": 1.2,
+     "label": "~4 km TO THE SEA TODAY",
+     "until": "Because"
+    },
+    {
+     "type": "chart",
+     "at": "Because",
+     "dur": 3.0,
+     "to": {
+      "shore": 0,
+      "wash": 1
+     }
+    },
+    {
+     "type": "sfx",
+     "at": "Because",
+     "sfx": "sea_surf_shore",
+     "sfx_gain": 0.35
+    },
+    {
+     "type": "tag",
+     "at": "Drill cores",
+     "name": "BAY, ABOUT 3000-2500 BC (AFTER KAYAN, APPROX.)",
+     "coordinates": [
+      26.212,
+      39.972
+     ],
+     "color": "blue",
+     "side": "left",
+     "until": "moved away."
+    },
+    {
+     "type": "tag",
+     "at": "early Troy",
+     "name": "TROY",
+     "coordinates": [
+      26.23852,
+      39.95744
+     ],
+     "color": "red",
+     "side": "right",
+     "until": "This is the hill"
+    },
+    {
+     "type": "chart",
+     "at": "moved away.",
+     "dur": 3.2,
+     "to": {
+      "shore": 1,
+      "wash": 0
+     }
+    },
+    {
+     "type": "line",
+     "at": "would cut",
+     "line": [
+      [
+       26.23852,
+       39.9583
+      ],
+      [
+       26.23852,
+       39.9566
+      ]
+     ],
+     "color": "#E0483F",
+     "width": 9.0,
+     "draw_sec": 0.6
+    },
+    {
+     "type": "tag",
+     "at": "would cut",
+     "name": "HISARLIK",
+     "coordinates": [
+      26.23852,
+      39.95744
+     ],
+     "color": "red",
+     "side": "down"
+    }
+   ],
+   "duration_sec": 62.1
   },
   {
    "beat_id": 2,
@@ -327,10 +657,6 @@
     26.262,
     39.9676
    ],
-   "clock_main": "1872",
-   "mood": "calm",
-   "_placeholder": "segment 3 (The businessman's dig): designed at Gate 3c from research/script.md",
-   "clock_note": "Troy, Türkiye",
    "chart": {
     "shore": 1.0,
     "bank": 0.0,
@@ -349,7 +675,262 @@
     "streets": 0.0,
     "wash": 0.0
    },
-   "duration_sec": 65.84
+   "clock_main": "1858",
+   "mood": "calm",
+   "hero": false,
+   "hold_after": 1.6,
+   "hero_steps": [
+    {
+     "at": "eighteen seventy",
+     "main": "1870",
+     "chip_only": true
+    },
+    {
+     "at": "seventy-one",
+     "main": "1871",
+     "chip_only": true
+    },
+    {
+     "at": "April",
+     "main": "APRIL 1872",
+     "chip_only": true
+    },
+    {
+     "at": "Seventeen",
+     "main": "17 APRIL 1872",
+     "chip_only": true
+    },
+    {
+     "at": "By the summer",
+     "main": "JULY 1872",
+     "chip_only": true
+    }
+   ],
+   "cues": [
+    {
+     "type": "dim",
+     "at": "Schliemann",
+     "level": 0.55,
+     "under_text": true
+    },
+    {
+     "type": "diagram",
+     "kind": "mound_section",
+     "at": "Schliemann",
+     "layers": [
+      {
+       "name": "I",
+       "h": 1.5,
+       "color": "#72604A"
+      },
+      {
+       "name": "II",
+       "h": 2.0,
+       "color": "#8E5C44"
+      },
+      {
+       "name": "III",
+       "h": 1.5,
+       "color": "#846A52"
+      },
+      {
+       "name": "IV",
+       "h": 1.5,
+       "color": "#907658"
+      },
+      {
+       "name": "V",
+       "h": 1.5,
+       "color": "#9C8260"
+      },
+      {
+       "name": "VI",
+       "h": 3.0,
+       "color": "#B89A70"
+      },
+      {
+       "name": "VII",
+       "h": 2.0,
+       "color": "#AE9474"
+      },
+      {
+       "name": "VIII",
+       "h": 1.5,
+       "color": "#BCA684"
+      },
+      {
+       "name": "IX",
+       "h": 2.5,
+       "color": "#CDBB98"
+      }
+     ],
+     "split": {
+      "VII": [
+       "VIIa",
+       "VIIb"
+      ]
+     },
+     "prebuilt": true,
+     "trench": {
+      "x": 0.64,
+      "top_w": 0.36,
+      "floor_w": 0.16,
+      "label": null,
+      "f0": 0.0,
+      "dig": [
+       {
+        "step": "first",
+        "f": 0.14,
+        "dur": 1.4
+       },
+       {
+        "step": "real",
+        "f": 0.3,
+        "dur": 1.6
+       }
+      ]
+     },
+     "steps": {
+      "first": "first trench",
+      "real": "real digging",
+      "railway": "Railway men.",
+      "laurent": "Adolphe",
+      "foremen": "two foremen.",
+      "plan": "His first plan",
+      "terrace": "vast terrace,",
+      "w": "seventy-nine",
+      "d": "fourteen",
+      "est": "Seventy-eight",
+      "gone": "About eight",
+      "moved": "moved by",
+      "summer": "By the summer"
+     },
+     "portrait": {
+      "img": "projects/troy_schliemann/research/photos/schliemann_pd.jpg",
+      "name": "HEINRICH SCHLIEMANN",
+      "role": "merchant, 1822-1890",
+      "credit": "photo Ed. Schultze, Heidelberg (public domain)",
+      "until": "railway"
+     },
+     "chips": [
+      {
+       "step": "laurent",
+       "text": "ADOLPHE LAURENT\nENGINEER, LENT FOR A MONTH",
+       "pos": [
+        0.755,
+        0.7
+       ],
+       "until": "plan"
+      },
+      {
+       "step": "foremen",
+       "text": "+ 2 FOREMEN\nPIRAEUS-ATHENS RAILWAY",
+       "pos": [
+        0.755,
+        0.55
+       ],
+       "until": "plan"
+      },
+      {
+       "step": "plan",
+       "text": "HIS FIRST PLAN, APRIL 1872",
+       "pos": [
+        0.755,
+        0.8
+       ],
+       "color": "#8A6A1E",
+       "until": "est"
+      }
+     ],
+     "terrace": {
+      "x": 0.6,
+      "w": 0.78,
+      "depth": 0.82,
+      "w_label": "79 m WIDE",
+      "d_label": "14 m DOWN",
+      "step": "terrace",
+      "w_step": "w",
+      "d_step": "d",
+      "progress": [
+       {
+        "step": "gone",
+        "p": 0.11,
+        "dur": 3.0
+       }
+      ]
+     },
+     "workers": {
+      "step": "moved",
+      "n": 9,
+      "until": "summer"
+     },
+     "counters": [
+      {
+       "step": "est",
+       "to": 78545,
+       "dur": 2.2,
+       "fmt": "{:,.0f} m³",
+       "sub": "to remove (Laurent, April 1872)",
+       "pos": [
+        0.755,
+        0.66
+       ],
+       "until": "summer"
+      },
+      {
+       "step": "gone",
+       "to": 8500,
+       "dur": 2.4,
+       "round": 100,
+       "fmt": "~{:,.0f} m³",
+       "sub": "moved in 17 days by ~120 men\nworking 5 a.m. to 6 p.m.",
+       "pos": [
+        0.755,
+        0.4
+       ],
+       "until": "summer"
+      }
+     ],
+     "ledger": {
+      "step": "summer",
+      "title": "HIS LIST, JULY 1872",
+      "pos": [
+       0.755,
+       0.86
+      ],
+      "each": 0.5,
+      "rows": [
+       "battering rams, chains, windlasses",
+       "24 large iron levers",
+       "108 spades, 103 pickaxes",
+       "88 wheelbarrows, 10 man-carts",
+       "6 horse carts",
+       "MORE THAN 400 FRANCS A DAY"
+      ]
+     },
+     "note": "Diagram, not to scale"
+    },
+    {
+     "type": "sfx",
+     "at": "first trench",
+     "sfx": "stone_work",
+     "sfx_gain": 0.35
+    },
+    {
+     "type": "sfx",
+     "at": "real digging",
+     "sfx": "stone_work",
+     "sfx_gain": 0.45
+    },
+    {
+     "type": "sfx",
+     "at": "moved by",
+     "sfx": "stone_work",
+     "sfx_gain": 0.5
+    }
+   ],
+   "clock_note": "Troy, Türkiye",
+   "duration_sec": 67.44
   },
   {
    "beat_id": 3,
@@ -362,10 +943,6 @@
     26.262,
     39.9676
    ],
-   "clock_main": "1872",
-   "mood": "calm",
-   "_placeholder": "segment 4 (Through the ruins): designed at Gate 3c from research/script.md",
-   "clock_note": "Troy, Türkiye",
    "chart": {
     "shore": 1.0,
     "bank": 0.0,
@@ -384,7 +961,300 @@
     "streets": 0.0,
     "wash": 0.0
    },
-   "duration_sec": 64.64
+   "clock_main": "MAY 1872",
+   "mood": "battle",
+   "hero": false,
+   "hold_after": 1.6,
+   "hero_steps": [
+    {
+     "at": "June,",
+     "main": "JUNE 1872",
+     "chip_only": true
+    },
+    {
+     "at": "March",
+     "main": "MARCH 1873",
+     "chip_only": true
+    },
+    {
+     "at": "seventy-eight",
+     "main": "1878-79",
+     "chip_only": true
+    },
+    {
+     "at": "eighty-two",
+     "main": "1882",
+     "chip_only": true
+    }
+   ],
+   "cues": [
+    {
+     "type": "dim",
+     "at": -1.6,
+     "level": 0.55,
+     "under_text": true
+    },
+    {
+     "type": "diagram",
+     "kind": "mound_section",
+     "at": -1.6,
+     "layers": [
+      {
+       "name": "I",
+       "h": 1.5,
+       "color": "#72604A"
+      },
+      {
+       "name": "II",
+       "h": 2.0,
+       "color": "#8E5C44"
+      },
+      {
+       "name": "III",
+       "h": 1.5,
+       "color": "#846A52"
+      },
+      {
+       "name": "IV",
+       "h": 1.5,
+       "color": "#907658"
+      },
+      {
+       "name": "V",
+       "h": 1.5,
+       "color": "#9C8260"
+      },
+      {
+       "name": "VI",
+       "h": 3.0,
+       "color": "#B89A70"
+      },
+      {
+       "name": "VII",
+       "h": 2.0,
+       "color": "#AE9474"
+      },
+      {
+       "name": "VIII",
+       "h": 1.5,
+       "color": "#BCA684"
+      },
+      {
+       "name": "IX",
+       "h": 2.5,
+       "color": "#CDBB98"
+      }
+     ],
+     "split": {
+      "VII": [
+       "VIIa",
+       "VIIb"
+      ]
+     },
+     "prebuilt": true,
+     "trench": {
+      "x": 0.64,
+      "top_w": 0.36,
+      "floor_w": 0.16,
+      "label": null,
+      "f0": 0.3,
+      "dig": [
+       {
+        "step": "way",
+        "f": 0.5,
+        "dur": 1.8
+       },
+       {
+        "step": "uncover",
+        "f": 0.72,
+        "dur": 1.8
+       },
+       {
+        "step": "carried",
+        "f": 0.86,
+        "dur": 2.4
+       },
+       {
+        "step": "y1878",
+        "f": 0.93,
+        "dur": 1.4
+       },
+       {
+        "step": "y1882",
+        "f": 1.0,
+        "dur": 1.4
+       }
+      ]
+     },
+     "steps": {
+      "t0": -1.6,
+      "way": "things",
+      "uncover": "uncovered",
+      "building": "very ancient",
+      "standing": "standing,",
+      "down": "pulled down.",
+      "june": "June,",
+      "slip": "gave way",
+      "lived": "Both men lived.",
+      "plan": "changed the plan.",
+      "terrace": "Not the whole",
+      "trench": "ninety-eight",
+      "carried": "carried down",
+      "deep": "rock,",
+      "march": "By March",
+      "count": "About a hundred",
+      "ghost": "To anyone",
+      "never": "never recorded.",
+      "back": "And he came back.",
+      "y1878": "seventy-eight",
+      "y1882": "eighty-two"
+     },
+     "terrace": {
+      "x": 0.6,
+      "w": 0.78,
+      "depth": 0.82,
+      "w_label": "79 m WIDE",
+      "d_label": "14 m DOWN",
+      "step": "t0",
+      "faint": "t0",
+      "progress": [
+       {
+        "step": "t0",
+        "p": 0.11,
+        "dur": 0.01
+       }
+      ]
+     },
+     "pillar": {
+      "x": 0.42,
+      "w": 0.08,
+      "top": 0.42,
+      "appear": "building",
+      "glow": "standing",
+      "crumble": "down",
+      "gone": "june"
+     },
+     "slip": {
+      "show": "june",
+      "step": "slip",
+      "back": "lived",
+      "side": "right",
+      "until": "plan"
+     },
+     "chips": [
+      {
+       "step": "terrace",
+       "text": "TERRACE PLAN: 79 m WIDE",
+       "pos": [
+        0.755,
+        0.76
+       ],
+       "color": "#8A6A1E",
+       "until": "march"
+      },
+      {
+       "step": "trench",
+       "text": "ONE TRENCH: 98 FT (~30 m)\nACROSS THE TOP",
+       "pos": [
+        0.755,
+        0.62
+       ],
+       "until": "march"
+      },
+      {
+       "step": "deep",
+       "text": "~17 m DEEP, DOWN TO THE ROCK",
+       "pos": [
+        0.755,
+        0.48
+       ],
+       "until": "march"
+      }
+     ],
+     "counters": [
+      {
+       "step": "count",
+       "to": 100000,
+       "dur": 2.0,
+       "round": 1000,
+       "fmt": "~{:,.0f} m³",
+       "sub": "of the hill removed\nby March 1873",
+       "pos": [
+        0.755,
+        0.56
+       ],
+       "until": "back"
+      }
+     ],
+     "ghost": {
+      "step": "ghost",
+      "until": "never"
+     },
+     "note": "Diagram, not to scale"
+    },
+    {
+     "type": "sfx",
+     "at": "things",
+     "sfx": "stone_work",
+     "sfx_gain": 0.45
+    },
+    {
+     "type": "title",
+     "at": "standing,",
+     "text": "“standing as it were in mid air”",
+     "size": 50,
+     "sub": "Heinrich Schliemann, 23 May 1872",
+     "pos": [
+      0.5,
+      0.86
+     ],
+     "until": "June,"
+    },
+    {
+     "type": "sfx",
+     "at": "pulled down.",
+     "sfx": "wall_collapse",
+     "sfx_gain": 0.5
+    },
+    {
+     "type": "sfx",
+     "at": "gave way",
+     "sfx": "wall_collapse",
+     "sfx_gain": 0.7
+    },
+    {
+     "type": "sfx",
+     "at": "carried down",
+     "sfx": "stone_work",
+     "sfx_gain": 0.5
+    },
+    {
+     "type": "title",
+     "at": "pulled down#2",
+     "text": "“more than 130,000 cubic yards of debris”",
+     "size": 50,
+     "sub": "Heinrich Schliemann, 1 March 1873",
+     "pos": [
+      0.5,
+      0.86
+     ],
+     "until": "Debris,"
+    },
+    {
+     "type": "sfx",
+     "at": "seventy-eight",
+     "sfx": "stone_work",
+     "sfx_gain": 0.45
+    },
+    {
+     "type": "sfx",
+     "at": "eighty-two",
+     "sfx": "stone_work",
+     "sfx_gain": 0.5
+    }
+   ],
+   "clock_note": "Troy, Türkiye",
+   "duration_sec": 66.24
   },
   {
    "beat_id": 4,
@@ -397,10 +1267,6 @@
     26.262,
     39.9676
    ],
-   "clock_main": "1873",
-   "mood": "calm",
-   "_placeholder": "segment 5 (Why the bottom?): designed at Gate 3c from research/script.md",
-   "clock_note": "Troy, Türkiye",
    "chart": {
     "shore": 1.0,
     "bank": 0.0,
@@ -419,7 +1285,231 @@
     "streets": 0.0,
     "wash": 0.0
    },
-   "duration_sec": 57.65
+   "clock_main": "1872",
+   "mood": "calm",
+   "hero": false,
+   "hold_after": 1.8,
+   "hero_steps": [
+    {
+     "at": "June",
+     "main": "JUNE 1872",
+     "chip_only": true
+    },
+    {
+     "at": "eighteen seventy-three",
+     "main": "1873",
+     "chip_only": true
+    }
+   ],
+   "cues": [
+    {
+     "type": "dim",
+     "at": -1.6,
+     "level": 0.55,
+     "under_text": true
+    },
+    {
+     "type": "diagram",
+     "kind": "mound_section",
+     "at": -1.6,
+     "layers": [
+      {
+       "name": "I",
+       "h": 1.5,
+       "color": "#72604A"
+      },
+      {
+       "name": "II",
+       "h": 2.0,
+       "color": "#8E5C44"
+      },
+      {
+       "name": "III",
+       "h": 1.5,
+       "color": "#846A52"
+      },
+      {
+       "name": "IV",
+       "h": 1.5,
+       "color": "#907658"
+      },
+      {
+       "name": "V",
+       "h": 1.5,
+       "color": "#9C8260"
+      },
+      {
+       "name": "VI",
+       "h": 3.0,
+       "color": "#B89A70"
+      },
+      {
+       "name": "VII",
+       "h": 2.0,
+       "color": "#AE9474"
+      },
+      {
+       "name": "VIII",
+       "h": 1.5,
+       "color": "#BCA684"
+      },
+      {
+       "name": "IX",
+       "h": 2.5,
+       "color": "#CDBB98"
+      }
+     ],
+     "split": {
+      "VII": [
+       "VIIa",
+       "VIIb"
+      ]
+     },
+     "prebuilt": true,
+     "trench": {
+      "x": 0.64,
+      "top_w": 0.36,
+      "floor_w": 0.16,
+      "label": null
+     },
+     "steps": {
+      "t0": -1.6,
+      "top": "Greek",
+      "aim": "down near",
+      "burnt": "burnt slag.",
+      "walls": "old walls",
+      "tower": "Tower",
+      "treasure": "hoard",
+      "sophia": "She was not"
+     },
+     "terrace": {
+      "x": 0.6,
+      "w": 0.78,
+      "depth": 0.82,
+      "w_label": "79 m WIDE",
+      "d_label": "14 m DOWN",
+      "step": "t0",
+      "faint": "t0",
+      "progress": [
+       {
+        "step": "t0",
+        "p": 0.11,
+        "dur": 0.01
+       }
+      ]
+     },
+     "callouts": [
+      {
+       "step": "top",
+       "band": "IX",
+       "title": "GREEK AND ROMAN ILION",
+       "sub": "the city on top",
+       "until": "burnt"
+      },
+      {
+       "step": "burnt",
+       "band": "II",
+       "title": "BURNT LAYER, ~9 m DOWN",
+       "color": "#F08A4B",
+       "sub": "his reading: the burning of Troy",
+       "until": "walls"
+      },
+      {
+       "step": "tower",
+       "band": "II",
+       "title": "TROY II",
+       "color": "#E0483F",
+       "sub": "his \"Tower of Ilion\": walls and a gate"
+      }
+     ],
+     "arrow": {
+      "step": "aim",
+      "label": "HIS AIM: THE BOTTOM",
+      "until": "burnt"
+     },
+     "light": [
+      {
+       "step": "burnt",
+       "band": "II",
+       "color": "#E8602C",
+       "mark": "scorch",
+       "until": "walls"
+      },
+      {
+       "step": "walls",
+       "band": "II",
+       "color": "#E0483F",
+       "mark": "walls"
+      }
+     ],
+     "markers": [
+      {
+       "step": "treasure",
+       "band": "II",
+       "x": 0.1
+      }
+     ],
+     "chips": [
+      {
+       "step": "treasure",
+       "text": "PRIAM'S TREASURE, 1873\nIN TROY II (FINDSPOT APPROX.)",
+       "pos": [
+        0.755,
+        0.5
+       ],
+       "color": "#8A6A1E"
+      },
+      {
+       "step": "sophia",
+       "text": "SOPHIA WAS IN ATHENS",
+       "pos": [
+        0.755,
+        0.64
+       ],
+       "color": "#4A5563"
+      }
+     ],
+     "note": "Diagram, not to scale"
+    },
+    {
+     "type": "title",
+     "at": "Why dig",
+     "text": "“It is above all things necessary for me to reach the primary soil”",
+     "size": 44,
+     "sub": "Heinrich Schliemann, 5 April 1872",
+     "pos": [
+      0.5,
+      0.875
+     ],
+     "until": "About nine"
+    },
+    {
+     "type": "sfx",
+     "at": "burnt slag.",
+     "sfx": "fire_large",
+     "sfx_gain": 0.25
+    },
+    {
+     "type": "title",
+     "at": "I could swear",
+     "text": "“I could swear that … I am among the ruins of the Homeric Troy”",
+     "size": 44,
+     "sub": "Heinrich Schliemann, 18 June 1872",
+     "pos": [
+      0.5,
+      0.875
+     ],
+     "until": "Every find"
+    },
+    {
+     "type": "sfx",
+     "at": "hoard",
+     "sfx": "ui_hit",
+     "sfx_gain": 0.5
+    }
+   ],
+   "clock_note": "Troy, Türkiye",
+   "duration_sec": 59.45
   },
   {
    "beat_id": 5,
@@ -645,11 +1735,6 @@
     26.262,
     39.9676
    ],
-   "clock_main": "TODAY",
-   "mood": "calm",
-   "hold_after": 15.0,
-   "_placeholder": "segment 7 (What is left): designed at Gate 3c from research/script.md",
-   "clock_note": "Troy, Türkiye",
    "chart": {
     "shore": 1.0,
     "bank": 0.0,
@@ -668,7 +1753,493 @@
     "streets": 0.0,
     "wash": 0.0
    },
-   "duration_sec": 56.35
+   "clock_main": "1890",
+   "mood": "calm",
+   "hero_until": "since.",
+   "hold_after": 18.0,
+   "camera_cues": [
+    {
+     "at": "Later teams",
+     "bbox": [
+      26.2155,
+      39.9405,
+      26.2625,
+      39.9608
+     ],
+     "sec": 2.6
+    },
+    {
+     "at": "But every",
+     "bbox": [
+      26.215,
+      39.9473,
+      26.262,
+      39.9676
+     ],
+     "sec": 2.2
+    },
+    {
+     "at": "The bay",
+     "bbox": [
+      26.12,
+      39.905,
+      26.33,
+      40.0255
+     ],
+     "sec": 2.6
+    },
+    {
+     "at": "Schliemann found",
+     "bbox": [
+      26.05,
+      39.888,
+      26.4,
+      40.039
+     ],
+     "sec": 6.0
+    }
+   ],
+   "hero_steps": [
+    {
+     "at": 5.0,
+     "main": "1893-94",
+     "sub": "Dörpfeld",
+     "until": 5.7
+    },
+    {
+     "at": 5.7,
+     "main": "1932-38",
+     "sub": "Blegen",
+     "until": 6.4
+    },
+    {
+     "at": 6.4,
+     "main": "1988-2005",
+     "sub": "Korfmann",
+     "until": 7.1
+    },
+    {
+     "at": 7.1,
+     "main": "SINCE 2014",
+     "sub": "excavations continue",
+     "until": "Later teams"
+    },
+    {
+     "at": "But every",
+     "main": "TODAY",
+     "chip_only": true
+    }
+   ],
+   "cues": [
+    {
+     "type": "fill",
+     "at": "lower town",
+     "area": [
+      [
+       26.242520000000003,
+       39.9536
+      ],
+      [
+       26.242489885912036,
+       39.95389498919442
+      ],
+      [
+       26.242400058908537,
+       39.95418493104194
+      ],
+      [
+       26.24225205595444,
+       39.954464864557146
+      ],
+      [
+       26.242048409421322,
+       39.954730000000005
+      ],
+      [
+       26.241792603757826,
+       39.95497580082956
+      ],
+      [
+       26.241489015869778,
+       39.95519806132548
+      ],
+      [
+       26.24114284023011,
+       39.95539297854906
+      ],
+      [
+       26.24076,
+       39.955557217412554
+      ],
+      [
+       26.240347045681926,
+       39.95568796774348
+      ],
+      [
+       26.239911043038763,
+       39.95578299236742
+      ],
+      [
+       26.239459452196616,
+       39.95584066538671
+      ],
+      [
+       26.239,
+       39.95586
+      ],
+      [
+       26.238540547803385,
+       39.95584066538671
+      ],
+      [
+       26.23808895696124,
+       39.95578299236742
+      ],
+      [
+       26.237652954318076,
+       39.95568796774348
+      ],
+      [
+       26.23724,
+       39.955557217412554
+      ],
+      [
+       26.23685715976989,
+       39.95539297854906
+      ],
+      [
+       26.236510984130224,
+       39.95519806132548
+      ],
+      [
+       26.236207396242175,
+       39.95497580082956
+      ],
+      [
+       26.23595159057868,
+       39.954730000000005
+      ],
+      [
+       26.23574794404556,
+       39.954464864557146
+      ],
+      [
+       26.235599941091465,
+       39.95418493104194
+      ],
+      [
+       26.235510114087965,
+       39.95389498919442
+      ],
+      [
+       26.23548,
+       39.9536
+      ],
+      [
+       26.235510114087965,
+       39.953305010805586
+      ],
+      [
+       26.235599941091465,
+       39.95301506895807
+      ],
+      [
+       26.23574794404556,
+       39.95273513544286
+      ],
+      [
+       26.23595159057868,
+       39.95247
+      ],
+      [
+       26.236207396242175,
+       39.952224199170445
+      ],
+      [
+       26.236510984130224,
+       39.95200193867452
+      ],
+      [
+       26.23685715976989,
+       39.951807021450946
+      ],
+      [
+       26.23724,
+       39.95164278258745
+      ],
+      [
+       26.237652954318076,
+       39.951512032256524
+      ],
+      [
+       26.23808895696124,
+       39.951417007632585
+      ],
+      [
+       26.238540547803385,
+       39.951359334613294
+      ],
+      [
+       26.239,
+       39.95134
+      ],
+      [
+       26.239459452196616,
+       39.951359334613294
+      ],
+      [
+       26.239911043038763,
+       39.951417007632585
+      ],
+      [
+       26.240347045681926,
+       39.951512032256524
+      ],
+      [
+       26.24076,
+       39.95164278258745
+      ],
+      [
+       26.24114284023011,
+       39.951807021450946
+      ],
+      [
+       26.241489015869778,
+       39.95200193867452
+      ],
+      [
+       26.241792603757826,
+       39.952224199170445
+      ],
+      [
+       26.242048409421322,
+       39.95247
+      ],
+      [
+       26.24225205595444,
+       39.95273513544286
+      ],
+      [
+       26.242400058908537,
+       39.95301506895807
+      ],
+      [
+       26.242489885912036,
+       39.953305010805586
+      ]
+     ],
+     "color": "gold",
+     "alpha": 0.22,
+     "until": "But every"
+    },
+    {
+     "type": "tag",
+     "at": "lower town",
+     "name": "LOWER TOWN (APPROX.)",
+     "coordinates": [
+      26.239,
+      39.9525
+     ],
+     "color": "gold",
+     "side": "down",
+     "until": "But every"
+    },
+    {
+     "type": "tag",
+     "at": "citadel,",
+     "name": "CITADEL",
+     "coordinates": [
+      26.23852,
+      39.95744
+     ],
+     "color": "slate",
+     "side": "up",
+     "until": "But every"
+    },
+    {
+     "type": "line",
+     "at": "his trench.",
+     "line": [
+      [
+       26.23852,
+       39.9583
+      ],
+      [
+       26.23852,
+       39.9566
+      ]
+     ],
+     "color": "#E0483F",
+     "width": 6.0,
+     "draw_sec": 1.0,
+     "until": "The bay"
+    },
+    {
+     "type": "note",
+     "at": "seventeen",
+     "text": "about 17 m deep",
+     "coordinates": [
+      26.23852,
+      39.9583
+     ],
+     "offset": [
+      170,
+      90
+     ],
+     "size": 38,
+     "until": "Part of"
+    },
+    {
+     "type": "line",
+     "at": "Part of",
+     "line": [
+      [
+       26.239541909976467,
+       39.957
+      ],
+      [
+       26.239474640053363,
+       39.95692274897798
+      ],
+      [
+       26.239396910894065,
+       39.956851165066404
+      ],
+      [
+       26.239309574115506,
+       39.95678603255358
+      ],
+      [
+       26.239213586597707,
+       39.95672806504495
+      ],
+      [
+       26.23911,
+       39.95667789764467
+      ],
+      [
+       26.23899994923883,
+       39.956636079997274
+      ],
+      [
+       26.238884640053364,
+       39.95660307026566
+      ],
+      [
+       26.238765335795165,
+       39.95657923011135
+      ],
+      [
+       26.238643343586656,
+       39.956564820732076
+      ],
+      [
+       26.23852,
+       39.956559999999996
+      ],
+      [
+       26.238396656413347,
+       39.956564820732076
+      ],
+      [
+       26.238274664204837,
+       39.95657923011135
+      ],
+      [
+       26.23815535994664,
+       39.95660307026566
+      ],
+      [
+       26.23804005076117,
+       39.956636079997274
+      ],
+      [
+       26.237930000000002,
+       39.95667789764467
+      ],
+      [
+       26.237826413402296,
+       39.95672806504495
+      ],
+      [
+       26.237730425884497,
+       39.95678603255358
+      ],
+      [
+       26.237643089105937,
+       39.956851165066404
+      ],
+      [
+       26.23756535994664,
+       39.95692274897798
+      ]
+     ],
+     "color": "#F2C14E",
+     "width": 5.0,
+     "draw_sec": 1.6,
+     "until": "The bay"
+    },
+    {
+     "type": "tag",
+     "at": "edge",
+     "name": "TROY VI WALL (APPROX.)",
+     "coordinates": [
+      26.23852,
+      39.956559999999996
+     ],
+     "color": "gold",
+     "side": "down",
+     "until": "The bay"
+    },
+    {
+     "type": "chart",
+     "at": "The bay",
+     "dur": 2.0,
+     "to": {
+      "shore": 0,
+      "wash": 1
+     }
+    },
+    {
+     "type": "sfx",
+     "at": "The bay",
+     "sfx": "sea_surf_shore",
+     "sfx_gain": 0.3
+    },
+    {
+     "type": "chart",
+     "at": "fields now.",
+     "dur": 2.6,
+     "to": {
+      "shore": 1,
+      "wash": 0
+     }
+    },
+    {
+     "type": "tag",
+     "at": "Schliemann found",
+     "name": "TROY",
+     "coordinates": [
+      26.23852,
+      39.95744
+     ],
+     "color": "red",
+     "side": "up"
+    },
+    {
+     "type": "endframe",
+     "at": 39.8,
+     "box": [
+      0.08,
+      0.1,
+      0.44,
+      0.46
+     ],
+     "header": "UP NEXT"
+    }
+   ],
+   "clock_note": "Troy, Türkiye",
+   "duration_sec": 59.35
   }
  ]
 }

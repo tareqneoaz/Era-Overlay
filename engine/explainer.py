@@ -1133,6 +1133,8 @@ def _hero_and_chip(hud, story, beat, FW, FH, vertical):
             big, small, chip = h["main"], h.get("sub", "").upper(), h["main"]
             u = h["_until"] if h.get("_until") is not None else h["_at"] + HERO_HOLD
             hero = _ramp(since, h["_at"], h["_at"] + 0.3) * (1.0 - _ramp(since, u, u + 0.45))
+            if h.get("chip_only"):           # the date moves on in the chip only (a diagram card fills the frame)
+                hero = 0.0
             ht = since - h["_at"]
     if hero > 0.01:
         k = 0.92 + 0.08 * _smooth(ht / 0.5)
