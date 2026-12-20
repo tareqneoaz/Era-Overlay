@@ -47,7 +47,9 @@ def draw_mound_section(hud, c, FW, FH, a, t, fonts=("DejaVu Sans",)):
     vertical = FH > FW
     if vertical:
         S = min(S, FW / 1180.0)
-    k = _smooth(t / 0.45)
+    # "cut_in": a scene that continues the previous scene's section starts at full strength, so the map never
+    # shows through at the join; the previous scene's section fades out on top of it (Troy rough cut, segments 4-5)
+    k = 1.0 if c.get("cut_in") else _smooth(t / 0.45)
     if k <= 0.01:
         return
     A = a * k

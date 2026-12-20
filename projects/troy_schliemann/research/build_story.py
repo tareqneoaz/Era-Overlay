@@ -274,7 +274,7 @@ segment3 = scene(
 # and 1882, deeper still (T09).
 SECTION4 = {
     "type": "diagram", "kind": "mound_section", "at": -1.6, "layers": LAYERS, "split": {"VII": ["VIIa", "VIIb"]},
-    "prebuilt": True,
+    "prebuilt": True, "cut_in": True,
     "trench": dict(TRENCH, label=None, f0=0.30,
                    dig=[{"step": "way", "f": 0.50, "dur": 1.8}, {"step": "uncover", "f": 0.72, "dur": 1.8},
                         {"step": "carried", "f": 0.86, "dur": 2.4}, {"step": "y1878", "f": 0.93, "dur": 1.4},
@@ -325,7 +325,7 @@ segment4 = scene(
 # Priam's Treasure, 1873, in the Troy II level (T14, findspot approx.); Sophia was in Athens (T14).
 SECTION5 = {
     "type": "diagram", "kind": "mound_section", "at": -1.6, "layers": LAYERS, "split": {"VII": ["VIIa", "VIIb"]},
-    "prebuilt": True, "trench": dict(TRENCH, label=None),
+    "prebuilt": True, "cut_in": True, "trench": dict(TRENCH, label=None),
     "steps": {"t0": -1.6, "top": "Greek", "aim": "down near", "burnt": "burnt slag.", "walls": "old walls",
               "tower": "Tower", "treasure": "hoard", "sophia": "She was not"},
     "terrace": dict(TERRACE, step="t0", faint="t0", progress=[{"step": "t0", "p": 0.11, "dur": 0.01}]),

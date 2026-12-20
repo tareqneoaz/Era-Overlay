@@ -1052,6 +1052,7 @@
       ]
      },
      "prebuilt": true,
+     "cut_in": true,
      "trench": {
       "x": 0.64,
       "top_w": 0.36,
@@ -1366,6 +1367,7 @@
       ]
      },
      "prebuilt": true,
+     "cut_in": true,
      "trench": {
       "x": 0.64,
       "top_w": 0.36,

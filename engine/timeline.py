@@ -371,6 +371,11 @@ def state_at(story, i, prev, move, clock, since=None, lead=LEAD_IN):
         s["clock_main_label"] = cur["clock_main"]
     elif prev.get("clock_main"):       # before the move: the previous beat's own line, never the bare date behind it
         s["clock_main_label"] = prev["clock_main"]     # (Siege of Tyre, Dec 2026: "1 January 1900" flashed at each join)
+    # a previous scene that moved its date on with hero_steps ended on its last step, not on its own date: show that
+    # until the move begins (Troy rough cut, Dec 2026: "1858" and "MAY 1872" flashed for 0.1 s at two joins)
+    prev_steps = [h for h in prev.get("hero_steps", []) if h.get("main")] if prev is not cur else []
+    if prev_steps and clock <= 0.02 and not cur.get("clock_cut"):
+        s["clock_main_label"] = prev_steps[-1]["main"]
     if cur.get("clock_note") and (clock > 0.02 or cur.get("clock_cut")):
         s["clock_sub_label"] = cur["clock_note"]
     elif prev.get("clock_note"):
